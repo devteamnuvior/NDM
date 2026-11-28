@@ -104,6 +104,10 @@ export async function POST(request: Request) {
     if (typeof form.callTime !== "string" || !BOOK_CALL_TIMES.includes(form.callTime)) return invalid("Please choose a time of day.");
     if (!clinicOk) return invalid("Please choose a clinic.");
     Object.assign(input, { clinic: form.clinic === "Either" ? "Either clinic" : form.clinic, callTime: form.callTime });
+  } else if (form.path === "contact") {
+    /* the form without its clinic and time step (BOOK_CHOICE_STEP off, user 2026-11-28): a request to be contacted.
+       WordPress keeps it as a call-back request, with these words where the clinic and the time of day would be. */
+    Object.assign(input, { clinic: "No clinic chosen", callTime: "Any time" });
   } else {
     return invalid("Choose how to continue: book a time now, or have us call you.");
   }

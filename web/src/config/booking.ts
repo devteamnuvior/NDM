@@ -23,6 +23,14 @@ export const BOOK_NOT_SURE = "Not sure, I’d like a skin analysis";
 export const BOOK_OTHER = "Something else";
 
 export type BookPath = "book" | "call";
+/**
+ * The step "Choose your clinic, then how to book" (the clinic, then "Book a time now" or "Have us call you" and the
+ * time of day). Off for now (user, 2026-11-28): the form is sent straight after the details, as a request to be
+ * contacted, with no clinic and no time of day. Set to true to bring the step back as it was.
+ */
+export const BOOK_CHOICE_STEP: boolean = false;
+/** Step names while the choice step is off. */
+export const BOOK_FLOW_SHORT = ["Your concern", "Your details"];
 /** Step names of each path: book a time now, or ask for a call. */
 export const BOOK_FLOW: Record<BookPath, string[]> = {
   book: ["Your concern", "Your details", "Book or call", "Choose your time"],

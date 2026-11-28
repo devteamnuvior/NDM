@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import { IconArrow, IconCheckBadge, IconPhone } from "@/components/ui/icons";
 import {
   BOOK_CALL_TIMES,
+  BOOK_CHOICE_STEP,
   BOOK_CLINIC_OPTIONS,
   BOOK_FLOW,
+  BOOK_FLOW_SHORT,
   BOOK_INTEREST_GROUPS,
   BOOK_INTEREST_SECTIONS,
   BOOK_NOT_SURE,
@@ -245,7 +247,8 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
     if (t === BOOK_OTHER && !has) setTimeout(() => otherBox()?.focus(), 60);
   };
 
-  const flow = BOOK_FLOW[path ?? "book"];
+  /* without the choice step (BOOK_CHOICE_STEP) the form ends at the details, which send it */
+  const flow = BOOK_CHOICE_STEP ? BOOK_FLOW[path ?? "book"] : BOOK_FLOW_SHORT;
   const keyOf = (n: number) => (n < 3 ? String(n) : "3c");
   const cur = keyOf(step);
   const go = (n: number) => {
@@ -330,9 +333,9 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
           phone: field("phone"),
           email: field("email"),
           via: f.via,
-          path: p === "book" ? "online" : "call",
-          clinic: f.clinic,
-          callTime: p === "call" ? f.callTime : undefined,
+          path: p === "book" ? "online" : BOOK_CHOICE_STEP ? "call" : "contact",
+          clinic: BOOK_CHOICE_STEP ? f.clinic : undefined,
+          callTime: p === "call" && BOOK_CHOICE_STEP ? f.callTime : undefined,
           page: window.location.pathname,
           company: field("ndm_hp"),
         }),
@@ -358,6 +361,12 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const submit = (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
+    if (!BOOK_CHOICE_STEP) {
+      /* the details are the last step: they send the request */
+      if (step < flow.length - 1) next();
+      else if (detailsOk()) void send("call");
+      return;
+    }
     if (step === 2) {
       setErr("Choose how to continue: book a time now, or have us call you.");
       return;
@@ -395,7 +404,9 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const concern = f.interest.map((t) => (t === BOOK_OTHER ? f.other.trim() || BOOK_OTHER : t)).join(", ");
   const visiaRow: [string, string | null] = ["VISIA® skin analysis", f.visia ? "Included, free" : "Not added"];
   const rows: [string, string | null][] =
-    path === "call"
+    !BOOK_CHOICE_STEP
+      ? [["Concerns", concern], visiaRow, ["Next step", "We contact you"]]
+      : path === "call"
       ? [["Concerns", concern], visiaRow, ["Next step", "We call you"], ["Best time", f.callTime], ["Clinic", clinicName(f.clinic)]]
       : [["Concerns", concern], visiaRow, ["Clinic", f.clinic ? clinicName(f.clinic) : null], ["Next step", null]];
   const stepClass = (k: string) => `book-step ${cur === k ? "" : "is-off"}`;
@@ -433,7 +444,14 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
               Request sent{f.first ? `, ${f.first}` : ""}.
             </p>
             <p className="max-w-[46ch] font-inter text-[14.5px] leading-[1.55] text-ndm-muted">
-              We’ll call you in the <b className="font-semibold text-ndm-ink">{f.callTime.toLowerCase()}</b> within one business day to find a time for your consultation{f.visia ? " and VISIA® skin analysis" : ""}.
+              {BOOK_CHOICE_STEP ? (
+                <>
+                  We’ll call you in the <b className="font-semibold text-ndm-ink">{f.callTime.toLowerCase()}</b> within one business day
+                </>
+              ) : (
+                "We’ll contact you within one business day"
+              )}{" "}
+              to find a time for your consultation{f.visia ? " and VISIA® skin analysis" : ""}.
             </p>
           </>
         )}
@@ -622,13 +640,13 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
             </Button>
           )}
           {/* own keys, so Continue is never reused as the submit button (that would submit the step it just opened) */}
-          {step === 2 ? null : step < flow.length - 1 ? (
+          {BOOK_CHOICE_STEP && step === 2 ? null : step < flow.length - 1 ? (
             <Button key="next" as="button" type="button" v="ink" sm={!dock} onClick={next} className={dock ? "book-dock-go" : undefined}>
               Continue
             </Button>
           ) : (
             <Button key="call" as="button" type="submit" v="ink" disabled={busy} aria-busy={busy || undefined} className={dock ? "book-dock-go" : "min-w-0 flex-1 sm:flex-none"}>
-              Request a call
+              {BOOK_CHOICE_STEP ? "Request a call" : "Have Us Contact You"}
             </Button>
           )}
         </div>
