@@ -11,7 +11,9 @@ import { setSmoothScroll } from "@/lib/smooth-scroll";
  * the pointer without easing.
  */
 export function SmoothScroll() {
-  const native = usePathname().startsWith("/manage");
+  const path = usePathname();
+  /* /operator: the operators' chat page, an app screen with its own scrolling boxes */
+  const native = path.startsWith("/manage") || path.startsWith("/operator");
   useEffect(() => {
     if (native || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;

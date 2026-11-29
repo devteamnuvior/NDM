@@ -56,7 +56,8 @@ export function eventStream(request: Request, start: (send: (event: ChatEvent | 
         }
       };
       const unlisten = start((event) => write(`data: ${JSON.stringify(event)}\n\n`));
-      const ping = setInterval(() => write(": ping\n\n"), PING_MS);
+      /* the ping also notices a browser that went away without the server being told */
+      const ping = setInterval(() => (request.signal.aborted ? close() : write(": ping\n\n")), PING_MS);
       const close = () => {
         if (!open) return;
         open = false;
@@ -70,6 +71,9 @@ export function eventStream(request: Request, start: (send: (event: ChatEvent | 
       };
       stop = close;
       request.signal.addEventListener("abort", close, { once: true });
+      /* a request cancelled before this point never fires the event: without this check its listener would stay,
+         and an operator who left would still count as online */
+      if (request.signal.aborted) close();
       /* padding first: some proxies hold a response back until it has a few hundred bytes */
       write(`: ${" ".repeat(2048)}\n\n`);
     },

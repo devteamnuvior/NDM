@@ -40,3 +40,34 @@ export async function closeChat(chat: number): Promise<void> {
   const path = `ndm/v1/chat/${chat}/close`;
   await wpFetch<{ closed?: boolean }>(path, { body: {}, headers: key(path), timeoutMs: 8000 });
 }
+
+/** The chat as an operator's screen lists it; `request` is the wp-admin link, empty outside wp-admin. */
+export type OperatorChat = ChatSummary & { request?: string };
+
+/**
+ * The sign-in of the operators' page: WordPress checks the password and that the user may chat.
+ * Null when it refuses (one answer for every reason). The password goes to WordPress only and is kept nowhere.
+ */
+export async function operatorSignIn(login: string, password: string): Promise<{ id: number; name: string } | null> {
+  const path = "ndm/v1/chat/operator/sign-in";
+  try {
+    const { data } = await wpFetch<{ id?: number; name?: string }>(path, { body: { login, password }, headers: key(path), timeoutMs: 12_000 });
+    return typeof data?.id === "number" && data.id > 0 ? { id: data.id, name: typeof data.name === "string" ? data.name : "" } : null;
+  } catch (error) {
+    if (error instanceof WordPressError && error.kind === "http" && error.status === 401) return null;
+    throw error;
+  }
+}
+
+/** Open chats and the latest ended ones. Throws an http 403 WordPressError when the user may no longer chat. */
+export async function operatorChats(operator: number): Promise<OperatorChat[]> {
+  const path = "ndm/v1/chat/operator/chats";
+  const { data } = await wpFetch<{ chats?: OperatorChat[] }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
+  return Array.isArray(data?.chats) ? data.chats : [];
+}
+
+export async function operatorChat(operator: number, chat: number): Promise<{ chat: OperatorChat; messages: ChatMessage[] }> {
+  const path = `ndm/v1/chat/operator/chats/${chat}`;
+  const { data } = await wpFetch<{ chat: OperatorChat; messages?: ChatMessage[] }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
+  return { chat: { ...data.chat, request: "" }, messages: Array.isArray(data?.messages) ? data.messages : [] };
+}

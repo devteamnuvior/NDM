@@ -236,7 +236,7 @@ export function BookChat({
           <p className="mt-1.5 font-inter text-[13.5px] leading-[1.5] text-ndm-muted">
             {ended
               ? "This chat has ended."
-              : "Our team is online now. Chat with us here, or we’ll contact you within one business day."}
+              : "We’re online now. Chat here, or we’ll contact you within one business day."}
           </p>
         </div>
         {!ended && (

@@ -17,6 +17,7 @@ import {
   BOOK_OTHER,
   type BookPath,
 } from "@/config/booking";
+import { CHAT_AGENT } from "@/config/chat";
 import { CLINICS } from "@/config/site";
 import { tel } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
@@ -230,7 +231,12 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const [busy, setBusy] = useState(false);
   const [calendar, setCalendar] = useState(false);
   /* the live chat offered with the saved request while an operator is online: its pass stays in memory only */
-  const [chat, setChat] = useState<{ id: number; token: string } | null>(null);
+  const [chat, setChat] = useState<string | null>(null);
+  /* after the request was saved: "Chat with us now" or "Have us contact you" (user, 2026-11-29). `offer` is the
+     pass that opens the chat for this request and whether an operator was online when it was sent. */
+  const [offer, setOffer] = useState<{ pass: string; online: boolean } | null>(null);
+  const [after, setAfter] = useState<"choice" | "thanks">("choice");
+  const [chatNote, setChatNote] = useState("");
   const uid = useId();
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
@@ -343,8 +349,11 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
           company: field("ndm_hp"),
         }),
       });
-      const result = (await answer.json().catch(() => null)) as { ok?: boolean; reason?: string; message?: string; chat?: { id: number; token: string } } | null;
-      if (answer.ok && result?.ok === true && result.chat && typeof result.chat.token === "string") setChat(result.chat);
+      const result = (await answer.json().catch(() => null)) as { ok?: boolean; reason?: string; message?: string; chat?: { pass: string; online: boolean } } | null;
+      if (answer.ok && result?.ok === true) {
+        setOffer(result.chat && typeof result.chat.pass === "string" ? { pass: result.chat.pass, online: result.chat.online === true } : null);
+        setAfter(result.chat ? "choice" : "thanks");
+      }
       if (answer.ok && result?.ok === true) pushLead(compact ? "lead-page" : thanksId ? "lead-popup" : "lead-section", { bookPath: p === "book" ? "online" : "call" });
       if ((answer.ok && result?.ok === true) || (p === "book" && result?.reason !== "invalid")) {
         done();
@@ -388,6 +397,9 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const reset = () => {
     setSent(false);
     setChat(null);
+    setOffer(null);
+    setAfter("choice");
+    setChatNote("");
     setCalendar(false);
     setPath(null);
     setF((o) => ({ ...o, interest: [], other: "", visia: true, callTime: "", clinic: "" }));
@@ -417,16 +429,88 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const stepClass = (k: string) => `book-step ${cur === k ? "" : "is-off"}`;
   const stepAttr = (k: string) => ({ "aria-hidden": cur !== k || undefined, inert: cur !== k });
 
+  /* "Chat with us now": opens the chat for the saved request and rings the operators */
+  const startChat = async () => {
+    if (!offer || busy) return;
+    setBusy(true);
+    setChatNote("");
+    try {
+      const answer = await fetch(withBase("/api/chat/start"), { method: "POST", headers: { Authorization: `Bearer ${offer.pass}` } });
+      const result = (await answer.json().catch(() => null)) as { ok?: boolean; token?: string } | null;
+      if (answer.ok && result?.ok && typeof result.token === "string") {
+        setChat(result.token);
+        return;
+      }
+      setOffer({ ...offer, online: false });
+      setChatNote("Our team is not online right now. We’ll contact you within one business day.");
+    } catch {
+      setChatNote("The chat could not be opened. Please check your connection and try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   if (sent && chat && path === "call") {
     return (
       <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: hold || undefined }}>
-        <BookChat key={chat.id} token={chat.token} first={f.first} visia={f.visia} thanksId={thanksId} />
+        <BookChat key={chat} token={chat} first={f.first} visia={f.visia} thanksId={thanksId} />
+      </div>
+    );
+  }
+  if (sent && offer && after === "choice" && path === "call") {
+    const ways = f.via.length ? f.via.map((v) => v.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " or $1") : "phone or email";
+    return (
+      <div className="bnext flex min-w-0 flex-1 flex-col">
+        <p className="bnext-done font-inter">
+          <span aria-hidden="true" className="book-tick">
+            <IconCheckBadge />
+          </span>
+          Request received
+        </p>
+        <p id={thanksId} role="status" className="mt-3 font-aeonik text-[clamp(24px,2.2vw,30px)] leading-[1.12] tracking-[-0.02em] text-ndm-ink">
+          Thank you{f.first ? `, ${f.first}` : ""}. <em className="text-ndm-deep">What’s next?</em>
+        </p>
+
+        <button type="button" disabled={busy || !offer.online} aria-busy={busy || undefined} onClick={() => void startChat()} className={`bnext-chat font-inter ${offer.online ? "" : "is-offline"}`}>
+          <span className="bnext-chat-words">
+            <span className="bnext-pill">
+              <i aria-hidden="true" />
+              {offer.online ? "Online now" : "Offline right now"}
+            </span>
+            <span className="bnext-title font-aeonik">Chat with us now</span>
+            <span className="bnext-text">{offer.online ? "Book your time or ask us anything." : "We’re offline right now. We’ll contact you instead."}</span>
+            {offer.online && <span className="bnext-go">{busy ? "Opening…" : "Start chat"}</span>}
+          </span>
+          <span aria-hidden="true" className="bnext-scene">
+            <span className="bnext-hi is-1">Hi{f.first ? ` ${f.first}` : ""}, I’m here.</span>
+            <span className="bnext-hi is-2">Shall I book your time now?</span>
+            <span className="bnext-face">
+              {/* eslint-disable-next-line @next/next/no-img-element -- a 58px photo, the same file the chat button shows */}
+              <img src={withBase(CHAT_AGENT.img)} alt="" />
+              <i />
+            </span>
+          </span>
+        </button>
+
+        <button type="button" disabled={busy} onClick={() => setAfter("thanks")} className="bnext-call font-inter">
+          <span aria-hidden="true" className="bnext-icon">
+            <IconPhone size={19} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] font-semibold text-ndm-ink">Have us contact you</span>
+            <span className="mt-0.5 block text-[13.5px] leading-[1.45] text-ndm-muted">By {ways}, within one business day.</span>
+          </span>
+          <span className="bnext-go">Contact me</span>
+        </button>
+        <p role="alert" className={`font-inter text-[13px] leading-[19px] text-[#B4351F] ${chatNote ? "mt-2" : ""}`}>
+          {chatNote}
+        </p>
       </div>
     );
   }
   if (sent) {
     return (
-      <div role="status" className="flex flex-1 flex-col items-start justify-center gap-3 py-4" style={{ minHeight: hold || undefined }}>
+      <div role="status" className="bdone flex flex-1 flex-col items-start justify-center gap-3 py-4" style={{ minHeight: offer ? undefined : hold || undefined }}>
         <span aria-hidden="true" className="grid size-12 place-items-center rounded-full bg-ndm-amber text-white">
           <IconCheckBadge />
         </span>
@@ -658,7 +742,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
             </Button>
           ) : (
             <Button key="call" as="button" type="submit" v="ink" disabled={busy} aria-busy={busy || undefined} className={dock ? "book-dock-go" : "min-w-0 flex-1 sm:flex-none"}>
-              {BOOK_CHOICE_STEP ? "Request a call" : "Have Us Contact You"}
+              {BOOK_CHOICE_STEP ? "Request a call" : "Continue"}
             </Button>
           )}
         </div>

@@ -1,8 +1,7 @@
 import { BOOK_CALL_TIMES, BOOK_CLINIC_OPTIONS, BOOK_INTEREST_GROUPS, BOOK_NOT_SURE, BOOK_OTHER } from "@/config/booking";
 import { FEATURES } from "@/config/features";
-import { operatorsOnline, publish } from "@/lib/chat/hub";
-import { chatConfigured, visitorToken } from "@/lib/chat/token";
-import { startChat } from "@/lib/wordpress/chat";
+import { operatorsOnline } from "@/lib/chat/hub";
+import { startToken } from "@/lib/chat/token";
 import { WordPressError, isWordPressConfigured, saveBookingRequest, type BookingRequestInput } from "@/lib/wordpress";
 
 /**
@@ -12,23 +11,17 @@ import { WordPressError, isWordPressConfigured, saveBookingRequest, type Booking
  * it was saved. Nothing about the visitor is kept on this server or written to its logs.
  */
 
-type Result = { ok: true; chat?: { id: number; token: string } } | { ok: false; reason: "invalid" | "busy" | "unreachable"; message: string };
+type Result = { ok: true; chat?: { pass: string; online: boolean } } | { ok: false; reason: "invalid" | "busy" | "unreachable"; message: string };
 
 /**
- * The live chat, offered with the saved request while an operator has the Live Chat screen open (wp-admin).
- * The request is saved either way: a chat that cannot be opened only means the normal thank-you.
+ * The live chat, offered with the saved request: a pass that lets this visitor open the chat for their request
+ * if they choose "Chat with us now" (POST /api/chat/start), and whether an operator is online right now.
+ * Nothing is opened here, so no operator is rung for a visitor who would rather be contacted later.
  */
-async function offerChat(booking: number): Promise<{ chat?: { id: number; token: string } }> {
-  if (!FEATURES.liveChat || !chatConfigured() || operatorsOnline() < 1 || !Number.isInteger(booking) || booking < 1) return {};
-  try {
-    const chat = await startChat(booking);
-    const token = visitorToken(chat.id);
-    if (!token) return {};
-    publish({ type: "chat", chat });
-    return { chat: { id: chat.id, token } };
-  } catch {
-    return {};
-  }
+function offerChat(booking: number): { chat?: { pass: string; online: boolean } } {
+  if (!FEATURES.liveChat || !Number.isInteger(booking) || booking < 1) return {};
+  const pass = startToken(booking);
+  return pass ? { chat: { pass, online: operatorsOnline() > 0 } } : {};
 }
 
 const CALL_US = "please call the clinic.";
@@ -138,7 +131,7 @@ export async function POST(request: Request) {
 
   try {
     const saved = await saveBookingRequest(input);
-    return reply({ ok: true, ...(form.path === "contact" ? await offerChat(Number(saved.number)) : {}) }, 201);
+    return reply({ ok: true, ...(form.path === "contact" ? offerChat(Number(saved.number)) : {}) }, 201);
   } catch (error) {
     if (!(error instanceof WordPressError)) throw error;
     /* "online": the visitor goes on to the booking calendar either way, so only the form's own checks above hold them back */

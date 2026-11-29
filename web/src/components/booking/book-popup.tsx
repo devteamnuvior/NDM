@@ -7,8 +7,12 @@ import { TwoTone } from "@/components/ui/two-tone";
 import { ACTIONS } from "@/config/routes";
 import { lockScroll } from "@/lib/scroll-lock";
 
-/* the form's code is fetched the first time the pop-up opens (the home page already has it for its booking section) */
-const BookForm = dynamic(() => import("@/components/booking/book-form").then((m) => m.BookForm), { ssr: false });
+/* The form's code is not part of the page's first download (the home page already has it for its booking
+   section). It is fetched ahead of the first opening: a few seconds after the page settles, or as soon as the
+   pointer or a finger reaches a Book link. The pop-up opens only once the form is ready, so it never shows its
+   heading alone with the form arriving after it (user, 2026-11-29). */
+const loadForm = () => import("@/components/booking/book-form");
+const BookForm = dynamic(() => loadForm().then((m) => m.BookForm), { ssr: false });
 
 /**
  * Booking pop-up: any "Book Free Consultation" link (href "#/book") on any page opens the booking form.
@@ -36,10 +40,26 @@ export function BookPopup() {
       e.preventDefault();
       opener.current = a;
       setRun((x) => x + 1);
-      setOpen(true);
+      /* open when the form's code is here and the form has been drawn (a moment later); a failed download opens anyway */
+      const show = () => setTimeout(() => setOpen(true), 40);
+      loadForm().then(show, show);
     };
+    /* fetch the form early: when a Book link is about to be used, or once the page has been quiet for a while */
+    const near = (e: Event) => {
+      if ((e.target as Element | null)?.closest?.(`a[href="${ACTIONS.book}"]`)) void loadForm().catch(() => undefined);
+    };
+    const idle = setTimeout(() => void loadForm().catch(() => undefined), 4000);
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    document.addEventListener("pointerover", near, { passive: true });
+    document.addEventListener("touchstart", near, { passive: true });
+    document.addEventListener("focusin", near);
+    return () => {
+      clearTimeout(idle);
+      document.removeEventListener("click", onClick);
+      document.removeEventListener("pointerover", near);
+      document.removeEventListener("touchstart", near);
+      document.removeEventListener("focusin", near);
+    };
   }, []);
 
   useEffect(() => {

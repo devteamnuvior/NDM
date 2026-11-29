@@ -5,20 +5,25 @@
  * A chat starts after the "Book a free consultation" form was sent, while at least one operator has the
  * Live Chat screen open. Messages travel in real time through the Next.js server (it keeps one open
  * connection to the visitor and to every operator); WordPress is where they are kept and where operators
- * work:
+ * are defined:
  *
- *   wp-admin > Live Chat         The operators' screen (capability ndm_chat).
+ *   <site>/operator              The operators' page, on the site (its sign-in checks the capability ndm_chat).
+ *                                wp-admin has no chat screen (user, 2026-11-29): operators work on that page only.
  *   Role "Chat Operator"         Give it to a user under Users: it carries ndm_chat. Administrators have it too.
  *
- * Routes under ndm/v1. The first four are for the Next.js server only (shared secret, as bookings.php):
+ * Routes under ndm/v1, all for the Next.js server only (shared secret, as bookings.php):
  *
  *   POST /chat/start                 { booking }                       Opens a chat for a saved consultation request.
  *   POST /chat/messages              { chat, id, from, operator, text, at }   Keeps one message (safe to repeat).
  *   GET  /chat/<id>/messages                                           The messages of one chat (the visitor's reconnect).
  *   POST /chat/<id>/close                                              Ends a chat.
- *   GET  /chat/admin/chats           Signed-in operators: open chats and the latest ended ones.
- *   GET  /chat/admin/chats/<id>      Signed-in operators: one chat with its messages.
- *   GET  /chat/admin/token           Signed-in operators: a fresh pass for the real-time connection.
+ *   POST /chat/operator/sign-in      { login, password }   The operators' own page on the site (/operator): checks a
+ *                                    WordPress user's password and that the user may chat. Answers the user's ID and name.
+ *   GET  /chat/operator/chats        ?operator=<user>      Open chats and the latest ended ones, for that page.
+ *   GET  /chat/operator/chats/<id>   ?operator=<user>      One chat with its messages, for that page.
+ *
+ * The three /chat/operator routes are for the Next.js server too (shared secret): the site keeps the operator's
+ * sign-in in its own cookie, and WordPress checks on every list or chat read that the user may still chat.
  *
  * Two tables, <prefix>ndm_chats and <prefix>ndm_chat_messages. Chat text can hold personal and health
  * details: it is never written to a log, never emailed and never sent anywhere but the two servers.
@@ -32,8 +37,6 @@ const NDM_HEADLESS_CHAT_CAP     = 'ndm_chat';
 const NDM_HEADLESS_CHAT_ROLE    = 'ndm_chat_operator';
 const NDM_HEADLESS_CHAT_VERSION = '1';
 const NDM_HEADLESS_CHAT_TEXT    = 1000;
-/** How long an operator's pass for the real-time connection lasts, in seconds. */
-const NDM_HEADLESS_CHAT_PASS = 43200;
 
 /**
  * The two tables' names.
@@ -117,17 +120,6 @@ function ndm_headless_chat_setup() {
 add_action( 'init', 'ndm_headless_chat_setup' );
 
 /**
- * WooCommerce keeps users who cannot edit posts out of wp-admin: operators work there.
- *
- * @param bool $prevent Whether WooCommerce keeps the user out.
- * @return bool
- */
-function ndm_headless_chat_admin_access( $prevent ) {
-	return current_user_can( NDM_HEADLESS_CHAT_CAP ) ? false : $prevent;
-}
-add_filter( 'woocommerce_prevent_admin_access', 'ndm_headless_chat_admin_access' );
-
-/**
  * Milliseconds since 1970, as the site stamps messages.
  *
  * @return int
@@ -197,15 +189,6 @@ function ndm_headless_chat_messages( $id ) {
 }
 
 /**
- * Permission check of the operators' routes.
- *
- * @return bool
- */
-function ndm_headless_chat_can_operate() {
-	return current_user_can( NDM_HEADLESS_CHAT_CAP );
-}
-
-/**
  * Registers the routes.
  */
 function ndm_headless_chat_register_routes() {
@@ -249,29 +232,29 @@ function ndm_headless_chat_register_routes() {
 	);
 	register_rest_route(
 		'ndm/v1',
-		'/chat/admin/chats',
+		'/chat/operator/sign-in',
 		array(
-			'methods'             => 'GET',
-			'callback'            => 'ndm_headless_chat_admin_list',
-			'permission_callback' => 'ndm_headless_chat_can_operate',
+			'methods'             => 'POST',
+			'callback'            => 'ndm_headless_chat_operator_sign_in',
+			'permission_callback' => $site,
 		)
 	);
 	register_rest_route(
 		'ndm/v1',
-		'/chat/admin/chats/(?P<id>\d+)',
+		'/chat/operator/chats',
 		array(
 			'methods'             => 'GET',
-			'callback'            => 'ndm_headless_chat_admin_one',
-			'permission_callback' => 'ndm_headless_chat_can_operate',
+			'callback'            => 'ndm_headless_chat_operator_list',
+			'permission_callback' => $site,
 		)
 	);
 	register_rest_route(
 		'ndm/v1',
-		'/chat/admin/token',
+		'/chat/operator/chats/(?P<id>\d+)',
 		array(
 			'methods'             => 'GET',
-			'callback'            => 'ndm_headless_chat_admin_token',
-			'permission_callback' => 'ndm_headless_chat_can_operate',
+			'callback'            => 'ndm_headless_chat_operator_one',
+			'permission_callback' => $site,
 		)
 	);
 }
@@ -320,6 +303,14 @@ function ndm_headless_chat_start( $request ) {
 
 	$now = ndm_headless_chat_now();
 	$t   = ndm_headless_chat_tables();
+
+	// One open chat per request: asking twice (a second tap, a reload) answers the chat that is already open.
+	$open = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$t['chats']} WHERE booking = %d AND status = 'open' ORDER BY id DESC LIMIT 1", $booking ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+	if ( $open ) {
+		return ndm_headless_chat_answer( ndm_headless_chat_shape( $open ) );
+	}
+
 	$row = array(
 		'booking'  => $booking,
 		'name'     => mb_substr( $name, 0, 130 ),
@@ -430,7 +421,7 @@ function ndm_headless_chat_close( $request ) {
 }
 
 /**
- * GET /chat/admin/chats: the open chats, newest activity first, then the latest ended ones.
+ * The open chats, newest activity first, then the latest ended ones.
  *
  * @return WP_REST_Response
  */
@@ -445,7 +436,7 @@ function ndm_headless_chat_admin_list() {
 }
 
 /**
- * GET /chat/admin/chats/<id>: one chat with its messages and the link to its consultation request.
+ * One chat with its messages.
  *
  * @param WP_REST_Request $request Request.
  * @return WP_REST_Response|WP_Error
@@ -458,7 +449,6 @@ function ndm_headless_chat_admin_one( $request ) {
 	}
 
 	$chat            = ndm_headless_chat_shape( $row );
-	$chat['request'] = $row->booking && current_user_can( NDM_HEADLESS_BOOKING_CAP ) ? (string) get_edit_post_link( (int) $row->booking, 'raw' ) : '';
 
 	return ndm_headless_chat_answer(
 		array(
@@ -469,106 +459,72 @@ function ndm_headless_chat_admin_one( $request ) {
 }
 
 /**
- * The signed-in operator's pass for the real-time connection: "o.<user>.<expires>.<signature>", signed with
- * the secret the two servers share. It names the user only; the site checks the signature and the time.
+ * POST /chat/operator/sign-in: the sign-in of the operators' page on the site. The same answer for a wrong
+ * name, a wrong password and a user who may not chat, so nothing is learned from it.
  *
- * @return string Empty when the secret is not set.
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
  */
-function ndm_headless_chat_pass() {
-	$secret = ndm_headless_setting( 'NDM_REVALIDATE_SECRET' );
+function ndm_headless_chat_operator_sign_in( $request ) {
+	$params   = (array) $request->get_json_params();
+	$login    = isset( $params['login'] ) && is_string( $params['login'] ) ? trim( $params['login'] ) : '';
+	$password = isset( $params['password'] ) && is_string( $params['password'] ) ? $params['password'] : '';
+	$refused  = new WP_Error( 'ndm_chat_sign_in', 'The name or password is not right.', array( 'status' => 401 ) );
 
-	if ( strlen( $secret ) < 32 ) {
-		return '';
+	if ( '' === $login || '' === $password || strlen( $login ) > 120 || strlen( $password ) > 300 ) {
+		return $refused;
 	}
 
-	$body = 'o.' . get_current_user_id() . '.' . ( time() + NDM_HEADLESS_CHAT_PASS );
+	$user = wp_authenticate( $login, $password );
 
-	return $body . '.' . hash_hmac( 'sha256', $body, $secret );
-}
-
-/**
- * GET /chat/admin/token.
- *
- * @return WP_REST_Response
- */
-function ndm_headless_chat_admin_token() {
-	return ndm_headless_chat_answer( array( 'token' => ndm_headless_chat_pass() ) );
-}
-
-/**
- * The Live Chat screen's place in the menu.
- */
-function ndm_headless_chat_menu() {
-	add_menu_page( 'Live Chat', 'Live Chat', NDM_HEADLESS_CHAT_CAP, 'ndm-chat', 'ndm_headless_chat_screen', 'dashicons-format-chat', 26 );
-}
-add_action( 'admin_menu', 'ndm_headless_chat_menu' );
-
-/**
- * The screen's script and styles.
- *
- * @param string $hook The current admin page.
- */
-function ndm_headless_chat_assets( $hook ) {
-	if ( 'toplevel_page_ndm-chat' !== $hook ) {
-		return;
+	if ( is_wp_error( $user ) || ! user_can( $user, NDM_HEADLESS_CHAT_CAP ) ) {
+		return $refused;
 	}
 
-	$dir = NDM_HEADLESS_DIR . '/assets/';
-	$url = WPMU_PLUGIN_URL . '/ndm-headless/assets/';
-
-	wp_enqueue_style( 'ndm-chat-admin', $url . 'chat-admin.css', array(), (string) filemtime( $dir . 'chat-admin.css' ) );
-	wp_enqueue_script( 'ndm-chat-admin', $url . 'chat-admin.js', array(), (string) filemtime( $dir . 'chat-admin.js' ), true );
-	wp_add_inline_script(
-		'ndm-chat-admin',
-		'window.NDM_CHAT = ' . wp_json_encode(
-			array(
-				'rest'  => esc_url_raw( rest_url( 'ndm/v1/chat/admin/' ) ),
-				'nonce' => wp_create_nonce( 'wp_rest' ),
-				'site'  => untrailingslashit( ndm_headless_frontend_url() ),
-				'token' => ndm_headless_chat_pass(),
-				'max'   => NDM_HEADLESS_CHAT_TEXT,
-			)
-		) . ';',
-		'before'
+	return ndm_headless_chat_answer(
+		array(
+			'id'   => (int) $user->ID,
+			'name' => (string) $user->display_name,
+		)
 	);
 }
-add_action( 'admin_enqueue_scripts', 'ndm_headless_chat_assets' );
 
 /**
- * The Live Chat screen: the script draws it.
+ * Whether the user the site names may (still) chat.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return true|WP_Error
  */
-function ndm_headless_chat_screen() {
-	?>
-	<div class="wrap ndm-chat-wrap">
-		<h1 class="wp-heading-inline">Live Chat</h1>
-		<span id="ndm-chat-state" class="ndm-chat-state" role="status">Connecting…</span>
-		<hr class="wp-header-end">
-		<p class="description">Visitors can start a chat after sending the consultation form while this screen is open. Keep this tab open to stay available.</p>
-		<div id="ndm-chat" class="ndm-chat">
-			<aside class="ndm-chat-list" aria-label="Chats">
-				<ul id="ndm-chat-items"></ul>
-				<p id="ndm-chat-none" class="ndm-chat-none">No chats yet. A new chat appears here with a sound.</p>
-			</aside>
-			<section class="ndm-chat-main" aria-label="Conversation">
-				<header id="ndm-chat-head" class="ndm-chat-head" hidden>
-					<div>
-						<strong id="ndm-chat-name"></strong>
-						<span id="ndm-chat-meta"></span>
-					</div>
-					<div class="ndm-chat-acts">
-						<a id="ndm-chat-request" class="button" target="_blank" rel="noopener" hidden>Consultation request</a>
-						<button type="button" id="ndm-chat-end" class="button">End chat</button>
-					</div>
-				</header>
-				<div id="ndm-chat-log" class="ndm-chat-log" aria-live="polite">
-					<p class="ndm-chat-pick">Choose a chat on the left.</p>
-				</div>
-				<form id="ndm-chat-form" class="ndm-chat-form" hidden>
-					<textarea id="ndm-chat-text" rows="2" maxlength="<?php echo (int) NDM_HEADLESS_CHAT_TEXT; ?>" placeholder="Type a reply. Enter sends, Shift + Enter starts a new line." aria-label="Your reply"></textarea>
-					<button type="submit" class="button button-primary">Send</button>
-				</form>
-			</section>
-		</div>
-	</div>
-	<?php
+function ndm_headless_chat_operator_check( $request ) {
+	$id = absint( $request->get_param( 'operator' ) );
+
+	if ( ! $id || ! user_can( $id, NDM_HEADLESS_CHAT_CAP ) ) {
+		return new WP_Error( 'ndm_chat_operator', 'This user may not chat.', array( 'status' => 403 ) );
+	}
+
+	return true;
+}
+
+/**
+ * GET /chat/operator/chats.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_operator_list( $request ) {
+	$may = ndm_headless_chat_operator_check( $request );
+
+	return true === $may ? ndm_headless_chat_admin_list() : $may;
+}
+
+/**
+ * GET /chat/operator/chats/<id>.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_operator_one( $request ) {
+	$may = ndm_headless_chat_operator_check( $request );
+
+	return true === $may ? ndm_headless_chat_admin_one( $request ) : $may;
 }
