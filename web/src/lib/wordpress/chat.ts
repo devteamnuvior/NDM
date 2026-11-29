@@ -1,0 +1,42 @@
+import "server-only";
+import { wpFetch } from "./client";
+import { WordPressError } from "./errors";
+import type { ChatMessage, ChatSummary } from "@/lib/chat/hub";
+
+/**
+ * The live chat's storage in WordPress (mu-plugin includes/chat.php, routes ndm/v1/chat/*): where a chat is
+ * opened and its messages are kept. Called with the secret the two servers share. Message text is never
+ * put in an error or a log here.
+ */
+
+function key(path: string): Record<string, string> {
+  const secret = process.env.REVALIDATE_SECRET?.trim();
+  if (!secret || secret.length < 32) throw new WordPressError("config", "REVALIDATE_SECRET is not set: the chat cannot be kept.", { path });
+  return { "X-NDM-Site-Key": secret };
+}
+
+/** Opens a chat for a consultation request that was just saved; WordPress reads the visitor's name and concerns from it. */
+export async function startChat(booking: number): Promise<ChatSummary> {
+  const path = "ndm/v1/chat/start";
+  const { data } = await wpFetch<ChatSummary>(path, { body: { booking }, headers: key(path), timeoutMs: 6000 });
+  if (typeof data?.id !== "number" || data.id < 1) throw new WordPressError("parse", "WordPress did not open the chat.", { path });
+  return data;
+}
+
+/** Keeps one message. Safe to call twice with the same message. */
+export async function keepChatMessage(chat: number, message: ChatMessage, operator = 0): Promise<void> {
+  const path = "ndm/v1/chat/messages";
+  await wpFetch<{ kept?: boolean }>(path, { body: { chat, id: message.id, from: message.from, operator, text: message.text, at: message.at }, headers: key(path), timeoutMs: 10_000 });
+}
+
+/** A chat's state and messages, for a window that connects again. */
+export async function readChat(chat: number): Promise<{ status: string; messages: ChatMessage[] }> {
+  const path = `ndm/v1/chat/${chat}/messages`;
+  const { data } = await wpFetch<{ status?: string; messages?: ChatMessage[] }>(path, { headers: key(path), timeoutMs: 8000 });
+  return { status: typeof data?.status === "string" ? data.status : "open", messages: Array.isArray(data?.messages) ? data.messages : [] };
+}
+
+export async function closeChat(chat: number): Promise<void> {
+  const path = `ndm/v1/chat/${chat}/close`;
+  await wpFetch<{ closed?: boolean }>(path, { body: {}, headers: key(path), timeoutMs: 8000 });
+}

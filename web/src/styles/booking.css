@@ -108,3 +108,28 @@
 }
 /* phones, the pop-up: the check box pills and clinic cards keep their own shape (after the tighter option rows above) */
 @media (max-width:639px){.book-docked .book-opt-clinic{min-height:48px;padding:6px 12px;font-size:13px}.book-docked .book-opt-pill{min-height:40px;padding:0 16px 0 12px;border-radius:999px;font-size:13.5px}.book-docked .book-num{margin-top:12px}}
+/* the live chat that follows a sent request (user, 2026-11-29; a design of this site, in the form's own look) */
+.bchat-link{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;background:#F2F2EF;color:#5A646C;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;line-height:1}
+.bchat-link i{width:7px;height:7px;border-radius:50%;background:#B9BFC4}
+.bchat-link.is-live{background:#EAF6EE;color:#1A6B34}
+.bchat-link.is-live i{background:#2BA24C;box-shadow:0 0 0 3px rgba(43,162,76,.18)}
+.bchat-log{flex:1 1 220px;min-height:200px;max-height:min(46vh,380px);margin-top:14px;padding:14px;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(27,36,43,.1);border-radius:16px;background:#fff;outline:none}
+.bchat-log:focus-visible{box-shadow:0 0 0 4px rgba(32,158,217,.25)}
+.bchat-empty{margin:6px 0;font-family:Manrope,sans-serif;font-size:13.5px;line-height:1.5;color:#5A646C}
+.bchat-row{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 10px;animation:bookOptIn .3s var(--e-out) both}
+.bchat-row.is-visitor{align-items:flex-end}
+.bchat-who{margin:0 0 3px 2px;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;color:#5A646C}
+.bchat-bubble{max-width:84%;margin:0;padding:9px 13px;border-radius:16px 16px 16px 5px;background:#F2F2EF;color:#1B242B;font-family:Manrope,sans-serif;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.bchat-row.is-visitor .bchat-bubble{border-radius:16px 16px 5px 16px;background:#0F80C3;color:#fff}
+.bchat-time{margin-top:3px;font-family:Manrope,sans-serif;font-size:11px;line-height:1;color:#8A9299}
+.bchat-retry{margin-top:3px;padding:0;border:0;background:none;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:#B4351F;cursor:pointer;text-decoration:underline}
+.bchat-form{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
+/* 16px: a smaller field makes iOS zoom the page when it is tapped */
+.bchat-input{flex:1;min-width:0;min-height:46px;max-height:120px;padding:11px 14px;border:1px solid rgba(27,36,43,.16);border-radius:14px;background:#fff;color:#1B242B;font-size:16px;line-height:1.4;resize:none;field-sizing:content;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.bchat-input:focus{border-color:#0F80C3;box-shadow:0 0 0 4px rgba(32,158,217,.18)}
+.bchat-send{flex:none;height:46px;padding:0 22px;border:0;border-radius:999px;background:#0F80C3;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
+.bchat-send:hover{background:#0A4F7A}
+.bchat-send:disabled{opacity:.45;cursor:default}
+.bchat-send:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.3)}
+@media (max-width:639px){.bchat-log{max-height:42dvh}}
+@media (prefers-reduced-motion:reduce){.bchat-row{animation:none}.bchat-input,.bchat-send{transition:none}}

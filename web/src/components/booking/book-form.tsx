@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { BookChat } from "@/components/booking/book-chat";
 import { BookOnline } from "@/components/booking/book-online";
 import { Button } from "@/components/ui/button";
 import { IconArrow, IconCheckBadge, IconPhone } from "@/components/ui/icons";
@@ -228,6 +229,8 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const [hold, setHold] = useState(0);
   const [busy, setBusy] = useState(false);
   const [calendar, setCalendar] = useState(false);
+  /* the live chat offered with the saved request while an operator is online: its pass stays in memory only */
+  const [chat, setChat] = useState<{ id: number; token: string } | null>(null);
   const uid = useId();
 
   const set = <K extends keyof FormState>(k: K, v: FormState[K]) => {
@@ -340,7 +343,8 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
           company: field("ndm_hp"),
         }),
       });
-      const result = (await answer.json().catch(() => null)) as { ok?: boolean; reason?: string; message?: string } | null;
+      const result = (await answer.json().catch(() => null)) as { ok?: boolean; reason?: string; message?: string; chat?: { id: number; token: string } } | null;
+      if (answer.ok && result?.ok === true && result.chat && typeof result.chat.token === "string") setChat(result.chat);
       if (answer.ok && result?.ok === true) pushLead(compact ? "lead-page" : thanksId ? "lead-popup" : "lead-section", { bookPath: p === "book" ? "online" : "call" });
       if ((answer.ok && result?.ok === true) || (p === "book" && result?.reason !== "invalid")) {
         done();
@@ -383,6 +387,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   };
   const reset = () => {
     setSent(false);
+    setChat(null);
     setCalendar(false);
     setPath(null);
     setF((o) => ({ ...o, interest: [], other: "", visia: true, callTime: "", clinic: "" }));
@@ -412,6 +417,13 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const stepClass = (k: string) => `book-step ${cur === k ? "" : "is-off"}`;
   const stepAttr = (k: string) => ({ "aria-hidden": cur !== k || undefined, inert: cur !== k });
 
+  if (sent && chat && path === "call") {
+    return (
+      <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: hold || undefined }}>
+        <BookChat key={chat.id} token={chat.token} first={f.first} visia={f.visia} thanksId={thanksId} />
+      </div>
+    );
+  }
   if (sent) {
     return (
       <div role="status" className="flex flex-1 flex-col items-start justify-center gap-3 py-4" style={{ minHeight: hold || undefined }}>
