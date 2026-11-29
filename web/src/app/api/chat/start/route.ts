@@ -2,6 +2,7 @@ import { FEATURES } from "@/config/features";
 import { operatorsOnline, publish } from "@/lib/chat/hub";
 import { answer, tooFast } from "@/lib/chat/http";
 import { bookingOfStart, visitorToken } from "@/lib/chat/token";
+import { watchUnanswered } from "@/lib/chat/watch";
 import { startChat } from "@/lib/wordpress/chat";
 
 /**
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
     const token = visitorToken(chat.id);
     if (!token) return answer({ ok: false, reason: "offline" }, 409);
     publish({ type: "chat", chat });
+    watchUnanswered(chat.id);
     return answer({ ok: true, token });
   } catch {
     return answer({ ok: false, reason: "unreachable" }, 503);

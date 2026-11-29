@@ -198,6 +198,14 @@
 .book-card:has(.bnext,.bchat,.bdone)>#book-pop-title+div{margin-top:0}
 .book-card:has(.bnext,.bchat)>div .bchat>:first-child{padding-right:44px}
 @media (max-width:639px){.book-card:has(.bnext,.bchat,.bdone)>#book-pop-title+div{margin-top:6px}}
+/* group 1 of the chat's follow-ups (user, 2026-11-29): the "no reply yet" note in the visitor's window, and the
+   pill that leads back to an open chat while the pop-up is closed (bottom left, clear of the other floating pieces) */
+.bchat-slow{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#FFF4DF;color:#7A4B00;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45}
+.bchat-back{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#0F80C3;color:#fff;font-size:14px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 18px 30px -16px rgba(15,128,195,.9);transition:background-color .2s ease;animation:bookOptIn .5s var(--e-out) both}
+.bchat-back:hover{background:#0A4F7A}
+.bchat-back:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.4)}
+.bchat-back i{width:8px;height:8px;border-radius:50%;background:#3DDC6E;animation:opcBeat 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.bchat-back,.bchat-back i{animation:none}}
 /* the operators' chat page (/operator, user 2026-11-29): the whole window. A night-coloured column with the
    chats, the conversation on paper beside it; on a phone one view at a time. It reuses the chat bubbles above,
    with the operator's on the right. */
@@ -214,6 +222,9 @@
 @keyframes opcBeat{70%{box-shadow:0 0 0 7px rgba(61,220,110,0)}100%{box-shadow:0 0 0 0 rgba(61,220,110,0)}}
 .opc-count{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 22px 10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .opc-count b{padding:4px 9px;border-radius:999px;background:#FFA617;color:#1B242B;font-weight:700;letter-spacing:.06em}
+.opc-alerts{margin:0 22px 10px;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.opc-alerts:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.opc-alerts-off{margin:0 22px 10px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.55)}
 .opc-list{flex:1;min-height:0;padding:0 10px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:rgba(255,255,255,.2) transparent}
 .opc-quiet{display:grid;justify-items:center;gap:14px;margin:36px 16px;text-align:center;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)}
 .opc-quiet-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.06);color:#26B1E7}

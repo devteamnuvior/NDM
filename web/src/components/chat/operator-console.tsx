@@ -220,6 +220,13 @@ function Desk({
   const [link, setLink] = useState<Link>("connecting");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
+  /* browser notifications, for when this page is in another tab or behind another window: "default" until the
+     operator answers the browser's question (asked from the "Turn on alerts" button) */
+  const [alerts, setAlerts] = useState<string>(() =>
+    typeof Notification === "undefined"
+      ? "unsupported"
+      : Notification.permission,
+  );
   const log = useRef<HTMLDivElement>(null);
   const audio = useRef<AudioContext | null>(null);
   const activeRef = useRef(0);
@@ -250,6 +257,27 @@ function Desk({
     };
   }, []);
   /* the sound of a new chat or a visitor's message: two short tones, and a buzz on a phone */
+  /* tells the operator through the browser when this page is not the one in front; never shows what was written */
+  const notify = useCallback((title: string, tag: string) => {
+    if (
+      typeof Notification === "undefined" ||
+      Notification.permission !== "granted" ||
+      document.visibilityState === "visible"
+    )
+      return;
+    try {
+      const shown = new Notification(title, {
+        body: "Open the live chat to reply.",
+        tag,
+      });
+      shown.onclick = () => {
+        window.focus();
+        shown.close();
+      };
+    } catch {
+      /* some phones only allow notifications from an installed app */
+    }
+  }, []);
   const ring = useCallback(() => {
     const ctx = audio.current;
     if (ctx && ctx.state === "running") {
@@ -302,6 +330,7 @@ function Desk({
         setChats((old) => ({ ...old, [chat.id]: chat }));
         setUnread((old) => ({ ...old, [chat.id]: (old[chat.id] ?? 0) + 1 }));
         ring();
+        notify(`New chat: ${chat.name || "a visitor"}`, `chat-${chat.id}`);
       } else if (
         event.type === "message" &&
         typeof event.chat === "number" &&
@@ -336,6 +365,10 @@ function Desk({
           )
             setUnread((old) => ({ ...old, [id]: (old[id] ?? 0) + 1 }));
           ring();
+          notify(
+            `New message from ${knownRef.current[id]?.name || "a visitor"}`,
+            `chat-${id}`,
+          );
         }
       } else if (event.type === "closed" && typeof event.chat === "number") {
         const id = event.chat;
@@ -397,7 +430,7 @@ function Desk({
       stop.abort();
       clearTimeout(timer);
     };
-  }, [loadList, onSignedOut, ring]);
+  }, [loadList, onSignedOut, ring, notify]);
 
   /* the number of chats waiting, in the tab's title */
   const waiting = Object.values(unread).filter((n) => n > 0).length;
@@ -544,6 +577,23 @@ function Desk({
           </span>
           {waiting > 0 && <b>{waiting} waiting</b>}
         </p>
+        {alerts === "default" && (
+          <button
+            type="button"
+            className="opc-alerts"
+            onClick={() =>
+              void Notification.requestPermission().then(setAlerts)
+            }
+          >
+            Turn on alerts for new chats
+          </button>
+        )}
+        {alerts === "denied" && (
+          <p className="opc-alerts-off">
+            Alerts are blocked in this browser’s settings. The sound still plays
+            while this page is open.
+          </p>
+        )}
 
         <div className="opc-list">
           {order.length === 0 && (

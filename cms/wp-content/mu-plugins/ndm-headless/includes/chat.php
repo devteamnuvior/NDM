@@ -17,6 +17,8 @@
  *   POST /chat/messages              { chat, id, from, operator, text, at }   Keeps one message (safe to repeat).
  *   GET  /chat/<id>/messages                                           The messages of one chat (the visitor's reconnect).
  *   POST /chat/<id>/close                                              Ends a chat.
+ *   POST /chat/<id>/alert                                              A visitor has waited a minute with no reply: emails the
+ *                                                                      operators once (no chat text in the email).
  *   POST /chat/operator/sign-in      { login, password }   The operators' own page on the site (/operator): checks a
  *                                    WordPress user's password and that the user may chat. Answers the user's ID and name.
  *   GET  /chat/operator/chats        ?operator=<user>      Open chats and the latest ended ones, for that page.
@@ -35,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 
 const NDM_HEADLESS_CHAT_CAP     = 'ndm_chat';
 const NDM_HEADLESS_CHAT_ROLE    = 'ndm_chat_operator';
-const NDM_HEADLESS_CHAT_VERSION = '1';
+const NDM_HEADLESS_CHAT_VERSION = '2';
 const NDM_HEADLESS_CHAT_TEXT    = 1000;
 
 /**
@@ -79,6 +81,7 @@ function ndm_headless_chat_setup() {
 			last_at bigint(20) unsigned NOT NULL DEFAULT 0,
 			last_text varchar(160) NOT NULL DEFAULT '',
 			last_from varchar(10) NOT NULL DEFAULT '',
+			alerted tinyint(1) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			KEY status (status, last_at)
 		) $charset;"
@@ -227,6 +230,15 @@ function ndm_headless_chat_register_routes() {
 		array(
 			'methods'             => 'POST',
 			'callback'            => 'ndm_headless_chat_close',
+			'permission_callback' => $site,
+		)
+	);
+	register_rest_route(
+		'ndm/v1',
+		'/chat/(?P<id>\d+)/alert',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'ndm_headless_chat_alert',
 			'permission_callback' => $site,
 		)
 	);
@@ -527,4 +539,131 @@ function ndm_headless_chat_operator_one( $request ) {
 	$may = ndm_headless_chat_operator_check( $request );
 
 	return true === $may ? ndm_headless_chat_admin_one( $request ) : $may;
+}
+
+/**
+ * Who is emailed when a visitor waits in the chat with no reply: NDM_CHAT_ALERT_TO (wp-config constant or
+ * environment; several separated by commas, "off" = nobody), else every user with the role "Chat Operator",
+ * else the addresses that get the consultation requests.
+ *
+ * @return string[]
+ */
+function ndm_headless_chat_alert_to() {
+	$setting = ndm_headless_setting( 'NDM_CHAT_ALERT_TO' );
+
+	if ( 'off' === strtolower( $setting ) ) {
+		return array();
+	}
+
+	if ( '' !== $setting ) {
+		return array_values( array_filter( array_map( 'sanitize_email', explode( ',', $setting ) ), 'is_email' ) );
+	}
+
+	$to = array();
+
+	foreach ( get_users( array( 'role' => NDM_HEADLESS_CHAT_ROLE, 'fields' => array( 'user_email' ) ) ) as $user ) {
+		if ( is_email( $user->user_email ) ) {
+			$to[] = $user->user_email;
+		}
+	}
+
+	return $to ? array_values( array_unique( $to ) ) : ndm_headless_booking_notify_to();
+}
+
+/**
+ * POST /chat/<id>/alert: the site asks this a minute after a chat opened. If the chat is still open and no
+ * operator has written in it, the operators are emailed, once per chat. The email names the visitor and their
+ * concern and links to the operators' page; it never carries what was written in the chat.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_alert( $request ) {
+	global $wpdb;
+
+	$row = ndm_headless_chat_row( absint( $request['id'] ) );
+
+	if ( ! $row ) {
+		return new WP_Error( 'ndm_chat_missing', 'No such chat.', array( 'status' => 404 ) );
+	}
+
+	$t       = ndm_headless_chat_tables();
+	$replied = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$t['messages']} WHERE chat = %d AND sender = 'operator'", (int) $row->id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$to      = ndm_headless_chat_alert_to();
+
+	if ( 'open' !== $row->status || ! empty( $row->alerted ) || $replied || ! $to ) {
+		return ndm_headless_chat_answer( array( 'sent' => false ) );
+	}
+
+	// Marked first, so two requests at once cannot both send.
+	$wpdb->update( $t['chats'], array( 'alerted' => 1 ), array( 'id' => (int) $row->id ) );
+
+	$page  = untrailingslashit( ndm_headless_frontend_url() ) . '/operator';
+	$lines = array(
+		'A website visitor is waiting in the live chat and nobody has replied yet.',
+		'',
+		'Visitor: ' . $row->name,
+		'Asked about: ' . ( '' !== $row->concerns ? $row->concerns : 'Not given' ),
+		'',
+		'Open the live chat to reply: ' . $page,
+		'',
+		'If nobody is available, the visitor has been told the clinic will contact them within one business day: their consultation request is in WordPress as usual.',
+	);
+
+	$sent = (bool) wp_mail( $to, 'A visitor is waiting in the live chat: ' . $row->name, implode( "\n", $lines ), array( 'Content-Type: text/plain; charset=UTF-8' ) );
+
+	return ndm_headless_chat_answer( array( 'sent' => $sent ) );
+}
+
+/**
+ * The "Live chat" box on a consultation request (wp-admin): what was written in the chats that followed it.
+ */
+function ndm_headless_chat_booking_box_add() {
+	add_meta_box( 'ndm-booking-chat', 'Live chat', 'ndm_headless_chat_booking_box', NDM_HEADLESS_BOOKING_TYPE, 'normal', 'default' );
+}
+add_action( 'add_meta_boxes_' . NDM_HEADLESS_BOOKING_TYPE, 'ndm_headless_chat_booking_box_add', 20 );
+
+/**
+ * Draws the box. Everything is escaped: the text is what a visitor typed.
+ *
+ * @param WP_Post $post The consultation request.
+ */
+function ndm_headless_chat_booking_box( $post ) {
+	global $wpdb;
+
+	$t     = ndm_headless_chat_tables();
+	$chats = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t['chats']} WHERE booking = %d ORDER BY id ASC", (int) $post->ID ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+	if ( ! $chats ) {
+		echo '<p>This visitor did not start a live chat.</p>';
+		return;
+	}
+
+	foreach ( $chats as $chat ) {
+		$messages = ndm_headless_chat_messages( (int) $chat->id );
+
+		printf(
+			'<p><strong>Chat started %s</strong> (%s)</p>',
+			esc_html( wp_date( 'M j, Y, g:i a', (int) floor( (int) $chat->created / 1000 ) ) ),
+			'open' === $chat->status ? 'still open' : 'ended'
+		);
+
+		if ( ! $messages ) {
+			echo '<p>No messages were written.</p>';
+			continue;
+		}
+
+		echo '<table class="widefat striped" style="margin-bottom:14px"><tbody>';
+
+		foreach ( $messages as $message ) {
+			printf(
+				'<tr><td style="width:90px;white-space:nowrap">%s</td><td style="width:90px"><strong>%s</strong></td><td style="white-space:pre-wrap">%s</td></tr>',
+				esc_html( wp_date( 'g:i a', (int) floor( $message['at'] / 1000 ) ) ),
+				'operator' === $message['from'] ? 'Clinic' : 'Visitor',
+				esc_html( $message['text'] )
+			);
+		}
+
+		echo '</tbody></table>';
+	}
 }

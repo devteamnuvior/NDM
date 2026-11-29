@@ -1,6 +1,7 @@
 import { publish } from "@/lib/chat/hub";
 import { answer, operatorCors, preflight } from "@/lib/chat/http";
 import { operatorOf } from "@/lib/chat/token";
+import { answered } from "@/lib/chat/watch";
 import { closeChat } from "@/lib/wordpress/chat";
 
 /** POST /api/chat/operator/close: an operator ends a chat. The visitor's window is told at once. */
@@ -19,5 +20,6 @@ export async function POST(request: Request) {
     return answer({ ok: false, reason: "unreachable" }, 503, cors);
   }
   publish({ type: "closed", chat });
+  answered(chat);
   return answer({ ok: true }, 200, cors);
 }

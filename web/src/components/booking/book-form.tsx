@@ -21,6 +21,7 @@ import { CHAT_AGENT } from "@/config/chat";
 import { CLINICS } from "@/config/site";
 import { tel } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
+import { keepOpenChat, readOpenChat } from "@/lib/chat/open-chat";
 import { pushLead } from "@/lib/lead-event";
 
 /* Note on borders: the prototype writes "border-ndm-ink/12" and "border-white/12" on a few elements, an
@@ -223,15 +224,19 @@ interface BookFormProps {
 export function BookForm({ thanksId, summary = false, compact = false, dock = false }: BookFormProps) {
   const box = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(0);
-  const [path, setPath] = useState<BookPath | null>(null);
-  const [sent, setSent] = useState(false);
+  /* A chat this tab still has open (a reload, another page, the pop-up closed and opened again): the pop-up's form
+     goes straight back to it. Only the pop-up does this: it is drawn in the browser only, so reading the tab's
+     storage while drawing is safe there. */
+  const [back] = useState(() => (dock && typeof window !== "undefined" ? readOpenChat() : null));
+  const [path, setPath] = useState<BookPath | null>(back ? "call" : null);
+  const [sent, setSent] = useState(back !== null);
   const [err, setErr] = useState("");
-  const [f, setF] = useState<FormState>(EMPTY);
+  const [f, setF] = useState<FormState>(back ? { ...EMPTY, first: back.first, visia: back.visia } : EMPTY);
   const [hold, setHold] = useState(0);
   const [busy, setBusy] = useState(false);
   const [calendar, setCalendar] = useState(false);
   /* the live chat offered with the saved request while an operator is online: its pass stays in memory only */
-  const [chat, setChat] = useState<string | null>(null);
+  const [chat, setChat] = useState<string | null>(back?.token ?? null);
   /* after the request was saved: "Chat with us now" or "Have us contact you" (user, 2026-11-29). `offer` is the
      pass that opens the chat for this request and whether an operator was online when it was sent. */
   const [offer, setOffer] = useState<{ pass: string; online: boolean } | null>(null);
@@ -397,6 +402,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   const reset = () => {
     setSent(false);
     setChat(null);
+    keepOpenChat(null);
     setOffer(null);
     setAfter("choice");
     setChatNote("");
@@ -439,6 +445,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
       const result = (await answer.json().catch(() => null)) as { ok?: boolean; token?: string } | null;
       if (answer.ok && result?.ok && typeof result.token === "string") {
         setChat(result.token);
+        keepOpenChat({ token: result.token, first: f.first, visia: f.visia });
         return;
       }
       setOffer({ ...offer, online: false });
@@ -453,7 +460,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   if (sent && chat && path === "call") {
     return (
       <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: hold || undefined }}>
-        <BookChat key={chat} token={chat} first={f.first} visia={f.visia} thanksId={thanksId} />
+        <BookChat key={chat} token={chat} first={f.first} visia={f.visia} thanksId={thanksId} onGone={reset} />
       </div>
     );
   }

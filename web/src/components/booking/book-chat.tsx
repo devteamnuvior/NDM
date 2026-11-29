@@ -9,13 +9,14 @@ import {
   type KeyboardEvent,
 } from "react";
 import { withBase } from "@/lib/base-path";
+import { keepOpenChat } from "@/lib/chat/open-chat";
 
 /**
  * The live chat a visitor gets after sending the consultation form, while an operator is online
  * (user, 2026-11-29). One open connection (server-sent events read with fetch, so the pass stays in a
  * header) brings every reply the moment it is sent; a dropped connection is opened again by itself and the
- * chat is read back from the server, so nothing is missed. The pass lives in this window's memory only:
- * closing the page ends the visitor's side. Operators answer from wp-admin > Live Chat.
+ * chat is read back from the server, so nothing is missed. The pass is kept for this browser tab
+ * (lib/chat/open-chat.ts), so a reload or another page of the site brings the visitor back to the chat. Operators answer from wp-admin > Live Chat.
  */
 
 interface Message {
@@ -30,6 +31,7 @@ interface Message {
 type Link = "connecting" | "live" | "offline";
 
 const MAX = 1000;
+const SLOW_MS = 90_000;
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
@@ -42,17 +44,27 @@ export function BookChat({
   first,
   visia,
   thanksId,
+  onGone,
 }: {
   token: string;
   first: string;
   visia: boolean;
   thanksId?: string;
+  /** The chat's pass no longer works (it is half a day old): the form shows itself again. */
+  onGone?: () => void;
 }) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [link, setLink] = useState<Link>("connecting");
   const [ended, setEnded] = useState(false);
   const [text, setText] = useState("");
+  /* the visitor's message nobody has answered for a while: says so once, with what happens next */
+  const [slow, setSlow] = useState("");
   const log = useRef<HTMLDivElement>(null);
+  /* kept in a ref: the form hands a new function on every draw, and the connection must not restart for that */
+  const gone = useRef(onGone);
+  useEffect(() => {
+    gone.current = onGone;
+  }, [onGone]);
   const auth = useRef({ Authorization: `Bearer ${token}` });
 
   /* a message arrives once, whether from the open connection, the read-back or this window's own sending */
@@ -76,6 +88,11 @@ export function BookChat({
           cache: "no-store",
           signal: stop.signal,
         });
+        if (answer.status === 401) {
+          keepOpenChat(null);
+          gone.current?.();
+          return;
+        }
         const data = (await answer.json()) as {
           ok?: boolean;
           status?: string;
@@ -156,10 +173,34 @@ export function BookChat({
     };
   }, [merge]);
 
+  /* an ended chat is not kept for this tab any more */
+  useEffect(() => {
+    if (ended) keepOpenChat(null);
+  }, [ended]);
+
+  /* No reply yet: 90 seconds after the visitor's latest message with no answer after it, say so. */
+  const lastVisitor = messages.findLast((m) => m.from === "visitor");
+  const lastOperator = messages.findLast((m) => m.from === "operator");
+  const waitingFor =
+    lastVisitor && !ended && (!lastOperator || lastOperator.at < lastVisitor.at)
+      ? lastVisitor
+      : null;
+  const waitingId = waitingFor?.id ?? "";
+  const waitingAt = waitingFor?.at ?? 0;
+  useEffect(() => {
+    if (!waitingId) return;
+    const timer = setTimeout(
+      () => setSlow(waitingId),
+      Math.max(0, SLOW_MS - (Date.now() - waitingAt)),
+    );
+    return () => clearTimeout(timer);
+  }, [waitingId, waitingAt]);
+  const noReplyYet = slow !== "" && slow === waitingId;
+
   useEffect(() => {
     const box = log.current;
     if (box) box.scrollTop = box.scrollHeight;
-  }, [messages, ended]);
+  }, [messages, ended, noReplyYet]);
 
   const deliver = async (message: Message) => {
     const failed = () =>
@@ -289,6 +330,12 @@ export function BookChat({
             )}
           </div>
         ))}
+        {noReplyYet && (
+          <p className="bchat-slow">
+            No reply yet. You can keep waiting here, or close this window: we’ll
+            contact you within one business day.
+          </p>
+        )}
         {ended && (
           <p className="bchat-empty">
             Thank you for chatting with us. We’ll contact you within one

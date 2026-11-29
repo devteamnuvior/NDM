@@ -71,3 +71,9 @@ export async function operatorChat(operator: number, chat: number): Promise<{ ch
   const { data } = await wpFetch<{ chat: OperatorChat; messages?: ChatMessage[] }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
   return { chat: { ...data.chat, request: "" }, messages: Array.isArray(data?.messages) ? data.messages : [] };
 }
+
+/** Asks WordPress to email the operators about a chat nobody has answered (it sends at most once per chat). */
+export async function alertChat(chat: number): Promise<void> {
+  const path = `ndm/v1/chat/${chat}/alert`;
+  await wpFetch<{ sent?: boolean }>(path, { body: {}, headers: key(path), timeoutMs: 15_000 });
+}
