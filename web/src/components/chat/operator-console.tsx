@@ -29,6 +29,13 @@ interface Chat {
   lastAt: number;
   lastText: string;
   lastFrom: string;
+  /** The operator who wrote the first reply (0 while nobody has), and their name. */
+  takenBy?: number;
+  takenName?: string;
+  /** How to reach the visitor if the chat drops: sent with one chat's history only. */
+  phone?: string;
+  email?: string;
+  via?: string[];
 }
 interface Message {
   id: string;
@@ -36,10 +43,18 @@ interface Message {
   text: string;
   at: number;
   failed?: boolean;
+  /** "book": the button that opens the clinic's booking calendar in the visitor's window. */
+  action?: "book";
 }
 type Link = "connecting" | "live" | "offline";
 
 const MAX = 1000;
+/* the words of the booking calendar message, as the server writes them (api/chat/operator/send) */
+const BOOK_TEXT =
+  "Here is our booking calendar. Choose your clinic, day and time.";
+const TYPING_SHOWN_MS = 5000;
+const TYPING_EVERY_MS = 3000;
+const REPLY_MAX = 500;
 const NAME_KEY = "ndm-operator-name";
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -220,6 +235,15 @@ function Desk({
   const [link, setLink] = useState<Link>("connecting");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
+  /* this operator's WordPress user, to tell "you" from a colleague */
+  const [me, setMe] = useState(0);
+  /* visitors who are writing right now: chat -> the time until which to say so */
+  const [typing, setTyping] = useState<Record<number, number>>({});
+  const toldTyping = useRef(0);
+  /* the saved quick replies (one list for all operators) and their panel */
+  const [replies, setReplies] = useState<string[]>([]);
+  const [panel, setPanel] = useState(false);
+  const [draft, setDraft] = useState("");
   /* browser notifications, for when this page is in another tab or behind another window: "default" until the
      operator answers the browser's question (asked from the "Turn on alerts" button) */
   const [alerts, setAlerts] = useState<string>(() =>
@@ -307,9 +331,14 @@ function Desk({
         onSignedOut();
         return;
       }
-      const data = (await answer.json()) as { ok?: boolean; chats?: Chat[] };
+      const data = (await answer.json()) as {
+        ok?: boolean;
+        chats?: Chat[];
+        me?: { id?: number };
+      };
       if (data.ok && Array.isArray(data.chats))
         setChats(Object.fromEntries(data.chats.map((c) => [c.id, c])));
+      if (data.ok && typeof data.me?.id === "number") setMe(data.me.id);
     } catch {
       /* the open connection still brings what comes next */
     }
@@ -324,6 +353,9 @@ function Desk({
       type?: string;
       chat?: Chat | number;
       message?: Message;
+      from?: string;
+      by?: number;
+      name?: string;
     }) => {
       if (event.type === "chat" && typeof event.chat === "object") {
         const chat = event.chat;
@@ -359,6 +391,7 @@ function Desk({
               : [...old, message],
           );
         if (message.from === "visitor") {
+          setTyping((old) => (old[id] ? { ...old, [id]: 0 } : old));
           if (
             id !== activeRef.current ||
             document.visibilityState !== "visible"
@@ -370,6 +403,26 @@ function Desk({
             `chat-${id}`,
           );
         }
+      } else if (
+        event.type === "typing" &&
+        typeof event.chat === "number" &&
+        event.from === "visitor"
+      ) {
+        const id = event.chat;
+        setTyping((old) => ({ ...old, [id]: Date.now() + TYPING_SHOWN_MS }));
+      } else if (
+        event.type === "taken" &&
+        typeof event.chat === "number" &&
+        typeof event.by === "number"
+      ) {
+        const id = event.chat;
+        const by = event.by;
+        const name = event.name ?? "";
+        setChats((old) =>
+          old[id]
+            ? { ...old, [id]: { ...old[id], takenBy: by, takenName: name } }
+            : old,
+        );
       } else if (event.type === "closed" && typeof event.chat === "number") {
         const id = event.chat;
         setChats((old) =>
@@ -432,6 +485,57 @@ function Desk({
     };
   }, [loadList, onSignedOut, ring, notify]);
 
+  /* "is typing" goes by itself: a look every second while anyone is marked as writing */
+  const someoneTyping = Object.values(typing).some((until) => until > 0);
+  useEffect(() => {
+    if (!someoneTyping) return;
+    const timer = setInterval(() => {
+      const now = Date.now();
+      setTyping((old) =>
+        Object.values(old).some((until) => until > 0 && until <= now)
+          ? Object.fromEntries(
+              Object.entries(old).filter(([, until]) => until > now),
+            )
+          : old,
+      );
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [someoneTyping]);
+
+  /* the saved quick replies, read once */
+  useEffect(() => {
+    let live = true;
+    fetch(withBase("/api/chat/operator/replies"), { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d: { ok?: boolean; replies?: string[] }) => {
+        if (live && d.ok && Array.isArray(d.replies)) setReplies(d.replies);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, []);
+  const saveReplies = async (next: string[]) => {
+    setReplies(next);
+    try {
+      const answer = await fetch(withBase("/api/chat/operator/replies"), {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ replies: next }),
+      });
+      const data = (await answer.json().catch(() => null)) as {
+        ok?: boolean;
+        replies?: string[];
+      } | null;
+      if (answer.status === 401) onSignedOut();
+      else if (data?.ok && Array.isArray(data.replies))
+        setReplies(data.replies);
+      else setNote("The quick replies could not be saved. Try again.");
+    } catch {
+      setNote("The quick replies could not be saved. Try again.");
+    }
+  };
+
   /* the number of chats waiting, in the tab's title */
   const waiting = Object.values(unread).filter((n) => n > 0).length;
   useEffect(() => {
@@ -441,7 +545,7 @@ function Desk({
   useEffect(() => {
     const box = log.current;
     if (box) box.scrollTop = box.scrollHeight;
-  }, [messages, active]);
+  }, [messages, active, typing]);
 
   const open = async (id: number) => {
     setActive(id);
@@ -476,17 +580,9 @@ function Desk({
   };
 
   const chat = active ? chats[active] : undefined;
-  const send = async () => {
-    const clean = text.trim().slice(0, MAX);
-    if (!clean || !chat || chat.status !== "open") return;
-    const message: Message = {
-      id: newId(),
-      from: "operator",
-      text: clean,
-      at: Date.now(),
-    };
+  const deliver = async (message: Message) => {
+    if (!chat || chat.status !== "open") return;
     setMessages((old) => [...old, message]);
-    setText("");
     const failed = () =>
       setMessages((old) =>
         old.map((m) => (m.id === message.id ? { ...m, failed: true } : m)),
@@ -498,7 +594,9 @@ function Desk({
         body: JSON.stringify({
           chat: chat.id,
           id: message.id,
-          text: message.text,
+          ...(message.action
+            ? { action: message.action }
+            : { text: message.text }),
         }),
       });
       if (answer.status === 401) onSignedOut();
@@ -506,6 +604,43 @@ function Desk({
     } catch {
       failed();
     }
+  };
+  const send = async () => {
+    const clean = text.trim().slice(0, MAX);
+    if (!clean) return;
+    setText("");
+    await deliver({
+      id: newId(),
+      from: "operator",
+      text: clean,
+      at: Date.now(),
+    });
+  };
+  /* the button that opens the clinic's booking calendar in the visitor's window */
+  const sendBooking = () =>
+    void deliver({
+      id: newId(),
+      from: "operator",
+      text: BOOK_TEXT,
+      at: Date.now(),
+      action: "book",
+    });
+  /* tells the visitor this operator is writing, at most every few seconds */
+  const write = (value: string) => {
+    setText(value);
+    if (
+      !chat ||
+      chat.status !== "open" ||
+      !value.trim() ||
+      Date.now() - toldTyping.current < TYPING_EVERY_MS
+    )
+      return;
+    toldTyping.current = Date.now();
+    void fetch(withBase("/api/chat/operator/typing"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat: chat.id }),
+    }).catch(() => undefined);
   };
   const end = async () => {
     if (
@@ -624,14 +759,26 @@ function Desk({
                     </span>
                     <span className="mt-1 flex items-center justify-between gap-2">
                       <span className="opc-item-text">
-                        {c.lastText
-                          ? `${c.lastFrom === "operator" ? "You: " : ""}${c.lastText}`
-                          : c.status === "open"
-                            ? "Waiting for a first message"
-                            : "Ended"}
+                        {typing[c.id] ? (
+                          <em className="opc-typing-word">typing…</em>
+                        ) : c.lastText ? (
+                          `${c.lastFrom === "operator" ? (c.takenBy && c.takenBy !== me ? "Clinic: " : "You: ") : ""}${c.lastText}`
+                        ) : c.status === "open" ? (
+                          "Waiting for a first message"
+                        ) : (
+                          "Ended"
+                        )}
                       </span>
                       {unread[c.id] ? (
                         <span className="opc-dot">{unread[c.id]}</span>
+                      ) : c.status === "open" && c.takenBy ? (
+                        <span
+                          className={`opc-taken ${c.takenBy === me ? "is-me" : ""}`}
+                        >
+                          {c.takenBy === me
+                            ? "You"
+                            : c.takenName || "Colleague"}
+                        </span>
                       ) : c.status !== "open" ? (
                         <span className="opc-item-time">Ended</span>
                       ) : null}
@@ -709,6 +856,25 @@ function Desk({
                   )}
                 </p>
               </div>
+              {chat.phone && (
+                <a
+                  href={`tel:${chat.phone.replace(/[^\d+]/g, "")}`}
+                  className="opc-reach"
+                  title={chat.phone}
+                >
+                  <span className="hidden lg:inline">{chat.phone}</span>
+                  <span className="lg:hidden">Call</span>
+                </a>
+              )}
+              {chat.email && (
+                <a
+                  href={`mailto:${chat.email}`}
+                  className="opc-reach hidden sm:inline-flex"
+                  title={chat.email}
+                >
+                  Email
+                </a>
+              )}
               {chat.status === "open" && (
                 <button
                   type="button"
@@ -726,9 +892,19 @@ function Desk({
               aria-live="polite"
             >
               <p className="opc-day">Chat started {day(chat.created)}</p>
+              {chat.takenBy && chat.takenBy !== me && chat.status === "open" ? (
+                <p className="opc-heads-up">
+                  {chat.takenName || "A colleague"} is answering this chat.
+                </p>
+              ) : null}
               {messages.map((m) => (
                 <div key={m.id} className={`bchat-row is-${m.from}`}>
                   <p className="bchat-bubble">{m.text}</p>
+                  {m.action === "book" && (
+                    <span className="opc-sent-book">
+                      Booking calendar button
+                    </span>
+                  )}
                   <time
                     className={`bchat-time ${m.failed ? "text-[#B4351F]!" : ""}`}
                   >
@@ -736,51 +912,157 @@ function Desk({
                   </time>
                 </div>
               ))}
+              {typing[chat.id] ? (
+                <div className="bchat-row is-visitor">
+                  <p className="bchat-bubble bchat-typing">
+                    <span className="sr-only">The visitor is typing</span>
+                    <i aria-hidden="true" />
+                    <i aria-hidden="true" />
+                    <i aria-hidden="true" />
+                  </p>
+                </div>
+              ) : null}
               {chat.status !== "open" && (
                 <p className="opc-day">This chat has ended</p>
               )}
               {note && <p className="opc-day text-[#B4351F]!">{note}</p>}
             </div>
             {chat.status === "open" && (
-              <form
-                className="opc-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void send();
-                }}
-              >
-                <textarea
-                  value={text}
-                  onChange={(e) => setText(e.target.value)}
-                  onKeyDown={onKey}
-                  rows={1}
-                  maxLength={MAX}
-                  placeholder="Write a reply"
-                  aria-label="Your reply"
-                  className="opc-input"
-                  enterKeyHint="send"
-                />
-                <button
-                  type="submit"
-                  className="opc-send"
-                  disabled={!text.trim()}
-                  aria-label="Send"
-                >
-                  <svg
-                    viewBox="0 0 20 20"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.9"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
+              <div className="opc-compose">
+                {panel && (
+                  <div
+                    className="opc-replies"
+                    role="region"
+                    aria-label="Quick replies"
                   >
-                    <path d="M4 10h12M11 5l5 5-5 5" />
-                  </svg>
-                </button>
-              </form>
+                    {replies.length === 0 && (
+                      <p className="opc-replies-none">
+                        No quick replies yet. Save the answers you write most
+                        often.
+                      </p>
+                    )}
+                    <ul role="list">
+                      {replies.map((reply) => (
+                        <li key={reply}>
+                          <button
+                            type="button"
+                            className="opc-reply"
+                            onClick={() => {
+                              write(reply);
+                              setPanel(false);
+                            }}
+                          >
+                            {reply}
+                          </button>
+                          <button
+                            type="button"
+                            className="opc-reply-x"
+                            aria-label="Remove this quick reply"
+                            onClick={() =>
+                              void saveReplies(
+                                replies.filter((r) => r !== reply),
+                              )
+                            }
+                          >
+                            <svg
+                              viewBox="0 0 20 20"
+                              width="14"
+                              height="14"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 5 10 10M15 5 5 15" />
+                            </svg>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <form
+                      className="opc-reply-new"
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        const clean = draft.trim().slice(0, REPLY_MAX);
+                        if (!clean || replies.includes(clean)) return;
+                        setDraft("");
+                        void saveReplies([...replies, clean]);
+                      }}
+                    >
+                      <input
+                        value={draft}
+                        onChange={(e) => setDraft(e.target.value)}
+                        maxLength={REPLY_MAX}
+                        placeholder="New quick reply"
+                        aria-label="New quick reply"
+                      />
+                      <button
+                        type="submit"
+                        disabled={!draft.trim() || replies.length >= 30}
+                      >
+                        Save
+                      </button>
+                    </form>
+                  </div>
+                )}
+                <div className="opc-tools">
+                  <button
+                    type="button"
+                    className={`opc-tool ${panel ? "is-on" : ""}`}
+                    aria-expanded={panel}
+                    onClick={() => setPanel((on) => !on)}
+                  >
+                    Quick replies
+                  </button>
+                  <button
+                    type="button"
+                    className="opc-tool"
+                    onClick={sendBooking}
+                  >
+                    Send booking calendar
+                  </button>
+                </div>
+                <form
+                  className="opc-form"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void send();
+                  }}
+                >
+                  <textarea
+                    value={text}
+                    onChange={(e) => write(e.target.value)}
+                    onKeyDown={onKey}
+                    rows={1}
+                    maxLength={MAX}
+                    placeholder="Write a reply"
+                    aria-label="Your reply"
+                    className="opc-input"
+                    enterKeyHint="send"
+                  />
+                  <button
+                    type="submit"
+                    className="opc-send"
+                    disabled={!text.trim()}
+                    aria-label="Send"
+                  >
+                    <svg
+                      viewBox="0 0 20 20"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M4 10h12M11 5l5 5-5 5" />
+                    </svg>
+                  </button>
+                </form>
+              </div>
             )}
           </>
         )}

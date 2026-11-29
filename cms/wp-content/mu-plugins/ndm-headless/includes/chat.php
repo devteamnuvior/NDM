@@ -22,7 +22,9 @@
  *   POST /chat/operator/sign-in      { login, password }   The operators' own page on the site (/operator): checks a
  *                                    WordPress user's password and that the user may chat. Answers the user's ID and name.
  *   GET  /chat/operator/chats        ?operator=<user>      Open chats and the latest ended ones, for that page.
- *   GET  /chat/operator/chats/<id>   ?operator=<user>      One chat with its messages, for that page.
+ *   GET  /chat/operator/chats/<id>   ?operator=<user>      One chat with its messages and the visitor's phone and email.
+ *   GET  /chat/operator/replies      ?operator=<user>      The operators' saved quick replies.
+ *   POST /chat/operator/replies      { operator, replies } Saves them (the whole list).
  *
  * The three /chat/operator routes are for the Next.js server too (shared secret): the site keeps the operator's
  * sign-in in its own cookie, and WordPress checks on every list or chat read that the user may still chat.
@@ -37,7 +39,7 @@ defined( 'ABSPATH' ) || exit;
 
 const NDM_HEADLESS_CHAT_CAP     = 'ndm_chat';
 const NDM_HEADLESS_CHAT_ROLE    = 'ndm_chat_operator';
-const NDM_HEADLESS_CHAT_VERSION = '2';
+const NDM_HEADLESS_CHAT_VERSION = '3';
 const NDM_HEADLESS_CHAT_TEXT    = 1000;
 
 /**
@@ -82,6 +84,7 @@ function ndm_headless_chat_setup() {
 			last_text varchar(160) NOT NULL DEFAULT '',
 			last_from varchar(10) NOT NULL DEFAULT '',
 			alerted tinyint(1) unsigned NOT NULL DEFAULT 0,
+			taken_by bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			KEY status (status, last_at)
 		) $charset;"
@@ -94,6 +97,7 @@ function ndm_headless_chat_setup() {
 			sender varchar(10) NOT NULL DEFAULT '',
 			operator bigint(20) unsigned NOT NULL DEFAULT 0,
 			body text NOT NULL,
+			action varchar(10) NOT NULL DEFAULT '',
 			at bigint(20) unsigned NOT NULL DEFAULT 0,
 			PRIMARY KEY  (id),
 			UNIQUE KEY uid (uid),
@@ -149,7 +153,22 @@ function ndm_headless_chat_shape( $row ) {
 		'lastAt'   => (int) $row->last_at,
 		'lastText' => (string) $row->last_text,
 		'lastFrom' => (string) $row->last_from,
+		// The operator who wrote the first reply: shown to the others so two do not answer one visitor.
+		'takenBy'  => isset( $row->taken_by ) ? (int) $row->taken_by : 0,
+		'takenName' => ndm_headless_chat_operator_name( isset( $row->taken_by ) ? (int) $row->taken_by : 0 ),
 	);
+}
+
+/**
+ * An operator's name as the other operators see it.
+ *
+ * @param int $id WordPress user ID.
+ * @return string
+ */
+function ndm_headless_chat_operator_name( $id ) {
+	$user = $id ? get_userdata( $id ) : false;
+
+	return $user ? (string) $user->display_name : '';
 }
 
 /**
@@ -176,16 +195,23 @@ function ndm_headless_chat_messages( $id ) {
 	global $wpdb;
 
 	$t    = ndm_headless_chat_tables();
-	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT uid, sender, body, at FROM {$t['messages']} WHERE chat = %d ORDER BY at ASC, id ASC LIMIT 500", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT uid, sender, body, action, at FROM {$t['messages']} WHERE chat = %d ORDER BY at ASC, id ASC LIMIT 500", $id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$out  = array();
 
 	foreach ( (array) $rows as $row ) {
-		$out[] = array(
+		$message = array(
 			'id'   => (string) $row->uid,
 			'from' => (string) $row->sender,
 			'text' => (string) $row->body,
 			'at'   => (int) $row->at,
 		);
+
+		// "book": the operator sent the button that opens the clinic's booking calendar.
+		if ( '' !== (string) $row->action ) {
+			$message['action'] = (string) $row->action;
+		}
+
+		$out[] = $message;
 	}
 
 	return $out;
@@ -240,6 +266,22 @@ function ndm_headless_chat_register_routes() {
 			'methods'             => 'POST',
 			'callback'            => 'ndm_headless_chat_alert',
 			'permission_callback' => $site,
+		)
+	);
+	register_rest_route(
+		'ndm/v1',
+		'/chat/operator/replies',
+		array(
+			array(
+				'methods'             => 'GET',
+				'callback'            => 'ndm_headless_chat_replies_read',
+				'permission_callback' => $site,
+			),
+			array(
+				'methods'             => 'POST',
+				'callback'            => 'ndm_headless_chat_replies_save',
+				'permission_callback' => $site,
+			),
 		)
 	);
 	register_rest_route(
@@ -369,7 +411,11 @@ function ndm_headless_chat_keep( $request ) {
 	$at = $at ? $at : ndm_headless_chat_now();
 
 	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$kept = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$t['messages']} (uid, chat, sender, operator, body, at) VALUES (%s, %d, %s, %d, %s, %d)", $uid, $chat, $from, 'operator' === $from && isset( $params['operator'] ) ? absint( $params['operator'] ) : 0, $text, $at ) );
+	$operator = 'operator' === $from && isset( $params['operator'] ) ? absint( $params['operator'] ) : 0;
+	$action   = 'operator' === $from && isset( $params['action'] ) && 'book' === $params['action'] ? 'book' : '';
+
+	// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$kept = $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$t['messages']} (uid, chat, sender, operator, body, action, at) VALUES (%s, %d, %s, %d, %s, %s, %d)", $uid, $chat, $from, $operator, $text, $action, $at ) );
 
 	if ( false === $kept ) {
 		return new WP_Error( 'ndm_chat_failed', 'The message could not be kept.', array( 'status' => 500 ) );
@@ -387,7 +433,22 @@ function ndm_headless_chat_keep( $request ) {
 		);
 	}
 
-	return ndm_headless_chat_answer( array( 'kept' => true ), 201 );
+	// The first operator to reply takes the chat.
+	$taken = isset( $row->taken_by ) ? (int) $row->taken_by : 0;
+
+	if ( $kept && $operator && ! $taken ) {
+		$wpdb->update( $t['chats'], array( 'taken_by' => $operator ), array( 'id' => $chat ) );
+		$taken = $operator;
+	}
+
+	return ndm_headless_chat_answer(
+		array(
+			'kept'      => true,
+			'takenBy'   => $taken,
+			'takenName' => ndm_headless_chat_operator_name( $taken ),
+		),
+		201
+	);
 }
 
 /**
@@ -460,7 +521,13 @@ function ndm_headless_chat_admin_one( $request ) {
 		return new WP_Error( 'ndm_chat_missing', 'No such chat.', array( 'status' => 404 ) );
 	}
 
-	$chat            = ndm_headless_chat_shape( $row );
+	$chat = ndm_headless_chat_shape( $row );
+
+	// How to reach the visitor if the chat drops: from their consultation request, for signed-in operators only.
+	$record        = $row->booking ? (array) get_post_meta( (int) $row->booking, NDM_HEADLESS_BOOKING_META, true ) : array();
+	$chat['phone'] = isset( $record['phone'] ) ? (string) $record['phone'] : '';
+	$chat['email'] = isset( $record['email'] ) ? (string) $record['email'] : '';
+	$chat['via']   = isset( $record['via'] ) && is_array( $record['via'] ) ? array_values( array_map( 'strval', $record['via'] ) ) : array();
 
 	return ndm_headless_chat_answer(
 		array(
@@ -526,7 +593,20 @@ function ndm_headless_chat_operator_check( $request ) {
 function ndm_headless_chat_operator_list( $request ) {
 	$may = ndm_headless_chat_operator_check( $request );
 
-	return true === $may ? ndm_headless_chat_admin_list() : $may;
+	if ( true !== $may ) {
+		return $may;
+	}
+
+	$id   = absint( $request->get_param( 'operator' ) );
+	$list = ndm_headless_chat_admin_list()->get_data();
+
+	// Who is asking, so the page can tell "you" from another operator.
+	$list['operator'] = array(
+		'id'   => $id,
+		'name' => ndm_headless_chat_operator_name( $id ),
+	);
+
+	return ndm_headless_chat_answer( $list );
 }
 
 /**
@@ -666,4 +746,61 @@ function ndm_headless_chat_booking_box( $post ) {
 
 		echo '</tbody></table>';
 	}
+}
+
+/**
+ * The operators' saved quick replies: one list for all of them, in the option ndm_chat_replies.
+ *
+ * @return string[]
+ */
+function ndm_headless_chat_replies() {
+	$saved = get_option( 'ndm_chat_replies', array() );
+
+	return is_array( $saved ) ? array_values( array_filter( array_map( 'strval', $saved ), 'strlen' ) ) : array();
+}
+
+/**
+ * GET /chat/operator/replies.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_replies_read( $request ) {
+	$may = ndm_headless_chat_operator_check( $request );
+
+	return true === $may ? ndm_headless_chat_answer( array( 'replies' => ndm_headless_chat_replies() ) ) : $may;
+}
+
+/**
+ * POST /chat/operator/replies: saves the whole list (at most 30 replies of up to 500 characters, plain text).
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_replies_save( $request ) {
+	$params = (array) $request->get_json_params();
+	$request->set_param( 'operator', isset( $params['operator'] ) ? $params['operator'] : 0 );
+	$may = ndm_headless_chat_operator_check( $request );
+
+	if ( true !== $may ) {
+		return $may;
+	}
+
+	$list = array();
+
+	foreach ( isset( $params['replies'] ) && is_array( $params['replies'] ) ? $params['replies'] : array() as $reply ) {
+		$text = is_string( $reply ) ? trim( wp_strip_all_tags( $reply ) ) : '';
+
+		if ( '' !== $text && mb_strlen( $text ) <= 500 && ! in_array( $text, $list, true ) ) {
+			$list[] = $text;
+		}
+
+		if ( count( $list ) >= 30 ) {
+			break;
+		}
+	}
+
+	update_option( 'ndm_chat_replies', $list, false );
+
+	return ndm_headless_chat_answer( array( 'replies' => $list ) );
 }

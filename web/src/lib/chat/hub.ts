@@ -18,6 +18,8 @@ export interface ChatMessage {
   text: string;
   /** Milliseconds since 1970, stamped by this server. */
   at: number;
+  /** "book": the operator sent the button that opens the clinic's booking calendar. */
+  action?: "book";
 }
 
 export interface ChatSummary {
@@ -31,12 +33,19 @@ export interface ChatSummary {
   lastAt: number;
   lastText: string;
   lastFrom: string;
+  /** The operator who wrote the first reply (WordPress user ID and name); 0 and "" while nobody has. */
+  takenBy?: number;
+  takenName?: string;
 }
 
 export type ChatEvent =
   | { type: "message"; chat: number; message: ChatMessage }
   | { type: "chat"; chat: ChatSummary }
   | { type: "closed"; chat: number }
+  /* someone is writing right now: shown for a few seconds, never kept */
+  | { type: "typing"; chat: number; from: "visitor" | "operator" }
+  /* an operator wrote the first reply: the others see who has the chat */
+  | { type: "taken"; chat: number; by: number; name: string }
   | { type: "operators"; online: number };
 
 type Listener = (event: ChatEvent) => void;

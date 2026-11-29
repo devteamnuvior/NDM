@@ -8,6 +8,7 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
+import { BookOnline } from "@/components/booking/book-online";
 import { withBase } from "@/lib/base-path";
 import { keepOpenChat } from "@/lib/chat/open-chat";
 
@@ -26,12 +27,17 @@ interface Message {
   at: number;
   /** Shown at once, before the server confirmed it. */
   state?: "sending" | "failed";
+  /** "book": the clinic sent the button that opens its booking calendar. */
+  action?: "book";
 }
 
 type Link = "connecting" | "live" | "offline";
 
 const MAX = 1000;
 const SLOW_MS = 90_000;
+/* "is typing" stays this long after the last sign of it; this window says it is typing at most this often */
+const TYPING_SHOWN_MS = 5000;
+const TYPING_EVERY_MS = 3000;
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
@@ -59,6 +65,10 @@ export function BookChat({
   const [text, setText] = useState("");
   /* the visitor's message nobody has answered for a while: says so once, with what happens next */
   const [slow, setSlow] = useState("");
+  /* the clinic is writing: the time until which to say so (0 = not) */
+  const [typingUntil, setTypingUntil] = useState(0);
+  const [calendar, setCalendar] = useState(false);
+  const toldTyping = useRef(0);
   const log = useRef<HTMLDivElement>(null);
   /* kept in a ref: the form hands a new function on every draw, and the connection must not restart for that */
   const gone = useRef(onGone);
@@ -141,10 +151,14 @@ export function BookChat({
               try {
                 const event = JSON.parse(line.slice(6)) as {
                   type?: string;
+                  from?: string;
                   message?: Message;
                 };
-                if (event.type === "message" && event.message)
+                if (event.type === "message" && event.message) {
                   merge([event.message]);
+                  if (event.message.from === "operator") setTypingUntil(0);
+                } else if (event.type === "typing" && event.from === "operator")
+                  setTypingUntil(Date.now() + TYPING_SHOWN_MS);
                 else if (event.type === "closed") setEnded(true);
               } catch {
                 /* not an event */
@@ -197,10 +211,37 @@ export function BookChat({
   }, [waitingId, waitingAt]);
   const noReplyYet = slow !== "" && slow === waitingId;
 
+  /* "is typing" goes by itself when nothing more is heard */
+  useEffect(() => {
+    if (!typingUntil) return;
+    const timer = setTimeout(
+      () => setTypingUntil(0),
+      Math.max(0, typingUntil - Date.now()),
+    );
+    return () => clearTimeout(timer);
+  }, [typingUntil]);
+  const typing = typingUntil > 0 && !ended;
+
+  /* tells the clinic this visitor is writing, at most every few seconds; nothing is kept */
+  const write = (value: string) => {
+    setText(value);
+    if (
+      !value.trim() ||
+      ended ||
+      Date.now() - toldTyping.current < TYPING_EVERY_MS
+    )
+      return;
+    toldTyping.current = Date.now();
+    void fetch(withBase("/api/chat/typing"), {
+      method: "POST",
+      headers: auth.current,
+    }).catch(() => undefined);
+  };
+
   useEffect(() => {
     const box = log.current;
     if (box) box.scrollTop = box.scrollHeight;
-  }, [messages, ended, noReplyYet]);
+  }, [messages, ended, noReplyYet, typing]);
 
   const deliver = async (message: Message) => {
     const failed = () =>
@@ -315,6 +356,15 @@ export function BookChat({
               <span className="bchat-who">NewDermaMed</span>
             )}
             <p className="bchat-bubble">{m.text}</p>
+            {m.action === "book" && (
+              <button
+                type="button"
+                className="bchat-book"
+                onClick={() => setCalendar(true)}
+              >
+                Open the booking calendar
+              </button>
+            )}
             {m.state === "failed" ? (
               <button
                 type="button"
@@ -330,7 +380,18 @@ export function BookChat({
             )}
           </div>
         ))}
-        {noReplyYet && (
+        {typing && (
+          <div className="bchat-row is-operator" aria-live="polite">
+            <span className="bchat-who">NewDermaMed</span>
+            <p className="bchat-bubble bchat-typing">
+              <span className="sr-only">NewDermaMed is typing</span>
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+              <i aria-hidden="true" />
+            </p>
+          </div>
+        )}
+        {noReplyYet && !typing && (
           <p className="bchat-slow">
             No reply yet. You can keep waiting here, or close this window: we’ll
             contact you within one business day.
@@ -349,7 +410,7 @@ export function BookChat({
         <form onSubmit={submit} className="bchat-form">
           <textarea
             value={text}
-            onChange={(e) => setText(e.target.value)}
+            onChange={(e) => write(e.target.value)}
             onKeyDown={onKey}
             rows={1}
             maxLength={MAX}
@@ -367,6 +428,7 @@ export function BookChat({
           </button>
         </form>
       )}
+      <BookOnline open={calendar} onClose={() => setCalendar(false)} />
     </div>
   );
 }

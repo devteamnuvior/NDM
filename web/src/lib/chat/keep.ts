@@ -7,9 +7,9 @@ import { WordPressError } from "@/lib/wordpress";
  * Keeps a message in WordPress after it was already handed to the listeners, so nobody waits for the
  * database. One more try after a failure; then only the kind of failure is logged, never the text.
  */
-export function keepLater(chat: number, message: ChatMessage, operator = 0): void {
+export function keepLater(chat: number, message: ChatMessage, operator = 0, onKept?: (kept: { takenBy: number; takenName: string }) => void): void {
   const attempt = (left: number) => {
-    keepChatMessage(chat, message, operator).catch((error: unknown) => {
+    keepChatMessage(chat, message, operator).then(onKept, (error: unknown) => {
       /* the chat has ended: nothing to keep */
       if (error instanceof WordPressError && error.status === 409) return;
       if (left > 0) setTimeout(() => attempt(left - 1), 1500);

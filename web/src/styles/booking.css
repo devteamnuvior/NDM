@@ -198,6 +198,16 @@
 .book-card:has(.bnext,.bchat,.bdone)>#book-pop-title+div{margin-top:0}
 .book-card:has(.bnext,.bchat)>div .bchat>:first-child{padding-right:44px}
 @media (max-width:639px){.book-card:has(.bnext,.bchat,.bdone)>#book-pop-title+div{margin-top:6px}}
+/* group 2 of the chat's follow-ups (user, 2026-11-29): "is typing" dots and the booking calendar button in a message */
+.bchat-typing{display:inline-flex;align-items:center;gap:4px;min-height:38px}
+.bchat-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;animation:bchatDot 1.2s ease-in-out infinite}
+.bchat-typing i:nth-of-type(2){animation-delay:.15s}
+.bchat-typing i:nth-of-type(3){animation-delay:.3s}
+@keyframes bchatDot{30%{opacity:.9;transform:translateY(-3px)}60%{opacity:.35;transform:none}}
+.bchat-book{display:inline-flex;align-items:center;height:40px;margin-top:6px;padding:0 18px;border-radius:999px;background:#0F80C3;color:#fff;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease}
+.bchat-book:hover{background:#0A4F7A}
+.bchat-book:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+@media (prefers-reduced-motion:reduce){.bchat-typing i{animation:none}}
 /* group 1 of the chat's follow-ups (user, 2026-11-29): the "no reply yet" note in the visitor's window, and the
    pill that leads back to an open chat while the pop-up is closed (bottom left, clear of the other floating pieces) */
 .bchat-slow{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#FFF4DF;color:#7A4B00;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45}
@@ -266,6 +276,34 @@
 .opc-send:not(:disabled):active{transform:scale(.94)}
 .opc-send:disabled{opacity:.35;cursor:default}
 .opc-send:focus-visible,.opc-end:focus-visible,.opc-back:focus-visible,.opc-out:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+/* group 2: who has a chat, the visitor's phone and email, quick replies and the booking calendar button */
+.opc-typing-word{font-style:italic;color:#3DDC6E}
+.opc-taken{flex:none;max-width:110px;padding:3px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:11px;font-weight:600;line-height:1.2}
+.opc-taken.is-me{background:rgba(38,177,231,.28);color:#fff}
+.opc-reach{display:inline-flex;align-items:center;flex:none;height:38px;padding:0 14px;border:1px solid rgba(15,128,195,.35);border-radius:999px;background:#EEF7FC;color:#0A4F7A;font-size:13.5px;font-weight:600;transition:background-color .2s ease,border-color .2s ease}
+.opc-reach:hover{border-color:#0F80C3;background:#fff}
+.opc-heads-up{margin:0 0 16px;padding:9px 12px;border-radius:12px;background:#FFF4DF;color:#7A4B00;font-size:13px;line-height:1.4;text-align:center}
+.opc-sent-book{margin-top:4px;padding:3px 9px;border-radius:999px;background:#EEF7FC;color:#0F80C3;font-size:11px;font-weight:600}
+.opc-compose{position:relative;display:flex;flex-direction:column}
+.opc-compose .opc-form{margin-top:0}
+.opc-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 clamp(16px,2.6vw,36px) 8px}
+.opc-tool{height:32px;padding:0 13px;border:1px solid rgba(27,36,43,.14);border-radius:999px;background:#fff;color:#1B242B;font-size:12.5px;font-weight:600;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.opc-tool:hover{border-color:#0F80C3;color:#0F80C3}
+.opc-tool.is-on{border-color:#0F80C3;background:#0F80C3;color:#fff}
+.opc-replies{margin:0 clamp(16px,2.6vw,36px) 8px;padding:10px;max-height:min(40vh,300px);overflow-y:auto;border:1px solid rgba(27,36,43,.12);border-radius:18px;background:#fff;box-shadow:0 24px 44px -30px rgba(11,15,19,.45)}
+.opc-replies-none{margin:4px 6px 10px;font-size:13px;color:#5A646C}
+.opc-replies li{display:flex;align-items:center;gap:4px}
+.opc-reply{flex:1;min-width:0;padding:9px 10px;border-radius:10px;color:#1B242B;font-size:13.5px;line-height:1.4;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.opc-reply:hover{background:#EEF7FC}
+.opc-reply-x{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;color:#8A9299;cursor:pointer}
+.opc-reply-x:hover{background:#FBEDEA;color:#B4351F}
+.opc-reply-new{display:flex;gap:6px;margin-top:8px;padding-top:10px;border-top:1px dashed rgba(27,36,43,.14)}
+.opc-reply-new input{flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(27,36,43,.16);border-radius:12px;font-size:16px;outline:none}
+.opc-reply-new input:focus{border-color:#0F80C3;box-shadow:0 0 0 4px rgba(32,158,217,.16)}
+.opc-reply-new button{flex:none;height:40px;padding:0 16px;border-radius:999px;background:#0F80C3;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+.opc-reply-new button:disabled{opacity:.4;cursor:default}
+.opc-tool:focus-visible,.opc-reach:focus-visible,.opc-reply:focus-visible,.opc-reply-x:focus-visible,.opc-reply-new button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+@media (max-width:767px){.opc-tools,.opc-replies{margin-left:10px;margin-right:10px}.opc-reach{height:36px;padding:0 12px}}
 .bchat-op .bchat-row.is-visitor{align-items:flex-start}
 .bchat-op .bchat-row.is-visitor .bchat-bubble{border-radius:18px 18px 18px 6px;background:#fff;color:#1B242B;box-shadow:0 10px 24px -18px rgba(11,15,19,.4),inset 0 0 0 1px rgba(27,36,43,.07)}
 .bchat-op .bchat-row.is-operator{align-items:flex-end}

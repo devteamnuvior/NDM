@@ -24,9 +24,10 @@ export async function startChat(booking: number): Promise<ChatSummary> {
 }
 
 /** Keeps one message. Safe to call twice with the same message. */
-export async function keepChatMessage(chat: number, message: ChatMessage, operator = 0): Promise<void> {
+export async function keepChatMessage(chat: number, message: ChatMessage, operator = 0): Promise<{ takenBy: number; takenName: string }> {
   const path = "ndm/v1/chat/messages";
-  await wpFetch<{ kept?: boolean }>(path, { body: { chat, id: message.id, from: message.from, operator, text: message.text, at: message.at }, headers: key(path), timeoutMs: 10_000 });
+  const { data } = await wpFetch<{ kept?: boolean; takenBy?: number; takenName?: string }>(path, { body: { chat, id: message.id, from: message.from, operator, text: message.text, action: message.action, at: message.at }, headers: key(path), timeoutMs: 10_000 });
+  return { takenBy: typeof data?.takenBy === "number" ? data.takenBy : 0, takenName: typeof data?.takenName === "string" ? data.takenName : "" };
 }
 
 /** A chat's state and messages, for a window that connects again. */
@@ -42,7 +43,7 @@ export async function closeChat(chat: number): Promise<void> {
 }
 
 /** The chat as an operator's screen lists it; `request` is the wp-admin link, empty outside wp-admin. */
-export type OperatorChat = ChatSummary & { request?: string };
+export type OperatorChat = ChatSummary & { request?: string; phone?: string; email?: string; via?: string[] };
 
 /**
  * The sign-in of the operators' page: WordPress checks the password and that the user may chat.
@@ -60,10 +61,10 @@ export async function operatorSignIn(login: string, password: string): Promise<{
 }
 
 /** Open chats and the latest ended ones. Throws an http 403 WordPressError when the user may no longer chat. */
-export async function operatorChats(operator: number): Promise<OperatorChat[]> {
+export async function operatorChats(operator: number): Promise<{ chats: OperatorChat[]; me: { id: number; name: string } }> {
   const path = "ndm/v1/chat/operator/chats";
-  const { data } = await wpFetch<{ chats?: OperatorChat[] }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
-  return Array.isArray(data?.chats) ? data.chats : [];
+  const { data } = await wpFetch<{ chats?: OperatorChat[]; operator?: { id?: number; name?: string } }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
+  return { chats: Array.isArray(data?.chats) ? data.chats : [], me: { id: operator, name: typeof data?.operator?.name === "string" ? data.operator.name : "" } };
 }
 
 export async function operatorChat(operator: number, chat: number): Promise<{ chat: OperatorChat; messages: ChatMessage[] }> {
@@ -76,4 +77,18 @@ export async function operatorChat(operator: number, chat: number): Promise<{ ch
 export async function alertChat(chat: number): Promise<void> {
   const path = `ndm/v1/chat/${chat}/alert`;
   await wpFetch<{ sent?: boolean }>(path, { body: {}, headers: key(path), timeoutMs: 15_000 });
+}
+
+/** The operators' saved quick replies (one list for all of them). */
+export async function readReplies(operator: number): Promise<string[]> {
+  const path = "ndm/v1/chat/operator/replies";
+  const { data } = await wpFetch<{ replies?: string[] }>(path, { query: { operator }, headers: key(path), timeoutMs: 8000 });
+  return Array.isArray(data?.replies) ? data.replies : [];
+}
+
+/** Saves the whole list; WordPress answers the list as it kept it (trimmed, at most 30 of up to 500 characters). */
+export async function saveReplies(operator: number, replies: string[]): Promise<string[]> {
+  const path = "ndm/v1/chat/operator/replies";
+  const { data } = await wpFetch<{ replies?: string[] }>(path, { body: { operator, replies }, headers: key(path), timeoutMs: 8000 });
+  return Array.isArray(data?.replies) ? data.replies : [];
 }

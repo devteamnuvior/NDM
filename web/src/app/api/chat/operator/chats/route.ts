@@ -8,7 +8,7 @@ export async function GET(request: Request) {
   const operator = operatorOf(request);
   if (!operator) return answer({ ok: false }, 401);
   try {
-    return answer({ ok: true, chats: await operatorChats(operator) });
+    return answer({ ok: true, ...(await operatorChats(operator)) });
   } catch (error) {
     return answer({ ok: false }, error instanceof WordPressError && error.status === 403 ? 401 : 503);
   }
