@@ -5,6 +5,13 @@
  */
 export const META_PIXEL_ID = "945760760941830";
 
+/**
+ * Every pixel the site reports to. The second is "Ndm Cosmetic's Pixel", the one the clinic's Meta ad account
+ * tracks (user, 2026-11-29): with only the first, the campaigns saw no lead or purchase from the site. Each
+ * event goes to all of them.
+ */
+export const META_PIXEL_IDS = [META_PIXEL_ID, "342543099855091"] as const;
+
 type Fbq = (kind: "track" | "trackCustom", name: string, data?: Record<string, unknown>, opts?: { eventID?: string }) => void;
 
 /** Sends one standard event when the pixel is on the page; nothing otherwise. Never throws. */
