@@ -52,11 +52,14 @@ type Listener = (event: ChatEvent) => void;
 
 interface Hub {
   chats: Map<number, Set<Listener>>;
-  operators: Set<Listener>;
+  /** Each open operator page, with the WordPress user it belongs to. */
+  operators: Map<Listener, number>;
+  /** Operators who switched themselves to "Away": their pages stay connected but do not count as available. */
+  away: Set<number>;
 }
 
-const store = globalThis as typeof globalThis & { __ndmChatHub?: Hub };
-const hub: Hub = (store.__ndmChatHub ??= { chats: new Map(), operators: new Set() });
+const store = globalThis as typeof globalThis & { __ndmChatHub2?: Hub };
+const hub: Hub = (store.__ndmChatHub2 ??= { chats: new Map(), operators: new Map(), away: new Set() });
 
 const tell = (listeners: Iterable<Listener> | undefined, event: ChatEvent) => {
   for (const listener of listeners ?? []) {
@@ -68,8 +71,29 @@ const tell = (listeners: Iterable<Listener> | undefined, event: ChatEvent) => {
   }
 };
 
-/** How many Live Chat screens are open right now. A chat is offered to a visitor only while this is above 0. */
-export const operatorsOnline = (): number => hub.operators.size;
+/** How many operator pages are open right now, away or not. */
+export const operatorsConnected = (): number => hub.operators.size;
+
+/**
+ * How many open operator pages belong to an operator who is not away. A chat is offered to a visitor only
+ * while this is above 0 (and, with the clinic-hours setting, while the clinic is open: lib/chat/availability.ts).
+ */
+export const operatorsOnline = (): number => {
+  let count = 0;
+  for (const user of hub.operators.values()) if (!hub.away.has(user)) count += 1;
+  return count;
+};
+
+const tellCount = () => tell(hub.operators.keys(), { type: "operators", online: operatorsOnline() });
+
+/** An operator switches between "Available" and "Away" (for all their open pages). */
+export function setAway(user: number, away: boolean): void {
+  if (away) hub.away.add(user);
+  else hub.away.delete(user);
+  tellCount();
+}
+
+export const isAway = (user: number): boolean => hub.away.has(user);
 
 /** A visitor's window starts listening to its chat. Returns the function that stops it. */
 export function listenToChat(chat: number, listener: Listener): () => void {
@@ -82,18 +106,18 @@ export function listenToChat(chat: number, listener: Listener): () => void {
   };
 }
 
-/** An operator's screen starts listening to every chat. Returns the function that stops it. */
-export function listenAsOperator(listener: Listener): () => void {
-  hub.operators.add(listener);
-  tell(hub.operators, { type: "operators", online: hub.operators.size });
+/** An operator's page starts listening to every chat. Returns the function that stops it. */
+export function listenAsOperator(listener: Listener, user: number): () => void {
+  hub.operators.set(listener, user);
+  tellCount();
   return () => {
     hub.operators.delete(listener);
-    tell(hub.operators, { type: "operators", online: hub.operators.size });
+    tellCount();
   };
 }
 
 /** Hands an event to the chat's visitor and to every operator. */
 export function publish(event: Exclude<ChatEvent, { type: "operators" }>): void {
   if (event.type !== "chat") tell(hub.chats.get(event.chat), event);
-  tell(hub.operators, event);
+  tell(hub.operators.keys(), event);
 }

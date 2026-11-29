@@ -1,6 +1,6 @@
 import { BOOK_CALL_TIMES, BOOK_CLINIC_OPTIONS, BOOK_INTEREST_GROUPS, BOOK_NOT_SURE, BOOK_OTHER } from "@/config/booking";
 import { FEATURES } from "@/config/features";
-import { operatorsOnline } from "@/lib/chat/hub";
+import { chatAvailable } from "@/lib/chat/availability";
 import { startToken } from "@/lib/chat/token";
 import { WordPressError, isWordPressConfigured, saveBookingRequest, type BookingRequestInput } from "@/lib/wordpress";
 
@@ -21,7 +21,7 @@ type Result = { ok: true; chat?: { pass: string; online: boolean } } | { ok: fal
 function offerChat(booking: number): { chat?: { pass: string; online: boolean } } {
   if (!FEATURES.liveChat || !Number.isInteger(booking) || booking < 1) return {};
   const pass = startToken(booking);
-  return pass ? { chat: { pass, online: operatorsOnline() > 0 } } : {};
+  return pass ? { chat: { pass, online: chatAvailable() } } : {};
 }
 
 const CALL_US = "please call the clinic.";

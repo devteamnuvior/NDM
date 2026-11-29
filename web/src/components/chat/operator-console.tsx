@@ -56,6 +56,7 @@ const TYPING_SHOWN_MS = 5000;
 const TYPING_EVERY_MS = 3000;
 const REPLY_MAX = 500;
 const NAME_KEY = "ndm-operator-name";
+const AWAY_KEY = "ndm-operator-away";
 const newId = () =>
   typeof crypto !== "undefined" && "randomUUID" in crypto
     ? crypto.randomUUID()
@@ -233,6 +234,11 @@ function Desk({
   const [active, setActive] = useState(0);
   const [messages, setMessages] = useState<Message[]>([]);
   const [link, setLink] = useState<Link>("connecting");
+  /* "Away": this page stays connected and still rings, but visitors are not offered the chat on this operator's
+     account (remembered in this browser). `hours`: when the chat is offered, one setting for all operators. */
+  const [away, setAway] = useState(() => stored(AWAY_KEY) === "yes");
+  const awayRef = useRef(away);
+  const [hours, setHours] = useState<"always" | "clinic">("always");
   const [text, setText] = useState("");
   const [note, setNote] = useState("");
   /* this operator's WordPress user, to tell "you" from a colleague */
@@ -356,7 +362,13 @@ function Desk({
       from?: string;
       by?: number;
       name?: string;
+      hours?: string;
     }) => {
+      if (
+        event.type === "hello" &&
+        (event.hours === "always" || event.hours === "clinic")
+      )
+        setHours(event.hours);
       if (event.type === "chat" && typeof event.chat === "object") {
         const chat = event.chat;
         setChats((old) => ({ ...old, [chat.id]: chat }));
@@ -453,6 +465,13 @@ function Desk({
         wait = 800;
         setLink("live");
         void loadList();
+        /* a server that restarted has forgotten who is away: say it again */
+        if (awayRef.current)
+          void fetch(withBase("/api/chat/operator/status"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ away: true }),
+          }).catch(() => undefined);
         const reader = answer.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
@@ -501,6 +520,33 @@ function Desk({
     }, 1000);
     return () => clearInterval(timer);
   }, [someoneTyping]);
+
+  const changeStatus = async (change: {
+    away?: boolean;
+    hours?: "always" | "clinic";
+  }) => {
+    if (typeof change.away === "boolean") {
+      setAway(change.away);
+      awayRef.current = change.away;
+      store(AWAY_KEY, change.away ? "yes" : "no");
+    }
+    if (change.hours) setHours(change.hours);
+    try {
+      const answer = await fetch(withBase("/api/chat/operator/status"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(change),
+      });
+      const data = (await answer.json().catch(() => null)) as {
+        ok?: boolean;
+        hours?: "always" | "clinic";
+      } | null;
+      if (answer.status === 401) onSignedOut();
+      else if (data?.hours) setHours(data.hours);
+    } catch {
+      /* said again when the page connects next */
+    }
+  };
 
   /* the saved quick replies, read once */
   useEffect(() => {
@@ -674,7 +720,9 @@ function Desk({
   const openCount = order.filter((c) => c.status === "open").length;
   const linkWord =
     link === "live"
-      ? "Online"
+      ? away
+        ? "Away"
+        : "Online"
       : link === "offline"
         ? "Reconnecting"
         : "Connecting";
@@ -696,7 +744,7 @@ function Desk({
             </h1>
           </div>
           <span
-            className={`opc-link ${link === "live" ? "is-live" : ""}`}
+            className={`opc-link ${link === "live" && !away ? "is-live" : ""}`}
             role="status"
           >
             <i aria-hidden="true" />
@@ -712,6 +760,38 @@ function Desk({
           </span>
           {waiting > 0 && <b>{waiting} waiting</b>}
         </p>
+        <div className="opc-avail">
+          <div className="opc-switch" role="group" aria-label="Your status">
+            <button
+              type="button"
+              aria-pressed={!away}
+              className={away ? "" : "is-on"}
+              onClick={() => void changeStatus({ away: false })}
+            >
+              Available
+            </button>
+            <button
+              type="button"
+              aria-pressed={away}
+              className={away ? "is-on is-away" : ""}
+              onClick={() => void changeStatus({ away: true })}
+            >
+              Away
+            </button>
+          </div>
+          <label className="opc-hours">
+            <input
+              type="checkbox"
+              checked={hours === "clinic"}
+              onChange={(e) =>
+                void changeStatus({
+                  hours: e.target.checked ? "clinic" : "always",
+                })
+              }
+            />
+            <span>Offer chat in clinic hours only</span>
+          </label>
+        </div>
         {alerts === "default" && (
           <button
             type="button"
@@ -813,8 +893,7 @@ function Desk({
               <em className="text-ndm-deep">to start replying</em>
             </h2>
             <p className="mt-3 max-w-[38ch] text-[14.5px] leading-[1.55] text-ndm-muted">
-              Visitors can start a chat after sending the consultation form
-              while this page is open.
+              Visitors can start a chat from the site while you are available.
             </p>
           </div>
         ) : (
@@ -846,9 +925,9 @@ function Desk({
                   {chat.name || "Visitor"}
                 </p>
                 <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12.5px] text-ndm-muted">
-                  {chat.concerns && (
-                    <span className="opc-chip truncate">{chat.concerns}</span>
-                  )}
+                  <span className="opc-chip truncate">
+                    {chat.concerns || "No form sent"}
+                  </span>
                   {chat.page && (
                     <span className="hidden truncate sm:inline">
                       from {chat.page}

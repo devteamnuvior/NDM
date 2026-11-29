@@ -460,7 +460,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
   if (sent && chat && path === "call") {
     return (
       <div className="flex min-w-0 flex-1 flex-col" style={{ minHeight: hold || undefined }}>
-        <BookChat key={chat} token={chat} first={f.first} visia={f.visia} thanksId={thanksId} onGone={reset} />
+        <BookChat key={chat} token={chat} first={f.first} visia={f.visia} direct={back?.direct === true && back.token === chat} thanksId={thanksId} onGone={reset} />
       </div>
     );
   }

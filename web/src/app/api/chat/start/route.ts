@@ -1,5 +1,5 @@
-import { FEATURES } from "@/config/features";
-import { operatorsOnline, publish } from "@/lib/chat/hub";
+import { chatAvailable } from "@/lib/chat/availability";
+import { publish } from "@/lib/chat/hub";
 import { answer, tooFast } from "@/lib/chat/http";
 import { bookingOfStart, visitorToken } from "@/lib/chat/token";
 import { watchUnanswered } from "@/lib/chat/watch";
@@ -14,8 +14,7 @@ export async function POST(request: Request) {
   if (!booking) return answer({ ok: false, reason: "invalid" }, 401);
   if (tooFast(`start ${booking}`, 6))
     return answer({ ok: false, reason: "busy" }, 429);
-  if (!FEATURES.liveChat || operatorsOnline() < 1)
-    return answer({ ok: false, reason: "offline" }, 409);
+  if (!chatAvailable()) return answer({ ok: false, reason: "offline" }, 409);
   try {
     const chat = await startChat(booking);
     const token = visitorToken(chat.id);

@@ -49,12 +49,15 @@ export function BookChat({
   token,
   first,
   visia,
+  direct = false,
   thanksId,
   onGone,
 }: {
   token: string;
   first: string;
   visia: boolean;
+  /** Started from the site's chat button with only a first name: nobody has this visitor's phone or email. */
+  direct?: boolean;
   thanksId?: string;
   /** The chat's pass no longer works (it is half a day old): the form shows itself again. */
   onGone?: () => void;
@@ -313,12 +316,16 @@ export function BookChat({
             role="status"
             className="font-aeonik text-[clamp(20px,1.8vw,24px)] leading-[1.15] tracking-[-0.02em] text-ndm-ink"
           >
-            Request sent{first ? `, ${first}` : ""}.
+            {direct
+              ? `Hi${first ? ` ${first}` : ""}.`
+              : `Request sent${first ? `, ${first}` : ""}.`}
           </p>
           <p className="mt-1.5 font-inter text-[13.5px] leading-[1.5] text-ndm-muted">
             {ended
               ? "This chat has ended."
-              : "We’re online now. Chat here, or we’ll contact you within one business day."}
+              : direct
+                ? "We’re online now. Ask us anything."
+                : "We’re online now. Chat here, or we’ll contact you within one business day."}
           </p>
         </div>
         {!ended && (
@@ -393,15 +400,16 @@ export function BookChat({
         )}
         {noReplyYet && !typing && (
           <p className="bchat-slow">
-            No reply yet. You can keep waiting here, or close this window: we’ll
-            contact you within one business day.
+            {direct
+              ? "No reply yet. You can keep waiting here, or book a free consultation and we’ll contact you."
+              : "No reply yet. You can keep waiting here, or close this window: we’ll contact you within one business day."}
           </p>
         )}
         {ended && (
           <p className="bchat-empty">
-            Thank you for chatting with us. We’ll contact you within one
-            business day to find a time for your consultation
-            {visia ? " and VISIA® skin analysis" : ""}.
+            {direct
+              ? "Thank you for chatting with us."
+              : `Thank you for chatting with us. We’ll contact you within one business day to find a time for your consultation${visia ? " and VISIA® skin analysis" : ""}.`}
           </p>
         )}
       </div>

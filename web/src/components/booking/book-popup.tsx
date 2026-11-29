@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { IconClose } from "@/components/ui/icons";
 import { TwoTone } from "@/components/ui/two-tone";
 import { ACTIONS } from "@/config/routes";
-import { hasOpenChat, onOpenChatChange } from "@/lib/chat/open-chat";
+import { hasOpenChat, LIVE_CHAT_EVENT, onOpenChatChange } from "@/lib/chat/open-chat";
 import { lockScroll } from "@/lib/scroll-lock";
 
 /* The form's code is not part of the page's first download (the home page already has it for its booking
@@ -14,6 +14,9 @@ import { lockScroll } from "@/lib/scroll-lock";
    heading alone with the form arriving after it (user, 2026-11-29). */
 const loadForm = () => import("@/components/booking/book-form");
 const BookForm = dynamic(() => loadForm().then((m) => m.BookForm), { ssr: false });
+/* "Chat with our team" from the site's chat button: a chat without the form (it rides in the same download) */
+const ChatStart = dynamic(() => import("@/components/booking/chat-start").then((m) => m.ChatStart), { ssr: false });
+
 
 /**
  * Booking pop-up: any "Book Free Consultation" link (href "#/book") on any page opens the booking form.
@@ -23,12 +26,15 @@ const BookForm = dynamic(() => loadForm().then((m) => m.BookForm), { ssr: false 
 export function BookPopup() {
   const [open, setOpen] = useState(false);
   const [run, setRun] = useState(0); /* a fresh form every time the pop-up opens */
+  /* "chat": the chat-only start (a first name, then the chat); "form": the consultation form */
+  const [mode, setMode] = useState<"form" | "chat">("form");
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   /* a chat this tab still has open: while the pop-up is closed, a small pill leads back to it */
   const chatOpen = useSyncExternalStore(onOpenChatChange, hasOpenChat, () => false);
   const backToChat = () => {
     opener.current = null;
+    setMode("form");
     setRun((x) => x + 1);
     const show = () => setTimeout(() => setOpen(true), 40);
     loadForm().then(show, show);
@@ -48,6 +54,7 @@ export function BookPopup() {
       if (!a) return;
       e.preventDefault();
       opener.current = a;
+      setMode("form");
       setRun((x) => x + 1);
       /* open when the form's code is here and the form has been drawn (a moment later); a failed download opens anyway */
       const show = () => setTimeout(() => setOpen(true), 40);
@@ -58,12 +65,21 @@ export function BookPopup() {
       if ((e.target as Element | null)?.closest?.(`a[href="${ACTIONS.book}"]`)) void loadForm().catch(() => undefined);
     };
     const idle = setTimeout(() => void loadForm().catch(() => undefined), 4000);
+    /* the site's chat button asks for the chat-only start */
+    const onLiveChat = () => {
+      opener.current = null;
+      setMode("chat");
+      setRun((x) => x + 1);
+      setTimeout(() => setOpen(true), 40);
+    };
+    window.addEventListener(LIVE_CHAT_EVENT, onLiveChat);
     document.addEventListener("click", onClick);
     document.addEventListener("pointerover", near, { passive: true });
     document.addEventListener("touchstart", near, { passive: true });
     document.addEventListener("focusin", near);
     return () => {
       clearTimeout(idle);
+      window.removeEventListener(LIVE_CHAT_EVENT, onLiveChat);
       document.removeEventListener("click", onClick);
       document.removeEventListener("pointerover", near);
       document.removeEventListener("touchstart", near);
@@ -121,7 +137,7 @@ export function BookPopup() {
               }
               strong="in a few short steps"
             />
-            <div className="mt-3.5 flex sm:mt-5">{run > 0 && <BookForm key={run} thanksId="book-pop-title" dock />}</div>
+            <div className="mt-3.5 flex sm:mt-5">{run > 0 && (mode === "chat" ? <ChatStart key={run} thanksId="book-pop-title" onBook={() => setMode("form")} /> : <BookForm key={run} thanksId="book-pop-title" dock />)}</div>
           </div>
         </div>
       </div>

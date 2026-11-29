@@ -16,9 +16,9 @@ function key(path: string): Record<string, string> {
 }
 
 /** Opens a chat for a consultation request that was just saved; WordPress reads the visitor's name and concerns from it. */
-export async function startChat(booking: number): Promise<ChatSummary> {
+export async function startChat(booking: number, direct?: { name: string; page: string }): Promise<ChatSummary> {
   const path = "ndm/v1/chat/start";
-  const { data } = await wpFetch<ChatSummary>(path, { body: { booking }, headers: key(path), timeoutMs: 6000 });
+  const { data } = await wpFetch<ChatSummary>(path, { body: direct ? { name: direct.name, page: direct.page } : { booking }, headers: key(path), timeoutMs: 6000 });
   if (typeof data?.id !== "number" || data.id < 1) throw new WordPressError("parse", "WordPress did not open the chat.", { path });
   return data;
 }
@@ -91,4 +91,17 @@ export async function saveReplies(operator: number, replies: string[]): Promise<
   const path = "ndm/v1/chat/operator/replies";
   const { data } = await wpFetch<{ replies?: string[] }>(path, { body: { operator, replies }, headers: key(path), timeoutMs: 8000 });
   return Array.isArray(data?.replies) ? data.replies : [];
+}
+
+/** When the chat is offered: "always" (whenever an operator is available) or "clinic" (only in the clinic's hours). */
+export async function readChatSettings(): Promise<{ hours: "always" | "clinic" }> {
+  const path = "ndm/v1/chat/settings";
+  const { data } = await wpFetch<{ hours?: string }>(path, { headers: key(path), timeoutMs: 6000 });
+  return { hours: data?.hours === "clinic" ? "clinic" : "always" };
+}
+
+export async function saveChatSettings(operator: number, hours: "always" | "clinic"): Promise<{ hours: "always" | "clinic" }> {
+  const path = "ndm/v1/chat/operator/settings";
+  const { data } = await wpFetch<{ hours?: string }>(path, { body: { operator, hours }, headers: key(path), timeoutMs: 8000 });
+  return { hours: data?.hours === "clinic" ? "clinic" : "always" };
 }

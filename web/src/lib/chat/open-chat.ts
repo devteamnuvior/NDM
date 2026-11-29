@@ -11,12 +11,14 @@ export interface OpenChat {
   token: string;
   first: string;
   visia: boolean;
+  /** Started from the site's chat button with only a first name: no consultation request stands behind it. */
+  direct?: boolean;
 }
 
 export function readOpenChat(): OpenChat | null {
   try {
     const value = JSON.parse(window.sessionStorage.getItem(KEY) ?? "null") as Partial<OpenChat> | null;
-    return value && typeof value.token === "string" && value.token ? { token: value.token, first: typeof value.first === "string" ? value.first : "", visia: value.visia === true } : null;
+    return value && typeof value.token === "string" && value.token ? { token: value.token, first: typeof value.first === "string" ? value.first : "", visia: value.visia === true, direct: value.direct === true } : null;
   } catch {
     return null;
   }
@@ -39,3 +41,6 @@ export function onOpenChatChange(listener: () => void): () => void {
 }
 
 export const hasOpenChat = (): boolean => readOpenChat() !== null;
+
+/** The site's chat button sends this window event to open the booking pop-up on the chat-only start. */
+export const LIVE_CHAT_EVENT = "ndm-live-chat";

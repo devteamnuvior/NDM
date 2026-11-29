@@ -10,6 +10,7 @@ import { useOnScroll } from "@/hooks/use-on-scroll";
 import { armChime, playChime } from "@/lib/chime";
 import { tel } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
+import { LIVE_CHAT_EVENT } from "@/lib/chat/open-chat";
 import { floatHeld, floatOff, overControl } from "@/lib/over-control";
 
 /* the agent's photo is a small local file, shown at its own size */
@@ -55,6 +56,8 @@ export function ChatBot({ hidden }: { hidden: boolean }) {
   const [msgs, setMsgs] = useState<Message[]>([]);
   const [text, setText] = useState("");
   const [typing, setTyping] = useState(false);
+  /* the live chat with the clinic's team is offered right now (asked while this panel is open) */
+  const [live, setLive] = useState(false);
   const [avoid, setAvoid] = useState(0);
   const pop = useRef<HTMLDivElement>(null);
   const [covers, setCovers] = useState(false); /* phones: true while the note lies over a button or link of the page, so it never blocks one */
@@ -172,6 +175,27 @@ export function ChatBot({ hidden }: { hidden: boolean }) {
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    let on = true;
+    const look = () =>
+      fetch(withBase("/api/chat/status"), { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d: { online?: boolean }) => on && setLive(d.online === true))
+        .catch(() => undefined);
+    void look();
+    const timer = setInterval(look, 30_000);
+    return () => {
+      on = false;
+      clearInterval(timer);
+    };
+  }, [open]);
+  /* hands over to the live chat: this panel closes and the pop-up asks for a first name */
+  const toLiveChat = () => {
+    setOpen(false);
+    window.dispatchEvent(new Event(LIVE_CHAT_EVENT));
+  };
 
   const ask = (q: string, preset?: (typeof CHAT_PRESETS)[number]) => {
     const v = q.trim();
@@ -307,6 +331,16 @@ export function ChatBot({ hidden }: { hidden: boolean }) {
               </a>
             ))}
           </div>
+        )}
+        {live && (
+          <button type="button" onClick={toLiveChat} className="chat-live font-inter">
+            <i aria-hidden="true" />
+            <span className="min-w-0 flex-1">
+              <b>Chat with our team</b>
+              <span>Online now</span>
+            </span>
+            <IconArrow size={14} />
+          </button>
         )}
         <div ref={list} className="chat-body flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-4" aria-live="polite">
           <div className="chat-msg max-w-[88%] rounded-[16px] rounded-tl-[6px] bg-white px-3.5 py-2.5 font-inter text-[14px] leading-[1.5] text-ndm-ink shadow-[0_6px_16px_-12px_rgba(27,36,43,.4)]">

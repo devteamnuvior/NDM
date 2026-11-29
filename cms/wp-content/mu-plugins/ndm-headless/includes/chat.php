@@ -13,7 +13,11 @@
  *
  * Routes under ndm/v1, all for the Next.js server only (shared secret, as bookings.php):
  *
- *   POST /chat/start                 { booking }                       Opens a chat for a saved consultation request.
+ *   POST /chat/start                 { booking } or { name, page }     Opens a chat for a saved consultation request, or for a
+ *                                                                      visitor who gave only a first name (no form sent).
+ *   GET  /chat/settings                                                When the chat is offered: "always" (whenever an operator is
+ *                                                                      available) or "clinic" (only during the clinic's hours).
+ *   POST /chat/operator/settings     { operator, hours }               An operator changes that.
  *   POST /chat/messages              { chat, id, from, operator, text, at }   Keeps one message (safe to repeat).
  *   GET  /chat/<id>/messages                                           The messages of one chat (the visitor's reconnect).
  *   POST /chat/<id>/close                                              Ends a chat.
@@ -270,6 +274,24 @@ function ndm_headless_chat_register_routes() {
 	);
 	register_rest_route(
 		'ndm/v1',
+		'/chat/settings',
+		array(
+			'methods'             => 'GET',
+			'callback'            => 'ndm_headless_chat_settings_read',
+			'permission_callback' => $site,
+		)
+	);
+	register_rest_route(
+		'ndm/v1',
+		'/chat/operator/settings',
+		array(
+			'methods'             => 'POST',
+			'callback'            => 'ndm_headless_chat_settings_save',
+			'permission_callback' => $site,
+		)
+	);
+	register_rest_route(
+		'ndm/v1',
 		'/chat/operator/replies',
 		array(
 			array(
@@ -341,7 +363,36 @@ function ndm_headless_chat_start( $request ) {
 
 	$params  = (array) $request->get_json_params();
 	$booking = isset( $params['booking'] ) ? absint( $params['booking'] ) : 0;
-	$post    = $booking ? get_post( $booking ) : null;
+
+	// A chat started from the site's chat button, with no form sent: only the first name the visitor typed.
+	if ( ! $booking ) {
+		$name = isset( $params['name'] ) && is_string( $params['name'] ) ? trim( wp_strip_all_tags( $params['name'] ) ) : '';
+		$page = isset( $params['page'] ) && is_string( $params['page'] ) ? $params['page'] : '';
+
+		if ( '' === $name || mb_strlen( $name ) > 60 ) {
+			return new WP_Error( 'ndm_chat_invalid', 'A first name is needed.', array( 'status' => 400 ) );
+		}
+
+		$now = ndm_headless_chat_now();
+		$t   = ndm_headless_chat_tables();
+		$new = array(
+			'booking'  => 0,
+			'name'     => $name,
+			'concerns' => '',
+			'page'     => preg_match( '#^/[\w\-./]*$#', $page ) ? mb_substr( $page, 0, 200 ) : '',
+			'status'   => 'open',
+			'created'  => $now,
+			'last_at'  => $now,
+		);
+
+		if ( ! $wpdb->insert( $t['chats'], $new ) ) {
+			return new WP_Error( 'ndm_chat_failed', 'The chat could not be opened.', array( 'status' => 500 ) );
+		}
+
+		return ndm_headless_chat_answer( ndm_headless_chat_shape( ndm_headless_chat_row( (int) $wpdb->insert_id ) ), 201 );
+	}
+
+	$post = get_post( $booking );
 
 	if ( ! $post || NDM_HEADLESS_BOOKING_TYPE !== $post->post_type ) {
 		return new WP_Error( 'ndm_chat_invalid', 'No such consultation request.', array( 'status' => 400 ) );
@@ -803,4 +854,43 @@ function ndm_headless_chat_replies_save( $request ) {
 	update_option( 'ndm_chat_replies', $list, false );
 
 	return ndm_headless_chat_answer( array( 'replies' => $list ) );
+}
+
+/**
+ * When the chat is offered to visitors: "always" (whenever an operator is available) or "clinic" (only during
+ * the clinic's opening hours, which the site knows). One setting for all operators, in the option ndm_chat_hours.
+ *
+ * @return string
+ */
+function ndm_headless_chat_hours() {
+	return 'clinic' === get_option( 'ndm_chat_hours', 'always' ) ? 'clinic' : 'always';
+}
+
+/**
+ * GET /chat/settings.
+ *
+ * @return WP_REST_Response
+ */
+function ndm_headless_chat_settings_read() {
+	return ndm_headless_chat_answer( array( 'hours' => ndm_headless_chat_hours() ) );
+}
+
+/**
+ * POST /chat/operator/settings.
+ *
+ * @param WP_REST_Request $request Request.
+ * @return WP_REST_Response|WP_Error
+ */
+function ndm_headless_chat_settings_save( $request ) {
+	$params = (array) $request->get_json_params();
+	$request->set_param( 'operator', isset( $params['operator'] ) ? $params['operator'] : 0 );
+	$may = ndm_headless_chat_operator_check( $request );
+
+	if ( true !== $may ) {
+		return $may;
+	}
+
+	update_option( 'ndm_chat_hours', isset( $params['hours'] ) && 'clinic' === $params['hours'] ? 'clinic' : 'always', false );
+
+	return ndm_headless_chat_settings_read();
 }
