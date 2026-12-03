@@ -1,6 +1,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense, type ReactNode } from "react";
+import { LegalPrint } from "@/components/legal/legal-print";
 import { LegalToc } from "@/components/legal/legal-toc";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { SiteLink } from "@/components/ui/site-link";
@@ -20,9 +21,12 @@ const MAIN = { id: "main", "data-shell": "inner", "data-page": "legal", classNam
  */
 export function LegalPage({ doc, children }: { doc: LegalDocId; children: ReactNode }) {
   return (
-    <Suspense fallback={<main {...MAIN} style={{ minHeight: "100vh" }} />}>
-      <LegalDocumentView doc={doc}>{children}</LegalDocumentView>
-    </Suspense>
+    <>
+      <LegalPrint />
+      <Suspense fallback={<main {...MAIN} style={{ minHeight: "100vh" }} />}>
+        <LegalDocumentView doc={doc}>{children}</LegalDocumentView>
+      </Suspense>
+    </>
   );
 }
 

@@ -14,10 +14,12 @@ import { pageLink, pagePath } from "@/lib/routes";
 interface CartDrawerProps {
   open: boolean;
   onClose: () => void;
+  /** The mark of the page under the panel (<main data-shell>): on inner pages the checkout button has their colours. */
+  shell?: string;
 }
 
 /** The cart, in a panel from the right: its lines with quantity steppers, the subtotal, and the way to checkout. */
-export function CartDrawer({ open, onClose }: CartDrawerProps) {
+export function CartDrawer({ open, onClose, shell }: CartDrawerProps) {
   const cart = useCart();
   const router = useRouter();
   const shown = useDeferredOpen(open);
@@ -40,6 +42,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
   const n = cart.count;
   return (
     <div
+      data-shell={shell}
       className={`fixed inset-0 z-[76] overflow-hidden ${shown ? "" : "pointer-events-none"}`}
       style={{ visibility: shown ? "visible" : "hidden", transition: `visibility 0s linear ${shown ? "0s" : ".5s"}` }}
       aria-hidden={!shown}

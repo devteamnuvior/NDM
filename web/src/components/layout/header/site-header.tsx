@@ -12,6 +12,7 @@ import { useSiteSettings } from "@/components/layout/site-settings";
 import { DARK_START_PAGES } from "@/config/navigation";
 import { useCart } from "@/hooks/use-cart";
 import { useNavTone } from "@/hooks/use-nav-tone";
+import { byId } from "@/lib/dom";
 import { lockScroll } from "@/lib/scroll-lock";
 import { OPEN_SEARCH_EVENT } from "@/lib/site-events";
 import { pageFromPathname } from "@/lib/routes";
@@ -44,6 +45,8 @@ export function SiteHeader() {
   const [search, setSearch] = useState(false);
   const [drawer, setDrawer] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  /* the mark of the page the cart was opened on (<main data-shell>), for the panel's button colours */
+  const [cartShell, setCartShell] = useState<string>();
   /* mount each overlay the first time it is needed, and keep it mounted so it can animate out */
   const [used, setUsed] = useState({ search: false, drawer: false, cart: false });
 
@@ -64,6 +67,7 @@ export function SiteHeader() {
   }, []);
   const openCart = () => {
     setUsed((u) => ({ ...u, cart: true }));
+    setCartShell(byId("main")?.dataset.shell);
     setCartOpen(true);
   };
   const openDrawer = () => {
@@ -85,7 +89,7 @@ export function SiteHeader() {
       />
       {used.search && <SearchOverlay open={search} onClose={() => setSearch(false)} />}
       {used.drawer && <MobileDrawer open={drawer} current={current} onClose={() => setDrawer(false)} />}
-      {used.cart && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />}
+      {used.cart && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell={cartShell} />}
       <CartPill onOpen={openCart} hidden={cartOpen || drawer || search} />
       {/* not on the checkout: there it would sit over the form's fields on a phone */}
       {/* not on the Pricing page, which has its own search box (user, 2026-11-25: the phone's floating buttons were too many) */}

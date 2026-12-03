@@ -34,6 +34,6 @@
   :where(main[data-page="legal"]) .lg-card{margin-top:22px;border-radius:18px;background:#fff;padding:22px 24px;box-shadow:inset 0 0 0 1px rgba(27,36,43,.07)}
   :where(main[data-page="legal"]) .lg-card h4{font:600 16px/1.3 Inter,sans-serif;color:#1B242B}
   :where(main[data-page="legal"]) .lg-todo{display:inline-flex;border-radius:6px;background:#FFF6E8;border:1px solid rgba(201,138,43,.35);padding:2px 8px;font:600 12.5px/1.4 Inter,sans-serif;color:#8A5A12}
-  @media print{:where(body:has(main[data-page="legal"])) header,:where(body:has(main[data-page="legal"])) footer,:where(body:has(main[data-page="legal"])) .lg-side,:where(body:has(main[data-page="legal"])) .crumbs,:where(body:has(main[data-page="legal"])) #bf-dock-root,:where(body:has(main[data-page="legal"])) .chat-btn{display:none!important}:where(body:has(main[data-page="legal"])) .lg-doc-body{max-width:none}}
+  @media print{:where(html.lg-print) header,:where(html.lg-print) footer,:where(html.lg-print) .lg-side,:where(html.lg-print) .crumbs,:where(html.lg-print) #bf-dock-root,:where(html.lg-print) .chat-btn{display:none!important}:where(html.lg-print) .lg-doc-body{max-width:none}}
 /* the pricing page blurs what passes under its open category title; here that title is not sticky */
-:where(body:has(main[data-page="legal"])) .pr-group.is-open>.pr-ghead{-webkit-backdrop-filter:none;backdrop-filter:none}
+:where(main[data-page="legal"]) .pr-group.is-open>.pr-ghead{-webkit-backdrop-filter:none;backdrop-filter:none}

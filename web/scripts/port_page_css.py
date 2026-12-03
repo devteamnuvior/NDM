@@ -134,8 +134,11 @@ build("article", "Blog article page", [py_block((SRC / "build_article.py").read_
 
 legal = (SRC / "build_legal.py").read_text()
 build("legal", "Legal pages (Privacy, Terms, Refunds)", [py_block(legal, "css")], [])
-# its print rule hides the header and the footer, which sit outside <main>: tie that rule to the page through <body>
+# its print rule hides the header and the footer, which sit outside <main>: tie that rule to the page through the
+# class the page puts on <html> while it shows (components/legal/legal-print.tsx). Not through body:has(...): with
+# that the browser works the whole page's styles out again whenever an element is added, on every page.
 f = OUT / "page-legal.css"
 css = f.read_text()
 a = css.index("@media print")
-f.write_text(css[:a] + css[a:].replace(':where(main[data-page="legal"]) ', ':where(body:has(main[data-page="legal"])) '))
+b = css.index("\n", a)
+f.write_text(css[:a] + css[a:b].replace(':where(main[data-page="legal"]) ', ':where(html.lg-print) ') + css[b:])
