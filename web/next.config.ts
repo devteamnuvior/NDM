@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { OLD_REDIRECTS } from "./src/config/old-redirects";
 
 /**
  * While the site is migrated section by section, pages that Next.js does not serve yet can be passed
@@ -97,6 +98,8 @@ const nextConfig: NextConfig = {
       { source: "/cart.html", destination: "/cart", permanent: false },
       { source: "/checkout.html", destination: "/checkout", permanent: false },
       { source: "/order-confirmed.html", destination: "/order-confirmed", permanent: false },
+      /* addresses of the earlier WordPress site that had no page here (src/config/old-redirects.ts) */
+      ...OLD_REDIRECTS,
     ];
   },
   async rewrites() {
