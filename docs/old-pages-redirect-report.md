@@ -11,7 +11,7 @@ Report of 2026-12-03 for newdermamedlaserclinic.com.
 
 ## Redirected with a 301 (214)
 
-The rules are in `web/src/config/old-redirects.ts`.
+The rules are in `web/next.config.ts` (`OLD_PAGES`).
 
 | Old address | New page |
 |---|---|
