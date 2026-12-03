@@ -68,7 +68,7 @@
   },
   "footer": {
     "film": {
-      "src": "https://public.biograph.com/images/membership-footer-video.mp4",
+      "src": "/assets/footer/footer-film-720.mp4",
       "poster": "https://framerusercontent.com/images/HufrBRKF68pdIZICx50VDBCtHw.png?width=1920&height=1080"
     },
     "cta": {
