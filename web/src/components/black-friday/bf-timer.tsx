@@ -20,8 +20,13 @@ export interface BfClock {
 export function useBfClock(step = 1000, sale: { start: string | number; end: string | number } = BF_SALE): BfClock {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
+    /* a changed step (a panel that opens) reads the clock at once, not one step later */
+    const first = setTimeout(() => setNow(Date.now()), 0);
     const t = setInterval(() => setNow(Date.now()), step);
-    return () => clearInterval(t);
+    return () => {
+      clearTimeout(first);
+      clearInterval(t);
+    };
   }, [step]);
   const start = new Date(sale.start).getTime();
   const end = new Date(sale.end).getTime();

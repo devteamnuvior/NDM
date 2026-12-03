@@ -14,11 +14,15 @@ import { withBase } from "@/lib/base-path";
  */
 export function BfDock() {
   const pathname = usePathname();
-  const bf = useBfClock(1000);
+  const [open, setOpen] = useState(false);
+  /* The countdown is in the panel, so it only counts the seconds while the panel is open. Closed, it looked at the
+     clock every second all the same and changed a digit nobody could see: a change to the page, once a second on
+     every page, that the browser had to answer by working the page out again. Closed, once a minute is enough to
+     know when the sale has ended. */
+  const bf = useBfClock(open ? 1000 : 60_000);
   const t = bf;
   const name = "Black Friday";
   const sale = BF_SALE;
-  const [open, setOpen] = useState(false);
   const [shown, setShown] = useState(false);
   const tab = useRef<HTMLButtonElement>(null);
 
