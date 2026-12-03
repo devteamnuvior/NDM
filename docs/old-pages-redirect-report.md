@@ -230,6 +230,12 @@ The rules are in `web/next.config.ts` (`OLD_PAGES`).
 | /what-causes-acne/ | /concerns/acne-breakouts |
 | /what-causes-acne/does-working-out-cause-acne/ | /concerns/acne-breakouts |
 
+## Notes on the list above
+
+- Seven of these addresses were already redirected by the server's older rules (`/cart-2/`, `/log-in/`, `/my-account/`, `/my-profile/`, `/order-failed/`, `/reset-password/` and the Belkyra address). Six of them reach the account, cart or checkout pages, which are kept out of search on purpose, so the check flagged them; they work. The Belkyra one was sent to a page that does not exist (`/injectables/belkyra-kybella-double-chin`) and is corrected here.
+- So 208 addresses really showed "Page not found" before this change.
+- Old addresses end in a slash. The site first removes the slash (a 308 permanent redirect) and then answers the 301, so a visitor or Google follows two permanent steps.
+
 ## Not redirected (2)
 
 | Old address | Why |

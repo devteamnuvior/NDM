@@ -106,6 +106,8 @@ const OLD_PAGES: [from: string, to: string][] = [
   ["/thread-lift/non-surgical-facelift", "/aptos-thread-lift"],
   ["/botox-dermal-fillers-clinic/age-spot-removal", `${DERM}/hyperpigmentation`],
   ["/botox-dermal-fillers-clinic/belkyra-kybella", "/injectables/double-chin/belkyra-kybella"],
+  /* where the server's own older redirect sends the address above (a page that does not exist) */
+  ["/injectables/belkyra-kybella-double-chin", "/injectables/double-chin/belkyra-kybella"],
   ["/skin-resurfacing-with-the-cutera-pearl-fractional", `${SKIN}/laser-skin-resurfacing`],
   ["/2014/01/16/skin-resurfacing-with-the-cutera-pearl-fractional", `${SKIN}/laser-skin-resurfacing`],
 
