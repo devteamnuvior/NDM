@@ -4,7 +4,7 @@ import { createContext, use, useEffect, useRef, useState, useSyncExternalStore, 
 import { useFilm, type Film } from "@/hooks/use-film";
 import { useOnScroll } from "@/hooks/use-on-scroll";
 import { withBase } from "@/lib/base-path";
-import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
+import { HERO_PHONE_WIDTHS, HERO_WIDE_WIDTHS, optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import type { HeroPhoto } from "@/types/home";
 
 /** The film, or with header photos the photo in view (`slide`) and how many there are (`slides`). */
@@ -123,9 +123,8 @@ export function HeroFilm({ poster, mobile, desktop }: { poster: string; mobile: 
   );
 }
 
-/* the widths the header photos are offered in (ones the image optimizer makes: `images.deviceSizes`) */
-const PHONE_WIDTHS = [640, 828, 1080];
-const WIDE_WIDTHS = [1080, 1200, 1920, 2048];
+const PHONE_WIDTHS = HERO_PHONE_WIDTHS;
+const WIDE_WIDTHS = HERO_WIDE_WIDTHS;
 
 /**
  * The header photos (WordPress "Header photos"), one after another in place of the film: each in two versions,

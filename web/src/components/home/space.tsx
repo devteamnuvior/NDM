@@ -33,7 +33,7 @@ export function IconSound({ on, size = 18 }: { on: boolean; size?: number }) {
 
 /**
  * Inside our clinics: the clinic film in a large frame that opens out to both sides as it scrolls into
- * view. The film is fetched only when the section is about two screens away, plays muted while on
+ * view. The film and its poster are fetched only when the section is about two screens away, plays muted while on
  * screen, and the sound button turns the voice on.
  */
 export function Space({ copy }: { copy: HomeCopy["space"] }) {
@@ -87,7 +87,7 @@ export function Space({ copy }: { copy: HomeCopy["space"] }) {
   return (
     <section ref={section} aria-labelledby="space" className="relative z-10 bg-ndm-paper py-[clamp(24px,3vw,44px)]">
       <div ref={frame} data-nav="dark" className="cl-frame" role="region" aria-label="Inside our clinics, film">
-        <video ref={video} className="cl-vid" muted loop playsInline preload="none" poster={withBase(CLINIC_FILM.poster)} src={withBase(near ? CLINIC_FILM.src : undefined)} aria-label="A walk through the NewDermaMed clinic" />
+        <video ref={video} className="cl-vid" muted loop playsInline preload="none" poster={near ? withBase(CLINIC_FILM.poster) : undefined} src={withBase(near ? CLINIC_FILM.src : undefined)} aria-label="A walk through the NewDermaMed clinic" />
         <div className="absolute inset-x-0 bottom-0 z-[2] flex flex-wrap items-end justify-between gap-6 px-[var(--gx)] pb-[clamp(28px,4.5vw,60px)]">
           <div>
             <Eyebrow dark className="rv">

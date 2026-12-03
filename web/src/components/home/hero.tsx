@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { HERO } from "@/config/home";
 import type { HomeCopy, ProofIcon } from "@/types/home";
 import { withBase } from "@/lib/base-path";
+import { HERO_PHONE_WIDTHS, HERO_WIDE_WIDTHS, optimized, optimizedSrcSet } from "@/lib/optimized-image";
 
 const PROOF_ICONS: Record<ProofIcon, ReactNode> = {
   physician: (
@@ -35,6 +36,15 @@ export function Hero({ copy }: { copy: HomeCopy["hero"] }) {
   /* the header is photo slides (user, 2026-11-17): WordPress's "Header photos", or the site's three when there are none */
   const photos = copy.photos?.length ? copy.photos : HERO.photos.map((p) => ({ ...p, desktop: withBase(p.desktop), mobile: withBase(p.mobile) }));
   if (!photos.length) preload(withBase(film.poster), { as: "image", fetchPriority: "high" });
+  /* The first header photo is the largest thing on the first screen: ask for it from the top of the document, ahead
+     of everything else, in the same sizes the header itself names (the phone photo up to 760px, the wide one above). */
+  const first = photos[0];
+  if (first) {
+    const phone = optimizedSrcSet(first.mobile, HERO_PHONE_WIDTHS);
+    const wide = optimizedSrcSet(first.desktop, HERO_WIDE_WIDTHS);
+    if (phone) preload(optimized(first.mobile, HERO_PHONE_WIDTHS[HERO_PHONE_WIDTHS.length - 1]), { as: "image", imageSrcSet: phone, imageSizes: "100vw", media: "(max-width: 760px)", fetchPriority: "high" });
+    if (wide) preload(optimized(first.desktop, HERO_WIDE_WIDTHS[HERO_WIDE_WIDTHS.length - 1]), { as: "image", imageSrcSet: wide, imageSizes: "100vw", media: "(min-width: 761px)", fetchPriority: "high" });
+  }
 
   return (
     <HeroStage slides={photos.length}>

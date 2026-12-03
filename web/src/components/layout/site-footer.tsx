@@ -38,12 +38,17 @@ export function SiteFooter() {
      within a screen of the window (until then, and with reduced motion, the poster shows): started with the
      page, it was downloaded whole on every page, by visitors who never reach the footer too. Out of view it rests. */
   const [filmOn, setFilmOn] = useState(false);
+  /* the poster too waits until the footer is near: at the bottom of every page, it was fetched with the page's first photos */
+  const [near, setNear] = useState(false);
   useEffect(() => {
     const el = panel.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          setNear(true);
+          if (still) return;
           setFilmOn(true);
           film.current?.play().catch(() => {});
         } else {
@@ -72,7 +77,7 @@ export function SiteFooter() {
   return (
     <footer className="relative z-10 bg-ndm-paper px-[var(--gx)] pb-[clamp(12px,2vw,24px)]">
       <div ref={panel} data-nav="dark" className="relative overflow-hidden rounded-[26px] bg-ndm-slate">
-        <video ref={film} muted loop playsInline preload="none" aria-hidden="true" poster={withBase(s.film.poster)} src={filmOn ? withBase(s.film.src) : undefined} className="absolute inset-0 h-full w-full object-cover will-change-transform" style={{ transformOrigin: "50% 40%" }} />
+        <video ref={film} muted loop playsInline preload="none" aria-hidden="true" poster={near ? withBase(s.film.poster) : undefined} src={filmOn ? withBase(s.film.src) : undefined} className="absolute inset-0 h-full w-full object-cover will-change-transform" style={{ transformOrigin: "50% 40%" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(18,14,11,.55) 0%,rgba(18,14,11,.15) 50%,rgba(18,14,11,0) 75%)" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.35) 100%)" }} />
 

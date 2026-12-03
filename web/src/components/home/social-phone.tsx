@@ -50,7 +50,7 @@ export function SocialPhone() {
   return (
     <div ref={box} className="relative mx-auto w-[min(92vw,470px)] lg:mr-0 lg:ml-[-4vw] lg:w-[clamp(420px,40vw,660px)]" style={{ aspectRatio: "1288 / 1968" }}>
       {/* eslint-disable @next/next/no-img-element -- remote art and a small SVG mark, as in the prototype */}
-      <img src={withBase(HAND_PHONE_SRC)} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full select-none" draggable={false} />
+      <img src={withBase(HAND_PHONE_SRC)} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full select-none" draggable={false} />
       <a
         href={withBase(SOCIAL.instagram)}
         target="_blank"

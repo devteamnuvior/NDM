@@ -8,6 +8,11 @@ import { withBase } from "@/lib/base-path";
  */
 const QUALITY = 60;
 
+/* the widths the home header photos are offered in (ones the optimizer makes: `images.deviceSizes`); the header
+   and the early request for its first photo (components/home/hero.tsx) must name the same ones */
+export const HERO_PHONE_WIDTHS = [640, 828, 1080];
+export const HERO_WIDE_WIDTHS = [1080, 1200, 1920, 2048];
+
 /** True for a photo the optimizer can take: one of this site's own files, or a full address. */
 const usable = (src: string) => /^(\/(?!\/)|https?:\/\/)/.test(src) && !/\.svg(\?|$)/i.test(src);
 

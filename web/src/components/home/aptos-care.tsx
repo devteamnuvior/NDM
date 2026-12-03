@@ -50,7 +50,7 @@ export function AptosCare({ copy }: { copy: HomeCopy["aptos"] }) {
               </text>
             </svg>
             {/* eslint-disable-next-line @next/next/no-img-element -- remote badge art, as in the prototype */}
-            <img src={withBase(NAMICA_SPHERE_SRC)} alt="" className="apx-sphere nm-spin" />
+            <img src={withBase(NAMICA_SPHERE_SRC)} alt="" loading="lazy" className="apx-sphere nm-spin" />
           </div>
           {(chip.number || chip.after) && (
             <span className="apx-chip apx-c1">

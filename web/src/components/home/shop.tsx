@@ -2,29 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { RevealSection } from "@/components/ui/reveal-section";
 import { TwoTone } from "@/components/ui/two-tone";
-import { isOffSite, SHOP_ORBIT_TILES, type Product } from "@/config/shop";
+import { ShopOrbit } from "@/components/home/shop-orbit";
+import { isOffSite } from "@/config/shop";
 import type { HomeCopy } from "@/types/home";
 import { withBase } from "@/lib/base-path";
 
 /* product photos come from the shop's own site, already at 300 px, as in the prototype */
 /* eslint-disable @next/next/no-img-element */
-
-/* one large circle of product tiles turning slowly above the heading; only its upper arc shows, the rest
-   fades out. Tiles keep the same size on every screen, only the circle's radius changes. */
-function ShopOrbit({ products }: { products: Product[] }) {
-  const tiles = Array.from({ length: SHOP_ORBIT_TILES }, (_, i) => products[i % products.length]);
-  return (
-    <div aria-hidden="true" className="shop-orbit pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="shop-ring absolute top-[var(--orbit-top)] left-1/2 size-[calc(var(--r)*2)]">
-        {tiles.map((p, i) => (
-          <span key={i} className="shop-tile absolute top-1/2 left-1/2" style={{ transform: `rotate(${(i / SHOP_ORBIT_TILES) * 360}deg) translateY(calc(var(--r) * -1)) rotate(${i % 2 ? 9 : -7}deg)` }}>
-            <img src={withBase(p.image)} alt="" decoding="async" className="h-full w-full object-contain" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /** Skincare shop: the turning circle of products, the heading and link to the shop, then twelve products (all from `copy`: WordPress, else the built-in list). */
 export function Shop({ copy }: { copy: HomeCopy["shop"] }) {
