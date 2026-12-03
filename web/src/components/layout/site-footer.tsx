@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SOCIAL_ICONS } from "@/components/home/social";
 import { Button } from "@/components/ui/button";
 import { IconAward, IconCheckBadge, IconMail, IconPin } from "@/components/ui/icons";
@@ -34,10 +34,31 @@ export function SiteFooter() {
   const film = useRef<HTMLVideoElement>(null);
   useReveal(panel);
 
-  /* the film plays on its own, but never with reduced motion */
+  /* The film plays on its own, but never with reduced motion. Its file is only asked for once the footer is
+     within a screen of the window (until then, and with reduced motion, the poster shows): started with the
+     page, it was downloaded whole on every page, by visitors who never reach the footer too. Out of view it rests. */
+  const [filmOn, setFilmOn] = useState(false);
   useEffect(() => {
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) film.current?.play().catch(() => {});
+    const el = panel.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setFilmOn(true);
+          film.current?.play().catch(() => {});
+        } else {
+          film.current?.pause();
+        }
+      },
+      { rootMargin: "100% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
+  /* the first time, the file's address has only just been written: play once it is there */
+  useEffect(() => {
+    if (filmOn) film.current?.play().catch(() => {});
+  }, [filmOn]);
 
   /* the film eases out of a slight zoom as the footer scrolls into view */
   useOnScroll(() => {
@@ -51,7 +72,7 @@ export function SiteFooter() {
   return (
     <footer className="relative z-10 bg-ndm-paper px-[var(--gx)] pb-[clamp(12px,2vw,24px)]">
       <div ref={panel} data-nav="dark" className="relative overflow-hidden rounded-[26px] bg-ndm-slate">
-        <video ref={film} muted loop playsInline preload="metadata" aria-hidden="true" poster={withBase(s.film.poster)} src={withBase(s.film.src)} className="absolute inset-0 h-full w-full object-cover will-change-transform" style={{ transformOrigin: "50% 40%" }} />
+        <video ref={film} muted loop playsInline preload="none" aria-hidden="true" poster={withBase(s.film.poster)} src={filmOn ? withBase(s.film.src) : undefined} className="absolute inset-0 h-full w-full object-cover will-change-transform" style={{ transformOrigin: "50% 40%" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(90deg,rgba(18,14,11,.55) 0%,rgba(18,14,11,.15) 50%,rgba(18,14,11,0) 75%)" }} />
         <div className="absolute inset-0" style={{ background: "linear-gradient(180deg,rgba(10,10,10,0) 40%,rgba(10,10,10,.35) 100%)" }} />
 
