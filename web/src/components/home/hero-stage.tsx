@@ -4,6 +4,7 @@ import { createContext, use, useEffect, useRef, useState, useSyncExternalStore, 
 import { useFilm, type Film } from "@/hooks/use-film";
 import { useOnScroll } from "@/hooks/use-on-scroll";
 import { withBase } from "@/lib/base-path";
+import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import type { HeroPhoto } from "@/types/home";
 
 /** The film, or with header photos the photo in view (`slide`) and how many there are (`slides`). */
@@ -122,6 +123,10 @@ export function HeroFilm({ poster, mobile, desktop }: { poster: string; mobile: 
   );
 }
 
+/* the widths the header photos are offered in (ones the image optimizer makes: `images.deviceSizes`) */
+const PHONE_WIDTHS = [640, 828, 1080];
+const WIDE_WIDTHS = [1080, 1200, 1920, 2048];
+
 /**
  * The header photos (WordPress "Header photos"), one after another in place of the film: each in two versions,
  * the phone photo on screens up to 760px wide. Only the photo in view is read out.
@@ -135,6 +140,9 @@ export function HeroPhotos({ photos }: { photos: HeroPhoto[] }) {
     setShown(slide);
     setLooks((L) => L.map((l, i) => (i === slide ? nextLook(L[shown], Math.max(...L.map((x) => x.n)) + 1) : l)));
   }
+  /* photos the image optimizer could not answer for: shown as their own files */
+  const [raw, setRaw] = useState<boolean[]>([]);
+  const asItIs = (i: number) => setRaw((r) => (r[i] ? r : Object.assign([...r], { [i]: true })));
   return (
     <div data-hero-media className="hf-media">
       {photos.map((p, i) => {
@@ -142,9 +150,32 @@ export function HeroPhotos({ photos }: { photos: HeroPhoto[] }) {
         return (
           <div key={i} className={`hs-slide ${i === slide ? "is-on" : ""}`} style={{ "--hs-dim": p.dim ?? 0 } as CSSProperties}>
             <picture key={l.n} className={`hs-pic mv-${l.move}`}>
-              <source media="(max-width: 760px)" srcSet={p.mobile} />
-              {/* a WordPress photo as it is, like the site's other WordPress photos (no image optimizer); photos out of view have no alt */}
-              <img src={p.desktop} alt={i === slide ? p.alt : ""} draggable={false} decoding="async" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} />
+              {/* through the image optimizer (resized, modern format); a photo it cannot answer for is shown as its own file. Photos out of view have no alt */}
+              {raw[i] ? (
+                <>
+                  <source media="(max-width: 760px)" srcSet={p.mobile} />
+                  <img src={p.desktop} alt={i === slide ? p.alt : ""} draggable={false} decoding="async" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "auto"} />
+                </>
+              ) : (
+                <>
+                  <source media="(max-width: 760px)" srcSet={optimizedSrcSet(p.mobile, PHONE_WIDTHS) || p.mobile} sizes="100vw" />
+                  <img
+                    ref={(el) => {
+                      /* a photo that failed before the page became interactive */
+                      if (el?.complete && el.naturalWidth === 0 && el.currentSrc) asItIs(i);
+                    }}
+                    src={optimized(p.desktop, WIDE_WIDTHS[WIDE_WIDTHS.length - 1])}
+                    srcSet={optimizedSrcSet(p.desktop, WIDE_WIDTHS) || undefined}
+                    sizes="100vw"
+                    onError={() => asItIs(i)}
+                    alt={i === slide ? p.alt : ""}
+                    draggable={false}
+                    decoding="async"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                  />
+                </>
+              )}
             </picture>
           </div>
         );

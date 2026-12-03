@@ -59,6 +59,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  /* The site's own photos, icons and films (public/assets) were sent with "max-age=0": the browser asked for each
+     of them again on every page. Their names carry no version, so they are kept for a day, and for a week after
+     that the kept copy is shown while a fresh one is fetched: a replaced file reaches everyone within a day. */
+  async headers() {
+    return [{ source: "/assets/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }];
+  },
   /* a migrated page keeps answering at its original address */
   async redirects() {
     return [
