@@ -1,0 +1,94 @@
+/*
+ * A static HTML copy of one page of the live site, to open from this folder (user, 2026-12-04: black-friday-live.html).
+ *
+ *   node tools/snapshot-page.js /black-friday black-friday-live.html
+ *   node tools/snapshot-page.js /black-friday black-friday-live.html http://localhost:3005   (from the local site)
+ *
+ * It opens the page in Chrome (Playwright from web/node_modules), scrolls through it so every section has loaded and
+ * shown itself, and saves what the browser shows:
+ *   - every stylesheet inline, its fonts embedded (a file opened from disk may not load fonts from another site);
+ *   - photos and other files as full addresses of the site (they need an internet connection);
+ *   - no scripts at all: no Next.js, and no Tag Manager or Meta pixel, so opening the copy reports nothing to the
+ *     clinic's analytics. While the copy is made, requests to the trackers are blocked too.
+ * So the copy looks like the page but does not respond: pickers, the plan and the countdown (frozen at the moment the
+ * copy was made) work only on the site itself.
+ */
+const path = require('path');
+const fs = require('fs');
+const { chromium } = require(path.join(__dirname, '../web/node_modules/playwright'));
+
+const [, , pagePath = '/black-friday', outFile = 'black-friday-live.html', origin = 'https://newdermamedlaserclinic.com'] = process.argv;
+const TRACKERS = /googletagmanager|google-analytics|doubleclick|facebook\.(net|com)|connect\.facebook|clarity\.ms|hotjar/i;
+
+const abs = (u, base) => {
+  try { return new URL(u, base).href; } catch { return u; }
+};
+
+async function inlineCss(css, cssUrl) {
+  const out = [];
+  let last = 0;
+  for (const m of css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) {
+    out.push(css.slice(last, m.index));
+    last = m.index + m[0].length;
+    const raw = m[2];
+    if (raw.startsWith('data:') || raw.startsWith('#')) { out.push(m[0]); continue; }
+    const url = abs(raw, cssUrl);
+    if (/\.(woff2?|ttf|otf)(\?|$)/i.test(url)) {
+      const r = await fetch(url);
+      if (r.ok) {
+        const type = url.includes('.woff2') ? 'font/woff2' : url.includes('.woff') ? 'font/woff' : 'font/ttf';
+        out.push(`url(data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')})`);
+        continue;
+      }
+    }
+    out.push(`url("${url}")`);
+  }
+  out.push(css.slice(last));
+  return out.join('');
+}
+
+(async () => {
+  const url = origin.replace(/\/$/, '') + pagePath;
+  const browser = await chromium.launch({ channel: 'chrome' });
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await ctx.route(TRACKERS, (r) => r.abort());
+  const page = await ctx.newPage();
+  await page.goto(url, { waitUntil: 'load', timeout: 180000 });
+  await page.waitForTimeout(4000);
+  /* scroll through, so lazy photos load and every section's reveal has run */
+  const h = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < h; y += 600) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(150); }
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(1500);
+
+  const snap = await page.evaluate(() => {
+    const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.href);
+    /* lazy photos: keep the loaded address so the copy shows them at once */
+    document.querySelectorAll('img').forEach((i) => { if (i.currentSrc) i.setAttribute('src', i.currentSrc); i.removeAttribute('srcset'); i.removeAttribute('loading'); });
+    document.querySelectorAll('video').forEach((v) => v.removeAttribute('autoplay'));
+    return { sheets, html: document.documentElement.outerHTML, lang: document.documentElement.lang };
+  });
+  await browser.close();
+
+  let styles = '';
+  for (const href of snap.sheets) {
+    const r = await fetch(href);
+    if (r.ok) styles += `<style data-from="${new URL(href).pathname}">\n${await inlineCss(await r.text(), href)}\n</style>\n`;
+  }
+
+  let html = snap.html;
+  html = html
+    .replace(/<script\b[\s\S]*?<\/script>/gi, '')
+    .replace(/<noscript\b[\s\S]*?<\/noscript>/gi, '')
+    .replace(/<iframe\b[^>]*(googletagmanager|facebook)[^>]*>[\s\S]*?<\/iframe>/gi, '')
+    .replace(/<link\b[^>]*rel="(stylesheet|preload|modulepreload|prefetch|preconnect|dns-prefetch)"[^>]*>/gi, '')
+    .replace(/<nextjs-portal\b[\s\S]*?<\/nextjs-portal>/gi, '');
+  /* every address of the site in the page: full, so the copy reaches the site's photos and links */
+  html = html.replace(/\b(src|href|poster)="(\/(?!\/)[^"]*)"/g, (_, a, u) => `${a}="${origin}${u}"`);
+  html = html.replace(/url\((&quot;|['"]?)(\/[^)'"&]+)(&quot;|['"]?)\)/g, (_, q1, u, q2) => `url(${q1}${origin}${u}${q2})`);
+  const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+  const note = `<!-- Static copy of ${url}, made ${stamp} UTC by tools/snapshot-page.js. No scripts: it looks like the page but does not respond. Refresh: node tools/snapshot-page.js ${pagePath} ${outFile} -->\n`;
+  html = html.replace(/<html\b[^>]*>/i, (m) => `${m}\n`).replace(/<\/head>/i, `${styles}</head>`);
+  fs.writeFileSync(path.resolve(process.cwd(), outFile), `<!DOCTYPE html>\n${note}${html}\n`);
+  console.log(`${outFile}: ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB, ${snap.sheets.length} stylesheets, from ${url}`);
+})().catch((e) => { console.error(e.message); process.exit(1); });
