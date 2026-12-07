@@ -201,14 +201,16 @@ const nextConfig: NextConfig = {
       { source: "/botox.html", destination: "/injectables/botox", permanent: false },
       { source: "/about.html", destination: "/about", permanent: false },
       { source: "/blog.html", destination: "/blog", permanent: false },
-      { source: "/black-friday-sale.html", destination: "/black-friday", permanent: false },
-      { source: "/black-friday-sale", destination: "/black-friday", permanent: false },
+      { source: "/black-friday-sale.html", destination: "/holiday-sale", permanent: false },
+      { source: "/black-friday-sale", destination: "/holiday-sale", permanent: false },
+      /* Black Friday hands over to the Holiday Sale (user, 2026-12-07): the same page, renamed and dressed for the holidays */
+      { source: "/black-friday", destination: "/holiday-sale", permanent: false },
       /* the VIP Sale hands over to Black Friday (user, 2026-11-19, before its last day ended) */
-      { source: "/vip-sale.html", destination: "/black-friday", permanent: false },
-      { source: "/vip-sale", destination: "/black-friday", permanent: false },
+      { source: "/vip-sale.html", destination: "/holiday-sale", permanent: false },
+      { source: "/vip-sale", destination: "/holiday-sale", permanent: false },
       /* the short address sent in text messages: it lands on the sale page tagged as coming from SMS,
          so an order placed after it is saved with that source */
-      { source: "/black-friday/sms", destination: "/black-friday?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
+      { source: "/black-friday/sms", destination: "/holiday-sale?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
       { source: "/privacy.html", destination: "/privacy", permanent: false },
       { source: "/terms.html", destination: "/terms", permanent: false },
       { source: "/refunds.html", destination: "/refunds", permanent: false },
