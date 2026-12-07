@@ -139,6 +139,8 @@ html.vhol ul[aria-label="About NewDermaMed"]::before{content:"";position:absolut
 html.vhol ul[aria-label="About NewDermaMed"] .v2-cell{border-color:rgba(243,221,166,.14)}
 html.vhol .v2-foot-glow{background:radial-gradient(34vw 34vw at 100% 62%,rgba(226,194,122,.26),transparent 66%),radial-gradient(30vw 30vw at -4% 104%,rgba(29,90,64,.12),transparent 65%)}
 html.vhol .v2-chip[aria-pressed="true"]{background-color:#1D5A40;border-color:#1D5A40}
+/* the price list's sticky filter bar takes the page's own warm ivory (it was the VIP page's cool grey, a band of another colour) */
+html.vhol .v2-tabs{background:color-mix(in srgb,var(--pp) 90%,transparent)}
 
 @media (prefers-reduced-motion:reduce){.hol-snow,.hol-snow i{animation:none!important}}
 
