@@ -2,7 +2,7 @@
  * A static HTML copy of one page of the live site, to open from this folder (user, 2026-12-04: black-friday-live.html).
  *
  *   node tools/snapshot-page.js /black-friday black-friday-live.html
- *   node tools/snapshot-page.js /black-friday black-friday-live.html http://localhost:3005   (from the local site)
+ *   node tools/snapshot-page.js /holiday-sale holiday-sale.html http://localhost:3005   (from the local site: its photos go inside the file)
  *
  * It opens the page in Chrome (Playwright from web/node_modules), scrolls through it so every section has loaded and
  * shown itself, and saves what the browser shows:
@@ -27,10 +27,12 @@ const abs = (u, base) => {
 async function inlineCss(css, cssUrl) {
   const out = [];
   let last = 0;
-  for (const m of css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)) {
+  /* a quoted address is read to its closing quote, so a drawing written inside the stylesheet (an SVG data address
+     with its own quotes and its own url(...)) stays whole */
+  for (const m of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^'")\s]+))\s*\)/g)) {
     out.push(css.slice(last, m.index));
     last = m.index + m[0].length;
-    const raw = m[2];
+    const raw = (m[1] ?? m[2] ?? m[3]).trim();
     if (raw.startsWith('data:') || raw.startsWith('#')) { out.push(m[0]); continue; }
     const url = abs(raw, cssUrl);
     if (/\.(woff2?|ttf|otf)(\?|$)/i.test(url)) {
@@ -86,6 +88,22 @@ async function inlineCss(css, cssUrl) {
   /* every address of the site in the page: full, so the copy reaches the site's photos and links */
   html = html.replace(/\b(src|href|poster)="(\/(?!\/)[^"]*)"/g, (_, a, u) => `${a}="${origin}${u}"`);
   html = html.replace(/url\((&quot;|['"]?)(\/[^)'"&]+)(&quot;|['"]?)\)/g, (_, q1, u, q2) => `url(${q1}${origin}${u}${q2})`);
+  /* a copy of the local site (user, 2026-12-07: holiday-sale.html) must open with no server running: its photos go
+     inside the file */
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/.test(origin)) {
+    const inlined = new Map();
+    for (const [, src] of html.matchAll(/<(?:img|video)\b[^>]*?\b(?:src|poster)="([^"]+)"/g)) {
+      const full = src.replace(/&amp;/g, '&');
+      if (inlined.has(src) || !full.startsWith(origin)) continue;
+      const r = await fetch(full);
+      if (!r.ok) continue;
+      const type = (r.headers.get('content-type') || 'image/jpeg').split(';')[0];
+      if (!type.startsWith('image/')) continue;
+      inlined.set(src, `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`);
+    }
+    html = html.replace(/(<(?:img|video)\b[^>]*?\b(?:src|poster)=")([^"]+)"/g, (m, pre, src) => (inlined.has(src) ? `${pre}${inlined.get(src)}"` : m));
+    console.log(`${inlined.size} photos put inside the file`);
+  }
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
   const note = `<!-- Static copy of ${url}, made ${stamp} UTC by tools/snapshot-page.js. No scripts: it looks like the page but does not respond. Refresh: node tools/snapshot-page.js ${pagePath} ${outFile} -->\n`;
   html = html.replace(/<html\b[^>]*>/i, (m) => `${m}\n`).replace(/<\/head>/i, `${styles}</head>`);
