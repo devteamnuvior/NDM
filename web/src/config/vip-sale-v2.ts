@@ -31,7 +31,9 @@ export const VIP2 = {
     /** The bottom bar's button before anything is in the list (it shares the phone's width with the sale's name). */
     barButton: "See all VIP prices",
     /** The colours of the ticket that flies into the list (lib/fly-to.ts). */
-    fly: "vip" as "vip" | "bf",
+    fly: "vip" as "vip" | "bf" | "hol",
+    /** Seasonal dressing drawn over the layout: "holiday" hangs the ornaments, bows and wreath of /holiday-sale. */
+    decor: "" as "" | "holiday",
   },
   title: "VIP Sale: Up to {{max}}% Off Treatment Packages | NewDermaMed Toronto",
   description: "The NewDermaMed VIP Sale ends {{day}}: up to {{max}}% off selected treatment packages at our Uptown and Downtown Toronto clinics. New clients welcome.",

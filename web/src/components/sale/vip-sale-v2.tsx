@@ -287,6 +287,53 @@ function useTopPacks(view: SaleView, packs: Pack[]): { p: Pack; title: string; s
   }, [view.cards, packs]);
 }
 
+/* ------------------------------------------------------------------ holiday dressing */
+
+/** The Holiday Sale's ornaments (the user's own cut-outs, public/assets/holiday/). */
+const GLOSS = { src: "/assets/holiday/ornament-gloss.webp", w: 300, h: 720 };
+const MATTE = { src: "/assets/holiday/ornament-matte.webp", w: 320, h: 771 };
+const LOOP = { src: "/assets/holiday/ornament-loop.webp", w: 300, h: 798 };
+/** Hung from the top of the hero: sharp ones in front, small soft-focus ones ("far") behind, for depth. */
+const ORNAMENTS = [
+  { ...GLOSS, cls: "hol-o1" },
+  { ...MATTE, cls: "hol-o2" },
+  { ...LOOP, cls: "hol-o3" },
+  { ...LOOP, cls: "hol-o4 hol-far" },
+  { ...GLOSS, cls: "hol-o5 hol-far" },
+  { ...MATTE, cls: "hol-o6 hol-far" },
+];
+/** Beside the questions' heading. */
+const CORNER = [{ ...GLOSS, cls: "hol-c1" }, { ...MATTE, cls: "hol-c2 hol-far" }, { ...LOOP, cls: "hol-c3 hol-far" }];
+/** Small twinkling stars: [left %, top %, size px, delay s]. */
+const SPARKS: [number, number, number, number][] = [[4, 9, 14, 0], [27, 6, 10, -1.2], [44, 62, 12, -2.4], [58, 10, 16, -0.6], [72, 90, 11, -1.8], [99, 58, 13, -3], [96, 12, 9, -2]];
+const holiday = (words: SaleWords) => words.page.decor === "holiday";
+
+/** Ornaments hanging on their ribbons: the hero's, with its stars, or a small group (`corner`) for a light section. */
+function HolidayHang({ corner = false }: { corner?: boolean }) {
+  const list = corner ? CORNER : ORNAMENTS;
+  return (
+    <div aria-hidden="true" className={corner ? "hol-corner" : "hol-hang"}>
+      {list.map((o) => (
+        <span key={o.cls} className={`hol-orn ${o.cls}`}><img src={withBase(o.src)} width={o.w} height={o.h} alt="" loading={corner ? "lazy" : undefined} decoding="async" /></span>
+      ))}
+      {!corner && SPARKS.map(([x, y, size, delay]) => <i key={`${x}-${y}`} className="hol-spark" style={{ left: `${x}%`, top: `${y}%`, "--s": `${size}px`, "--d": `${delay}s` } as CSSProperties} />)}
+    </div>
+  );
+}
+
+/** The user's snow pieces (public/assets/holiday/snow-*.webp): 0 and 4 long with icicles, 2, 7 and 6 medium, 1 and 3
+ * small, 5 the curved corner piece (6, the tall mound, covered the words on the small buttons and is not used). */
+const SNOW = [[424, 77], [84, 54], [201, 56], [106, 50], [318, 85], [69, 61], [154, 65], [207, 58]].map(([w, h], i) => ({ src: `/assets/holiday/snow-${i + 1}.webp`, w, h }));
+
+/** Snow settled on a button's top edge (the Holiday Sale only; not on "Add to my list" or "My list", user, 2026-12-07).
+ * It sits under the button's words and over its colour (the button is its own stacking context, the snow z-index -1). */
+function SnowCap({ kind, flip = false }: { kind: number; flip?: boolean }) {
+  const words = useWords();
+  if (!holiday(words)) return null;
+  const s = SNOW[kind];
+  return <img src={withBase(s.src)} width={s.w} height={s.h} alt="" aria-hidden="true" decoding="async" className={`hol-cap hol-cap-${kind + 1}${flip ? " hol-flip" : ""}`} />;
+}
+
 function Hero({ view, t, day, best, top, inList, toggle }: { view: SaleView; t: Clock; day: string; best: number; top: ReturnType<typeof useTopPacks>; inList: (key: string) => boolean; toggle: (p: Pack, from: string, el?: HTMLElement, name?: string) => void }) {
   const VIP2 = useWords();
   const { photo } = view.copy.hero;
@@ -294,6 +341,7 @@ function Hero({ view, t, day, best, top, inList, toggle }: { view: SaleView; t: 
   return (
     <section aria-labelledby="v2-title" className="vip-hero relative isolate overflow-hidden text-white">
       <img src={optimized(photo.src, 1080)} srcSet={optimizedSrcSet(photo.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={photo.width} height={photo.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
+      {holiday(VIP2) && <HolidayHang />}
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-white/[.16] bg-white/[.08] px-3.5 py-2 font-inter text-[11px] font-semibold uppercase leading-[1.2] tracking-[.14em] text-[color:var(--v-E6EDF5)] sm:text-[11.5px] sm:tracking-[.17em]">
@@ -311,12 +359,14 @@ function Hero({ view, t, day, best, top, inList, toggle }: { view: SaleView; t: 
           </h1>
           <p className="mt-3 max-w-[44ch] font-inter text-[16px] leading-[1.6] text-[color:var(--v-C4CEDA)] sm:text-[17px]">{VIP2.hero.sub} <strong className="font-semibold text-white">{VIP2.hero.gift}</strong>. {VIP2.hero.welcome}</p>
           <div id="v2-cta" className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3.5">
-            <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full">{VIP2.hero.button}</a>
+            <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full"><SnowCap kind={0} />{VIP2.hero.button}</a>
             <a href="#/book" onClick={() => track("ConsultationClick", { from: "hero" }, true)} className="font-inter text-[14.5px] leading-[1.45] text-[color:var(--v-F0D79B)] underline decoration-[color:var(--v-F0D79B)]/50 underline-offset-[5px] max-sm:w-full max-sm:text-center">{VIP2.hero.link}</a>
           </div>
         </div>
         {top.length > 0 && (
-          <div className="vip-cd rounded-[22px] px-5 pb-5 pt-1.5 shadow-[0_30px_70px_rgba(0,0,0,.45)] sm:px-[26px]">
+          <div className="vip-cd relative rounded-[22px] px-5 pb-5 pt-1.5 shadow-[0_30px_70px_rgba(0,0,0,.45)] sm:px-[26px]">
+            {holiday(VIP2) && <img src={withBase("/assets/holiday/bow-gold.webp")} width={320} height={313} alt="" aria-hidden="true" decoding="async" className="hol-bow" />}
+            {holiday(VIP2) && <img src={withBase(SNOW[5].src)} width={SNOW[5].w} height={SNOW[5].h} alt="" aria-hidden="true" decoding="async" className="hol-corner-snow" />}
             <p className="flex items-center justify-between gap-3 py-4 font-inter text-[11.5px] font-semibold uppercase tracking-[.17em] text-[color:var(--v-DCE4EC)]"><span className="inline-flex items-center gap-2.5"><i aria-hidden="true" className="size-[7px] rounded-full bg-[color:var(--v-C9A24E)]" />{VIP2.hero.card}</span><span className="whitespace-nowrap text-white/50">{day}</span></p>
             <ul role="list">
               {top.map(({ p, title, sub }) => {
@@ -564,7 +614,8 @@ function PriceList({ view, rows, best, day, inList, toggle }: { view: SaleView; 
   }, [jump]);
   return (
     <section id="vip-list" aria-labelledby="v2-list-title" className="scroll-mt-[64px] px-[var(--gx)] py-[clamp(68px,8.6vw,128px)]">
-      <div className="mx-auto max-w-[1180px]">
+      <div className="relative mx-auto max-w-[1180px]">
+        {holiday(VIP2) && <img src={withBase("/assets/holiday/bow-satin.webp")} width={360} height={446} alt="" aria-hidden="true" loading="lazy" decoding="async" className="hol-satin" />}
         <Tag>{rows.length} treatments on sale</Tag>
         <Title id="v2-list-title" lead={VIP2.list.lead} strong={VIP2.list.strong} />
         <p className="mt-2.5 font-inter text-[16px] leading-[1.6] text-ndm-muted">{VIP2.list.text.replace("{{day}}", day)}</p>
@@ -633,7 +684,8 @@ function Questions({ day }: { day: string }) {
   const VIP2 = useWords();
   const f = VIP2.faq;
   return (
-    <section aria-labelledby="v2-faq-title" className="bg-white px-[var(--gx)] py-[clamp(88px,11.5vw,176px)]">
+    <section aria-labelledby="v2-faq-title" className="relative overflow-hidden bg-white px-[var(--gx)] py-[clamp(88px,11.5vw,176px)]">
+      {holiday(VIP2) && <HolidayHang corner />}
       <div className="mx-auto max-w-[1180px]">
         <Tag>{f.tag}</Tag>
         <Title id="v2-faq-title" lead={f.lead} strong={f.strong} />
@@ -661,13 +713,14 @@ function Final({ t, day }: { t: Clock; day: string }) {
     <section aria-labelledby="v2-final-title" className="v2-final relative isolate overflow-hidden px-[var(--gx)] pb-[clamp(36px,4.4vw,60px)] pt-[clamp(48px,5.6vw,80px)] text-center text-ndm-ink">
       <span aria-hidden="true" className="v2-rings" />
       <div className="relative mx-auto max-w-[900px]">
+        {holiday(VIP2) && <img src={withBase("/assets/holiday/wreath.webp")} width={480} height={601} alt="" aria-hidden="true" loading="lazy" decoding="async" className="hol-wreath" />}
         <p className="inline-flex items-center gap-3 font-inter text-[12px] font-semibold uppercase tracking-[.2em] text-[color:var(--v-7A5A16)]"><i aria-hidden="true" className="h-px w-9 bg-[color:var(--v-C9A24E)]" />{left ? `${left} left` : f.tag}</p>
         <h2 id="v2-final-title" className="mt-5 font-aeonik text-[clamp(34px,4vw,54px)] font-normal leading-[1.08] tracking-[-0.03em]">{f.lead}<br className="lg:hidden" /> <span className="tt-strong text-[color:var(--v-A9812E)]">{day}.</span></h2>
         <p className="mx-auto mt-5 max-w-[54ch] font-inter text-[clamp(16px,1.3vw,18px)] leading-[1.65] text-ndm-muted [text-wrap:balance] lg:max-w-[78ch]">{f.text}</p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-          <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-[56px] px-9 text-[16.5px] font-semibold max-sm:w-full">{VIP2.hero.button}</a>
-          {CLINICS.map((c) => (
-            <a key={c.id} href={tel(c.phone)} onClick={() => track("Contact", { method: "phone", clinic: c.name, from: "final" })} className="v2-call max-sm:w-full"><span className="text-ndm-muted">{c.name}</span><b className="font-semibold tabular-nums">{c.phone}</b><IconMobile /></a>
+          <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-[56px] px-9 text-[16.5px] font-semibold max-sm:w-full"><SnowCap kind={0} flip />{VIP2.hero.button}</a>
+          {CLINICS.map((c, i) => (
+            <a key={c.id} href={tel(c.phone)} onClick={() => track("Contact", { method: "phone", clinic: c.name, from: "final" })} className="v2-call max-sm:w-full"><SnowCap kind={0} flip={!i} /><span className="text-ndm-muted">{c.name}</span><b className="font-semibold tabular-nums">{c.phone}</b><IconMobile /></a>
           ))}
         </div>
         <p className="mt-6 font-inter text-[14px] leading-[1.6] text-ndm-muted">{HOURS_LINE} · {CLINICS.map((c) => c.near).join(" and ")}</p>
@@ -799,13 +852,13 @@ function ListBar({ list, t, show, openList, checkout, chatOpen, toggleChat }: { 
             </button>
             <span className="flex shrink-0 items-center gap-4">
               <b className="font-aeonik text-[26px] font-normal leading-none tabular-nums max-sm:hidden">{money(withCode)}</b>
-              <button type="button" onClick={checkout} className="btn bfd-cta h-12 px-6 font-semibold max-sm:px-4">{VIP2.checkout}</button>
+              <button type="button" onClick={checkout} className="btn bfd-cta h-12 px-6 font-semibold max-sm:px-4"><SnowCap kind={0} flip />{VIP2.checkout}</button>
             </span>
           </>
         ) : (
           <>
             <span className="min-w-0 flex-1 overflow-hidden whitespace-nowrap font-inter leading-[1.3]"><b className="block text-[14.5px] font-semibold">{VIP2.page.name}</b><span className="block text-[13.5px] text-[color:var(--v-F0D79B)]">{left ? `${left} left` : "Sale prices shown"}</span></span>
-            <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-12 shrink-0 px-6 font-semibold max-sm:px-5 max-[359px]:px-3.5 max-[359px]:text-[14px]">{VIP2.page.barButton}</a>
+            <a href="#vip-list" onClick={go("vip-list")} className="btn bfd-cta h-12 shrink-0 px-6 font-semibold max-sm:px-5 max-[359px]:px-3.5 max-[359px]:text-[14px]"><SnowCap kind={0} />{VIP2.page.barButton}</a>
           </>
         )}
       </div>
@@ -858,8 +911,8 @@ function ListSheet({ list, remove, close, checkout }: { list: PlanLine[]; remove
             </dl>
           )}
           {list.length > 0
-            ? <button type="button" onClick={checkout} className="btn bfd-cta h-[52px] w-full text-[16.5px] font-semibold">{VIP2.checkout}</button>
-            : <button type="button" onClick={() => { close(); go("vip-list")(); }} className="btn bfd-cta h-[52px] w-full text-[16.5px] font-semibold">{VIP2.hero.button}</button>}
+            ? <button type="button" onClick={checkout} className="btn bfd-cta h-[52px] w-full text-[16.5px] font-semibold"><SnowCap kind={0} />{VIP2.checkout}</button>
+            : <button type="button" onClick={() => { close(); go("vip-list")(); }} className="btn bfd-cta h-[52px] w-full text-[16.5px] font-semibold"><SnowCap kind={0} />{VIP2.hero.button}</button>}
           <p className="mt-3 text-center font-inter text-[12.5px] leading-[1.5] text-ndm-muted">Prices in CAD, before tax. Every package includes a free consultation and VISIA® skin analysis.</p>
         </div>
       </div>
@@ -989,6 +1042,8 @@ export function VipSaleV2({ view, words = VIP_WORDS }: { view: SaleView; words?:
         <Final t={t} day={day} />
       </main>
       <Footer />
+      {/* the Holiday Sale's gentle glitter over the whole page (styles/holiday-sale.css) */}
+      {holiday(words) && <div aria-hidden="true" className="hol-snow"><i /><i /><i /></div>}
       <Chat open={chat} setOpen={setChat} day={day} lifted={list.length > 0 ? "all" : past ? "small" : ""} />
       <ListBar list={list} t={t} show={past} openList={() => setSheet(true)} checkout={checkout} chatOpen={chat} toggleChat={() => { if (!chat) track("Contact", { method: "chat", from: "bar" }); setChat(!chat); }} />
       {sheet && <ListSheet list={list} remove={(key) => setList((l) => l.filter((x) => x.key !== key))} close={() => setSheet(false)} checkout={checkout} />}

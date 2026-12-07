@@ -21,6 +21,8 @@ export const PAGES = {
   orderConfirmed: { path: "/order-confirmed", migrated: true },
   beforeAfter: { path: "/before-after", migrated: true },
   blackFridaySale: { path: "/black-friday", migrated: true },
+  /* the Holiday Sale (user, 2026-12-07): the Black Friday page renamed and dressed for the holidays; /black-friday sends visitors here */
+  holidaySale: { path: "/holiday-sale", migrated: true },
   vipSale: { path: "/vip-sale", migrated: true },
   privacy: { path: "/privacy", migrated: true },
   terms: { path: "/terms", migrated: true },

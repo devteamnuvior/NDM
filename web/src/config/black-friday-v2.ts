@@ -25,6 +25,7 @@ export const BLACK_FRIDAY_V2: SaleWords = {
     event: "bf_sale",
     barButton: "See all prices",
     fly: "bf",
+    decor: "",
   },
   title: "Black Friday 2026: Up to {{max}}% Off Treatment Packages | NewDermaMed Toronto",
   description: "NewDermaMed Black Friday, until {{day}}: up to {{max}}% off selected treatment packages at our Uptown and Downtown Toronto clinics. New clients welcome.",
