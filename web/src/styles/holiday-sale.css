@@ -36,13 +36,13 @@ html.vhol .vip-hero-in{position:relative;z-index:1}
 .hol-o4{--t:9s;--d:-3s;left:calc(var(--gx) + 24%);width:54px;margin-top:-70px}
 .hol-o5{--t:8.4s;--d:-5s;left:calc(var(--gx) + 66%);width:50px;margin-top:-62px}
 .hol-o2{--t:7.6s;--d:-2s;right:calc(var(--gx) - 92px);width:104px;margin-top:-40px}
-.hol-o3{--t:8.2s;--d:-4s;right:calc(var(--gx) - 160px);width:80px;margin-top:150px}
+/* the third front ornament: not on desktop (user, 2026-12-08: its ribbon began in mid-air over the photo); tablets hang it from the top */
+.hol-o3{--t:8.2s;--d:-4s;display:none;width:80px}
 .hol-o6{--t:9.6s;--d:-1s;right:calc(var(--gx) - 196px);width:52px;margin-top:-50px}
 /* small four-point stars that twinkle */
 .hol-spark{position:absolute;width:var(--s,14px);height:var(--s,14px);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 7.2 4.8 11.4 12 12-7.2.6-11.4 4.8-12 12-.6-7.2-4.8-11.4-12-12 7.2-.6 11.4-4.8 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0c.6 7.2 4.8 11.4 12 12-7.2.6-11.4 4.8-12 12-.6-7.2-4.8-11.4-12-12 7.2-.6 11.4-4.8 12-12z'/%3E%3C/svg%3E") center/contain no-repeat;background-color:#FFE9B8;animation:holTwinkle 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes holTwinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
 @media (max-width:1439px){.hol-o6{display:none}}
-@media (max-width:1359px){.hol-o3{display:none}}
 @media (max-width:1279px){.hol-o2{right:calc(var(--gx) - 40px);width:92px}}
 @media (min-width:1024px){html.vhol .vip-hero-in{padding-top:clamp(70px,7vw,108px)}}
 
