@@ -8,7 +8,7 @@ import { pageFromPathname, pagePath } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
 
 /**
- * The Black Friday tab at the bottom centre of every page; it opens a full-width panel with the countdown
+ * The sale tab (the Holiday Sale since 2026-12-08, Black Friday before) at the bottom centre of every page; it opens a full-width panel with the countdown
  * and the link to the sale. It always shows Black Friday (user, 2026-11-19: also during the VIP Sale, which
  * showed the VIP Sale here until then). Not shown on the sale page itself, or once the sale has ended. Browser only.
  */
@@ -21,7 +21,7 @@ export function BfDock() {
      know when the sale has ended. */
   const bf = useBfClock(open ? 1000 : 60_000);
   const t = bf;
-  const name = "Black Friday";
+  const name = BF_SALE.name;
   const sale = BF_SALE;
   const [shown, setShown] = useState(false);
   const tab = useRef<HTMLButtonElement>(null);
@@ -46,7 +46,7 @@ export function BfDock() {
 
   /* not on the checkout: there it would sit over the form's fields on a phone */
   const page = pageFromPathname(pathname);
-  if (page === "blackFridaySale" || page === "checkout" || bf.over) return null;
+  if (page === "blackFridaySale" || page === "holidaySale" || page === "checkout" || bf.over) return null;
   return (
     <>
       <div className={`bfd-scrim ${open ? "is-on" : ""}`} onClick={close} aria-hidden="true" />
@@ -55,14 +55,14 @@ export function BfDock() {
           %
         </span>
         <span className="bfd-label">
-          Black Friday<span className="hidden sm:inline"> Sale</span>
+          {name}
         </span>
         <span className="bfd-badge">{sale.badge}</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 15 6-6 6 6" />
         </svg>
       </button>
-      <section id="bfd-panel" role="dialog" aria-modal="false" aria-label="Black Friday sale" className={`bfd-panel ${open ? "is-open" : ""}`} inert={!open}>
+      <section id="bfd-panel" role="dialog" aria-modal="false" aria-label={name} className={`bfd-panel ${open ? "is-open" : ""}`} inert={!open}>
         <span aria-hidden="true" className="bfd-tape" />
         <button type="button" onClick={close} aria-label={`Close the ${name} panel`} className="bfd-close">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -82,15 +82,15 @@ export function BfDock() {
               <b className="font-semibold text-white">{sale.badge} selected treatments</b> at both Toronto clinics. Build your plan, then book a free consultation to claim it.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={withBase(pagePath("blackFridaySale"))} className="btn bfd-cta">
+              <a href={withBase(pagePath("holidaySale"))} className="btn bfd-cta">
                 See the {name} deals
               </a>
             </div>
           </div>
           <div>
             <p className="mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold tracking-[.16em] text-white/65 uppercase">
-              <span>{t.live ? "Offers end in" : "Black Friday starts in"}</span>
-              <span className="hidden text-white/45 sm:inline">{t.live ? "Dec 7, 11:59 pm" : "Nov 20, 12:00 am"}</span>
+              <span>{t.live ? "Offers end in" : `${name} starts in`}</span>
+              <span className="hidden text-white/45 sm:inline">{t.live ? BF_SALE.ends : ""}</span>
             </p>
             <BfTimer t={t} size="lg" />
             {t.live ? (
@@ -98,10 +98,10 @@ export function BfDock() {
                 <div className="bft-bar">
                   <i style={{ width: `${(t.pct * 100).toFixed(1)}%` }} />
                 </div>
-                <p className="mt-2 font-inter text-[12.5px] text-white/55">{Math.round(t.pct * 100)}% of Black Friday has passed</p>
+                <p className="mt-2 font-inter text-[12.5px] text-white/55">{Math.round(t.pct * 100)}% of the {name} has passed</p>
               </div>
             ) : (
-              <p className="mt-5 font-inter text-[13px] text-white/55">Doors open Friday, November 20.</p>
+              null
             )}
           </div>
         </div>

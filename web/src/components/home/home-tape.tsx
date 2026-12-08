@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { BF_SALE } from "@/config/black-friday";
 import { SALE_HEADLINE } from "@/config/sale";
 import { dateWords, getCampaign } from "@/lib/campaign";
 
@@ -16,7 +17,7 @@ export async function HomeTape() {
   if (!phase) return null;
   /* in the VIP Sale's days the tapes already name Black Friday, with its days (user, 2026-11-19) */
   const later = phase.id === "vip" ? campaign!.phases.filter((p) => p.id !== "vip") : [];
-  const label = later.length ? "Black Friday" : phase.label;
+  const label = later.length ? BF_SALE.name : phase.label;
   const days = later.length ? `${dateWords(later[0].from)} to ${dateWords(later.at(-1)!.to)}` : `${dateWords(phase.from)} to ${dateWords(phase.to)}`;
   const offer = `Up to ${SALE_HEADLINE}% off selected treatments`;
   const words = [`${label} · ${days}`, offer, "Free consultation and VISIA® skin analysis", "Uptown and Downtown Toronto"];

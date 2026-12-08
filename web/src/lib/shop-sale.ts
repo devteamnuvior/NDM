@@ -12,14 +12,15 @@ import type { ShopSale } from "@/types/shop";
 export async function getShopSale(): Promise<ShopSale | null> {
   const campaign = await getCampaign();
   if (!campaign || campaign.over) return null;
-  const bf = campaign.phases.find((p) => p.id === "black-friday");
-  if (!bf) return null;
   const now = campaign.phases.find((p) => p.id === campaign.phase) ?? null;
+  /* the card names the phase that is running (the Holiday Sale since 2026-12-08); before the sale, Black Friday */
+  const bf = now ?? campaign.phases.find((p) => p.id === "black-friday");
+  if (!bf) return null;
   return {
     now: now ? { label: now.label, to: now.to } : null,
     blackFriday: { label: bf.label, from: bf.from, to: bf.to, days: `${dateWords(bf.from)} to ${dateWords(bf.to)}` },
     headline: `Up to ${SALE_HEADLINE}% off selected treatments`,
-    link: campaign.phase === "vip" ? "/vip-sale" : "/black-friday",
+    link: campaign.phase === "vip" ? "/vip-sale" : "/holiday-sale",
     cta: campaign.phase === "vip" ? "Shop the VIP Sale" : `See ${now?.label ?? bf.label} offers`,
   };
 }

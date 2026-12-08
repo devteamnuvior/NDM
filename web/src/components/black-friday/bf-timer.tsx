@@ -68,7 +68,7 @@ export function BfTimer({ t, size = "md", lead }: { t: BfClock; size?: "md" | "l
     [t.s, "Secs"],
   ];
   return (
-    <div className={`bft bft-${size}`} role="timer" aria-label={`${lead ?? (t.live ? "Offers end in" : "Black Friday starts in")} ${t.d} days, ${t.h} hours and ${t.m} minutes`}>
+    <div className={`bft bft-${size}`} role="timer" aria-label={`${lead ?? (t.live ? "Offers end in" : `${BF_SALE.name} starts in`)} ${t.d} days, ${t.h} hours and ${t.m} minutes`}>
       {cells.map(([n, label], k) => (
         <Fragment key={label}>
           {k > 0 && (

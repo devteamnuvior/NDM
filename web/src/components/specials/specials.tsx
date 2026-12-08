@@ -33,7 +33,7 @@ export async function Specials({ level = "h2", offersOnPage = false }: SpecialsP
 
   /* "View all offers": the Promotion page's list; in the VIP Sale's days the Black Friday page (user, 2026-11-19) */
   const campaign = offersOnPage ? null : await getCampaign();
-  const all = campaign && !campaign.over && campaign.phase === "vip" ? pagePath("blackFridaySale") : `${pagePath("promotion")}#offers`;
+  const all = campaign && !campaign.over && campaign.phase === "vip" ? pagePath("holidaySale") : `${pagePath("promotion")}#offers`;
 
   return (
     <SpecialsWheel offers={wheel} level={level} offersHref={offersOnPage ? "#offers" : all}>

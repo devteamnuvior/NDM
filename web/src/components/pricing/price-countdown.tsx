@@ -4,6 +4,7 @@ import { Fragment, useSyncExternalStore } from "react";
 import { useBfClock } from "@/components/black-friday/bf-timer";
 import { BF_SALE } from "@/config/black-friday";
 import { withBase } from "@/lib/base-path";
+import { pagePath } from "@/lib/routes";
 
 const noop = () => () => {};
 
@@ -24,17 +25,17 @@ export function PriceCountdown() {
     [t.s, "Secs"],
   ];
   return (
-    <section aria-label="Black Friday countdown" className="pcd-wrap relative z-10 bg-ndm-paper px-[var(--gx)]">
+    <section aria-label={`${BF_SALE.name} countdown`} className="pcd-wrap relative z-10 bg-ndm-paper px-[var(--gx)]">
       <div className="pcd mx-auto max-w-[1040px]">
         <div className="pcd-copy">
           <p className="pcd-tag">
             <i aria-hidden="true" />
-            Black Friday {BF_SALE.when}
+            {BF_SALE.name} {BF_SALE.when}
           </p>
           <p className="pcd-title font-aeonik">
-            Black Friday <span className="tt-strong">{t.live ? "ends in" : "starts in"}</span>
+            {BF_SALE.name} <span className="tt-strong">{t.live ? "ends in" : "starts in"}</span>
           </p>
-          <p className="pcd-text">{t.live ? "Offers end Dec 7 at 11:59 pm, Toronto time." : "Plan your treatments now and be ready when it starts."}</p>
+          <p className="pcd-text">{t.live ? `Offers end ${BF_SALE.ends}, Toronto time.` : "Plan your treatments now and be ready when it starts."}</p>
         </div>
         <div className="pcd-time" role="timer" aria-label={`${t.d} days, ${t.h} hours and ${t.m} minutes`}>
           {cells.map(([n, label], k) => (
@@ -51,8 +52,8 @@ export function PriceCountdown() {
             </Fragment>
           ))}
         </div>
-        <a href={withBase("/black-friday")} className="btn pcd-btn">
-          See Black Friday offers
+        <a href={withBase(pagePath("holidaySale"))} className="btn pcd-btn">
+          See {BF_SALE.name} offers
         </a>
       </div>
     </section>
