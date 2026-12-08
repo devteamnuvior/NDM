@@ -145,3 +145,10 @@ html.vhol .v2-tabs{background:color-mix(in srgb,var(--pp) 90%,transparent)}
 @media (prefers-reduced-motion:reduce){.hol-snow,.hol-snow i{animation:none!important}}
 
 @media (prefers-reduced-motion:reduce){.hol-orn,.hol-spark{animation:none}}
+
+/* the greys carry a little red (user, 2026-12-08): the muted words, the thin black lines and rings; the palette script
+   does the same for the VIP page's blue-greys (pale ones a very light blush, mid ones greys with a touch of red) */
+html.vhol .text-ndm-muted{color:#6E5A5D}
+html.vhol [class*="border-black"]{border-color:rgba(158,18,32,.13)}
+html.vhol [class*="divide-black"]>*{border-color:rgba(158,18,32,.13)}
+html.vhol [class*="ring-black"]{--tw-ring-color:rgba(158,18,32,.12)}

@@ -50,17 +50,19 @@ def bf(r: int, g: int, b: int) -> tuple[int, int, int]:
 
 
 def hol(r: int, g: int, b: int) -> tuple[int, int, int]:
-    """One VIP colour in the Holiday palette: gold stays gold, blue becomes wine red, navy deep burgundy."""
+    """One VIP colour in the Holiday palette: gold stays gold, blue becomes wine red, navy deep burgundy.
+    The greys carry a little red (user, 2026-12-08): pale blue-greys become a very light blush, mid ones greys with a
+    touch of red (they were warm creams and warm greys)."""
     h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
     deg = h * 360
     if 185 <= deg <= 230 and s > 0.55 and 0.2 < l < 0.62:  # the blue accent -> wine red
         nh, ns, nl = 352 / 360, 0.72, l * 0.95
     elif 185 <= deg <= 230 and l < 0.3:  # navy -> deep burgundy
         nh, ns, nl = 352 / 360, 0.72, l * 1.3
-    elif 185 <= deg <= 230 and l > 0.6:  # the pale blue-greys -> warm creams
-        nh, ns, nl = 28 / 360, min(0.45, s * 1.6 + 0.15), l * 0.99
-    elif 185 <= deg <= 230:  # the mid blue-greys -> warm greys
-        nh, ns, nl = 12 / 360, s * 0.35, l
+    elif 185 <= deg <= 230 and l > 0.6:  # the pale blue-greys -> very light blush
+        nh, ns, nl = 356 / 360, min(0.42, s * 1.1 + 0.16), l
+    elif 185 <= deg <= 230:  # the mid blue-greys -> greys with a little red
+        nh, ns, nl = 356 / 360, min(0.2, s * 0.35 + 0.09), l
     else:
         return r, g, b
     nr, ng, nb = colorsys.hls_to_rgb(nh, nl, ns)
