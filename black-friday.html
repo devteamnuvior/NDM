@@ -503,35 +503,45 @@
   .bfd-cta:hover,.bfd-cta:focus-visible{background:#A50E18;border-color:#A50E18}
   @keyframes bfdPulse{70%{box-shadow:0 0 0 8px rgba(238,58,69,0)}100%{box-shadow:0 0 0 0 rgba(238,58,69,0)}}
   @media (prefers-reduced-motion:reduce){.bfd-tab,.bfd-panel,.bfd-scrim{transition:none}.bft-dig,.bft-sep,.bfd-dot{animation:none}}
-  /* the bottom tab and its panel in the Holiday Sale's light look (user, 2026-12-08): very light red, gold and pine green,
-     nothing dark; same rules as web/src/styles/black-friday.css. The other countdowns that use .bft-* keep their look */
-  .bfd-tab{background:#FFF3F0;color:#9E1220;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(194,31,50,.16),0 -12px 30px -16px rgba(158,18,32,.38)}
-  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#FFF3F0 18px)}
-  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#FFF3F0 18px)}
-  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#FFF3F0 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#FFF3F0 14px)}}
-  .bfd-mark{background:linear-gradient(150deg,#D8303F,#B4182B);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(243,213,127,.6)}
-  .bfd-label{color:#2E1A1D}
-  .bfd-badge{background:#B4182B;color:#fff}
+  /* the bottom tab and its panel in the Holiday Sale's red velvet (user, 2026-12-08): the hero's velvet, champagne gold
+     and white words, a soft neutral shadow behind the open panel; same rules as web/src/styles/black-friday.css */
+  .bfd-tab{background:linear-gradient(172deg,#8A0F1B,#5A0A12);color:#fff;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 -12px 30px -16px rgba(30,4,8,.6)}
+  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#5E0A13 18px)}
+  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#5E0A13 18px)}
+  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#5E0A13 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#5E0A13 14px)}}
+  .bfd-mark{background:linear-gradient(150deg,#F3DDA6,#C9A24E);color:#5A0A12}
+  .bfd-badge{background:linear-gradient(135deg,#F3DDA6,#C9A24E);color:#5A0A12}
   .bfd-scrim{background:rgba(24,20,21,.3)}
-  .bfd-panel{color:#2E1A1D;background:radial-gradient(55% 90% at 92% 0%,rgba(232,64,78,.16),transparent 62%),radial-gradient(40% 70% at 0% 100%,rgba(226,194,122,.3),transparent 70%),radial-gradient(30% 50% at 60% 110%,rgba(29,90,64,.08),transparent 70%),linear-gradient(180deg,#FFF6F4,#FDE7E3);box-shadow:0 -24px 60px -34px rgba(24,20,21,.35)}
-  .bfd-tape{height:4px;background:linear-gradient(90deg,transparent,#B4182B 22%,#C9A24E 50%,#1D5A40 78%,transparent)}
-  .bfd-close{border-color:rgba(180,24,43,.28);color:#B4182B}
-  .bfd-close:hover{background:rgba(180,24,43,.07)}
-  .bfd-panel .bfd-cta{background:linear-gradient(135deg,#E2C27A,#C9A24E);border-color:#C9A24E;color:#9E1220;box-shadow:0 14px 30px -14px rgba(169,129,46,.85)}
-  .bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#C9A24E,#B48A34);border-color:#B48A34}
-  .bfd-panel .text-white{color:#2E1A1D}
-  .bfd-panel :is(.text-white\/85,.text-white\/75){color:#4E3A3D}
-  .bfd-panel :is(.text-white\/65,.text-white\/55,.text-white\/45){color:#7A6467}
-  .bfd-panel .border-white\/15{border-color:rgba(194,31,50,.2)}
-  .bfd-panel .bg-white\/\[\.06\]{background:rgba(255,255,255,.75)}
-  .bfd-panel .bft-tile{background:linear-gradient(180deg,#FFFFFF 0%,#FFF8F6 49.5%,#FFF1EE 50.5%,#FFF6F4 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(194,31,50,.14),0 22px 36px -24px rgba(158,18,32,.45)}
-  .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(226,194,122,.22),transparent 70%)}
-  .bfd-panel .bft-tile::after{background:rgba(201,162,78,.38);box-shadow:none}
-  .bfd-panel .bft-num{color:#B4182B}
-  .bfd-panel .bft-sep{color:#C9A24E}
-  .bfd-panel .bft-lab{color:#7A6467}
-  .bfd-panel .bft-bar{background:rgba(158,18,32,.1)}
-  .bfd-panel .bft-bar i{background:linear-gradient(90deg,#B4182B,#C9A24E)}
+  .bfd-panel{color:#fff;background:radial-gradient(52% 80% at 70% 0%,rgba(214,34,46,.5),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(226,194,122,.2),transparent 70%),radial-gradient(36% 60% at 100% 100%,rgba(120,8,20,.6),transparent 70%),linear-gradient(172deg,#7C0D17 0%,#5A0A12 46%,#3A060B 100%);box-shadow:0 -24px 60px -34px rgba(24,20,21,.45)}
+  .bfd-tape{height:3px;background:linear-gradient(90deg,transparent,#C9A24E 25%,#F3DDA6 50%,#C9A24E 75%,transparent)}
+  .bfd-close{border-color:rgba(243,221,166,.3);color:#F3DDA6}
+  .bfd-close:hover{background:rgba(255,255,255,.08)}
+  .bfd-dot{background:#E2C27A;box-shadow:0 0 0 0 rgba(226,194,122,.7)}
+  .bfd-panel h2>span{color:#E2C27A}
+  .bfd-panel .bfd-cta{background:linear-gradient(135deg,#E2C27A,#C9A24E);border-color:#C9A24E;color:#3A0910;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
+  .bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F0D79B,#C9A24E);border-color:#C9A24E}
+  .bfd-panel .border-white\/15{border-color:rgba(243,221,166,.22)}
+  .bfd-panel .bft-tile{background:linear-gradient(180deg,rgba(110,12,22,.85) 0%,rgba(84,9,17,.85) 49.5%,rgba(64,7,13,.9) 50.5%,rgba(78,9,16,.9) 100%);box-shadow:inset 0 1px 0 rgba(255,226,170,.14),0 0 0 1px rgba(243,221,166,.16),0 22px 36px -22px rgba(20,2,5,.7)}
+  .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(226,194,122,.16),transparent 70%)}
+  .bfd-panel .bft-tile::after{background:rgba(20,2,5,.55);box-shadow:0 1px 0 rgba(255,226,170,.08)}
+  .bfd-panel .bft-num{color:#fff}
+  .bfd-panel .bft-sep{color:#E2C27A}
+  .bfd-panel .bft-lab{color:rgba(246,231,210,.7)}
+  .bfd-panel .bft-bar{background:rgba(255,255,255,.12)}
+  .bfd-panel .bft-bar i{background:linear-gradient(90deg,#8F6B28,#E2C27A)}
+  /* snow on the tab and the panel (user, 2026-12-08; the gift ribbons were taken off): snow along the panel's top edge, the
+     countdown on a velvet card with the gold bow on its corner and snow on the other, snow on the gold button; the tab has none (user) */
+  .bfd-tape{display:none}
+  .bfd-drift{position:absolute;left:0;right:0;top:0;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 22' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23E4EBF1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23s)' d='M0 0H240V11C228 15 214 12 200 16C188 19 178 13 165 15C150 18 140 22 126 17C112 12 100 19 86 16C72 13 62 20 48 16C36 13 24 18 12 14C6 12 2 13 0 12Z'/%3E%3C/svg%3E") 0 0/240px 100% repeat-x;filter:drop-shadow(0 2px 3px rgba(20,2,5,.35));pointer-events:none}
+  .bfd-close{top:28px}
+  .bfd-panel .bfd-cta{position:relative;overflow:visible;isolation:isolate}
+  .bfd-cap{position:absolute;left:50%;top:0;z-index:-1;width:min(calc(100% - 46px),250px);height:auto;transform:translate(-50%,-36%);pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(30,40,60,.2))}
+  .bfd-card{position:relative;border-radius:22px;padding:22px 22px 20px;background:rgba(58,6,11,.55);border:1px solid rgba(243,221,166,.22);box-shadow:0 30px 60px -34px rgba(20,2,5,.7),inset 0 1px 0 rgba(255,236,200,.08)}
+  .bfd-card-bow{position:absolute;left:-40px;top:-38px;z-index:2;width:84px;height:auto;transform:rotate(-14deg);filter:drop-shadow(0 12px 16px rgba(25,2,5,.45));pointer-events:none}
+  .bfd-card-snow{position:absolute;right:-7px;top:-9px;z-index:2;width:56px;height:auto;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(25,2,5,.35))}
+  .bfd-card>p:first-of-type{padding-left:42px}
+  @media (max-width:1023px){.bfd-card{margin-top:12px}.bfd-card-bow{left:-14px;top:-28px;width:58px}.bfd-card>p:first-of-type{padding-left:34px}}
+  @media (max-width:639px){.bfd-card{padding:18px 14px 16px}}
   /* submenu items: a thin line under each item (dropdown panels and the phone menu) */
   .menu-item-m{border-bottom:1px solid rgba(20,20,20,.08)}
 
@@ -2076,19 +2086,22 @@ function BfDock() {
       </button>
       <section id="bfd-panel" role="dialog" aria-modal="false" aria-label={S.name} className={`bfd-panel ${open ? 'is-open' : ''}`} {...(open ? {} : { inert: '' })}>
         <span aria-hidden="true" className="bfd-tape" />
+        <span aria-hidden="true" className="bfd-drift" />
         <button type="button" onClick={close} aria-label={`Close the ${S.name} panel`} className="bfd-close">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
-        <div className="mx-auto grid max-w-[1180px] gap-8 px-[var(--gx)] pb-[calc(28px+env(safe-area-inset-bottom))] pt-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-14 lg:pb-12 lg:pt-12">
+        <div className="mx-auto grid max-w-[1180px] gap-8 px-[var(--gx)] pb-[calc(28px+env(safe-area-inset-bottom))] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-14 lg:pb-12 lg:pt-14">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3.5 py-1.5 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/85"><i aria-hidden="true" className="bfd-dot" />{S.name} · {S.when}</p>
             <h2 className="mt-4 font-aeonik text-[clamp(44px,6vw,84px)] font-normal leading-[.92] tracking-[-0.04em] text-white">{S.name}<span className="text-[#EE3A45]">.</span></h2>
             <p className="mt-4 max-w-[46ch] font-inter text-[15.5px] leading-[1.6] text-white/75"><b className="font-semibold text-white">{S.badge} selected treatments</b> at both Toronto clinics. Build your plan, then book a free consultation to claim it.</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={S.href} className="btn bfd-cta">See the {S.name} deals</a>
+              <a href={S.href} className="btn bfd-cta"><img src="assets/holiday/snow-1.webp" width="424" height="77" alt="" aria-hidden="true" decoding="async" className="bfd-cap" />See the {S.name} deals</a>
             </div>
           </div>
-          <div>
+          <div className="bfd-card">
+            <img src="assets/holiday/bow-gold.webp" width="320" height="313" alt="" aria-hidden="true" decoding="async" className="bfd-card-bow" />
+            <img src="assets/holiday/snow-6.webp" width="69" height="61" alt="" aria-hidden="true" decoding="async" className="bfd-card-snow" />
             <p className="mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/65"><span>{t.live ? 'Offers end in' : `${S.name} starts in`}</span><span className="hidden text-white/45 sm:inline">{t.live ? S.ends : S.starts}</span></p>
             <BfTimer t={t} size="lg" name={S.name} />
             {t.live

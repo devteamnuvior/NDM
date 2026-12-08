@@ -46,35 +46,32 @@ DOCK = [
 ]
 
 CSS_ANCHOR = "  @media (prefers-reduced-motion:reduce){.bfd-tab,.bfd-panel,.bfd-scrim{transition:none}.bft-dig,.bft-sep,.bfd-dot{animation:none}}\n"
-CSS = CSS_ANCHOR + '''  /* the bottom tab and its panel in the Holiday Sale's light look (user, 2026-12-08): very light red, gold and pine green,
-     nothing dark; same rules as web/src/styles/black-friday.css. The other countdowns that use .bft-* keep their look */
-  .bfd-tab{background:#FFF3F0;color:#9E1220;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(194,31,50,.16),0 -12px 30px -16px rgba(158,18,32,.38)}
-  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#FFF3F0 18px)}
-  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#FFF3F0 18px)}
-  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#FFF3F0 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#FFF3F0 14px)}}
-  .bfd-mark{background:linear-gradient(150deg,#D8303F,#B4182B);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(243,213,127,.6)}
-  .bfd-label{color:#2E1A1D}
-  .bfd-badge{background:#B4182B;color:#fff}
+CSS = CSS_ANCHOR + '''  /* the bottom tab and its panel in the Holiday Sale's red velvet (user, 2026-12-08): the hero's velvet, champagne gold
+     and white words, a soft neutral shadow behind the open panel; same rules as web/src/styles/black-friday.css */
+  .bfd-tab{background:linear-gradient(172deg,#8A0F1B,#5A0A12);color:#fff;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 -12px 30px -16px rgba(30,4,8,.6)}
+  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#5E0A13 18px)}
+  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#5E0A13 18px)}
+  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#5E0A13 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#5E0A13 14px)}}
+  .bfd-mark{background:linear-gradient(150deg,#F3DDA6,#C9A24E);color:#5A0A12}
+  .bfd-badge{background:linear-gradient(135deg,#F3DDA6,#C9A24E);color:#5A0A12}
   .bfd-scrim{background:rgba(24,20,21,.3)}
-  .bfd-panel{color:#2E1A1D;background:radial-gradient(55% 90% at 92% 0%,rgba(232,64,78,.16),transparent 62%),radial-gradient(40% 70% at 0% 100%,rgba(226,194,122,.3),transparent 70%),radial-gradient(30% 50% at 60% 110%,rgba(29,90,64,.08),transparent 70%),linear-gradient(180deg,#FFF6F4,#FDE7E3);box-shadow:0 -24px 60px -34px rgba(24,20,21,.35)}
-  .bfd-tape{height:4px;background:linear-gradient(90deg,transparent,#B4182B 22%,#C9A24E 50%,#1D5A40 78%,transparent)}
-  .bfd-close{border-color:rgba(180,24,43,.28);color:#B4182B}
-  .bfd-close:hover{background:rgba(180,24,43,.07)}
-  .bfd-panel .bfd-cta{background:linear-gradient(135deg,#E2C27A,#C9A24E);border-color:#C9A24E;color:#9E1220;box-shadow:0 14px 30px -14px rgba(169,129,46,.85)}
-  .bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#C9A24E,#B48A34);border-color:#B48A34}
-  .bfd-panel .text-white{color:#2E1A1D}
-  .bfd-panel :is(.text-white\\/85,.text-white\\/75){color:#4E3A3D}
-  .bfd-panel :is(.text-white\\/65,.text-white\\/55,.text-white\\/45){color:#7A6467}
-  .bfd-panel .border-white\\/15{border-color:rgba(194,31,50,.2)}
-  .bfd-panel .bg-white\\/\\[\\.06\\]{background:rgba(255,255,255,.75)}
-  .bfd-panel .bft-tile{background:linear-gradient(180deg,#FFFFFF 0%,#FFF8F6 49.5%,#FFF1EE 50.5%,#FFF6F4 100%);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(194,31,50,.14),0 22px 36px -24px rgba(158,18,32,.45)}
-  .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(226,194,122,.22),transparent 70%)}
-  .bfd-panel .bft-tile::after{background:rgba(201,162,78,.38);box-shadow:none}
-  .bfd-panel .bft-num{color:#B4182B}
-  .bfd-panel .bft-sep{color:#C9A24E}
-  .bfd-panel .bft-lab{color:#7A6467}
-  .bfd-panel .bft-bar{background:rgba(158,18,32,.1)}
-  .bfd-panel .bft-bar i{background:linear-gradient(90deg,#B4182B,#C9A24E)}
+  .bfd-panel{color:#fff;background:radial-gradient(52% 80% at 70% 0%,rgba(214,34,46,.5),transparent 70%),radial-gradient(40% 70% at 0% 100%,rgba(226,194,122,.2),transparent 70%),radial-gradient(36% 60% at 100% 100%,rgba(120,8,20,.6),transparent 70%),linear-gradient(172deg,#7C0D17 0%,#5A0A12 46%,#3A060B 100%);box-shadow:0 -24px 60px -34px rgba(24,20,21,.45)}
+  .bfd-tape{height:3px;background:linear-gradient(90deg,transparent,#C9A24E 25%,#F3DDA6 50%,#C9A24E 75%,transparent)}
+  .bfd-close{border-color:rgba(243,221,166,.3);color:#F3DDA6}
+  .bfd-close:hover{background:rgba(255,255,255,.08)}
+  .bfd-dot{background:#E2C27A;box-shadow:0 0 0 0 rgba(226,194,122,.7)}
+  .bfd-panel h2>span{color:#E2C27A}
+  .bfd-panel .bfd-cta{background:linear-gradient(135deg,#E2C27A,#C9A24E);border-color:#C9A24E;color:#3A0910;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
+  .bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F0D79B,#C9A24E);border-color:#C9A24E}
+  .bfd-panel .border-white\\/15{border-color:rgba(243,221,166,.22)}
+  .bfd-panel .bft-tile{background:linear-gradient(180deg,rgba(110,12,22,.85) 0%,rgba(84,9,17,.85) 49.5%,rgba(64,7,13,.9) 50.5%,rgba(78,9,16,.9) 100%);box-shadow:inset 0 1px 0 rgba(255,226,170,.14),0 0 0 1px rgba(243,221,166,.16),0 22px 36px -22px rgba(20,2,5,.7)}
+  .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(226,194,122,.16),transparent 70%)}
+  .bfd-panel .bft-tile::after{background:rgba(20,2,5,.55);box-shadow:0 1px 0 rgba(255,226,170,.08)}
+  .bfd-panel .bft-num{color:#fff}
+  .bfd-panel .bft-sep{color:#E2C27A}
+  .bfd-panel .bft-lab{color:rgba(246,231,210,.7)}
+  .bfd-panel .bft-bar{background:rgba(255,255,255,.12)}
+  .bfd-panel .bft-bar i{background:linear-gradient(90deg,#8F6B28,#E2C27A)}
 '''
 
 for name in ('index.html', 'promotion.html'):
@@ -85,3 +82,9 @@ for name in ('index.html', 'promotion.html'):
         s = s.replace(a, b)
     f.write_text(s)
     print('patched', name)
+
+# Later the same day (user, 2026-12-08), edited in both shells directly, not by this script: the panel and tab took the
+# Holiday Sale page's red velvet; the gift ribbons tried after that were taken off again. Now: snow along the panel's top
+# edge (.bfd-drift), the countdown on a velvet card with the gold glitter bow on its corner and snow on the other
+# (.bfd-card, .bfd-card-bow, .bfd-card-snow), snow on the gold button (.bfd-cap); the tab has no snow (user); pictures in
+# assets/holiday/. The rules mirror the end of web/src/styles/black-friday.css.
