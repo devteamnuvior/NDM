@@ -90,7 +90,7 @@ export const HUB_GROUPS: HubGroup[] = [
     intro: "Clinical skin care, from collagen induction and peels to medical facials, chosen after a skin analysis.",
     items: [
       { slug: "visia-skin-analysis", text: "Imaging that maps spots, wrinkles, texture, pores and redness. Included with every consultation.", areas: ["skin"], concerns: ["Skin analysis"], img: `${M}visia-skin-analysis.jpg` },
-      { slug: "microneedling", text: "Collagen induction with Dermapen 4, with PRP or exosomes as options for your skin's needs.", areas: ["face", "skin"], concerns: ["Acne scars", "Texture", "Fine lines"], img: `${M}microneedling.jpg` },
+      { slug: "microneedling", text: "Collagen induction, with PRP or exosomes as options for your skin's needs.", areas: ["face", "skin"], concerns: ["Acne scars", "Texture", "Fine lines"], img: `${M}microneedling.jpg` },
       { slug: "chemical-peels", text: "Professional peels, light to deeper, chosen for your skin type, tone and the concern being treated.", areas: ["face", "skin"], concerns: ["Texture", "Pigmentation", "Acne"], img: `${M}chemical-peels.jpg` },
       { slug: "dermamelan", text: "A professional depigmenting protocol by Mesoestetic for stubborn pigmentation and uneven tone.", areas: ["face", "skin"], concerns: ["Melasma", "Pigmentation"], img: `${M}cosmelan-dermamelan.jpg` },
       { slug: "acnelan", text: "A clinical program by Mesoestetic for oily, acne-prone skin, combining an in-clinic step and home care.", areas: ["face", "skin"], concerns: ["Acne"] },
@@ -229,7 +229,6 @@ export const HUB_TECH: { name: string; what: string; slugs: string[] }[] = [
   { name: "Fotona lasers", what: "Laser platforms used for body contouring, scalp treatments and NightLase® snoring treatment at the clinic.", slugs: ["tightsculpting", "laser-hair-rejuvenation", "snoring-treatment"] },
   { name: "Cutera Limelight IPL", what: "Intense pulsed light for the look of sun damage, redness and uneven tone.", slugs: ["photo-rejuvenation"] },
   { name: "CoolSculpting®", what: "Controlled cooling for non-surgical fat reduction in treated areas.", slugs: ["coolsculpting"] },
-  { name: "Dermapen 4", what: "A microneedling pen for collagen induction, with PRP or exosomes as options.", slugs: ["microneedling"] },
   { name: "APTOS threads", what: "Absorbable lifting threads for a non-surgical lift of the face and neck.", slugs: ["aptos-thread-lift"] },
   { name: "Mesoestetic", what: "Professional protocols for pigmentation, acne and aging skin, including Dermamelan® and Acnelan®.", slugs: ["dermamelan", "acnelan", "age-element-facial", "chemical-peels"] },
 ];

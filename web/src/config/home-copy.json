@@ -13,7 +13,7 @@
       { "icon": "clinics", "label": "Two Toronto clinics" },
       { "icon": "analysis", "label": "Free VISIA® skin analysis" }
     ],
-    "brands": ["Fotona", "Cutera", "VISIA®", "Dermapen 4", "Aptos", "Juvéderm®", "Sculptra®", "Radiesse®", "Mesoestetic", "Dermaceutic", "CoolSculpting®"]
+    "brands": ["Fotona", "Cutera", "VISIA®", "Aptos", "Juvéderm®", "Sculptra®", "Radiesse®", "Mesoestetic", "Dermaceutic", "CoolSculpting®"]
   },
   "about": {
     "tag": "About NewDermaMed",
