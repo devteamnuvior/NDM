@@ -38,6 +38,13 @@ const PROC = {
   /* About (ProcOverview tabs): Ray's five tabs; the key numbers beside them are this page's */
   overview: {
     tag: 'About', lead: 'What can I expect', strong: 'from Botox® treatment?', dark: true, /* a full-bleed dark band, no card (ProcOverview) */
+    /* three videos above the heading (user, 2026-12-10): the covers are the user's frames; the videos come later, so the lengths
+       are placeholders to replace with the real ones */
+    videos: [
+      { img: 'assets/botox/video-welcome.webp', tag: 'NewDermaMed', title: 'Welcome to the Scientific Department', time: '1:12' },
+      { img: 'assets/botox/video-skin-booster.webp', tag: 'Chapter 01', title: 'What is a skin booster?', time: '2:48' },
+      { img: 'assets/botox/video-questions.webp', tag: 'Chapter 09', title: 'Your questions, answered', time: '3:05' },
+    ],
     tabs: [
       { label: 'Treatment Overview', stat: ['20+', 'years of clinical research'], text: [
         'By momentarily relaxing the underlying muscles that cause expression lines, Botox® Cosmetic is a reliable, non-surgical procedure that reduces wrinkles and fine lines. Botox® is one of the most researched and secure cosmetic procedures in the world, having been used in more than 78 countries and undergoing more than 20 years of clinical research. Our experts at NewDermaMed use precise injections to produce refreshed, natural-looking results without changing your distinctive facial expressions.'] },
@@ -271,6 +278,70 @@ function ProcGlance({ p, wide }) {
    round 29: About, redesigned with its own theme: a deep navy band with slowly drifting light orbs and a turning dotted ring,
    numbered tabs down the left (a scrolling row on phones) and a glass panel with the tab's text and its key number.
    All five panels stay in the page for crawlers (hidden ones carry data-pre-keep). */
+/* the About videos (user, 2026-12-10): under the "02 About" tag, one large video on the left and two smaller ones on the right
+   (phones: the large one, then the two side by side). Each frame looks like a real player: a play button in the middle like
+   YouTube's and a control bar (play, sound, time, progress, full screen); the title and length sit under the frame. The videos
+   are added later; until then a frame is a button that does nothing more. */
+const PV_CSS = `
+.pv-card{display:block;width:100%;text-align:left}
+.pv-frame{position:relative;display:block;overflow:hidden;border-radius:18px;background:#0B1B29;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -36px rgba(0,0,0,.8);transition:box-shadow .5s var(--e-out)}
+.pv-card:hover .pv-frame{box-shadow:0 0 0 1px rgba(255,255,255,.24),0 36px 70px -34px rgba(0,0,0,.85)}
+.pv-card:focus-visible{outline:none}
+.pv-card:focus-visible .pv-frame{outline:3px solid rgba(38,177,231,.7);outline-offset:3px}
+.pv-pic{transition:transform 1.1s var(--e-out)}
+.pv-card:hover .pv-pic{transform:scale(1.03)}
+.pv-shade{background:linear-gradient(180deg,rgba(6,16,26,0) 62%,rgba(6,16,26,.7) 100%)}
+.pv-play{width:68px;height:48px;border-radius:14px;background:rgba(8,20,32,.62);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .4s var(--e-out),background-color .25s ease}
+.pv-card:hover .pv-play{transform:translate(-50%,-50%) scale(1.06);background:#0F80C3;border-color:#0F80C3}
+.pv-sm .pv-play{width:54px;height:38px;border-radius:12px}
+.pv-ctrl{opacity:.92;transition:opacity .3s ease}
+.pv-bar{height:3px;border-radius:9px;background:rgba(255,255,255,.28)}
+.pv-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#26B1E7}
+@media (prefers-reduced-motion:reduce){.pv-frame,.pv-pic,.pv-play{transition:none}}
+`;
+const PvIcon = ({ d, size = 16 }) => <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+function PvVideo({ v, big }) {
+  return (
+    <button type="button" className={`pv-card group ${big ? '' : 'pv-sm'}`} aria-label={`Play video: ${v.title}, ${v.time}`}>
+      <span className="pv-frame aspect-video">
+        <img src={v.img} alt="" loading="lazy" decoding="async" className="pv-pic absolute inset-0 h-full w-full object-cover" />
+        <span aria-hidden="true" className="pv-shade absolute inset-0" />
+        <span aria-hidden="true" className="pv-play absolute left-1/2 top-1/2 grid -translate-x-1/2 -translate-y-1/2 place-items-center text-white">
+          <svg width={big ? 22 : 18} height={big ? 22 : 18} viewBox="0 0 24 24" fill="currentColor" className="translate-x-[1px]"><path d="M7 4.8v14.4a1 1 0 0 0 1.52.85l11.5-7.2a1 1 0 0 0 0-1.7L8.52 3.95A1 1 0 0 0 7 4.8Z" /></svg>
+        </span>
+        <span aria-hidden="true" className={`pv-ctrl absolute inset-x-0 bottom-0 flex items-center text-white/90 ${big ? 'gap-3 px-4 pb-3.5' : 'gap-2 px-3 pb-2.5'}`}>
+          <PvIcon size={big ? 15 : 12} d={<path d="M7 4.8v14.4l11.5-7.2Z" fill="currentColor" />} />
+          {big && <PvIcon size={16} d={<><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6" /></>} />}
+          <span className={`font-inter tabular-nums text-white/80 ${big ? 'text-[12px]' : 'text-[10.5px]'}`}>0:00 / {v.time}</span>
+          <span className="pv-bar flex-1"><i /></span>
+          <PvIcon size={big ? 15 : 12} d={<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />} />
+        </span>
+      </span>
+      <span className={`flex items-baseline justify-between gap-3 ${big ? 'mt-3.5' : 'mt-2.5'}`}>
+        <span className="min-w-0">
+          <span className={`block font-inter font-semibold uppercase tracking-[.14em] text-ndm-sky ${big ? 'text-[11.5px]' : 'text-[10.5px]'}`}>{v.tag}</span>
+          <span className={`mt-1 block font-aeonik leading-[1.2] tracking-[-0.01em] text-white ${big ? 'text-[clamp(20px,1.8vw,26px)]' : 'text-[clamp(16px,1.25vw,18px)]'}`}>{v.title}</span>
+        </span>
+        <span className={`shrink-0 font-inter tabular-nums text-white/65 ${big ? 'text-[13.5px]' : 'text-[12.5px]'}`}>{v.time}</span>
+      </span>
+    </button>
+  );
+}
+function ProcVideos({ items }) {
+  const [first, ...rest] = items;
+  return (
+    <>
+      <style>{PV_CSS}</style>
+      <div className="rv mt-[clamp(20px,3vh,32px)] mb-[clamp(56px,8vh,88px)] grid gap-5 text-left lg:grid-cols-[minmax(0,2.3fr)_minmax(0,1fr)] lg:items-start lg:gap-6" style={{ transitionDelay: '.04s' }}>
+        <PvVideo v={first} big />
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-5">
+          {rest.map((v) => <PvVideo key={v.title} v={v} />)}
+        </div>
+      </div>
+    </>
+  );
+}
+
 function ProcOverview({ p }) {
   const ref = useRef(null), tabs = useRef([]);
   useReveal(ref);
@@ -291,6 +362,7 @@ function ProcOverview({ p }) {
       <div className={`${TX_WRAP} relative`}>
         <div className="text-center">
           <Eyebrow dark={dk} className="rv">{n && <span className={`tabular-nums ${dk ? 'text-ndm-sky' : 'text-ndm-deep'}`}>{n}</span>}{o.tag}</Eyebrow>
+          {o.videos && <ProcVideos items={o.videos} />}
           <TwoTone id="overview-title" dark={dk} className="rv mx-auto mt-3" size="text-[clamp(26px,min(2.8vw,4.6vh),40px)]" lead={twoLine(o.lead)} strong={o.strong} style={{ transitionDelay: '.06s' }} />
         </div>
         {/* round 31: the tab names sit in one row on top again; the panel below is compact so the section fits one view */}
