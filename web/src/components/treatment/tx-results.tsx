@@ -19,14 +19,14 @@ const FAN = [
 ];
 
 /**
- * Results: compare cards side by side (two per row on phones). With fewer than four real cases the last
+ * Results: compare cards side by side (two per row on phones). With fewer than four real cases (or always, when `max` is set) the last
  * place is a "more cases" tile that opens the gallery, rather than a repeated photo.
  * `dark` (procedure and concern pages): a deep navy band with two slow light orbs and dark glass cards.
  */
 export function TxResults({ results: t, number, dark = false }: { results: TxResultsContent; number: string; dark?: boolean }) {
   const gallery = pagePath("beforeAfter");
   const all = t.cases ?? [];
-  const cases = all.slice(0, 4);
+  const cases = all.slice(0, t.max || 4);
   return (
     <RevealSection id="results" aria-labelledby="results-title" {...(dark ? { "data-nav": "dark" } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? "rs-dark overflow-hidden text-white" : "bg-ndm-paper"}`}>
       {dark && (
@@ -95,7 +95,7 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
                 </figure>
               </li>
             ))}
-            {cases.length < 4 && (
+            {(t.max || cases.length < 4) && (
               <li className="rv" style={{ transitionDelay: `${0.06 * cases.length}s` }}>
                 <a href={withBase(gallery)} target="_blank" rel="noopener" className="tx-more group relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
                   <span aria-hidden="true" className="tx-more-mesh absolute inset-0" />

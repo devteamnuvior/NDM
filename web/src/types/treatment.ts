@@ -80,6 +80,8 @@ export interface TxIntroContent {
   /** The frame's own shape ("1 / 1"), for a diagram that must show whole; left out, the usual wide frame. */
   ratio?: string;
   points: [title: string, text: string][];
+  /** Centre each point's title against its text (baseline when left out). */
+  mid?: boolean;
 }
 
 export interface TxResultsContent {
@@ -90,6 +92,8 @@ export interface TxResultsContent {
   cases?: BeforeAfterCase[];
   /** Or: photos that already show before and after side by side (files under /assets). */
   pics?: { src: string; label: string }[];
+  /** How many compare cards show beside the gallery tile (four, and the tile only when there is room, when left out). */
+  max?: number;
 }
 
 export interface TxWhyContent {
@@ -107,7 +111,7 @@ export interface ProcedurePage extends TxHeroContent {
   nav: [id: string, label: string][];
   intro: TxIntroContent;
   film: { src: string; poster: string; lead: string; strong: string; text: string; chips: string[] };
-  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
+  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; /** Video cards under the tag, above the heading: the first is the large one. */ videos?: ProcVideo[]; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
   choose: { img: string; alt: string; tag: string; lead: string; strong: string; text?: string; cards: [title: string, text: string][] };
   reel: { src: string; poster: string; tag: string; lead: string; strong: string; text: string };
   why: TxWhyContent;
@@ -133,4 +137,12 @@ export interface ProcedurePage extends TxHeroContent {
   };
   faq: { lead: string; strong: string; sub: string };
   faqs: [question: string, answer: string][];
+}
+
+/** One video card of a procedure's About section: its cover (a file under /assets), tag, title and length. */
+export interface ProcVideo {
+  img: string;
+  tag: string;
+  title: string;
+  time: string;
 }

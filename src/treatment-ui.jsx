@@ -195,7 +195,7 @@ function TxIntro({ p }) {
             {t.points.map(([h, d], i) => (
               <li key={h} className="rv flex items-start gap-4 rounded-[18px] bg-white px-5 py-4 ring-1 ring-ndm-ink/[.06] shadow-[0_18px_40px_-34px_rgba(27,36,43,.35)] sm:items-center" style={{ transitionDelay: `${0.14 + i * 0.05}s` }}>
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-ndm-blue/10 text-ndm-deep"><IconTick size={15} /></span>
-                <span className="grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                <span className={`grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:gap-4 ${t.mid ? 'sm:items-center' : 'sm:items-baseline'}`}>
                   <span className="font-aeonik text-[21px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">{h}</span>
                   <span className="font-inter text-[15.5px] leading-[1.55] text-ndm-ink/80">{d}</span>
                 </span>
@@ -452,7 +452,8 @@ function TxResults({ p, dark = false }) {
   const t = p.results;
   const n = txNum(p, 'results');
   const more = t.more || BA_ALL;
-  const cases = (t.cases || []).slice(0, 4);
+  const max = t.max || 4;
+  const cases = (t.cases || []).slice(0, max);
   return (
     <section ref={ref} id="results" aria-labelledby="results-title" {...(dark ? { 'data-nav': 'dark' } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? 'rs-dark overflow-hidden text-white' : 'bg-ndm-paper'}`}>
       {dark && <><style>{RS_DARK_CSS}</style><span aria-hidden="true" className="rs-orb rs-orb-a" /><span aria-hidden="true" className="rs-orb rs-orb-b" /></>}
@@ -492,7 +493,7 @@ function TxResults({ p, dark = false }) {
               </figure>
             </li>
           ))}
-          {cases.length < 4 && (
+          {(t.max || cases.length < 4) && (
             <li className="rv" style={{ transitionDelay: `${0.06 * cases.length}s` }}>
               {/* the last tile: a soft blue and peach gradient that drifts slowly, a fanned stack of case photos and a frosted
                  panel with the text and a big arrow; same 4:5 box as the compare photos */}
@@ -567,7 +568,7 @@ function TxPair({ p }) {
     <section ref={ref} id="combinations" aria-labelledby="pair-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead p={p} id="combinations" tag={t.tag || 'Elevate your results'} hid="pair-title" lead={t.lead} strong={t.strong} text={t.text} />
       {/* when each pairing usually happens: two stops joined by a line, the treatments as chips */}
-      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-0 md:p-2`}>
+      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-4 md:p-2`}>
         {t.groups.map(([g, items], i) => (
           <li key={g} className={`relative rounded-[20px] p-5 md:p-7 ${i ? 'bg-white/70' : 'bg-white shadow-[0_18px_40px_-30px_rgba(15,60,95,.45)]'}`}>
             <p className="flex items-center gap-3 font-aeonik text-[clamp(19px,1.6vw,22px)] leading-[1.2] tracking-[-0.01em] text-ndm-ink">
@@ -576,7 +577,7 @@ function TxPair({ p }) {
             <ul className="mt-4 flex flex-wrap gap-2" role="list">
               {items.map((x) => <li key={x} className="rounded-full bg-ndm-paper px-3.5 py-1.5 font-inter text-[14px] text-ndm-ink ring-1 ring-ndm-ink/[.08]">{x}</li>)}
             </ul>
-            {i === 0 && <span aria-hidden="true" className="tx-when-arrow absolute -right-5 top-1/2 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid"><IconArrow /></span>}
+            {i === 0 && <span aria-hidden="true" className="tx-when-arrow absolute -right-7 top-1/2 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid"><IconArrow /></span>}
           </li>
         ))}
       </ol>
