@@ -117,7 +117,7 @@ aptos = (SRC / "build_aptos.py").read_text()
 build("aptos", "Aptos Thread Lift page", [py_block(aptos, "css"), py_block(aptos, "SPACING")], [MORE, VISIT, JOURNEY])
 
 botox = (SRC / "build_procedure.py").read_text()
-build("botox", "Botox page", [py_block(botox, "css"), js_block(media, "MEDIA_CSS"), py_block(botox, "SPACING")], [DARK, VISIT, JOURNEY])
+build("botox", "Botox page", [py_block(botox, "css"), js_block(media, "MEDIA_CSS"), py_block(botox, "SPACING")], [DARK, VISIT, JOURNEY, ("about: the video cards", js_block(procedure, "PV_CSS"))])
 
 concern = (SRC / "build_concern.py").read_text()
 concern_ui = (SRC / "concern-ui.jsx").read_text()

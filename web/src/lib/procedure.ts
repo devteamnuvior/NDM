@@ -1,6 +1,7 @@
 import "server-only";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
 import { withRealLinks } from "@/lib/site-links";
+import { BOTOX } from "@/config/botox";
 import { BUILT_IN_PROCEDURES, PROCEDURE_SHARED } from "@/config/procedure";
 import { parentCrumbs, postPath, procedurePath, type PostCrumb, type PostPath } from "@/lib/post-paths";
 import { toSlug } from "@/lib/routes";
@@ -169,6 +170,9 @@ function fromWordPress(wp: WPProcedure, prices: SitePrices | null): ProcedureVie
     film: { ...S.film, lead: name },
     overview: {
       ...S.overview,
+      /* the About videos are the Botox page's own (prototype, 2026-12-10): no WordPress field yet, so they are
+         read from the built-in page; the covers are placeholders until the videos come */
+      videos: wp.slug === "botox" ? BOTOX.overview.videos : undefined,
       lead: c.about_lead,
       strong: c.about_strong,
       /* no procedure shows a "Pricing" tab under About (user, 2026-11-18): prices have their own section. The tab
