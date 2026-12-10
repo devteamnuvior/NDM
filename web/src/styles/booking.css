@@ -1,0 +1,343 @@
+/* Booking: the glass card on the photo, the stacked steps, the picker and the dark summary card.
+   Copied rule for rule from the prototype, in its order. */
+.book-shell{background:rgba(250,250,248,.92);-webkit-backdrop-filter:blur(14px) saturate(130%);backdrop-filter:blur(14px) saturate(130%);box-shadow:0 40px 80px -40px rgba(11,15,19,.6)}
+.book-step{grid-area:1/1;min-width:0;transition:opacity .35s ease}.book-step.is-off{visibility:hidden;opacity:0}
+.book-sum{background:radial-gradient(90% 70% at 100% 0%,rgba(38,177,231,.32),transparent 60%),linear-gradient(160deg,#1B242B,#0B0F13)}
+.book-pop{visibility:hidden;transition:visibility 0s linear .5s}
+.book-pop.is-on{visibility:visible;transition-delay:0s}
+.book-scrim{opacity:0;transition:opacity .35s ease}
+.book-pop.is-on .book-scrim{opacity:1}
+.book-card{transform:translate3d(0,100%,0);transition:transform .55s var(--e-out)}
+.book-pop.is-on .book-card{transform:none}
+@media (min-width:640px){.book-card{opacity:0;transform:translate3d(0,18px,0) scale(.97);transition:transform .55s var(--e-out),opacity .3s ease}.book-pop.is-on .book-card{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.cart-pill,.book-scrim,.book-card{transition:none}.cart-bump{animation:none}}
+/* booking thank-you tick */
+.book-tick{animation:bookTick .6s var(--e-out) both}
+@keyframes bookTick{from{opacity:0;transform:scale(.6)}}
+.book-badge{background:linear-gradient(90deg,rgba(255,166,23,.18),rgba(255,166,23,.08));border:1px solid rgba(255,166,23,.35)}
+.book-badge-dot{box-shadow:0 6px 14px -6px rgba(255,166,23,.9)}
+/* The picker (2026-11-19, a design of this site, not the prototype's): category tiles under two
+   headings, option rows with a check box, the two standing choices. */
+.book-cats{display:grid;gap:16px}
+.book-cats-h{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:11px;font-weight:600;line-height:1;letter-spacing:.14em;text-transform:uppercase;color:#5A646C}
+.book-cats-h::after{content:"";flex:1;height:1px;background:rgba(27,36,43,.09)}
+.book-cats-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.book-cats-row{display:flex;gap:6px;overflow-x:auto;margin:-7px -4px;padding:7px 4px}
+.book-cat{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:46px;padding:6px 8px;border:1px solid transparent;border-radius:12px;background:#F2F2EF;color:#1B242B;font-size:13px;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
+.book-cat.is-on{background:#fff;border-color:#0F80C3;color:#0F80C3;box-shadow:0 0 0 3px rgba(32,158,217,.14)}
+.book-cat:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.3)}
+.book-cat-n{position:absolute;top:-6px;right:-4px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border:2px solid #fff;border-radius:999px;background:#FFA617;color:#1B242B;font-size:10.5px;font-weight:700;line-height:1;animation:bookPop .45s var(--e-out) both}
+@keyframes bookPop{from{transform:scale(.3);opacity:0}}
+@media (min-width:640px){.book-cat{font-size:14px;min-height:48px}}
+@media (hover:hover){.book-cat:not(.is-on):hover{background:#fff;border-color:rgba(27,36,43,.16)}}
+.is-compact .book-cat{flex:none;min-height:34px;padding:0 14px;border-radius:999px;font-size:13px}
+.is-compact .book-cat-n{top:-5px;right:-3px}
+@media (prefers-reduced-motion:no-preference){
+.book-panel.is-on>label{animation:bookOptIn .45s var(--e-out) both;animation-delay:calc(var(--i,0)*28ms)}
+}
+@keyframes bookOptIn{from{opacity:0;transform:translateY(6px)}}
+/* option rows */
+.book-opt{display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border:1px solid rgba(27,36,43,.13);border-radius:12px;background:#fff;color:#1B242B;font-size:13.5px;line-height:1.3;box-shadow:0 1px 0 rgba(27,36,43,.03);transition:background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.is-compact .book-opt{min-height:38px;padding:6px 11px;font-size:13px}
+/* from tablets up no option runs onto a second line: two columns, one line each */
+@media (min-width:640px){.book-opt{white-space:nowrap}.is-compact .book-opt{gap:8px;padding:6px 10px;font-size:12.5px}}
+.book-check{display:grid;place-items:center;flex:none;width:18px;height:18px;border:1.5px solid rgba(27,36,43,.28);border-radius:6px;background:#fff;color:#fff;transition:background-color .2s ease,border-color .2s ease,transform .35s var(--e-out)}
+.book-check path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .3s ease .05s}
+.book-in:hover+.book-opt,.book-in:hover+.book-alt{border-color:rgba(15,128,195,.6)}
+.book-in:hover+.book-opt .book-check{border-color:#0F80C3}
+.book-in:checked+.book-opt{border-color:#0F80C3;background:#EEF7FC;box-shadow:inset 0 0 0 1px #0F80C3}
+.book-in:checked+.book-opt .book-check{border-color:#0F80C3;background:#0F80C3;transform:scale(1.08)}
+.book-in:checked+.book-opt .book-check path{stroke-dashoffset:0}
+.book-in:focus-visible+.book-opt,.book-in:focus-visible+.book-alt{box-shadow:0 0 0 4px rgba(32,158,217,.25)}
+/* check box pills ("Reach me by"), the clinic cards with their radio dot, and the numbered headings of the
+   clinic step (user, 2026-11-27) */
+.book-opt-pill{width:auto;min-height:40px;padding:0 16px 0 12px;border-radius:999px;font-weight:500}
+.book-opt-clinic{min-height:54px;white-space:normal;line-height:1.3}
+.book-radio{flex:none;width:18px;height:18px;border:1.5px solid rgba(27,36,43,.28);border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3.5px #fff;transition:background-color .2s ease,border-color .2s ease}
+.book-in:hover+.book-opt .book-radio{border-color:#0F80C3}
+.book-in:checked+.book-opt .book-radio{border-color:#0F80C3;background:#0F80C3}
+.book-num{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-top:16px;font-size:13.5px;font-weight:600;line-height:1.35;color:#1B242B}
+.book-num-n{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#0F80C3;color:#fff;font-size:12px;font-weight:700;line-height:1;transition:background-color .25s ease,color .25s ease}
+.book-num.is-done .book-num-n{background:#FFA617;color:#1B242B}
+.book-num.is-off .book-num-n{background:rgba(27,36,43,.1);color:#5A646C}
+.book-ways{transition:opacity .3s ease}
+.book-ways.is-waiting{opacity:.5}
+/* the two standing choices */
+.book-alts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(27,36,43,.14)}
+.book-alt{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid rgba(27,36,43,.13);border-radius:999px;background:#fff;color:#1B242B;font-size:13.5px;line-height:1.3;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.book-in:checked+.book-alt{border-color:#0F80C3;background:#0F80C3;color:#fff}
+@media (prefers-reduced-motion:reduce){.book-cat-n{animation:none}.book-cat,.book-check,.book-check path,.book-radio,.book-num-n,.book-ways{transition:none}}
+@media (max-width:639px){.book-step.is-off{display:none}}
+.book-compact .book-step.is-off{display:none}
+/* the pop-up's buttons: a bar that stays at the bottom of the dialog while the step scrolls under it.
+   Its side and bottom margins undo the card's padding, so it runs edge to edge. */
+.book-dock{position:sticky;bottom:calc(-1*max(22px,env(safe-area-inset-bottom)));z-index:2;margin:24px calc(-1*clamp(20px,2.4vw,32px)) calc(-1*max(22px,env(safe-area-inset-bottom)));padding:12px clamp(20px,2.4vw,32px) max(16px,env(safe-area-inset-bottom));border-top:1px solid rgba(27,36,43,.08);background:rgb(250 250 250)}
+.book-dock-go{flex:1 1 auto;max-width:300px;min-width:0;justify-content:center}
+@media (min-width:640px){.book-dock-go{flex:none;min-width:260px}}
+/* with the buttons docked nothing below the options has to hold still, so the pop-up shows only the open
+   category's options (no room kept for the longest list) */
+.book-docked .book-panel:not(.is-on){display:none}
+/* phones (user, 2026-11-20): the options are one column there, so the longest category left an empty gap under shorter ones;
+   only the open category takes room (desktop keeps one height across categories) */
+@media (max-width:639px){.book-panel:not(.is-on){display:none}}
+/* phones, the pop-up (user, 2026-11-20): the first step fits one screen with no scrolling.
+   Options sit in two columns, and the category tiles, headings and standing choices are tighter. */
+@media (max-width:639px){
+.book-docked .book-cats{gap:10px}
+.book-docked .book-cats-h{margin-bottom:8px;font-size:10.5px}
+.book-docked .book-cat{min-height:38px;padding:4px 6px;border-radius:11px;font-size:12.5px}
+.book-docked .book-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5px}
+.book-docked .book-opt{gap:8px;min-height:40px;padding:6px 9px;border-radius:11px;font-size:.75rem;line-height:1.25}
+.book-docked legend{font-size:17px}
+.book-docked .book-check{width:16px;height:16px;border-radius:5px}
+.book-docked .book-alts{margin-top:10px;padding-top:10px}
+.book-docked .book-alt{min-height:36px;padding:0 13px;font-size:12.5px}
+.book-docked .book-dock{margin-top:14px;padding-top:10px}
+.book-docked .book-dock .btn{height:45px}
+}
+/* short phones (iPhone SE and the like): a little tighter again, and the sheet may run nearly to the top */
+@media (max-width:639px) and (max-height:740px){
+.book-card:has(.book-docked){max-height:97dvh}
+.book-docked .book-cats{gap:8px}
+.book-docked .book-cats-h{margin-bottom:6px}
+.book-docked .book-cat{min-height:34px}
+.book-docked .book-opt{min-height:36px;padding:5px 8px}
+.book-docked .book-alts{margin-top:8px;padding-top:8px}
+.book-docked .book-alt{min-height:34px}
+.book-docked .book-dock{margin-top:10px;padding-top:8px}
+}
+/* phones, the pop-up: the check box pills and clinic cards keep their own shape (after the tighter option rows above) */
+@media (max-width:639px){.book-docked .book-opt-clinic{min-height:48px;padding:6px 12px;font-size:13px}.book-docked .book-opt-pill{min-height:40px;padding:0 16px 0 12px;border-radius:999px;font-size:13.5px}.book-docked .book-num{margin-top:12px}}
+/* the live chat that follows a sent request (user, 2026-11-29; a design of this site, in the form's own look) */
+.bchat-link{display:inline-flex;flex:none;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:999px;background:#F2F2EF;color:#5A646C;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;line-height:1}
+.bchat-link i{width:7px;height:7px;border-radius:50%;background:#B9BFC4}
+.bchat-link.is-live{background:#EAF6EE;color:#1A6B34}
+.bchat-link.is-live i{background:#2BA24C;box-shadow:0 0 0 3px rgba(43,162,76,.18)}
+.bchat-log{flex:1 1 220px;min-height:200px;max-height:min(46vh,380px);margin-top:14px;padding:14px;overflow-y:auto;overscroll-behavior:contain;border:1px solid rgba(27,36,43,.1);border-radius:16px;background:#fff;outline:none}
+.bchat-log:focus-visible{box-shadow:0 0 0 4px rgba(32,158,217,.25)}
+.bchat-empty{margin:6px 0;font-family:Manrope,sans-serif;font-size:13.5px;line-height:1.5;color:#5A646C}
+.bchat-row{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 10px;animation:bookOptIn .3s var(--e-out) both}
+.bchat-row.is-visitor{align-items:flex-end}
+.bchat-who{margin:0 0 3px 2px;font-family:Manrope,sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;color:#5A646C}
+.bchat-bubble{max-width:84%;margin:0;padding:9px 13px;border-radius:16px 16px 16px 5px;background:#F2F2EF;color:#1B242B;font-family:Manrope,sans-serif;font-size:14.5px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.bchat-row.is-visitor .bchat-bubble{border-radius:16px 16px 5px 16px;background:#0F80C3;color:#fff}
+.bchat-time{margin-top:3px;font-family:Manrope,sans-serif;font-size:11px;line-height:1;color:#8A9299}
+.bchat-retry{margin-top:3px;padding:0;border:0;background:none;font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:#B4351F;cursor:pointer;text-decoration:underline}
+.bchat-form{display:flex;align-items:flex-end;gap:8px;margin-top:10px}
+/* 16px: a smaller field makes iOS zoom the page when it is tapped */
+.bchat-input{flex:1;min-width:0;min-height:46px;max-height:120px;padding:11px 14px;border:1px solid rgba(27,36,43,.16);border-radius:14px;background:#fff;color:#1B242B;font-size:16px;line-height:1.4;resize:none;field-sizing:content;outline:none;transition:border-color .2s ease,box-shadow .2s ease}
+.bchat-input:focus{border-color:#0F80C3;box-shadow:0 0 0 4px rgba(32,158,217,.18)}
+.bchat-send{flex:none;height:46px;padding:0 22px;border:0;border-radius:999px;background:#0F80C3;color:#fff;font-size:15px;font-weight:600;cursor:pointer;transition:background-color .2s ease,opacity .2s ease}
+.bchat-send:hover{background:#0A4F7A}
+.bchat-send:disabled{opacity:.45;cursor:default}
+.bchat-send:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.3)}
+@media (max-width:639px){.bchat-log{max-height:42dvh}}
+@media (prefers-reduced-motion:reduce){.bchat-row{animation:none}.bchat-input,.bchat-send{transition:none}}
+/* after a sent request: the two ways to go on (user, 2026-11-29). The chat is the large night-coloured card with
+   the team's photo, a live "Online now" mark and two greeting bubbles; being contacted is the calm row under it.
+   The screen is as tall as its content: no room is kept from the form's steps. */
+.bnext-done{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 12px 5px 5px;border-radius:999px;background:#FFF4DF;color:#7A4B00;font-size:12.5px;font-weight:600;line-height:1}
+.bnext-done .book-tick{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FFA617;color:#fff}
+.bnext-done .book-tick svg{width:14px;height:14px}
+.bnext-chat{position:relative;display:flex;align-items:stretch;gap:16px;width:100%;margin-top:18px;padding:22px;overflow:hidden;border-radius:24px;color:#fff;text-align:left;cursor:pointer;background:radial-gradient(80% 110% at 100% 0%,rgba(38,177,231,.6),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(15,128,195,.5),transparent 62%),linear-gradient(150deg,#1B242B,#0B0F13);box-shadow:0 30px 50px -30px rgba(15,128,195,.95);transition:transform .45s var(--e-out),box-shadow .45s var(--e-out)}
+.bnext-chat:focus-visible,.bnext-call:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.4)}
+.bnext-chat-words{position:relative;z-index:1;display:flex;flex:1;flex-direction:column;align-items:flex-start;min-width:0}
+.bnext-pill{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:999px;background:rgba(255,255,255,.13);color:#fff;font-size:11.5px;font-weight:600;line-height:1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bnext-pill i{width:7px;height:7px;border-radius:50%;background:#3DDC6E;animation:opcBeat 2s ease-out infinite}
+.bnext-title{display:block;margin-top:14px;font-size:clamp(26px,2.5vw,32px);line-height:1.08;letter-spacing:-.02em}
+.bnext-text{display:block;max-width:34ch;margin-top:8px;font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+.bnext-go{display:inline-flex;align-items:center;justify-content:center;flex:none;height:46px;padding:0 26px;border-radius:999px;font-size:15px;font-weight:600;line-height:1;transition:background-color .25s ease,border-color .25s ease,color .25s ease}
+.bnext-chat .bnext-go{margin-top:18px;background:#fff;color:#0A4F7A;box-shadow:0 14px 26px -14px rgba(0,0,0,.6)}
+/* the little scene beside the words: two greeting bubbles and the team's photo with its green dot */
+.bnext-scene{position:relative;z-index:1;display:flex;flex:none;flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:7px;width:min(42%,220px)}
+.bnext-hi{max-width:100%;padding:9px 13px;border:1px solid rgba(255,255,255,.2);border-radius:16px 16px 5px 16px;background:rgba(255,255,255,.14);color:#fff;font-size:13.5px;line-height:1.35;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.bnext-hi.is-2{background:#fff;border-color:#fff;color:#1B242B}
+.bnext-face{position:relative;display:block;width:58px;height:58px;margin-top:4px}
+.bnext-face img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
+.bnext-face i{position:absolute;right:1px;bottom:1px;width:14px;height:14px;border:2.5px solid #0B0F13;border-radius:50%;background:#3DDC6E}
+.bnext-call{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;padding:14px 16px;border:1px solid rgba(27,36,43,.12);border-radius:20px;background:#fff;text-align:left;cursor:pointer;transition:border-color .25s ease,box-shadow .45s var(--e-out),transform .45s var(--e-out)}
+.bnext-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#EEF7FC;color:#0F80C3}
+.bnext-call .bnext-go{height:40px;padding:0 20px;border:1px solid rgba(27,36,43,.18);color:#1B242B;font-size:14px}
+@media (hover:hover){
+.bnext-chat:not(:disabled):hover{transform:translateY(-3px);box-shadow:0 38px 58px -30px rgba(15,128,195,1)}
+.bnext-chat:not(:disabled):hover .bnext-go{background:#FFA617;color:#1B242B}
+.bnext-call:hover{border-color:#0F80C3;transform:translateY(-2px);box-shadow:0 22px 38px -28px rgba(11,15,19,.5)}
+.bnext-call:hover .bnext-go{border-color:#0F80C3;background:#0F80C3;color:#fff}
+}
+.bnext-chat:not(:disabled):active,.bnext-call:active{transform:scale(.99)}
+.bnext-chat.is-offline{cursor:default;color:#5A646C;background:#F2F2EF;box-shadow:none}
+.bnext-chat.is-offline .bnext-pill{background:rgba(27,36,43,.07);color:#5A646C}
+.bnext-chat.is-offline .bnext-pill i{background:#B9BFC4;animation:none}
+.bnext-chat.is-offline .bnext-text{color:#5A646C}
+.bnext-chat.is-offline .bnext-hi{display:none}
+.bnext-chat.is-offline .bnext-face img{filter:grayscale(1);opacity:.7;box-shadow:none}
+.bnext-chat.is-offline .bnext-face i{border-color:#F2F2EF;background:#B9BFC4}
+@media (prefers-reduced-motion:no-preference){
+.bnext-chat{animation:bookOptIn .6s var(--e-out) both}
+.bnext-call{animation:bookOptIn .6s var(--e-out) .1s both}
+.bnext-hi{animation:bnextHi .55s var(--e-out) both}
+.bnext-hi.is-1{animation-delay:.45s}
+.bnext-hi.is-2{animation-delay:.95s}
+}
+@keyframes bnextHi{from{opacity:0;transform:translateY(8px) scale(.94)}}
+@media (max-width:639px){
+.bnext-chat{flex-direction:column-reverse;gap:14px;padding:18px}
+.bnext-scene{flex-direction:row;align-items:flex-end;justify-content:flex-start;flex-wrap:wrap;width:100%}
+.bnext-face{order:-1;width:48px;height:48px;margin:0 2px 0 0}
+.bnext-hi{border-radius:16px 16px 16px 5px}
+.bnext-hi.is-2{display:none}
+.bnext-chat .bnext-go{width:100%}
+.bnext-call{flex-wrap:wrap}
+.bnext-call .bnext-go{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.bnext-chat,.bnext-call,.bnext-go{transition:none}.bnext-pill i{animation:none}}
+/* the pop-up after the request was sent (user, 2026-11-29): its heading "Book a free consultation in a few short
+   steps" no longer fits, so it is left out for the choice, the chat and the thank-you; the first row keeps
+   clear of the Close button. */
+.book-card:has(.bnext,.bchat,.bdone,.bstart)>#book-pop-title{display:none}
+.book-card:has(.bnext,.bchat,.bdone,.bstart)>#book-pop-title+div{margin-top:0}
+.bstart-pill{align-self:flex-start;background:#EAF6EE;color:#1A6B34;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bstart .bchat-send{min-width:150px}
+.book-card:has(.bnext,.bchat)>div .bchat>:first-child{padding-right:44px}
+@media (max-width:639px){.book-card:has(.bnext,.bchat,.bdone)>#book-pop-title+div{margin-top:6px}}
+/* group 3 (user, 2026-11-29): "Chat with our team" in the site's chat button, shown while the live chat is offered */
+.chat-live{position:relative;z-index:1;display:flex;flex:none;align-items:center;gap:10px;margin:12px 16px 4px;padding:11px 14px;border-radius:16px;background:linear-gradient(140deg,#1B242B,#0B0F13);color:#fff;text-align:left;cursor:pointer;box-shadow:0 16px 28px -18px rgba(11,15,19,.8);transition:transform .35s var(--e-out)}
+.chat-live:hover{transform:translateY(-2px)}
+.chat-live:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.4)}
+.chat-live>i{flex:none;width:9px;height:9px;border-radius:50%;background:#3DDC6E;animation:opcBeat 2s ease-out infinite}
+.chat-live b{display:block;font-size:14.5px;font-weight:600;line-height:1.2}
+.chat-live span span{display:block;margin-top:2px;font-size:12px;color:rgba(255,255,255,.7)}
+@media (prefers-reduced-motion:reduce){.chat-live{transition:none}.chat-live>i{animation:none}}
+/* group 2 of the chat's follow-ups (user, 2026-11-29): "is typing" dots and the booking calendar button in a message */
+.bchat-typing{display:inline-flex;align-items:center;gap:4px;min-height:38px}
+.bchat-typing i{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;animation:bchatDot 1.2s ease-in-out infinite}
+.bchat-typing i:nth-of-type(2){animation-delay:.15s}
+.bchat-typing i:nth-of-type(3){animation-delay:.3s}
+@keyframes bchatDot{30%{opacity:.9;transform:translateY(-3px)}60%{opacity:.35;transform:none}}
+.bchat-book{display:inline-flex;align-items:center;height:40px;margin-top:6px;padding:0 18px;border-radius:999px;background:#0F80C3;color:#fff;font-family:Manrope,sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease}
+.bchat-book:hover{background:#0A4F7A}
+.bchat-book:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+@media (prefers-reduced-motion:reduce){.bchat-typing i{animation:none}}
+/* group 1 of the chat's follow-ups (user, 2026-11-29): the "no reply yet" note in the visitor's window, and the
+   pill that leads back to an open chat while the pop-up is closed (bottom left, clear of the other floating pieces) */
+.bchat-slow{margin:4px 0 10px;padding:10px 12px;border-radius:12px;background:#FFF4DF;color:#7A4B00;font-family:Manrope,sans-serif;font-size:13px;line-height:1.45}
+.bchat-back{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:#0F80C3;color:#fff;font-size:14px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 18px 30px -16px rgba(15,128,195,.9);transition:background-color .2s ease;animation:bookOptIn .5s var(--e-out) both}
+.bchat-back:hover{background:#0A4F7A}
+.bchat-back:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.4)}
+.bchat-back i{width:8px;height:8px;border-radius:50%;background:#3DDC6E;animation:opcBeat 2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.bchat-back,.bchat-back i{animation:none}}
+/* the operators' chat page (/operator, user 2026-11-29): the whole window. A night-coloured column with the
+   chats, the conversation on paper beside it; on a phone one view at a time. It reuses the chat bubbles above,
+   with the operator's on the right. */
+.opc{display:flex;min-height:100dvh;background:#FAFAF8}
+.opc.is-door{padding:20px;background:radial-gradient(70% 60% at 85% 0%,rgba(38,177,231,.38),transparent 62%),radial-gradient(60% 55% at 0% 100%,rgba(255,166,23,.16),transparent 60%),linear-gradient(160deg,#1B242B,#0B0F13)}
+.opc-door{box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
+.opc-desk{display:grid;flex:1;grid-template-columns:minmax(300px,380px) minmax(0,1fr);width:100%;height:100dvh}
+.opc-side{display:flex;flex-direction:column;min-width:0;min-height:0;color:#fff;background:radial-gradient(110% 45% at 100% 0%,rgba(38,177,231,.34),transparent 62%),linear-gradient(170deg,#1B242B 0%,#0B0F13 70%)}
+.opc-brand{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:26px 22px 0}
+.opc-link{display:inline-flex;flex:none;align-items:center;gap:7px;height:28px;padding:0 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);font-size:12px;font-weight:600;line-height:1;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.opc-link i{width:7px;height:7px;border-radius:50%;background:#FFA617}
+.opc-link.is-live{color:#fff}
+.opc-link.is-live i{background:#3DDC6E;box-shadow:0 0 0 0 rgba(61,220,110,.6);animation:opcBeat 2s ease-out infinite}
+@keyframes opcBeat{70%{box-shadow:0 0 0 7px rgba(61,220,110,0)}100%{box-shadow:0 0 0 0 rgba(61,220,110,0)}}
+.opc-count{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 22px 10px;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.1);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.opc-count b{padding:4px 9px;border-radius:999px;background:#FFA617;color:#1B242B;font-weight:700;letter-spacing:.06em}
+.opc-avail{display:grid;gap:9px;margin:0 22px 12px}
+.opc-switch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.05)}
+.opc-switch button{height:32px;border-radius:999px;color:rgba(255,255,255,.65);font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.opc-switch button.is-on{background:#2BA24C;color:#fff}
+.opc-switch button.is-on.is-away{background:#FFA617;color:#1B242B}
+.opc-switch button:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(38,177,231,.55)}
+.opc-hours{display:flex;align-items:center;gap:8px;font-size:12.5px;color:rgba(255,255,255,.72);cursor:pointer}
+.opc-hours input{width:16px;height:16px;accent-color:#26B1E7;cursor:pointer}
+.opc-alerts{margin:0 22px 10px;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.opc-alerts:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.12)}
+.opc-alerts-off{margin:0 22px 10px;font-size:12px;line-height:1.45;color:rgba(255,255,255,.55)}
+.opc-list{flex:1;min-height:0;padding:0 10px 10px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:rgba(255,255,255,.2) transparent}
+.opc-quiet{display:grid;justify-items:center;gap:14px;margin:36px 16px;text-align:center;font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.6)}
+.opc-quiet-mark{display:grid;place-items:center;width:56px;height:56px;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.06);color:#26B1E7}
+.opc-item{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;padding:11px 12px;border:1px solid transparent;border-radius:16px;color:#fff;text-align:left;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.opc-item:hover{background:rgba(255,255,255,.06)}
+.opc-item.is-on{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.1)}
+.opc-item:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(38,177,231,.55)}
+.opc-item.is-closed{opacity:.55}
+.opc-item-time{flex:none;font-size:11.5px;color:rgba(255,255,255,.5)}
+.opc-item-text{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:rgba(255,255,255,.62)}
+.opc-dot{display:grid;place-items:center;flex:none;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:#FFA617;color:#1B242B;font-size:11.5px;font-weight:700;line-height:1;animation:bookPop .45s var(--e-out) both}
+.opc-face{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:.02em;background:linear-gradient(140deg,#26B1E7,#0F80C3)}
+.opc-face.is-1{background:linear-gradient(140deg,#FFC25C,#FFA617);color:#1B242B}
+.opc-face.is-2{background:linear-gradient(140deg,#5CC7EE,#209ED9)}
+.opc-face.is-3{background:linear-gradient(140deg,#3A4A56,#1B242B);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.opc-face.is-small{width:32px;height:32px;font-size:11.5px}
+.opc-me{display:flex;align-items:center;gap:10px;padding:12px 16px max(12px,env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.1)}
+.opc-out{flex:none;height:34px;padding:0 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:background-color .2s ease,border-color .2s ease}
+.opc-out:hover{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.08)}
+.opc-main{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(60% 40% at 100% 0%,rgba(38,177,231,.1),transparent 70%),#FAFAF8}
+.opc-empty{display:grid;justify-items:center;margin:auto;padding:24px;text-align:center}
+.opc-empty-mark{display:grid;place-items:center;width:72px;height:72px;margin-bottom:22px;border-radius:50%;background:#fff;color:#0F80C3;box-shadow:0 20px 40px -24px rgba(15,128,195,.55),inset 0 0 0 1px rgba(27,36,43,.06)}
+.opc-empty-mark svg{width:30px;height:30px}
+.opc-head{display:flex;align-items:center;gap:12px;padding:16px clamp(16px,2.6vw,36px);border-bottom:1px solid rgba(27,36,43,.08);background:rgba(250,250,248,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.opc-back{display:none;place-items:center;flex:none;width:40px;height:40px;border:1px solid rgba(27,36,43,.14);border-radius:50%;background:#fff;color:#1B242B;cursor:pointer}
+.opc-chip{display:inline-block;max-width:100%;padding:3px 9px;border-radius:999px;background:#EEF7FC;color:#0F80C3;font-weight:600}
+.opc-end{flex:none;height:38px;padding:0 16px;border:1px solid rgba(27,36,43,.16);border-radius:999px;background:#fff;color:#1B242B;font-size:13.5px;font-weight:600;cursor:pointer;transition:border-color .2s ease,color .2s ease}
+.opc-end:hover{border-color:#B4351F;color:#B4351F}
+.opc-log{flex:1;min-height:0;padding:22px clamp(16px,2.6vw,36px);overflow-y:auto;overscroll-behavior:contain}
+.opc-log .bchat-bubble{max-width:min(620px,80%);font-size:15px}
+.opc-day{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A9299}
+.opc-day::before,.opc-day::after{content:"";flex:1;height:1px;background:rgba(27,36,43,.09)}
+.opc-form{display:flex;align-items:flex-end;gap:8px;margin:0 clamp(16px,2.6vw,36px) max(18px,env(safe-area-inset-bottom));padding:8px 8px 8px 18px;border:1px solid rgba(27,36,43,.12);border-radius:28px;background:#fff;box-shadow:0 24px 44px -30px rgba(11,15,19,.45);transition:border-color .2s ease,box-shadow .2s ease}
+.opc-form:focus-within{border-color:#0F80C3;box-shadow:0 0 0 4px rgba(32,158,217,.16),0 24px 44px -30px rgba(11,15,19,.45)}
+/* 16px: a smaller field makes iOS zoom the page when it is tapped */
+.opc-input{flex:1;min-width:0;min-height:44px;max-height:140px;padding:10px 0;border:0;background:none;color:#1B242B;font-size:16px;line-height:1.5;resize:none;field-sizing:content;outline:none}
+.opc-send{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:#0F80C3;color:#fff;cursor:pointer;transition:background-color .2s ease,opacity .2s ease,transform .3s var(--e-out)}
+.opc-send:hover{background:#0A4F7A}
+.opc-send:not(:disabled):active{transform:scale(.94)}
+.opc-send:disabled{opacity:.35;cursor:default}
+.opc-send:focus-visible,.opc-end:focus-visible,.opc-back:focus-visible,.opc-out:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+/* group 2: who has a chat, the visitor's phone and email, quick replies and the booking calendar button */
+.opc-typing-word{font-style:italic;color:#3DDC6E}
+.opc-taken{flex:none;max-width:110px;padding:3px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:999px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.8);font-size:11px;font-weight:600;line-height:1.2}
+.opc-taken.is-me{background:rgba(38,177,231,.28);color:#fff}
+.opc-reach{display:inline-flex;align-items:center;flex:none;height:38px;padding:0 14px;border:1px solid rgba(15,128,195,.35);border-radius:999px;background:#EEF7FC;color:#0A4F7A;font-size:13.5px;font-weight:600;transition:background-color .2s ease,border-color .2s ease}
+.opc-reach:hover{border-color:#0F80C3;background:#fff}
+.opc-heads-up{margin:0 0 16px;padding:9px 12px;border-radius:12px;background:#FFF4DF;color:#7A4B00;font-size:13px;line-height:1.4;text-align:center}
+.opc-sent-book{margin-top:4px;padding:3px 9px;border-radius:999px;background:#EEF7FC;color:#0F80C3;font-size:11px;font-weight:600}
+.opc-compose{position:relative;display:flex;flex-direction:column}
+.opc-compose .opc-form{margin-top:0}
+.opc-tools{display:flex;flex-wrap:wrap;gap:6px;margin:0 clamp(16px,2.6vw,36px) 8px}
+.opc-tool{height:32px;padding:0 13px;border:1px solid rgba(27,36,43,.14);border-radius:999px;background:#fff;color:#1B242B;font-size:12.5px;font-weight:600;cursor:pointer;transition:border-color .2s ease,background-color .2s ease,color .2s ease}
+.opc-tool:hover{border-color:#0F80C3;color:#0F80C3}
+.opc-tool.is-on{border-color:#0F80C3;background:#0F80C3;color:#fff}
+.opc-replies{margin:0 clamp(16px,2.6vw,36px) 8px;padding:10px;max-height:min(40vh,300px);overflow-y:auto;border:1px solid rgba(27,36,43,.12);border-radius:18px;background:#fff;box-shadow:0 24px 44px -30px rgba(11,15,19,.45)}
+.opc-replies-none{margin:4px 6px 10px;font-size:13px;color:#5A646C}
+.opc-replies li{display:flex;align-items:center;gap:4px}
+.opc-reply{flex:1;min-width:0;padding:9px 10px;border-radius:10px;color:#1B242B;font-size:13.5px;line-height:1.4;text-align:left;cursor:pointer;transition:background-color .2s ease}
+.opc-reply:hover{background:#EEF7FC}
+.opc-reply-x{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;color:#8A9299;cursor:pointer}
+.opc-reply-x:hover{background:#FBEDEA;color:#B4351F}
+.opc-reply-new{display:flex;gap:6px;margin-top:8px;padding-top:10px;border-top:1px dashed rgba(27,36,43,.14)}
+.opc-reply-new input{flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(27,36,43,.16);border-radius:12px;font-size:16px;outline:none}
+.opc-reply-new input:focus{border-color:#0F80C3;box-shadow:0 0 0 4px rgba(32,158,217,.16)}
+.opc-reply-new button{flex:none;height:40px;padding:0 16px;border-radius:999px;background:#0F80C3;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+.opc-reply-new button:disabled{opacity:.4;cursor:default}
+.opc-tool:focus-visible,.opc-reach:focus-visible,.opc-reply:focus-visible,.opc-reply-x:focus-visible,.opc-reply-new button:focus-visible{outline:none;box-shadow:0 0 0 4px rgba(32,158,217,.35)}
+@media (max-width:767px){.opc-tools,.opc-replies{margin-left:10px;margin-right:10px}.opc-reach{height:36px;padding:0 12px}}
+.bchat-op .bchat-row.is-visitor{align-items:flex-start}
+.bchat-op .bchat-row.is-visitor .bchat-bubble{border-radius:18px 18px 18px 6px;background:#fff;color:#1B242B;box-shadow:0 10px 24px -18px rgba(11,15,19,.4),inset 0 0 0 1px rgba(27,36,43,.07)}
+.bchat-op .bchat-row.is-operator{align-items:flex-end}
+.bchat-op .bchat-row.is-operator .bchat-bubble{border-radius:18px 18px 6px 18px;background:linear-gradient(140deg,#209ED9,#0F80C3);color:#fff;box-shadow:0 12px 24px -16px rgba(15,128,195,.8)}
+@media (max-width:767px){
+.opc-desk{grid-template-columns:minmax(0,1fr)}
+.opc-main{display:none}
+.opc-desk.has-chat .opc-side{display:none}
+.opc-desk.has-chat .opc-main{display:flex}
+.opc-back{display:grid}
+.opc-brand{padding:20px 18px 0}
+.opc-count{margin:18px 18px 8px}
+.opc-head{gap:10px;padding:10px 12px}
+.opc-head .opc-face{display:none}
+.opc-log{padding:16px 12px}
+.opc-log .bchat-bubble{max-width:86%}
+.opc-form{margin:0 10px max(10px,env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.opc-link.is-live i,.opc-dot{animation:none}.opc-item,.opc-send,.opc-form{transition:none}}
