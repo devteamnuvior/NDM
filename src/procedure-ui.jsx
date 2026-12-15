@@ -150,31 +150,30 @@ const IconTick = (p) => <Svg size={14} vb="0 0 14 14" {...p}><path d="m3 7.3 2.6
 
 /* ---------------------------------------------------------------- booking form (hero card on desktop, its own block on phones) */
 /* the hero and phone form: the shared booking form (BookForm) in its compact layout, after Ray's version (round 12) */
-/* ---------------------------------------------------------------- Black Friday badge on the booking form (user, 2026-11-18)
-   The bottom tab's look, small: the red % mark, "Black Friday Sale" and the tab's offer line (BF_SALE.badge), linking to the
-   sale page; gone after the live site's Black Friday window (Dec 7, Toronto time). */
-const BFB_END = '2026-12-07T23:59:00-05:00';
+/* ---------------------------------------------------------------- sale badge on the booking form (user, 2026-11-18)
+   The bottom tab's look, small: the % mark, the sale's name and the tab's offer line, linking to the sale page. Since 2026-12-15
+   (user) it is the Holiday Sale (HOL_SALE, Dec 8 to 24) in the tab's red velvet with the champagne gold mark; gone after it ends. */
 if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
   const st = document.createElement('style'); st.id = 'bfb-css';
-  st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:#0B0B0C;color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px -16px rgba(11,11,12,.6);transition:box-shadow .2s}
-.bfb:hover{box-shadow:inset 0 0 0 1px rgba(238,58,69,.5),0 10px 24px -16px rgba(11,11,12,.6)}
-.bfb-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(150deg,#EE3A45,#A50E18);font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1;color:#fff}
+  st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(214,34,46,.45),transparent 70%),linear-gradient(172deg,#8A0F1B,#5A0A12);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(30,4,8,.6);transition:box-shadow .2s}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.55),0 10px 24px -16px rgba(30,4,8,.6)}
+.bfb-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(150deg,#F3DDA6,#C9A24E);font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1;color:#5A0A12}
 .bfb-text{display:flex;flex-direction:column;gap:4px}
 .bfb-label{font:500 13px/1 Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
-.bfb-badge{font:600 11.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#FF6B73;white-space:nowrap}
+.bfb-badge{font:600 11.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#F3DDA6;white-space:nowrap}
 .proc-form-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:12px}
 .proc-form-head .bfb{margin-top:2px}
 @media (max-width:479px){.proc-form-head{grid-template-columns:minmax(0,1fr) auto}.proc-form-head .bfb{grid-column:1 / -1;grid-row:2;justify-self:start;margin-top:0}}`;
   document.head.appendChild(st);
 }
 function BfFormBadge() {
-  if (Date.now() > new Date(BFB_END).getTime()) return null;
-  const sale = typeof BF_SALE !== 'undefined' ? BF_SALE : { href: 'black-friday-sale.html', badge: 'Up to 70% off' };
+  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'holiday-sale.html', name: 'Holiday Sale', end: '2026-12-24T23:59:00-05:00', badge: 'Up to 70% off' };
+  if (Date.now() > new Date(sale.end).getTime()) return null;
   return (
-    <a href={sale.href} className="bfb" aria-label={`Black Friday Sale, ${sale.badge}. See the offers`}>
+    <a href={sale.href} className="bfb" aria-label={`${sale.name}, ${sale.badge}. See the offers`}>
       <span aria-hidden="true" className="bfb-mark">%</span>
       <span className="bfb-text" aria-hidden="true">
-        <span className="bfb-label">Black Friday Sale</span>
+        <span className="bfb-label">{sale.name}</span>
         <span className="bfb-badge">{sale.badge}</span>
       </span>
     </a>

@@ -11,8 +11,9 @@ const noop = () => () => {};
 const BADGE = BF_SALE.badge;
 
 /**
- * The Black Friday sale as a small badge on the treatment pages' booking form (user, 2026-11-18): the bottom
- * tab's look (black, the red % mark) with "Black Friday Sale" and its offer line, linking to the sale page.
+ * The running sale as a small badge on the treatment pages' booking form (user, 2026-11-18): the bottom tab's
+ * look with the sale's name and its offer line, linking to the sale page; since 2026-12-15 (user) the Holiday
+ * Sale's red velvet with the champagne gold % mark (`.bfb*` in `styles/black-friday.css`).
  * Shown in the browser only (it reads the clock) and left out once the sale is over.
  */
 export function BfFormBadge() {
