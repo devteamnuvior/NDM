@@ -3,7 +3,11 @@ import { Saying } from "@/components/home/saying";
 import { Team } from "@/components/home/team";
 import { ProcAnalysis } from "@/components/treatment/proc-analysis";
 import { ProcHero } from "@/components/treatment/proc-hero";
+import { TxAbout } from "@/components/treatment/tx-about";
+import { TxAreas } from "@/components/treatment/tx-areas";
 import { TxCare } from "@/components/treatment/tx-care";
+import { TxCentre } from "@/components/treatment/tx-centre";
+import { TxEffects } from "@/components/treatment/tx-effects";
 import { TxExpect } from "@/components/treatment/tx-expect";
 import { TxFit } from "@/components/treatment/tx-fit";
 import { TxGlance } from "@/components/treatment/tx-glance";
@@ -16,6 +20,7 @@ import { TxPrices } from "@/components/treatment/tx-prices";
 import { TxResults } from "@/components/treatment/tx-results";
 import { TxSafety } from "@/components/treatment/tx-safety";
 import { TxSteps } from "@/components/treatment/tx-steps";
+import { TxVersus } from "@/components/treatment/tx-versus";
 import { TxVisit } from "@/components/treatment/tx-visit";
 import { TxWhy } from "@/components/treatment/tx-why";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -38,13 +43,18 @@ export function AptosPage({ view }: { view: AptosView }) {
       {p.facts.length > 0 && <TxGlance facts={p.facts} />}
       <TxNav nav={p.nav} />
       {has.what && <TxIntro intro={p.intro} number={n("what")} />}
+      {has.about && p.about && <TxAbout about={p.about} number={n("about")} />}
+      {has.areas && p.areas && <TxAreas areas={p.areas} number={n("areas")} />}
+      {has.centre && p.centre && <TxCentre centre={p.centre} number={n("centre")} />}
       {has.how && <TxSteps steps={p.steps} number={n("how")} />}
       {has.safety && <TxSafety safety={p.safety} number={n("safety")} />}
       {has.duration && <TxLasting duration={p.duration} number={n("duration")} />}
       {has.candidate && <TxFit fit={p.fit} number={n("candidate")} />}
+      {has.versus && p.versus && p.threads && <TxVersus versus={p.versus} threads={p.threads} number={n("versus")} />}
       {has.expect && <TxExpect expect={p.expect} number={n("expect")} />}
       {has.results && <TxResults results={p.results} number={n("results")} />}
       {has.care && <TxCare care={p.care} number={n("care")} />}
+      {has.effects && p.effects && <TxEffects effects={p.effects} number={n("effects")} />}
       {has.combinations && <TxPair pair={p.pair} number={n("combinations")} />}
       {has.prices && <TxPrices prices={p.prices} sessions={has.sessions ? p.sessions : undefined} number={n("prices")} groups={groups} />}
       {has.why && <TxWhy why={p.why} number={n("why")} />}

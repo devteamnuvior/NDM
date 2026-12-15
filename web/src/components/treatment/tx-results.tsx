@@ -100,18 +100,26 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
                 <a href={withBase(gallery)} target="_blank" rel="noopener" className="tx-more group relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
                   <span aria-hidden="true" className="tx-more-mesh absolute inset-0" />
                   <span aria-hidden="true" className="relative mx-auto mt-[6%] h-[50%] w-full">
-                    {all.slice(0, 3).map((c, k) => (
-                      /* eslint-disable-next-line @next/next/no-img-element -- case photo served by the clinic's site, as in the prototype */
-                      <img
-                        key={c.id}
-                        src={withBase(c.after)}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="tx-more-pic absolute"
-                        style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z, objectPosition: `${c.fx || 50}% 30%` } as CSSProperties}
-                      />
-                    ))}
+                    {/* t.moreZoom: each photo is enlarged from its bottom edge inside its frame, so the eyes stay out of view */}
+                    {all.slice(0, 3).map((c, k) =>
+                      t.moreZoom ? (
+                        <span key={c.id} className="tx-more-pic absolute overflow-hidden" style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z } as CSSProperties}>
+                          {/* eslint-disable-next-line @next/next/no-img-element -- case photo, as in the prototype */}
+                          <img src={withBase(c.after)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: "50% 100%" }} />
+                        </span>
+                      ) : (
+                        /* eslint-disable-next-line @next/next/no-img-element -- case photo served by the clinic's site, as in the prototype */
+                        <img
+                          key={c.id}
+                          src={withBase(c.after)}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="tx-more-pic absolute"
+                          style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z, objectPosition: `${c.fx || 50}% 30%` } as CSSProperties}
+                        />
+                      ),
+                    )}
                   </span>
                   <span className="tx-more-glass relative mt-auto flex items-end justify-between gap-2 rounded-[14px] p-2.5 sm:rounded-[16px] sm:p-4">
                     <span className="min-w-0">
