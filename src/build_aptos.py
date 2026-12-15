@@ -24,7 +24,7 @@ def rep(a, b, n=1):
 
 faqs = re.search(r"  faqs: \[\n(.*?)\n  \],\n", data, re.S).group(1)
 faq_pairs = re.findall(r"\['(.+?)', '(.+?)'\],?", faqs)
-assert len(faq_pairs) == 6, len(faq_pairs)
+assert len(faq_pairs) == 15, len(faq_pairs)
 ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'index.html'},
@@ -32,9 +32,9 @@ ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ListItem', 'position': 3, 'name': 'Aptos Thread Lift'}]},
     {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a.replace("\\'", "'")}} for q, a in faq_pairs]},
 ]}
-rep('<title>Promotions, NewDermaMed Toronto</title>', '<title>Aptos Thread Lift in Toronto, a Lift Without Surgery, NewDermaMed</title>')
+rep('<title>Promotions, NewDermaMed Toronto</title>', '<title>Aptos Thread Lift Toronto | Non-Surgical Facelift at NewDermaMed</title>')
 rep('<meta name="description" content="NewDermaMed is Toronto\'s award-winning cosmetic and laser clinic, with Uptown and Downtown locations. Book a free consultation and VISIA® skin analysis.">',
-    '<meta name="description" content="Aptos Thread Lift at NewDermaMed, Uptown and Downtown Toronto: bioabsorbable threads for the midface, about an hour in clinic, results that may last up to 24 months. Free consultation.">\n'
+    '<meta name="description" content="Aptos Thread Lift in Toronto at NewDermaMed, Uptown and Downtown: a non-surgical alternative to a facelift for the midface, about an hour in clinic, results that may last up to 24 months. Free consultation.">\n'
     '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>')
 
 css = '''
@@ -59,6 +59,10 @@ css = '''
   .tx-line i{transform:scaleX(0);transition:transform 1s var(--e-out) calc(var(--d,0s) + .2s)}
   .tx-steps.in .tx-line i{transform:scaleX(1)}
   .tx-step:last-child .tx-line{visibility:hidden}
+  .tx-vline i{transform:scaleY(0);transition:transform 1s var(--e-out) calc(var(--d,0s) + .2s)}
+  .tx-steps.in .tx-vline i{transform:scaleY(1)}
+  .tx-step:last-child .tx-vline{display:none}
+  .tx-photo-slot{background:radial-gradient(120% 90% at 70% 20%,rgba(38,177,231,.14),transparent 60%),repeating-linear-gradient(135deg,rgba(27,36,43,.035) 0 1px,transparent 1px 14px)}
   /* NAMICA badge on the intro photo: the ring of words and the sphere turn together, as one piece */
   .tx-ring{filter:drop-shadow(0 18px 30px rgba(53,40,98,.35))}
   .tx-ring-spin{animation:nmTurn 30s linear infinite}
@@ -84,6 +88,33 @@ css = '''
   .tx-product{background:radial-gradient(120% 90% at 50% 0%,#5B48B0 0%,#352862 55%,#221a45 100%)}
   .tx-product-img{filter:drop-shadow(0 30px 40px rgba(10,6,30,.55));animation:nmFloat 7s ease-in-out infinite}
   .tx-lasts{background:radial-gradient(90% 120% at 100% 0%,#5B48B0 0%,#352862 52%,#1d1640 100%)}
+  /* 2026-12-14: the licence card (Is it safe), after nuvior.com/aptos's "Licensed in Canada" band */
+  .tx-lic{background:radial-gradient(110% 85% at 50% 30%,#5F4CA8 0%,#352862 64%,#221a45 100%)}
+  .tx-lic-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .tx-lic-lines path,.tx-bleed-lines path{fill:none;stroke:#C9C2F4;stroke-width:1.2}
+  .tx-lic-lines path:nth-child(1),.tx-bleed-lines path:nth-child(1){opacity:.2}.tx-lic-lines path:nth-child(2),.tx-bleed-lines path:nth-child(2){opacity:.12}.tx-lic-lines path:nth-child(3),.tx-bleed-lines path:nth-child(3){opacity:.08}
+  .tx-lic-wm{position:absolute;left:50%;top:44%;width:118%;transform:translate(-50%,-50%);color:#fff;opacity:.05;pointer-events:none}
+  .tx-lic-wm path{fill:currentColor}
+  .tx-lic-sphere{right:-6%;bottom:-8%;width:34%;max-width:130px;opacity:.95}
+  /* 2026-12-14: How long it lasts as a full-width band (after nuvior.com/aptos's NAMICA Technology band): it opens from the content
+     width to the full width as it scrolls into view (--k 0 to 1) */
+  .tx-bleed{--k:0;--side:max(var(--gx),calc((100% - 1180px) / 2));clip-path:inset(0 calc((1 - var(--k)) * var(--side)) round calc((1 - var(--k)) * 28px));background:radial-gradient(60% 80% at 85% 10%,rgba(95,76,168,.75),transparent 62%),radial-gradient(50% 70% at 0% 100%,rgba(91,72,176,.35),transparent 70%),linear-gradient(160deg,#241a4f 0%,#1d1640 55%,#150f30 100%)}
+  .tx-bleed-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .tx-bleed-sphere{right:max(4vw,calc((100% - 1180px) / 2 - 60px));top:clamp(40px,7vw,96px);width:clamp(96px,11vw,170px);filter:drop-shadow(0 0 40px rgba(201,194,244,.45));animation:nmFloat 7s ease-in-out infinite}
+  .tx-bleed-fact{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+  @media (max-width:1023px){.tx-bleed-sphere{top:28px;width:84px;opacity:.85}}
+  @media (prefers-reduced-motion:reduce){.tx-bleed{clip-path:none}.tx-bleed-sphere{animation:none}}
+  /* 2026-12-14: Pre & post care cards */
+  .tx-care-pic{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .tx-care-card:hover .tx-care-pic{transform:scale(1.05)}
+  @media (prefers-reduced-motion:reduce){.tx-care-pic{transition:none}}
+  /* 2026-12-14: more room around the words, after nuvior.com/aptos (sections 112px apart on desktop and 80px on phones, intro lines
+     at 18px, body text at 17px), so each screen shows less text at once */
+  main section[class*="py-[clamp(64px,7vw,104px)]"]{padding-top:clamp(80px,7.8vw,112px);padding-bottom:clamp(80px,7.8vw,112px)}
+  main section[class*="pb-[clamp(64px,7vw,104px)]"]{padding-bottom:clamp(80px,7.8vw,112px)}
+  main section p[class*="max-w-[58ch]"][class*="text-[15.5px]"]{font-size:18px;line-height:1.65;max-width:52ch}
+  main section p[class*="text-[16px]"][class*="leading-[1.7]"]{font-size:17px;line-height:1.75}
+  main section p[class*="text-[16px]"][class*="leading-[1.7]"]+p{margin-top:1.1em}
   .tx-thread-line{background:linear-gradient(90deg,rgba(201,194,244,.25),#C9C2F4 40%,rgba(201,194,244,.5));box-shadow:0 0 18px rgba(201,194,244,.55)}
   .tx-bub{aspect-ratio:1/1;background:radial-gradient(circle at 35% 30%,#fff,#C9C2F4 45%,rgba(91,72,176,.6));opacity:0;transform:translateY(0) scale(.4)}
   .tx-thread.in .tx-bub{animation:txBub 5.5s ease-in-out var(--d,0s) infinite}
@@ -101,7 +132,7 @@ css = '''
   .tx-life-key{display:inline-block;width:18px;height:10px;border-radius:999px;background:#C9C2F4;box-shadow:0 0 10px rgba(201,194,244,.6)}
   .tx-life-key.is-ha{background:rgba(201,194,244,.16);border:1px dashed rgba(201,194,244,.6);box-shadow:none}
   @media (prefers-reduced-motion:reduce){.tx-life-fill,.tx-life-mark{transition:none}}
-  @media (prefers-reduced-motion:reduce){.tx-step{opacity:1;transform:none;transition:none}.tx-line i{transform:none;transition:none}.tx-ring-spin,.tx-product-img,.tx-thread.in .tx-bub{animation:none}.tx-bub{opacity:.8;transform:none}}
+  @media (prefers-reduced-motion:reduce){.tx-step{opacity:1;transform:none;transition:none}.tx-line i,.tx-vline i{transform:none;transition:none}.tx-ring-spin,.tx-product-img,.tx-thread.in .tx-bub{animation:none}.tx-bub{opacity:.8;transform:none}}
   /* treatments inside an open category: blue circle, white plus */
   .pr-sub .pr-plus{background:#0F80C3;border-color:#0F80C3;color:#fff}
   @media (max-width:639px){.ba-grid>li{flex:0 0 min(78vw,300px);scroll-snap-align:start}}
@@ -146,6 +177,8 @@ SPACING = '''
      Visit us sits close to the band after it */
   main>section[aria-labelledby="team"],main>section[aria-labelledby="testimonials"],main>section#visit{padding-top:clamp(64px,7vw,104px)!important;padding-bottom:clamp(64px,7vw,104px)!important}
   main>section#visit{padding-bottom:clamp(16px,2vw,28px)!important}
+  /* the cards' hover shadow reaches below the section: draw Visit us above the band after it so the shadow is not cut (user, 2026-12-10) */
+  main>section#visit{z-index:11}
   main>section[aria-labelledby="faq"] .lg\\:sticky{top:200px} /* round 18: below the section bar */
 '''
 anchor = '<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin></script>'
@@ -178,13 +211,18 @@ function App() {
         <section aria-label="Book a free consultation" className="relative z-10 bg-ndm-paper px-[var(--gx)] pt-6 lg:hidden"><ProcForm id="mobile-form" className="ring-1 ring-ndm-ink/[.06]" /></section>
         <TxNav p={APT} />
         <TxIntro p={APT} />
+        <TxAbout p={APT} />
+        <TxAreas p={APT} />
+        <TxCentre p={APT} />
         <TxSteps p={APT} />
         <TxSafety p={APT} />
         <TxLasting p={APT} />
         <TxFit p={APT} />
+        <TxVersus p={APT} />
         <TxExpect p={APT} />
         <TxResults p={APT} />
         <TxCare p={APT} />
+        <TxEffects p={APT} />
         <TxPair p={APT} />
         <TxPrices p={APT} />
         <TxWhy p={APT} />
