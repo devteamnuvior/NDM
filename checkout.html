@@ -3584,9 +3584,15 @@ const baIsThread = (c) => !!c.img || (!c.src && (!c.treat || /thread/i.test(c.tr
 function BaPair({ c, className = '' }) {
   const pill = 'absolute left-3 top-3 rounded-full pl-2.5 pr-2 py-[6px] font-inter text-[11.5px] font-medium uppercase leading-none tracking-[.14em] backdrop-blur-[8px]';
   const what = (c.treat || 'Aptos thread lift').toLowerCase();
+  /* small tags on the user's designed image: before on top, after below, kept clear of the faces */
+  const tag = 'absolute left-2 z-[2] rounded-full px-2 py-[4px] font-inter text-[9.5px] font-medium uppercase leading-none tracking-[.12em] backdrop-blur-[6px]';
   return (
     <div role="img" aria-label={`Before and after ${what}, model ${c.n}`} className={`relative isolate grid aspect-square w-full grid-cols-2 overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 ${className}`}>
-      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" /> : (<>
+      {c.img ? (<>
+        <img src={c.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <span aria-hidden="true" className={`${tag} top-2 bg-ndm-ink/55 text-white`}>Before</span>
+        <span aria-hidden="true" className={`${tag} top-[calc(50%+8px)] bg-white/85 text-ndm-ink`}>After</span>
+      </>) : (<>
         {[[c.before, 'Before', 'bg-ndm-ink/55 text-white'], [c.after, 'After', 'bg-white/85 text-ndm-ink']].map(([src, t, cls]) => (
           <span key={t} className="relative block overflow-hidden">
             <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% ${c.fy || 55}%` }} />
@@ -3602,7 +3608,7 @@ function BaPair({ c, className = '' }) {
    sliders (combined photos from before-after.html, side by side; no prescription-drug cases) */
 const BA_GALLERY = (src, treat) => ({ src, dir: 'x', treat, fx: 50 });
 /* the home row's thread lift cases: the saved Aptos cases (the same ones the Aptos page shows), so they load from this site */
-const BA_THREAD = (k) => ({ fx: 50, view: 'Front view', before: `assets/before-after/aptos-thread-lift-case-${k}-before.webp`, after: `assets/before-after/aptos-thread-lift-case-${k}-after.webp` });
+const BA_THREAD = (k) => ({ img: `assets/before-after/aptos-sample-${k}.webp` });
 const BA_MODELS = [
   BA_THREAD(1),
   BA_GALLERY('assets/before-after/Laser-Acne-1-e1762378021592.webp', 'Laser acne'),

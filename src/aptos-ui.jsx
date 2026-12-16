@@ -5,16 +5,15 @@
    2026-12-08 (user): filled in from the brief newdermamed-threadlift-page.html (benefits, about Aptos, the six candidate points,
    thread lift or facelift, side effects and when to call, NUVIOR Academy, Aptos vs PDO vs Silhouette, 15 questions). The brief's
    other treatment areas (jawline, neck, brow, nasolabial folds) are left out: they are outside the licence for the midface. */
-/* seven Aptos cases for the midface (user, 2026-12-10: seven photos and the gallery tile), from the home page's Aptos compare
-   cards in the live site's media library; the jawline and lower-face cases (10, 12) are left out (licence: midface) */
+/* seven Aptos thread lift cases (user, 2026-12-16): the user's own square images, before on top and after below in one photo */
 const APT_CASES = [
-  { n: 1, id: '01', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-1-before.webp', after: 'assets/before-after/aptos-thread-lift-case-1-after.webp' },
-  { n: 2, id: '02', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-3-before.webp', after: 'assets/before-after/aptos-thread-lift-case-3-after.webp' },
-  { n: 3, id: '03', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-5-before.webp', after: 'assets/before-after/aptos-thread-lift-case-5-after.webp' },
-  { n: 4, id: '04', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-6-before.webp', after: 'assets/before-after/aptos-thread-lift-case-6-after.webp' },
-  { n: 5, id: '05', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-7-before.webp', after: 'assets/before-after/aptos-thread-lift-case-7-after.webp' },
-  { n: 6, id: '06', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-8-before.webp', after: 'assets/before-after/aptos-thread-lift-case-8-after.webp' },
-  { n: 7, id: '07', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-11-before.webp', after: 'assets/before-after/aptos-thread-lift-case-11-after.webp' },
+  { n: 1, id: '01', view: 'Side view', img: 'assets/before-after/aptos-sample-1.webp' },
+  { n: 2, id: '02', view: 'Side view', img: 'assets/before-after/aptos-sample-2.webp' },
+  { n: 3, id: '03', view: 'Angled view', img: 'assets/before-after/aptos-sample-3.webp' },
+  { n: 4, id: '04', view: 'Angled view', img: 'assets/before-after/aptos-sample-4.webp' },
+  { n: 5, id: '05', view: 'Angled view', img: 'assets/before-after/aptos-sample-5.webp' },
+  { n: 6, id: '06', view: 'Side view', img: 'assets/before-after/aptos-sample-6.webp' },
+  { n: 7, id: '07', view: 'Front view', img: 'assets/before-after/aptos-sample-7.webp' },
 ];
 const APT = {
   crumbs: [['Procedures'], 'Aptos Thread Lift'],
@@ -94,7 +93,7 @@ const APT = {
     lead: 'Real patients,', strong: 'real starting points',
     text: 'Aptos thread lift cases for the midface. Changes may continue to develop over several weeks.',
     max: 7,
-    moreZoom: 1.3, /* the More cases tile shows the photos from the nose down, eyes out of view (user, 2026-12-10) */
+    moreZoom: 1.3, /* the More cases tile; with designed images (c.img) it shows their after half (user, 2026-12-16) */
     cases: APT_CASES.map((c) => ({ ...c, treat: 'Aptos thread lift' })),
     more: BA_ALL,
   },

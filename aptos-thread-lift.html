@@ -3682,9 +3682,15 @@ const baIsThread = (c) => !!c.img || (!c.src && (!c.treat || /thread/i.test(c.tr
 function BaPair({ c, className = '' }) {
   const pill = 'absolute left-3 top-3 rounded-full pl-2.5 pr-2 py-[6px] font-inter text-[11.5px] font-medium uppercase leading-none tracking-[.14em] backdrop-blur-[8px]';
   const what = (c.treat || 'Aptos thread lift').toLowerCase();
+  /* small tags on the user's designed image: before on top, after below, kept clear of the faces */
+  const tag = 'absolute left-2 z-[2] rounded-full px-2 py-[4px] font-inter text-[9.5px] font-medium uppercase leading-none tracking-[.12em] backdrop-blur-[6px]';
   return (
     <div role="img" aria-label={`Before and after ${what}, model ${c.n}`} className={`relative isolate grid aspect-square w-full grid-cols-2 overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 ${className}`}>
-      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" /> : (<>
+      {c.img ? (<>
+        <img src={c.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <span aria-hidden="true" className={`${tag} top-2 bg-ndm-ink/55 text-white`}>Before</span>
+        <span aria-hidden="true" className={`${tag} top-[calc(50%+8px)] bg-white/85 text-ndm-ink`}>After</span>
+      </>) : (<>
         {[[c.before, 'Before', 'bg-ndm-ink/55 text-white'], [c.after, 'After', 'bg-white/85 text-ndm-ink']].map(([src, t, cls]) => (
           <span key={t} className="relative block overflow-hidden">
             <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% ${c.fy || 55}%` }} />
@@ -3700,7 +3706,7 @@ function BaPair({ c, className = '' }) {
    sliders (combined photos from before-after.html, side by side; no prescription-drug cases) */
 const BA_GALLERY = (src, treat) => ({ src, dir: 'x', treat, fx: 50 });
 /* the home row's thread lift cases: the saved Aptos cases (the same ones the Aptos page shows), so they load from this site */
-const BA_THREAD = (k) => ({ fx: 50, view: 'Front view', before: `assets/before-after/aptos-thread-lift-case-${k}-before.webp`, after: `assets/before-after/aptos-thread-lift-case-${k}-after.webp` });
+const BA_THREAD = (k) => ({ img: `assets/before-after/aptos-sample-${k}.webp` });
 const BA_MODELS = [
   BA_THREAD(1),
   BA_GALLERY('assets/before-after/Laser-Acne-1-e1762378021592.webp', 'Laser acne'),
@@ -6867,8 +6873,11 @@ function TxResults({ p, dark = false }) {
                   {t.cases.slice(0, 3).map((c, k) => t.moreZoom ? (
                     <span key={c.id} className="tx-more-pic absolute overflow-hidden"
                       style={{ '--r': `${[-12, 0, 12][k]}deg`, '--x': `${[-44, 0, 44][k]}%`, zIndex: [1, 3, 2][k] }}>
-                      <img src={c.after} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
-                        style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: '50% 100%' }} />
+                      {/* a designed image (c.img, before on top, after below): only its lower half, the after photo */}
+                      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async"
+                        style={{ position: 'absolute', bottom: 0, left: '50%', height: '200%', width: 'auto', maxWidth: 'none', transform: 'translateX(-50%)' }} />
+                      : <img src={c.after} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
+                        style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: '50% 100%' }} />}
                     </span>
                   ) : (
                     <img key={c.id} src={c.after} alt="" loading="lazy" decoding="async" className="tx-more-pic absolute"
@@ -7141,16 +7150,15 @@ function TxVisit({ p }) {
    2026-12-08 (user): filled in from the brief newdermamed-threadlift-page.html (benefits, about Aptos, the six candidate points,
    thread lift or facelift, side effects and when to call, NUVIOR Academy, Aptos vs PDO vs Silhouette, 15 questions). The brief's
    other treatment areas (jawline, neck, brow, nasolabial folds) are left out: they are outside the licence for the midface. */
-/* seven Aptos cases for the midface (user, 2026-12-10: seven photos and the gallery tile), from the home page's Aptos compare
-   cards in the live site's media library; the jawline and lower-face cases (10, 12) are left out (licence: midface) */
+/* seven Aptos thread lift cases (user, 2026-12-16): the user's own square images, before on top and after below in one photo */
 const APT_CASES = [
-  { n: 1, id: '01', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-1-before.webp', after: 'assets/before-after/aptos-thread-lift-case-1-after.webp' },
-  { n: 2, id: '02', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-3-before.webp', after: 'assets/before-after/aptos-thread-lift-case-3-after.webp' },
-  { n: 3, id: '03', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-5-before.webp', after: 'assets/before-after/aptos-thread-lift-case-5-after.webp' },
-  { n: 4, id: '04', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-6-before.webp', after: 'assets/before-after/aptos-thread-lift-case-6-after.webp' },
-  { n: 5, id: '05', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-7-before.webp', after: 'assets/before-after/aptos-thread-lift-case-7-after.webp' },
-  { n: 6, id: '06', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-8-before.webp', after: 'assets/before-after/aptos-thread-lift-case-8-after.webp' },
-  { n: 7, id: '07', view: 'Front view', fx: 50, before: 'assets/before-after/aptos-thread-lift-case-11-before.webp', after: 'assets/before-after/aptos-thread-lift-case-11-after.webp' },
+  { n: 1, id: '01', view: 'Side view', img: 'assets/before-after/aptos-sample-1.webp' },
+  { n: 2, id: '02', view: 'Side view', img: 'assets/before-after/aptos-sample-2.webp' },
+  { n: 3, id: '03', view: 'Angled view', img: 'assets/before-after/aptos-sample-3.webp' },
+  { n: 4, id: '04', view: 'Angled view', img: 'assets/before-after/aptos-sample-4.webp' },
+  { n: 5, id: '05', view: 'Angled view', img: 'assets/before-after/aptos-sample-5.webp' },
+  { n: 6, id: '06', view: 'Side view', img: 'assets/before-after/aptos-sample-6.webp' },
+  { n: 7, id: '07', view: 'Front view', img: 'assets/before-after/aptos-sample-7.webp' },
 ];
 const APT = {
   crumbs: [['Procedures'], 'Aptos Thread Lift'],
@@ -7230,7 +7238,7 @@ const APT = {
     lead: 'Real patients,', strong: 'real starting points',
     text: 'Aptos thread lift cases for the midface. Changes may continue to develop over several weeks.',
     max: 7,
-    moreZoom: 1.3, /* the More cases tile shows the photos from the nose down, eyes out of view (user, 2026-12-10) */
+    moreZoom: 1.3, /* the More cases tile; with designed images (c.img) it shows their after half (user, 2026-12-16) */
     cases: APT_CASES.map((c) => ({ ...c, treat: 'Aptos thread lift' })),
     more: BA_ALL,
   },

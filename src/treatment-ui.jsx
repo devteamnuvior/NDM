@@ -599,8 +599,11 @@ function TxResults({ p, dark = false }) {
                   {t.cases.slice(0, 3).map((c, k) => t.moreZoom ? (
                     <span key={c.id} className="tx-more-pic absolute overflow-hidden"
                       style={{ '--r': `${[-12, 0, 12][k]}deg`, '--x': `${[-44, 0, 44][k]}%`, zIndex: [1, 3, 2][k] }}>
-                      <img src={c.after} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
-                        style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: '50% 100%' }} />
+                      {/* a designed image (c.img, before on top, after below): only its lower half, the after photo */}
+                      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async"
+                        style={{ position: 'absolute', bottom: 0, left: '50%', height: '200%', width: 'auto', maxWidth: 'none', transform: 'translateX(-50%)' }} />
+                      : <img src={c.after} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
+                        style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: '50% 100%' }} />}
                     </span>
                   ) : (
                     <img key={c.id} src={c.after} alt="" loading="lazy" decoding="async" className="tx-more-pic absolute"
