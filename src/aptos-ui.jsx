@@ -92,7 +92,7 @@ const APT = {
   versus: { lead: 'Aptos vs other', strong: 'thread technologies' },
   results: {
     lead: 'Real patients,', strong: 'real starting points',
-    text: 'Aptos thread lift cases for the midface. Drag any photo to compare; changes may continue to develop over several weeks.',
+    text: 'Aptos thread lift cases for the midface. Changes may continue to develop over several weeks.',
     max: 7,
     moreZoom: 1.3, /* the More cases tile shows the photos from the nose down, eyes out of view (user, 2026-12-10) */
     cases: APT_CASES.map((c) => ({ ...c, treat: 'Aptos thread lift' })),

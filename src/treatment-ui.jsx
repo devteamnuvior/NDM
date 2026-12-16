@@ -521,7 +521,7 @@ const TX_MORE_CSS = `
 .tx-more:hover{transform:translateY(-4px);box-shadow:0 34px 60px -32px rgba(15,128,195,.75)}
 .tx-more-mesh{z-index:-1;background:radial-gradient(60% 50% at 10% 6%,rgba(255,190,158,1),transparent 64%),radial-gradient(50% 40% at 100% 70%,rgba(255,206,182,.7),transparent 66%),radial-gradient(60% 55% at 92% 18%,rgba(127,211,245,.95),transparent 64%),radial-gradient(75% 60% at 30% 100%,rgba(10,79,122,.95),transparent 70%),linear-gradient(160deg,#26B1E7,#0F80C3 55%,#0A4F7A);background-size:160% 160%;animation:txMesh 14s ease-in-out infinite alternate}
 @keyframes txMesh{0%{background-position:0% 0%}100%{background-position:100% 100%}}
-.tx-more-pic{left:50%;top:50%;width:46%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.92);box-shadow:0 18px 30px -14px rgba(11,15,19,.55);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .7s var(--e-out)}
+.tx-more-pic{left:50%;top:50%;width:25%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.92);box-shadow:0 18px 30px -14px rgba(11,15,19,.55);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .7s var(--e-out)}
 .tx-more:hover .tx-more-pic{transform:translate(-50%,-50%) translateX(calc(var(--x) * 1.18)) rotate(calc(var(--r) * 1.5))}
 .tx-more-glass{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
 @media (prefers-reduced-motion:reduce){.tx-more-mesh{animation:none}.tx-more,.tx-more-pic{transition:none}}
@@ -545,6 +545,8 @@ function TxResults({ p, dark = false }) {
   const more = t.more || BA_ALL;
   const max = t.max || 4;
   const cases = (t.cases || []).slice(0, max);
+  /* 2026-12-16 (user): thread lift cases are one still image each (BaPair), the same 4:3 size as the sliders */
+  const pairs = cases.length > 0 && cases.every(baIsThread);
   return (
     <section ref={ref} id="results" aria-labelledby="results-title" {...(dark ? { 'data-nav': 'dark' } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? 'rs-dark overflow-hidden text-white' : 'bg-ndm-paper'}`}>
       {dark && <><style>{RS_DARK_CSS}</style><span aria-hidden="true" className="rs-orb rs-orb-a" /><span aria-hidden="true" className="rs-orb rs-orb-b" /></>}
@@ -562,7 +564,8 @@ function TxResults({ p, dark = false }) {
             {t.pics.map((c, i) => (
               <li key={c.src} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className={`m-0 overflow-hidden rounded-[22px] p-2.5 ${dark ? 'rs-card' : 'bg-white ring-1 ring-ndm-ink/[.06] shadow-[0_22px_44px_-36px_rgba(27,36,43,.35)]'}`}>
-                  <span className="relative block aspect-[431/310] overflow-hidden rounded-[16px] bg-ndm-mist"><img src={c.src} alt={`${c.label}, before and after`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /></span>
+                  {/* 2026-12-16 (user): a drag slider made from the combined photo (stacked, before on top), 4:3 like every Before & after card */}
+                  <BaCompare c={{ src: c.src, dir: c.dir || 'y', treat: c.label, n: i + 1, id: String(i + 1).padStart(2, '0'), fx: 50 }} i={i} nudge={i === 0} className="!rounded-[16px]" />
                   <figcaption className="flex items-baseline justify-between gap-3 px-1.5 pb-1 pt-3">
                     <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? 'text-white' : 'text-ndm-ink'}`}>{c.label}</span>
                     <span className={`font-inter text-[12.5px] ${dark ? 'text-white/60' : 'text-ndm-muted'}`}>Before · After</span>
@@ -572,11 +575,11 @@ function TxResults({ p, dark = false }) {
             ))}
           </ul>
         </>) : (
-        <ul role="list" className="mt-[clamp(32px,4vw,52px)] grid grid-cols-2 gap-x-3 gap-y-6 lg:grid-cols-4 lg:gap-x-4">
+        <ul role="list" className={`mt-[clamp(32px,4vw,52px)] grid gap-x-3 gap-y-6 lg:gap-x-4 grid-cols-2 lg:grid-cols-4`}>
           {cases.map((c, i) => (
             <li key={c.id} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
               <figure className="m-0">
-                <BaCompare c={c} i={i} nudge={i < 2} />
+                {pairs ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 2} />}
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? 'text-white' : 'text-ndm-ink'}`}>Case {c.id}</span>
                   <span className={`font-inter text-[13px] ${dark ? 'text-white/60' : 'text-ndm-muted'}`}>{c.view}</span>
@@ -588,10 +591,10 @@ function TxResults({ p, dark = false }) {
             <li className="rv" style={{ transitionDelay: `${0.06 * cases.length}s` }}>
               {/* the last tile: a soft blue and peach gradient that drifts slowly, a fanned stack of case photos and a frosted
                  panel with the text and a big arrow; same 4:5 box as the compare photos */}
-              <a href={more} target="_blank" rel="noopener" className="tx-more group relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
+              <a href={more} target="_blank" rel="noopener" className={`tx-more group relative flex aspect-square w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5`}>
                 <style>{TX_MORE_CSS}</style>
                 <span aria-hidden="true" className="tx-more-mesh absolute inset-0" />
-                <span aria-hidden="true" className="relative mx-auto mt-[6%] h-[50%] w-full">
+                <span aria-hidden="true" className="relative mx-auto mt-[2%] h-[42%] w-full max-sm:hidden">
                   {/* t.moreZoom: each photo is enlarged from its bottom edge inside its frame, so the eyes stay out of view (Aptos) */}
                   {t.cases.slice(0, 3).map((c, k) => t.moreZoom ? (
                     <span key={c.id} className="tx-more-pic absolute overflow-hidden"

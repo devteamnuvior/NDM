@@ -3456,7 +3456,7 @@ const BaIconDrag = (p) => (
 /* compare slider: AFTER photo underneath, BEFORE photo on top, clipped to the left of the divider.
    Mouse and pen grab at once (click to jump, drag to slide). Touch waits for a sideways move or a tap,
    so a vertical swipe over a photo still scrolls the page. Keyboard and screen readers use the native range input. */
-function BaCompare({ c, i, nudge = true }) {
+function BaCompare({ c, i, nudge = true, className = '' }) {
   const box = useRef(null), drag = useRef(null), touched = useRef(false), hint = useRef(0);
   const [pos, setPos] = useState(50);
   const [active, setActive] = useState(false); /* a pointer is sliding: the handle grows */
@@ -3529,22 +3529,28 @@ function BaCompare({ c, i, nudge = true }) {
   const at = `${pos.toFixed(3)}%`;
   const shown = Math.round(pos);
   const img = 'absolute inset-0 h-full w-full object-cover';
-  /* the source photos carry their own Before/After tags in the top corners (about 157x80 of 750x690):
-     zooming 1.16x from the bottom edge crops the top 14% so the tags never show; fx keeps each face in frame */
-  const crop = { objectPosition: `${c.fx}% 50%`, transformOrigin: `${c.fx}% 100%`, transform: 'scale(1.16)' };
+  const crop = { objectPosition: `${c.fx || 50}% ${c.fy || 50}%` }; /* two uploaded photos, each filling the square frame */
+  /* one combined photo (c.src): side by side (dir 'x', before on the left) or stacked (dir 'y', before on top); each layer shows one
+     half, enlarged to cover the square frame (user, 2026-12-16: every Before & after card is 1:1) */
+  const one = !!c.src, tall = c.dir === 'y';
+  const half = (after) => (tall
+    ? { position: 'absolute', left: '50%', height: '200%', width: 'auto', maxWidth: 'none', transform: 'translateX(-50%)', ...(after ? { bottom: 0 } : { top: 0 }) }
+    : { position: 'absolute', top: '50%', width: '200%', height: 'auto', maxWidth: 'none', transform: 'translateY(-50%)', left: after ? '-100%' : 0 });
   const pill = 'ba-pill absolute top-3 rounded-full pl-2.5 pr-2 py-[6px] font-inter text-[11.5px] font-medium uppercase leading-none tracking-[.14em] backdrop-blur-[8px]';
   const alt = (w) => `${w} ${(c.treat || 'Aptos thread lift').toLowerCase()}, model ${c.n}`;
   return (
     <div ref={box}
-      className={`ba-box relative isolate aspect-[4/5] w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 focus-within:ring-2 focus-within:ring-ndm-sky focus-within:ring-offset-2 focus-within:ring-offset-[#18222A]${active ? ' is-drag' : ''}${tween ? ' is-tween' : ''}`}
+      className={`ba-box relative isolate aspect-square w-full cursor-ew-resize select-none overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 focus-within:ring-2 focus-within:ring-ndm-sky focus-within:ring-offset-2 focus-within:ring-offset-[#18222A]${active ? ' is-drag' : ''}${tween ? ' is-tween' : ''} ${className}`}
       onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={lost}>
       <div className="ba-before absolute inset-0 z-[2]" style={{ clipPath: clip, WebkitClipPath: clip }}>
-        <img src={c.before} alt={alt('Before')} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />
-        <span aria-hidden="true" className={`${pill} left-3 bg-ndm-ink/55 text-white`} style={{ opacity: pos < 12 ? 0 : 1 }}>Before</span>
+        {one ? <img src={c.src} alt={alt('Before')} loading="lazy" decoding="async" draggable={false} style={half(false)} />
+          : <img src={c.before} alt={alt('Before')} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />}
+        {!one && <span aria-hidden="true" className={`${pill} left-3 bg-ndm-ink/55 text-white`} style={{ opacity: pos < 12 ? 0 : 1 }}>Before</span>}
       </div>
       <div className="absolute inset-0 z-[1]">
-        <img src={c.after} alt={alt('After')} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />
-        <span aria-hidden="true" className={`${pill} right-3 bg-white/85 text-ndm-ink`} style={{ opacity: pos > 88 ? 0 : 1 }}>After</span>
+        {one ? <img src={c.src} alt={alt('After')} loading="lazy" decoding="async" draggable={false} style={half(true)} />
+          : <img src={c.after} alt={alt('After')} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />}
+        {!one && <span aria-hidden="true" className={`${pill} right-3 bg-white/85 text-ndm-ink`} style={{ opacity: pos > 88 ? 0 : 1 }}>After</span>}
       </div>
       <span aria-hidden="true" className="ba-line absolute inset-y-0 z-[3] w-px -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(11,15,19,.35)]" style={{ left: at }} />
       <span aria-hidden="true" className="ba-handle absolute top-1/2 z-[4] grid size-10 place-items-center rounded-full bg-white text-ndm-ink shadow-[0_10px_24px_-10px_rgba(11,15,19,.55)] ring-1 ring-ndm-ink/10" style={{ left: at }}>
@@ -3558,11 +3564,42 @@ function BaCompare({ c, i, nudge = true }) {
   );
 }
 
-/* placeholder run: the three real Aptos pairs repeated across treatments so the row reads as a large gallery.
-   Only the Aptos photos are real; the other treatments need their own photos before launch (no Botox® here,
-   a prescription-drug before/after is not allowed in consumer advertising). */
-const BA_TREATS = ['Aptos thread lift', 'Laser acne', 'Chemical peel', 'Dermamelan®'];
-const BA_MODELS = Array.from({ length: 12 }, (_, i) => ({ ...BA_CASES[i % BA_CASES.length], n: i + 1, id: String(i + 1).padStart(2, '0'), treat: BA_TREATS[i % BA_TREATS.length] }));
+/* a single image (user, 2026-12-16): c.img is one square image the user designed with before and after in it; it shows whole,
+   never split, with no tags of ours, the same size as the slider cards. Any case with c.img is a single image. Thread lift cases
+   without one yet show their two saved photos side by side with tags. Nothing to drag */
+const baIsThread = (c) => !!c.img || (!c.src && (!c.treat || /thread/i.test(c.treat)));
+function BaPair({ c, className = '' }) {
+  const pill = 'absolute left-3 top-3 rounded-full pl-2.5 pr-2 py-[6px] font-inter text-[11.5px] font-medium uppercase leading-none tracking-[.14em] backdrop-blur-[8px]';
+  const what = (c.treat || 'Aptos thread lift').toLowerCase();
+  return (
+    <div role="img" aria-label={`Before and after ${what}, model ${c.n}`} className={`relative isolate grid aspect-square w-full grid-cols-2 overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 ${className}`}>
+      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-contain" /> : (<>
+        {[[c.before, 'Before', 'bg-ndm-ink/55 text-white'], [c.after, 'After', 'bg-white/85 text-ndm-ink']].map(([src, t, cls]) => (
+          <span key={t} className="relative block overflow-hidden">
+            <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% ${c.fy || 55}%` }} />
+            <span aria-hidden="true" className={`${pill} ${cls}`}>{t}</span>
+          </span>
+        ))}
+        <span aria-hidden="true" className="absolute inset-y-0 left-1/2 z-[2] w-[2px] -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(11,15,19,.3)]" />
+      </>)}
+    </div>
+  );
+}
+/* the home row (user, 2026-12-16): the three thread lift cases as still images, between real gallery cases of other treatments as
+   sliders (combined photos from before-after.html, side by side; no prescription-drug cases) */
+const BA_GALLERY = (src, treat) => ({ src, dir: 'x', treat, fx: 50 });
+/* the home row's thread lift cases: the saved Aptos cases (the same ones the Aptos page shows), so they load from this site */
+const BA_THREAD = (k) => ({ fx: 50, view: 'Front view', before: `assets/before-after/aptos-thread-lift-case-${k}-before.webp`, after: `assets/before-after/aptos-thread-lift-case-${k}-after.webp` });
+const BA_MODELS = [
+  BA_THREAD(1),
+  BA_GALLERY('assets/before-after/Laser-Acne-1-e1762378021592.webp', 'Laser acne'),
+  BA_THREAD(3),
+  BA_GALLERY('assets/before-after/Chemical-peel-1-e1762377797976.webp', 'Chemical peel'),
+  BA_GALLERY('assets/before-after/Lip-fillers-1-e1762378082190.webp', 'Lip fillers'),
+  BA_THREAD(5),
+  BA_GALLERY('assets/before-after/Microneedling-1-e1762378144199.webp', 'Microneedling'),
+  BA_GALLERY('assets/before-after/Dermamelan-1-e1762377822853.webp', 'Dermamelan®'),
+].map((c, i) => ({ treat: 'Aptos thread lift', ...c, n: i + 1, id: String(i + 1).padStart(2, '0') }));
 const BA_ALL = 'before-after.html';
 
 /* before & after (website v3 "Real results"): heading row with the button to the full gallery, then a row of compare cards
@@ -3571,7 +3608,7 @@ function BeforeAfter({ tight = false }) {
   const ref = useRef(null), rail = useRef(null);
   useReveal(ref);
   const [edge, setEdge] = useState([true, false]);
-  const cases = BA_MODELS.slice(0, 7);
+  const cases = BA_MODELS;
   const sync = () => {
     const r = rail.current; if (!r) return;
     setEdge([r.scrollLeft < 8, r.scrollLeft > r.scrollWidth - r.clientWidth - 8]);
@@ -3587,7 +3624,7 @@ function BeforeAfter({ tight = false }) {
         <div>
           <Eyebrow className="rv">Before &amp; after</Eyebrow>
           <TwoTone id="results" className="rv mt-4" lead={<>Real results,<br /></>} strong="case by case" style={{ transitionDelay: '.05s' }} />
-          <p className="rv mt-4 max-w-[52ch] font-inter text-[15.5px] leading-[1.6] text-ndm-muted" style={{ transitionDelay: '.1s' }}>Treatment cases photographed before and after. Drag any photo to compare.</p>
+          <p className="rv mt-4 max-w-[52ch] font-inter text-[15.5px] leading-[1.6] text-ndm-muted" style={{ transitionDelay: '.1s' }}>Treatment cases photographed before and after. Drag a photo to compare.</p>
         </div>
         <div className="rv" style={{ transitionDelay: '.12s' }}><Btn href={BA_ALL} v="line">See all before &amp; after</Btn></div>
       </div>
@@ -3596,7 +3633,7 @@ function BeforeAfter({ tight = false }) {
           {cases.map((c, i) => (
             <li key={c.id} className="ba-slide shrink-0 snap-start">
               <figure className="m-0">
-                <BaCompare c={c} i={i} nudge={i < 2} />
+                {baIsThread(c) ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 3} />}
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <span className="font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">{`Model ${c.id}`}</span>
                   <span className="font-inter text-[13px] text-ndm-muted">{c.treat}</span>
