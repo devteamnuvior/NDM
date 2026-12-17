@@ -163,25 +163,23 @@ function Gallery() {
               </button>
             ))}
           </div>
+          {/* 2026-12-16 (user): each case is a drag slider made from its combined photo (BaCompare, c.dir: 'x' side by side, 'y'
+             stacked), 4:3 like every Before & after card; View opens the full photo */}
           <ul ref={grid} className="mt-[clamp(20px,2.2vw,32px)] grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {list.map((c, i) => (
               <li key={c.src} className="rv in">
-                <button type="button" onClick={() => setOpen(i)} className="ba-card group relative block w-full overflow-hidden rounded-[24px] bg-white text-left">
-                  <span className="relative block aspect-[431/310] overflow-hidden bg-ndm-mist">
-                    <img src={c.src} alt={baAlt(c)} loading={i < 6 ? 'eager' : 'lazy'} decoding="async" className="ba-card-img absolute inset-0 h-full w-full object-cover" />
-                    <span className="ba-card-shade absolute inset-0" aria-hidden="true" />
-                    <span className="ba-zoom absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 font-inter text-[12.5px] font-medium text-ndm-ink backdrop-blur-[8px]" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>View
-                    </span>
-                  </span>
-                  <span className="flex items-center justify-between gap-3 px-5 pb-5 pt-4">
+                <div className="ba-card group relative w-full overflow-hidden rounded-[24px] bg-white p-2.5">
+                  <BaCompare c={{ src: c.src, dir: c.dir || 'x', treat: c.label, n: i + 1, id: String(i + 1).padStart(2, '0'), fx: 50 }} i={i} nudge={i < 2} className="!rounded-[16px] !ring-0" />
+                  <span className="flex items-center justify-between gap-3 px-2.5 pb-2.5 pt-3.5">
                     <span>
-                      <span className="block font-aeonik text-[20px] leading-[1.15] tracking-[-0.02em] text-ndm-ink transition-colors group-hover:text-ndm-deep">{c.label || 'Before & after'}</span>
+                      <span className="block font-aeonik text-[20px] leading-[1.15] tracking-[-0.02em] text-ndm-ink">{c.label || 'Before & after'}</span>
                       <span className="mt-1 block font-inter text-[12.5px] text-ndm-muted">Case {String(i + 1).padStart(2, '0')} · Individual results may vary</span>
                     </span>
-                    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-ndm-paper text-ndm-deep ring-1 ring-ndm-ink/[.08] transition-colors group-hover:bg-ndm-deep group-hover:text-white"><IconArrow size={13} /></span>
+                    <button type="button" onClick={() => setOpen(i)} aria-label={`View ${c.label || 'case'} ${i + 1} full size`} className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full bg-ndm-paper px-3.5 font-inter text-[13px] font-medium text-ndm-deep ring-1 ring-ndm-ink/[.08] transition-colors hover:bg-ndm-deep hover:text-white">
+                      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>View
+                    </button>
                   </span>
-                </button>
+                </div>
               </li>
             ))}
           </ul>
