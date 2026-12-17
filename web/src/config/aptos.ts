@@ -1,10 +1,10 @@
 import type { TreatmentPage } from "@/types/treatment";
 
 /**
- * Aptos Thread Lift page content, generated from the prototype's src/aptos-ui.jsx (2026-12-15: the page of
- * prototype commit 79895ed). In Canada, Visage Excellence is licensed for the midface, so the page only talks
- * about the midface. Qualified language throughout. The price rows come from the price list (see the page),
- * not from here.
+ * Aptos Thread Lift page content, generated from the prototype's src/aptos-ui.jsx by scripts/gen-aptos-config.mjs:
+ * do not edit the object by hand. In Canada, Visage Excellence is licensed for the midface, so the page only talks
+ * about the midface. Qualified language throughout. The price rows come from the price list (see the page), not
+ * from here.
  */
 export const APTOS: TreatmentPage = {
   "crumbs": [
@@ -500,71 +500,57 @@ export const APTOS: TreatmentPage = {
   "results": {
     "lead": "Real patients,",
     "strong": "real starting points",
-    "text": "Aptos thread lift cases for the midface. Drag any photo to compare; changes may continue to develop over several weeks.",
+    "text": "Aptos thread lift cases for the midface. Changes may continue to develop over several weeks.",
     "max": 7,
     "moreZoom": 1.3,
     "cases": [
       {
         "n": 1,
         "id": "01",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-1-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-1-after.webp",
+        "view": "Side view",
+        "img": "/assets/before-after/aptos-sample-1.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 2,
         "id": "02",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-3-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-3-after.webp",
+        "view": "Side view",
+        "img": "/assets/before-after/aptos-sample-2.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 3,
         "id": "03",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-5-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-5-after.webp",
+        "view": "Angled view",
+        "img": "/assets/before-after/aptos-sample-3.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 4,
         "id": "04",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-6-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-6-after.webp",
+        "view": "Angled view",
+        "img": "/assets/before-after/aptos-sample-4.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 5,
         "id": "05",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-7-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-7-after.webp",
+        "view": "Angled view",
+        "img": "/assets/before-after/aptos-sample-5.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 6,
         "id": "06",
-        "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-8-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-8-after.webp",
+        "view": "Side view",
+        "img": "/assets/before-after/aptos-sample-6.webp",
         "treat": "Aptos thread lift"
       },
       {
         "n": 7,
         "id": "07",
         "view": "Front view",
-        "fx": 50,
-        "before": "/assets/before-after/aptos-thread-lift-case-11-before.webp",
-        "after": "/assets/before-after/aptos-thread-lift-case-11-after.webp",
+        "img": "/assets/before-after/aptos-sample-7.webp",
         "treat": "Aptos thread lift"
       }
     ]

@@ -124,8 +124,9 @@ export interface TxResultsContent {
   text: string;
   /** Compare cards (a before and an after photo each). */
   cases?: BeforeAfterCase[];
-  /** Or: photos that already show before and after side by side (files under /assets). */
-  pics?: { src: string; label: string }[];
+  /** Or: combined photos that already show before and after; each becomes a slider split into its halves. */
+  /** `dir`: how the photo is laid out, "x" side by side or "y" stacked (stacked when left out). */
+  pics?: { src: string; label: string; dir?: "x" | "y" }[];
   /** How many compare cards show beside the gallery tile (four, and the tile only when there is room, when left out). */
   max?: number;
   /** The gallery tile's three photos enlarged from their bottom edge by this factor, so the eyes stay out of view. */

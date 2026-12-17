@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BaCompare } from "@/components/ui/ba-compare";
+import { BaPair } from "@/components/ui/ba-pair";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { IconArrow, IconInfo } from "@/components/ui/icons";
@@ -12,11 +13,11 @@ import { useReveal } from "@/hooks/use-reveal";
 import { pagePath } from "@/lib/routes";
 import type { HomeCopy } from "@/types/home";
 
-const CASES = BA_MODELS.slice(0, 7);
+const CASES = BA_MODELS;
 
 /**
  * Before & after on the home page (`tight`: close under the section before it, as on Promotion): the heading row with the button to the full gallery, then a row of
- * compare cards (four in view on wide screens) with arrows on both sides.
+ * square cards (four in view on wide screens) with arrows on both sides: a slider to drag, or a case shown as one still image.
  */
 export function BeforeAfter({ copy = HOME_COPY.results, tight = false }: { copy?: HomeCopy["results"]; tight?: boolean }) {
   const section = useRef<HTMLElement>(null);
@@ -75,7 +76,8 @@ export function BeforeAfter({ copy = HOME_COPY.results, tight = false }: { copy?
           {cases.map((c, i) => (
             <li key={c.id} className="ba-slide shrink-0 snap-start">
               <figure className="m-0">
-                <BaCompare c={c} i={i} nudge={i < 2} />
+                {/* a designed image shows whole; two photos are always a slider, whatever the treatment (user, 2026-12-16) */}
+                {c.img ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 3} />}
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <span className="font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">{c.name || `Model ${c.id}`}</span>
                   <span className="font-inter text-[13px] text-ndm-muted">{c.treat}</span>

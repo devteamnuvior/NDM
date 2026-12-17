@@ -181,7 +181,8 @@ function fromWordPress(wp: WPHomePage): HomeCopy {
       text: c.results_text,
       button: c.results_button ?? "",
       cases: (c.results_cases ?? [])
-        .flatMap((r) => (r.before && r.after ? [r] : []))
+        /* a card is one designed image, or a before photo and an after photo; anything else is left out */
+        .flatMap((r) => (r.image || (r.before && r.after) ? [r] : []))
         .map((r, i) => {
           const fx = Number.parseFloat(r.focus ?? "");
           const n = i + 1;
@@ -192,8 +193,7 @@ function fromWordPress(wp: WPHomePage): HomeCopy {
             name: (r.name ?? "").trim() || `Model ${id}`,
             view: "",
             fx: Number.isFinite(fx) ? Math.min(100, Math.max(0, fx)) : 50,
-            before: r.before!.src,
-            after: r.after!.src,
+            ...(r.image ? { img: r.image.src } : { before: r.before!.src, after: r.after!.src }),
             treat: (r.treatment ?? "").trim(),
           };
         }),

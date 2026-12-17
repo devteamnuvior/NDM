@@ -1,5 +1,6 @@
 import "server-only";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
+import { comboDir } from "@/config/before-after";
 import { APTOS, APTOS_PRICE, APTOS_SLUG, BUILT_IN_APTOS } from "@/config/aptos";
 import { picked, priceValues } from "@/lib/procedure";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
@@ -247,7 +248,7 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       text: c.results_text,
       /* no case picked in WordPress: the site's own compare cards (the seven midface cases) and the gallery tile */
       ...(c.cases.length
-        ? { pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title })) }
+        ? { pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) }
         : { cases: APTOS.results.cases, max: APTOS.results.max, moreZoom: APTOS.results.moreZoom }),
     },
     care: {

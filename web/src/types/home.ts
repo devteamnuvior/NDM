@@ -187,7 +187,7 @@ export interface WPHomePage {
     results_strong: string;
     results_text: string;
     results_button?: string;
-    results_cases?: { before: WPConcernImage | null; after: WPConcernImage | null; name: string; treatment: string; focus: string }[];
+    results_cases?: { before: WPConcernImage | null; after: WPConcernImage | null; image?: WPConcernImage | null; name: string; treatment: string; focus: string }[];
     process_tag: string;
     process_lead: string;
     process_strong: string;
