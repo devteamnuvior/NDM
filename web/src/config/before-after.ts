@@ -35,6 +35,12 @@ export const isStillCase = (c: BeforeAfterCase): boolean => !!c.img || (!c.src &
    src/before-after-data.json: WordPress has no field for it yet, so the photo is known by its file name */
 const STACKED = ["Belkyra-56068-e1762377630364", "Belkyra-56068-2-e1762377694914", "Botox-2-1-e1762377732143", "Botox-3-1-e1762377757277", "Botox-99249-1-e1762377779571", "Stretch-Marks-2-e1762378395380", "Stretch-Marks-3-e1762378413913"];
 
+/**
+ * A gallery photo that is one designed image (before on top, after below), told from its shape: those are square,
+ * while the combined photos that get split into a slider are wide (431 x 310). Shown whole, nothing to drag.
+ */
+export const isDesignedPhoto = (width: number, height: number): boolean => width > 0 && height > 0 && Math.abs(width / height - 1) < 0.08;
+
 /** How a combined gallery photo is laid out, told from its file name. */
 export function comboDir(src: string): "x" | "y" {
   const file = (src.split(/[?#]/)[0].split("/").pop() ?? "").replace(/\.[a-z0-9]+$/i, "");

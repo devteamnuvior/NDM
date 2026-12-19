@@ -10,14 +10,14 @@ const TAG = "absolute left-2 z-[2] rounded-full px-2 py-[4px] font-inter text-[9
  * with before on top and after below: it shows whole with two small tags. A thread lift case without one shows its two
  * photos side by side with a thin line between them.
  */
-export function BaPair({ c, className = "" }: { c: BeforeAfterCase; className?: string }) {
+export function BaPair({ c, className = "", srcSet, sizes }: { c: BeforeAfterCase; className?: string; /** Smaller copies of the designed image, when the server has them. */ srcSet?: string; sizes?: string }) {
   const what = (c.treat || "Aptos thread lift").toLowerCase();
   return (
     <div role="img" aria-label={`Before and after ${what}, model ${c.n}`} className={`relative isolate grid aspect-square w-full grid-cols-2 overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 ${className}`}>
       {/* eslint-disable @next/next/no-img-element -- case photos, shown as they are */}
       {c.img ? (
         <>
-          <img src={withBase(c.img)} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          <img src={withBase(c.img)} srcSet={srcSet} sizes={srcSet ? sizes : undefined} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           <span aria-hidden="true" className={`${TAG} top-2 bg-ndm-ink/55 text-white`}>
             Before
           </span>

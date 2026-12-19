@@ -1,7 +1,8 @@
 "use client";
 
 import { BaCompare } from "@/components/ui/ba-compare";
-import { comboDir } from "@/config/before-after";
+import { BaPair } from "@/components/ui/ba-pair";
+import { comboDir, isDesignedPhoto } from "@/config/before-after";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -101,9 +102,19 @@ export function Gallery({ labels, cases, pages }: Pick<GalleryView, "labels" | "
           <ul className="mt-[clamp(20px,2.2vw,32px)] grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
             {list.map((c, i) => (
               <li key={c.id}>
-                {/* each case is a drag slider made from its combined photo, square like every Before & after card; View opens the full photo */}
+                {/* a combined photo is a drag slider split into its halves; a square designed image (before on top, after below) shows whole
+                    with nothing to drag (user, 2026-12-18). Both are square cards; View opens the full photo */}
                 <div className="bag-card group relative w-full overflow-hidden rounded-[24px] bg-white p-2.5">
-                  <BaCompare c={{ src: c.photo.src, dir: comboDir(c.photo.src), treat: c.label, n: i + 1, id: String(i + 1).padStart(2, "0"), view: "", fx: 50 }} i={i} nudge={i < 2} className="!rounded-[16px] !ring-0" />
+                  {isDesignedPhoto(c.photo.width, c.photo.height) ? (
+                    <BaPair
+                      c={{ img: c.photo.src, treat: c.label, n: i + 1, id: String(i + 1).padStart(2, "0"), view: "" }}
+                      srcSet={withBaseSrcSet(c.photo.srcSet || undefined)}
+                      sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+                      className="!rounded-[16px] !ring-0"
+                    />
+                  ) : (
+                    <BaCompare c={{ src: c.photo.src, dir: comboDir(c.photo.src), treat: c.label, n: i + 1, id: String(i + 1).padStart(2, "0"), view: "", fx: 50 }} i={i} nudge={i < 2} className="!rounded-[16px] !ring-0" />
+                  )}
                   <span className="flex items-center justify-between gap-3 px-2.5 pt-3.5 pb-2.5">
                     <span>
                       <span className="block font-aeonik text-[20px] leading-[1.15] tracking-[-0.02em] text-ndm-ink">{c.label || "Before & after"}</span>
