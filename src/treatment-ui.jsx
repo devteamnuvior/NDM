@@ -169,7 +169,7 @@ function TxIntro({ p }) {
       <TxHead p={p} id={t.id || 'what'} tag={t.tag} hid="intro-title" lead={t.lead} strong={t.strong} />
       <div className={`${TX_WRAP} mt-[clamp(28px,3.4vw,48px)] grid items-center gap-8 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-[clamp(40px,5vw,72px)]`}>
         <div className="rv relative mx-auto w-full max-w-[460px] lg:max-w-none" style={{ transitionDelay: '.1s' }}>
-          <div className={`relative aspect-[5/4] overflow-hidden rounded-[24px] bg-ndm-mist lg:aspect-auto ${t.para ? 'lg:h-[min(50vh,460px)]' : 'lg:h-[min(62vh,560px)]'}`}>
+          <div className={`relative overflow-hidden rounded-[24px] bg-ndm-mist ${t.ratio ? '' : `aspect-[5/4] lg:aspect-auto ${t.para ? 'lg:h-[min(50vh,460px)]' : 'lg:h-[min(62vh,560px)]'}`}`} style={t.ratio ? { aspectRatio: t.ratio } : undefined}>
             <img src={t.img} alt={t.alt || ''} loading="lazy" className={`absolute inset-0 h-full w-full ${t.fit === 'contain' ? 'object-contain' : 'object-cover'}`} style={{ objectPosition: t.pos || '50% 40%', background: t.bg }} />
           </div>
           {t.ring && (
@@ -195,7 +195,7 @@ function TxIntro({ p }) {
             {t.points.map(([h, d], i) => (
               <li key={h} className="rv flex items-start gap-4 rounded-[18px] bg-white px-5 py-4 ring-1 ring-ndm-ink/[.06] shadow-[0_18px_40px_-34px_rgba(27,36,43,.35)] sm:items-center" style={{ transitionDelay: `${0.14 + i * 0.05}s` }}>
                 <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-ndm-blue/10 text-ndm-deep"><IconTick size={15} /></span>
-                <span className="grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                <span className={`grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:gap-4 ${t.mid ? 'sm:items-center' : 'sm:items-baseline'}`}>
                   <span className="font-aeonik text-[21px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">{h}</span>
                   <span className="font-inter text-[15.5px] leading-[1.55] text-ndm-ink/80">{d}</span>
                 </span>
@@ -211,12 +211,46 @@ function TxIntro({ p }) {
   );
 }
 
-/* how it works: four steps joined by a line */
+/* how it works: four steps joined by a line; with steps.photo the steps stack on the left, joined by a line down their numbers,
+   beside a photo on the right (an empty src keeps a frame in its place until the photo comes) */
 function TxSteps({ p }) {
   const ref = useRef(null), list = useRef(null);
   useReveal(ref);
   const on = useInView(list, { threshold: 0.3 });
   const t = p.steps;
+  if (t.photo) return (
+    <section ref={ref} id="how" aria-labelledby="steps-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
+      <TxHead p={p} id="how" tag={t.tag} hid="steps-title" lead={t.lead} strong={t.strong} text={t.text} />
+      <div className={`${TX_WRAP} mt-[clamp(32px,4vw,52px)] grid gap-3 lg:grid-cols-2 lg:gap-5`}>
+        <ol ref={list} className={`tx-steps grid gap-3 ${on ? 'in' : ''}`} role="list">
+          {t.items.map(([h, d], i) => (
+            <li key={h} className="tx-step relative grid grid-cols-[36px_minmax(0,1fr)] gap-4 rounded-[22px] bg-white p-5 ring-1 ring-ndm-ink/[.06]" style={{ '--d': `${(i * 0.12).toFixed(2)}s` }}>
+              <span aria-hidden="true" className="grid size-9 place-items-center rounded-full bg-ndm-deep font-inter text-[13px] font-semibold text-white">{i + 1}</span>
+              <span aria-hidden="true" className="tx-vline absolute left-[37.5px] top-[62px] -bottom-[26px] z-[1] w-px bg-ndm-ink/10"><i className="block h-full w-px origin-top bg-ndm-deep" /></span>
+              <span>
+                <h3 className="font-aeonik text-[21px] font-normal leading-[1.2] tracking-[-0.01em] text-ndm-ink">{h}</h3>
+                <p className="mt-1.5 font-inter text-[15px] leading-[1.6] text-ndm-ink/75">{d}</p>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <figure className="rv relative min-h-[260px] overflow-hidden rounded-[26px] bg-ndm-mist ring-1 ring-ndm-ink/[.06] aspect-[4/3] lg:aspect-auto lg:min-h-0" style={{ transitionDelay: '.12s' }}>
+          {t.photo.src ? (
+            <img src={t.photo.src} alt={t.photo.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={t.photo.pos ? { objectPosition: t.photo.pos } : undefined} />
+          ) : (
+            <span className="tx-photo-slot absolute inset-0 grid place-items-center">
+              <span className="grid justify-items-center gap-3 text-center">
+                <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-white text-ndm-deep ring-1 ring-ndm-ink/[.08]">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3" /><circle cx="9" cy="10" r="1.8" /><path d="m4 17.5 4.6-4.6a1.5 1.5 0 0 1 2.1 0l5.8 5.6M14.5 15l1.6-1.6a1.5 1.5 0 0 1 2.1 0L20.5 16" /></svg>
+                </span>
+                <span className="font-inter text-[14px] font-medium text-ndm-muted">Photo coming soon</span>
+              </span>
+            </span>
+          )}
+        </figure>
+      </div>
+    </section>
+  );
   return (
     <section ref={ref} id="how" aria-labelledby="steps-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead p={p} id="how" tag={t.tag} hid="steps-title" lead={t.lead} strong={t.strong} text={t.text} />
@@ -251,20 +285,38 @@ function TxSafety({ p }) {
   return (
     <section ref={ref} id="safety" aria-labelledby="safety-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead p={p} id="safety" tag={t.tag || 'Is it safe'} hid="safety-title" lead={t.lead} strong={t.strong} />
-      <div className={`${TX_WRAP} mt-[clamp(32px,4vw,52px)] grid gap-3 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]`}>
+      {/* safety.photo (Aptos, 2026-12-14): a photo first, then the words and the product card */}
+      <div className={`${TX_WRAP} mt-[clamp(32px,4vw,52px)] grid gap-3 ${t.photo ? 'md:grid-cols-2 lg:grid-cols-[minmax(0,.72fr)_minmax(0,1.1fr)_minmax(0,.9fr)] lg:gap-4' : 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)]'}`}>
+        {t.photo && (
+          <figure className="rv relative m-0 min-h-[320px] overflow-hidden rounded-[24px] bg-ndm-mist ring-1 ring-ndm-ink/[.06] md:min-h-0">
+            <img src={t.photo.src} alt={t.photo.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+          </figure>
+        )}
         <div className="rv rounded-[24px] bg-white p-6 ring-1 ring-ndm-ink/[.06] md:p-8">
           {t.text.map((x, i) => <p key={i} className="font-inter text-[16px] leading-[1.7] text-ndm-ink/85 [&+p]:mt-4">{x}</p>)}
           <p className="mt-6 font-inter text-[12.5px] font-semibold uppercase tracking-[.14em] text-ndm-deep">Our safeguards</p>
           {txList(t.safeguards)}
         </div>
         {t.product ? (
-          <figure className="rv tx-product relative m-0 flex min-h-[320px] flex-col justify-end overflow-hidden rounded-[24px] p-6 text-white md:p-8" style={{ transitionDelay: '.08s' }}>
-            <img src={t.product.img} alt={t.product.alt} loading="lazy" className="tx-product-img absolute left-1/2 top-[12%] w-[82%] max-w-[420px] -translate-x-1/2" />
-            <img src={NAMICA_SPHERE} alt="" aria-hidden="true" className="namica-sphere pointer-events-none absolute -bottom-8 -right-8 w-[150px] opacity-90" />
+          /* 2026-12-14 (Aptos): the licence card after nuvior.com/aptos's "Licensed in Canada" band: Aptos purple, a large faint maple
+             leaf, soft thread lines, the red leaf beside the label, the product box floating with the NAMICA sphere */
+          <figure className={`rv tx-product tx-lic relative m-0 flex min-h-[440px] flex-col overflow-hidden rounded-[24px] p-6 text-white md:p-8 ${t.photo ? 'md:col-span-2 lg:col-span-1' : ''}`} style={{ transitionDelay: '.08s' }}>
+            <svg aria-hidden="true" className="tx-lic-lines" viewBox="0 0 600 700" preserveAspectRatio="none"><path d="M-20,470 C160,330 360,640 620,380" /><path d="M-20,180 C190,80 420,360 620,150" /><path d="M-20,320 C200,230 380,500 620,270" /></svg>
+            <svg aria-hidden="true" className="tx-lic-wm" viewBox="-1900 -2050 3800 4120"><path d={TX_LEAF} /></svg>
+            {t.licence && (
+              <p className="relative inline-flex items-center gap-2 self-start rounded-full bg-white/10 px-3 py-1.5 font-inter text-[11.5px] font-semibold uppercase tracking-[.16em] ring-1 ring-white/20">
+                <svg aria-hidden="true" viewBox="-1900 -2050 3800 4120" className="h-[13px] w-auto text-[#E5383B]"><path d={TX_LEAF} fill="currentColor" /></svg>{t.licence.label}
+              </p>
+            )}
+            <div className="relative my-5 grid flex-1 place-items-center">
+              <img src={t.product.img} alt={t.product.alt} loading="lazy" className="tx-product-img w-[88%] max-w-[380px]" />
+              <img src={t.product.sphere || NAMICA_SPHERE} alt="" aria-hidden="true" className="namica-sphere tx-lic-sphere pointer-events-none absolute" />
+            </div>
             <figcaption className="relative">
               <span className="block font-inter text-[12px] uppercase tracking-[.14em] text-[#C9C2F4]">{t.product.tag}</span>
               <span className="mt-1.5 block font-aeonik text-[clamp(22px,2vw,28px)] leading-[1.15]">{t.product.name}</span>
-              <span className="mt-1 block max-w-[36ch] font-inter text-[14px] leading-[1.5] text-white/80">{t.product.note}</span>
+              <span className="mt-1 block max-w-[38ch] font-inter text-[14px] leading-[1.55] text-white/80">{t.product.note}</span>
+              {t.licence && <span className="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t border-white/15 pt-4 font-inter text-[12.5px] text-white/70"><span>{t.licence.sub}</span><span className="font-semibold text-white/90">{t.licence.line}</span></span>}
             </figcaption>
           </figure>
         ) : null}
@@ -273,36 +325,105 @@ function TxSafety({ p }) {
   );
 }
 
+/* the 24-month lifeline of the how-long-it-lasts card (Aptos): counter, lift line with six-month marks, HA window over the first six months */
+function TxLifeline({ months, run }) {
+  const [n, setN] = useState(REDUCED ? months : 0);
+  useEffect(() => {
+    if (!run || REDUCED) return;
+    let raf, t0;
+    const tick = (t) => { if (!t0) t0 = t; const k = Math.min(1, (t - t0) / 2600); setN(Math.round(months * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [run, months]);
+  const marks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(months * f));
+  const ha = Math.min(1, 6 / months);
+  return (
+    <div aria-hidden="true" className={`tx-life ${run ? 'in' : ''}`}>
+      <p className="flex items-end gap-3"><span className="tx-life-num font-aeonik tabular-nums leading-[.8] tracking-[-0.04em]">{n}</span><span className="pb-1 font-inter text-[14px] leading-[1.35] text-white/75">months a lift<br />may last</span></p>
+      <div className="tx-thread relative mt-7 h-[96px]">
+        <span className="tx-life-ha absolute bottom-[10%] top-[10%] left-0 rounded-[14px]" style={{ width: `${ha * 100}%` }} />
+        <span className="tx-life-base absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full" />
+        <span className="tx-thread-line tx-life-fill absolute left-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full" />
+        {Array.from({ length: 12 }, (_, i) => (
+          <i key={i} className="tx-bub absolute rounded-full" style={{ left: `${((i * 0.08 + 0.02) * ha * 100).toFixed(1)}%`, top: `${[28, 62, 40, 70, 22, 55, 35, 66, 30, 48, 72, 26][i]}%`, width: `${[10, 6, 12, 8, 11, 5, 9, 12, 6, 10, 7, 9][i]}px`, '--d': `${(i * 0.18).toFixed(2)}s` }} />
+        ))}
+        {marks.map((m, i) => <span key={m} className={`tx-life-mark absolute top-1/2 ${i === 4 ? 'is-end' : ''}`} style={{ left: `${i * 25}%`, '--d': `${(i * 0.62).toFixed(2)}s` }} />)}
+      </div>
+      <div className="relative mt-2 h-4 font-inter text-[11.5px] uppercase tracking-[.12em] text-white/60">
+        {marks.map((m, i) => <span key={m} className={`absolute top-0 whitespace-nowrap ${i === 0 ? '' : i === 4 ? '-translate-x-full text-white' : '-translate-x-1/2'}`} style={{ left: `${i * 25}%` }}>{i === 0 ? 'Day 0' : i === 4 ? `${m} months` : m}</span>)}
+      </div>
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 font-inter text-[13px] text-white/75">
+        <span className="inline-flex items-center gap-2"><i className="tx-life-key is-ha" />HA released, first 6 months</span>
+        <span className="inline-flex items-center gap-2"><i className="tx-life-key" />Lift held by your own collagen</span>
+      </div>
+    </div>
+  );
+}
+
 /* how long it lasts: one wide card (the Aptos one carries NUVIOR's HA release motion); how many sessions now sits with the price */
+/* the maple leaf of the Canadian flag (drawn as on nuvior.com/aptos), for the licence card */
+const TX_LEAF = 'M-90,2030 L-45,1167 L-156,1069 L-1015,1220 L-899,900 L-919,827 L-1860,65 L-1648,-34 L-1614,-113 L-1800,-685 L-1258,-570 L-1185,-608 L-1080,-855 L-657,-401 L-546,-458 L-750,-1510 L-423,-1321 L-332,-1348 L0,-2000 L332,-1348 L423,-1321 L750,-1510 L546,-458 L657,-401 L1080,-855 L1185,-608 L1258,-570 L1800,-685 L1614,-113 L1648,-34 L1860,65 L919,827 L899,900 L1015,1220 L156,1069 L45,1167 L90,2030Z';
 function TxLasting({ p }) {
-  const ref = useRef(null), box = useRef(null);
+  const ref = useRef(null), box = useRef(null), band = useRef(null);
   useReveal(ref);
   const run = useInView(box, { threshold: 0.35 });
   const d = p.duration;
+  const lifeMonths = parseInt(String(d.stat).replace(/[^0-9]/g, ''), 10) || 24;
+  /* duration.bleed (Aptos, 2026-12-14): the band starts at the content width with round corners and opens to both sides, to the full
+     width, as it scrolls up into view (--k from 0 to 1 sets the clip) */
+  useOnScroll(() => {
+    const el = band.current; if (!el) return;
+    const r = el.getBoundingClientRect(), vh = window.innerHeight;
+    el.style.setProperty('--k', REDUCED ? '1' : clamp01((vh - r.top) / (vh * 0.7)).toFixed(3));
+  }, []);
+  const head = (
+    <>
+      <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-inter text-[13px] font-medium"><span className="tabular-nums text-[#C9C2F4]">{txNum(p, 'duration')}</span>How long it lasts</p>
+      <h2 id="duration-title" className={`mt-5 font-aeonik font-normal leading-[1.05] tracking-[-0.03em] ${d.bleed ? 'text-[clamp(34px,4.2vw,60px)]' : 'text-[clamp(30px,3vw,44px)]'}`}>{d.lead}<br /><span className="tt-strong text-[#C9C2F4]">{d.strong}</span></h2>
+      <p className={`mt-5 font-inter leading-[1.7] text-white/80 ${d.bleed ? 'max-w-[48ch] text-[17px]' : 'max-w-[52ch] text-[16px]'}`}>{d.text}</p>
+    </>
+  );
+  if (d.bleed) return (
+    <section ref={ref} aria-labelledby="duration-title" className="relative z-10 bg-ndm-paper py-[clamp(24px,3vw,40px)]">
+      <div ref={band} id="duration" data-nav="dark" className="tx-bleed tx-lasts relative scroll-mt-[170px] overflow-hidden text-white">
+        <svg aria-hidden="true" className="tx-bleed-lines" viewBox="0 0 1440 900" preserveAspectRatio="none"><path d="M-40,620 C380,420 820,820 1480,480" /><path d="M-40,210 C420,80 980,460 1480,230" /><path d="M-40,420 C460,280 900,640 1480,370" /></svg>
+        {d.sphere && <img src={d.sphere} alt="" aria-hidden="true" className="tx-bleed-sphere pointer-events-none absolute" />}
+        <div ref={box} className="relative mx-auto w-full max-w-[1180px] px-[clamp(24px,4vw,56px)] py-[clamp(88px,10vw,150px)]">
+          {d.logo && <img src={d.logo} alt={d.logoAlt || ''} width="106" height="23" className="mb-8 h-[18px] w-auto opacity-95 md:h-[22px]" />}
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+            <div>{head}</div>
+            <TxLifeline months={lifeMonths} run={run} />
+          </div>
+          {d.facts && (
+            <ul role="list" className="mt-[clamp(48px,6vw,80px)] grid gap-3 sm:grid-cols-3 sm:gap-4">
+              {d.facts.map(([v, k], i) => (
+                <li key={k} className="tx-bleed-fact rounded-[20px] p-5 md:p-6" style={{ transitionDelay: `${0.08 * i}s` }}>
+                  <span className="block font-aeonik text-[clamp(30px,3vw,42px)] leading-none tracking-[-0.03em] text-white">{v}</span>
+                  <span className="mt-2 block font-inter text-[14px] leading-[1.5] text-white/70">{k}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-6 font-inter text-[12.5px] leading-[1.55] text-white/55">{d.note}</p>
+        </div>
+      </div>
+    </section>
+  );
   return (
     <section ref={ref} aria-labelledby="duration-title" className="relative z-10 bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <div ref={box} className={TX_WRAP}>
         <article id="duration" className="rv tx-lasts relative grid scroll-mt-[170px] gap-8 overflow-hidden rounded-[26px] p-6 text-white md:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14">
           {d.logo && <img src={d.logo} alt={d.logoAlt || ''} width="106" height="23" className="absolute right-6 top-7 h-[18px] w-auto opacity-95 md:right-10 md:top-11 md:h-[24px]" />}
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 font-inter text-[13px] font-medium"><span className="tabular-nums text-[#C9C2F4]">{txNum(p, 'duration')}</span>How long it lasts</p>
-            <h2 id="duration-title" className="mt-5 font-aeonik text-[clamp(30px,3vw,44px)] font-normal leading-[1.08] tracking-[-0.03em]">{d.lead}<br /><span className="tt-strong text-[#C9C2F4]">{d.strong}</span></h2>
-            <p className="mt-4 max-w-[52ch] font-inter text-[16px] leading-[1.65] text-white/85">{d.text}</p>
+            {head}
             <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/15 pt-6">
               <p className="flex items-baseline gap-2"><span className="font-aeonik text-[clamp(28px,2.4vw,36px)] leading-none tracking-[-0.03em]">{d.stat}</span><span className="font-inter text-[15px] text-white/75">{d.unit}</span></p>
               <p className="max-w-[40ch] font-inter text-[13.5px] leading-[1.5] text-white/70"><span className="block text-white/90">{d.label}</span>{d.note}</p>
             </div>
           </div>
-          {/* HA release along the thread (NUVIOR Aptos family motion): capsules drift and open over the months */}
-          <div>
-            <div aria-hidden="true" className={`tx-thread relative h-[150px] ${run ? 'in' : ''}`}>
-              <span className="tx-thread-line absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full" />
-              {Array.from({ length: 18 }, (_, i) => (
-                <i key={i} className="tx-bub absolute rounded-full" style={{ left: `${(i * 5.6 + 2).toFixed(1)}%`, top: `${[28, 62, 40, 70, 22, 55, 35, 66, 30, 48, 72, 26, 58, 38, 64, 44, 30, 56][i]}%`, width: `${[10, 6, 14, 8, 12, 5, 9, 13, 6, 11, 7, 10, 5, 12, 8, 6, 9, 7][i]}px`, '--d': `${(i * 0.14).toFixed(2)}s` }} />
-              ))}
-            </div>
-            <div aria-hidden="true" className="mt-2 flex justify-between font-inter text-[12px] uppercase tracking-[.12em] text-white/65"><span>Day 0</span><span>Months 1 to 3</span><span>Up to 6 months</span></div>
-          </div>
+          {/* round 41 (user, 2026-11-17): the motion tells the 24 months: a counter climbs to the card's own number, the lift line
+             runs from day 0 to month 24 with a mark every six months, and the HA capsules drift over the first six months */}
+          <TxLifeline months={lifeMonths} run={run} />
         </article>
       </div>
     </section>
@@ -400,7 +521,7 @@ const TX_MORE_CSS = `
 .tx-more:hover{transform:translateY(-4px);box-shadow:0 34px 60px -32px rgba(15,128,195,.75)}
 .tx-more-mesh{z-index:-1;background:radial-gradient(60% 50% at 10% 6%,rgba(255,190,158,1),transparent 64%),radial-gradient(50% 40% at 100% 70%,rgba(255,206,182,.7),transparent 66%),radial-gradient(60% 55% at 92% 18%,rgba(127,211,245,.95),transparent 64%),radial-gradient(75% 60% at 30% 100%,rgba(10,79,122,.95),transparent 70%),linear-gradient(160deg,#26B1E7,#0F80C3 55%,#0A4F7A);background-size:160% 160%;animation:txMesh 14s ease-in-out infinite alternate}
 @keyframes txMesh{0%{background-position:0% 0%}100%{background-position:100% 100%}}
-.tx-more-pic{left:50%;top:50%;width:46%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.92);box-shadow:0 18px 30px -14px rgba(11,15,19,.55);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .7s var(--e-out)}
+.tx-more-pic{left:50%;top:50%;width:25%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.92);box-shadow:0 18px 30px -14px rgba(11,15,19,.55);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .7s var(--e-out)}
 .tx-more:hover .tx-more-pic{transform:translate(-50%,-50%) translateX(calc(var(--x) * 1.18)) rotate(calc(var(--r) * 1.5))}
 .tx-more-glass{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
 @media (prefers-reduced-motion:reduce){.tx-more-mesh{animation:none}.tx-more,.tx-more-pic{transition:none}}
@@ -422,7 +543,10 @@ function TxResults({ p, dark = false }) {
   const t = p.results;
   const n = txNum(p, 'results');
   const more = t.more || BA_ALL;
-  const cases = (t.cases || []).slice(0, 4);
+  const max = t.max || 4;
+  const cases = (t.cases || []).slice(0, max);
+  /* 2026-12-16 (user): thread lift cases are one still image each (BaPair), the same 4:3 size as the sliders */
+  const pairs = cases.length > 0 && cases.every(baIsThread);
   return (
     <section ref={ref} id="results" aria-labelledby="results-title" {...(dark ? { 'data-nav': 'dark' } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? 'rs-dark overflow-hidden text-white' : 'bg-ndm-paper'}`}>
       {dark && <><style>{RS_DARK_CSS}</style><span aria-hidden="true" className="rs-orb rs-orb-a" /><span aria-hidden="true" className="rs-orb rs-orb-b" /></>}
@@ -440,7 +564,8 @@ function TxResults({ p, dark = false }) {
             {t.pics.map((c, i) => (
               <li key={c.src} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className={`m-0 overflow-hidden rounded-[22px] p-2.5 ${dark ? 'rs-card' : 'bg-white ring-1 ring-ndm-ink/[.06] shadow-[0_22px_44px_-36px_rgba(27,36,43,.35)]'}`}>
-                  <span className="relative block aspect-[431/310] overflow-hidden rounded-[16px] bg-ndm-mist"><img src={c.src} alt={`${c.label}, before and after`} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" /></span>
+                  {/* 2026-12-16 (user): a drag slider made from the combined photo (stacked, before on top), 4:3 like every Before & after card */}
+                  <BaCompare c={{ src: c.src, dir: c.dir || 'y', treat: c.label, n: i + 1, id: String(i + 1).padStart(2, '0'), fx: 50 }} i={i} nudge={i === 0} className="!rounded-[16px]" />
                   <figcaption className="flex items-baseline justify-between gap-3 px-1.5 pb-1 pt-3">
                     <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? 'text-white' : 'text-ndm-ink'}`}>{c.label}</span>
                     <span className={`font-inter text-[12.5px] ${dark ? 'text-white/60' : 'text-ndm-muted'}`}>Before · After</span>
@@ -450,11 +575,11 @@ function TxResults({ p, dark = false }) {
             ))}
           </ul>
         </>) : (
-        <ul role="list" className="mt-[clamp(32px,4vw,52px)] grid grid-cols-2 gap-x-3 gap-y-6 lg:grid-cols-4 lg:gap-x-4">
+        <ul role="list" className={`mt-[clamp(32px,4vw,52px)] grid gap-x-3 gap-y-6 lg:gap-x-4 grid-cols-2 lg:grid-cols-4`}>
           {cases.map((c, i) => (
             <li key={c.id} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
               <figure className="m-0">
-                <BaCompare c={c} i={i} nudge={i < 2} />
+                {pairs ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 2} />}
                 <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                   <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? 'text-white' : 'text-ndm-ink'}`}>Case {c.id}</span>
                   <span className={`font-inter text-[13px] ${dark ? 'text-white/60' : 'text-ndm-muted'}`}>{c.view}</span>
@@ -462,15 +587,25 @@ function TxResults({ p, dark = false }) {
               </figure>
             </li>
           ))}
-          {cases.length < 4 && (
+          {(t.max || cases.length < 4) && (
             <li className="rv" style={{ transitionDelay: `${0.06 * cases.length}s` }}>
               {/* the last tile: a soft blue and peach gradient that drifts slowly, a fanned stack of case photos and a frosted
                  panel with the text and a big arrow; same 4:5 box as the compare photos */}
-              <a href={more} target="_blank" rel="noopener" className="tx-more group relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
+              <a href={more} target="_blank" rel="noopener" className={`tx-more group relative flex aspect-square w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5`}>
                 <style>{TX_MORE_CSS}</style>
                 <span aria-hidden="true" className="tx-more-mesh absolute inset-0" />
-                <span aria-hidden="true" className="relative mx-auto mt-[6%] h-[50%] w-full">
-                  {t.cases.slice(0, 3).map((c, k) => (
+                <span aria-hidden="true" className="relative mx-auto mt-[2%] h-[42%] w-full max-sm:hidden">
+                  {/* t.moreZoom: each photo is enlarged from its bottom edge inside its frame, so the eyes stay out of view (Aptos) */}
+                  {t.cases.slice(0, 3).map((c, k) => t.moreZoom ? (
+                    <span key={c.id} className="tx-more-pic absolute overflow-hidden"
+                      style={{ '--r': `${[-12, 0, 12][k]}deg`, '--x': `${[-44, 0, 44][k]}%`, zIndex: [1, 3, 2][k] }}>
+                      {/* a designed image (c.img, before on top, after below): only its lower half, the after photo */}
+                      {c.img ? <img src={c.img} alt="" loading="lazy" decoding="async"
+                        style={{ position: 'absolute', bottom: 0, left: '50%', height: '200%', width: 'auto', maxWidth: 'none', transform: 'translateX(-50%)' }} />
+                      : <img src={c.after} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover"
+                        style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: '50% 100%' }} />}
+                    </span>
+                  ) : (
                     <img key={c.id} src={c.after} alt="" loading="lazy" decoding="async" className="tx-more-pic absolute"
                       style={{ '--r': `${[-12, 0, 12][k]}deg`, '--x': `${[-44, 0, 44][k]}%`, zIndex: [1, 3, 2][k], objectPosition: `${c.fx || 50}% 30%` }} />
                   ))}
@@ -502,27 +637,40 @@ function TxCare({ p }) {
   useReveal(ref);
   const c = p.care;
   const cards = [['Before your visit', 'Getting ready', c.before, TX_ICONS.cal], ['After your visit', 'While the area settles', c.after, TX_ICONS.leaf]];
+  /* care.photos (Aptos, 2026-12-14): both cards share one style, after nuvior.com/aptos's "Two journeys" cards: a photo across the
+     top that fades into the white card, the icon tile riding on its edge, then the title and the numbered steps */
   return (
     <section ref={ref} id="care" aria-labelledby="care-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead p={p} id="care" tag="Pre & post care" hid="care-title" lead={c.lead} strong={c.strong} text={c.text} />
       <div className={`${TX_WRAP} mt-[clamp(32px,4vw,52px)] grid gap-3 md:grid-cols-2 md:gap-4`}>
-        {cards.map(([h, sub, items, ico], i) => (
-          <div key={h} className="rv rounded-[24px] bg-white p-6 ring-1 ring-ndm-ink/[.06] shadow-[0_24px_50px_-42px_rgba(27,36,43,.4)] md:p-8" style={{ transitionDelay: `${0.06 * i}s` }}>
-            <div className="flex items-center gap-3.5">
-              <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-gradient-to-br from-ndm-sky to-ndm-deep text-white shadow-[0_10px_20px_-12px_rgba(15,128,195,.9)]">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ico}</svg>
-              </span>
-              <span><span className="block font-aeonik text-[23px] leading-[1.15] tracking-[-0.01em] text-ndm-ink">{h}</span><span className="block font-inter text-[13.5px] text-ndm-muted">{sub}</span></span>
-            </div>
-            <ol className="mt-5" role="list">
-              {items.map((x, k) => (
-                <li key={x} className="flex items-start gap-3.5 border-t border-ndm-ink/[.07] py-3.5 font-inter text-[15.5px] leading-[1.55] text-ndm-ink/90 first:border-0 first:pt-1">
-                  <span aria-hidden="true" className="mt-[1px] grid size-6 shrink-0 place-items-center rounded-full bg-ndm-blue/10 font-inter text-[12px] font-semibold tabular-nums text-ndm-deep">{k + 1}</span>{x}
-                </li>
-              ))}
-            </ol>
-          </div>
-        ))}
+        {cards.map(([h, sub, items, ico], i) => {
+          const ph = c.photos && c.photos[i];
+          return (
+            <article key={h} className="rv tx-care-card group flex flex-col overflow-hidden rounded-[26px] bg-white ring-1 ring-ndm-ink/[.06] shadow-[0_24px_50px_-42px_rgba(27,36,43,.4)]" style={{ transitionDelay: `${0.06 * i}s` }}>
+              {ph && (
+                <div className="relative h-[190px] overflow-hidden md:h-[220px]">
+                  <img src={ph.src} alt="" loading="lazy" decoding="async" className="tx-care-pic absolute inset-0 h-full w-full object-cover" style={{ objectPosition: ph.pos }} />
+                  <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-white to-transparent" />
+                </div>
+              )}
+              <div className={`relative flex-1 px-6 pb-6 md:px-8 md:pb-8 ${ph ? '-mt-9' : 'pt-6 md:pt-8'}`}>
+                <div className="flex items-end gap-3.5">
+                  <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-[16px] bg-gradient-to-br from-ndm-sky to-ndm-deep text-white shadow-[0_14px_26px_-14px_rgba(15,128,195,.9)] ring-4 ring-white">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">{ico}</svg>
+                  </span>
+                  <span className="pb-0.5"><span className="block font-inter text-[12px] font-semibold uppercase tracking-[.14em] text-ndm-deep">{sub}</span><span className="mt-1 block font-aeonik text-[clamp(24px,2.2vw,30px)] leading-[1.1] tracking-[-0.015em] text-ndm-ink">{h}</span></span>
+                </div>
+                <ol className="mt-6" role="list">
+                  {items.map((x, k) => (
+                    <li key={x} className="flex items-start gap-3.5 border-t border-ndm-ink/[.07] py-3.5 font-inter text-[15.5px] leading-[1.55] text-ndm-ink/90 first:border-0 first:pt-1">
+                      <span aria-hidden="true" className="mt-[1px] grid size-6 shrink-0 place-items-center rounded-full bg-ndm-blue/10 font-inter text-[12px] font-semibold tabular-nums text-ndm-deep">{k + 1}</span>{x}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   );
@@ -537,7 +685,7 @@ function TxPair({ p }) {
     <section ref={ref} id="combinations" aria-labelledby="pair-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead p={p} id="combinations" tag={t.tag || 'Elevate your results'} hid="pair-title" lead={t.lead} strong={t.strong} text={t.text} />
       {/* when each pairing usually happens: two stops joined by a line, the treatments as chips */}
-      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-0 md:p-2`}>
+      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-4 md:p-2`}>
         {t.groups.map(([g, items], i) => (
           <li key={g} className={`relative rounded-[20px] p-5 md:p-7 ${i ? 'bg-white/70' : 'bg-white shadow-[0_18px_40px_-30px_rgba(15,60,95,.45)]'}`}>
             <p className="flex items-center gap-3 font-aeonik text-[clamp(19px,1.6vw,22px)] leading-[1.2] tracking-[-0.01em] text-ndm-ink">
@@ -546,7 +694,7 @@ function TxPair({ p }) {
             <ul className="mt-4 flex flex-wrap gap-2" role="list">
               {items.map((x) => <li key={x} className="rounded-full bg-ndm-paper px-3.5 py-1.5 font-inter text-[14px] text-ndm-ink ring-1 ring-ndm-ink/[.08]">{x}</li>)}
             </ul>
-            {i === 0 && <span aria-hidden="true" className="tx-when-arrow absolute -right-5 top-1/2 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid"><IconArrow /></span>}
+            {i === 0 && <span aria-hidden="true" className="tx-when-arrow absolute -right-7 top-1/2 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid"><IconArrow /></span>}
           </li>
         ))}
       </ol>
@@ -584,6 +732,7 @@ function TxPrices({ p }) {
   const unit = (label) => (pr.unitLabel && label === pr.unitLabel ? ' / unit' : '');
   const pct = Math.max(0, ...pr.rows.map((r) => { const m = /^(\d+)% OFF$/.exec(r[3] || ''); return m ? +m[1] : 0; }));
   const from = rowsFrom(pr.rows, !!pr.unitLabel); /* round 31: after the discount, per unit when priced per unit */
+  const psrc = rowsSource(pr.rows, !!pr.unitLabel);
   return (
     <section ref={ref} id="prices" aria-labelledby="prices-title" className="proc-peach relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,110px)]">
       <TxHead p={p} id="prices" tag="Price list" hid="prices-title" lead={pr.lead} strong={pr.strong} text={pr.intro} />
@@ -598,32 +747,20 @@ function TxPrices({ p }) {
                   <span className="mt-1.5 block font-aeonik text-[clamp(24px,2.2vw,32px)] leading-[1.1] tracking-[-0.025em] text-ndm-ink transition-colors group-hover:text-ndm-deep">{pr.title}</span>
                 </span>
                 <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
-                  {pct > 0 && <span className="pr-badge">Up to {pct}% off</span>}
-                  <span className="whitespace-nowrap font-inter text-[13px] text-ndm-muted">From <span className="font-aeonik text-[20px] tracking-[-0.02em] text-ndm-ink">{pfmt(from)}</span>{pr.unitLabel ? ' / unit' : ''}</span>
+                  <SaleTag offer={pct > 0 ? `Up to ${pct}%\u00a0off` : ""} badge={saleBadge(pr.rows.map((r) => r[3]))} />
+                  <FromPrice value={from} unit={pr.unitLabel ? " / unit" : ""} src={psrc && { ...psrc, label: psrc.label === pr.unitLabel ? "Per unit" : psrc.label }} noWords={pr.rows.length < 2} />
                 </span>
                 <span aria-hidden="true" className="pr-plus pr-gplus col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1"><i /><i /></span>
               </button>
             </h3>
             <div id="tx-pr" role="region" aria-labelledby="tx-pr-h" className="pr-body" {...(on ? {} : { inert: '' })}>
               <div>
-                <p className="max-w-[60ch] pb-2 font-inter text-[15px] leading-[1.55] text-ndm-muted">{pr.blurb}</p>
+                <p className="pr-gintro max-w-[60ch] pb-2 font-inter text-[15px] leading-[1.55] text-ndm-muted">{pr.blurb}</p>
                 <ul className="pr-sub grid gap-2 py-4" role="list">
                   {pr.rows.map(([label, price, was, tag]) => {
                     const line = { key: `${pr.name}|${label}`, cat: pr.cat, name: pr.name, label, price, was: was || 0, unit: unit(label) };
                     return (
-                      <li key={label} className="pr-opt grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-[14px] py-3 pl-4 pr-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-6 sm:pl-5">
-                        <span className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                          <span className="font-inter text-[15px] text-ndm-ink">{label === pr.unitLabel ? 'Per unit' : label}</span>
-                          {tag && <span className="pr-tag">{tag}</span>}
-                        </span>
-                        <span className="col-start-1 row-start-2 flex items-baseline gap-2.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
-                          {was ? <s className="pr-was"><span className="sr-only">Regular price </span>{money(was)}</s> : null}
-                          <span className={`font-aeonik text-[22px] leading-none tracking-[-0.02em] ${was ? 'text-ndm-deep' : 'text-ndm-ink'}`}>
-                            {was ? <span className="sr-only">now </span> : null}{money(price)}{line.unit && <span className="font-inter text-[13px] tracking-normal text-ndm-muted">{line.unit}</span>}
-                          </span>
-                        </span>
-                        <span className="col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1"><QtyControl line={line} label={`${pr.name}, ${label}`} /></span>
-                      </li>
+                      <OptionRow key={label} mark={pr.rows.length > 1 && !!psrc && label === psrc.label} label={label === pr.unitLabel ? 'Per unit' : label} price={price} was={was || 0} tag={tag} unit={line.unit} action={<QtyControl line={line} label={`${pr.name}, ${label}`} />} />
                     );
                   })}
                 </ul>
