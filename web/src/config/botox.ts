@@ -262,7 +262,7 @@ export const BOTOX: ProcedurePage = {
     ]
   },
   "results": {
-    "lead": "Botox® before",
+    "lead": "Anti-wrinkle treatment before",
     "strong": "and after photos",
     "text": "Cases from our before and after gallery, photographed at NewDermaMed.",
     "pics": [
