@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { IconArrow, IconInfo } from "@/components/ui/icons";
 import { RevealSection } from "@/components/ui/reveal-section";
 import { TwoTone } from "@/components/ui/two-tone";
-import { BA_DISCLAIMER, isStillCase, resultLabel } from "@/config/before-after";
+import { BA_DISCLAIMER, isStillCase } from "@/config/before-after";
 import { pagePath } from "@/lib/routes";
 import type { TxResultsContent } from "@/types/treatment";
 import { withBase } from "@/lib/base-path";
@@ -71,8 +71,7 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
         </div>
         {t.pics ? (
           <ul role="list" className="mt-[clamp(32px,4vw,52px)] grid gap-4 sm:grid-cols-3">
-            {/* a prescription drug is never named beside a result photo: see resultLabel */}
-            {t.pics.map((pic) => ({ ...pic, label: resultLabel(pic.label) })).map((c, i) => (
+            {t.pics.map((c, i) => (
               <li key={c.src} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className={`m-0 overflow-hidden rounded-[22px] p-2.5 ${dark ? "rs-card" : "bg-white shadow-[0_22px_44px_-36px_rgba(27,36,43,.35)] ring-1 ring-ndm-ink/[.06]"}`}>
                   {/* a drag slider made from the combined photo, square like every Before & after card */}

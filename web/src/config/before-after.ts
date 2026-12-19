@@ -35,17 +35,6 @@ export const isStillCase = (c: BeforeAfterCase): boolean => !!c.img || (!c.src &
    src/before-after-data.json: WordPress has no field for it yet, so the photo is known by its file name */
 const STACKED = ["Belkyra-56068-e1762377630364", "Belkyra-56068-2-e1762377694914", "Botox-2-1-e1762377732143", "Botox-3-1-e1762377757277", "Botox-99249-1-e1762377779571", "Stretch-Marks-2-e1762378395380", "Stretch-Marks-3-e1762378413913"];
 
-/** What a before and after photo of a prescription neuromodulator is called on the site. */
-export const NEUROMODULATOR_RESULT = "Anti-wrinkle treatment";
-
-/**
- * The name shown with a before and after photo: its treatment, except that a prescription drug is never named beside
- * results (Health Canada C.01.044; the CEO, 2026-12-18): a photo filed under Botox, Dysport and the like is labelled
- * "Anti-wrinkle treatment", whatever the category or case is called in WordPress. Use it for every label, filter and
- * alt text of a result photo.
- */
-export const resultLabel = (name: string): string => (/\b(botox|dysport|xeomin|nuceiva|neuromodulator)/i.test(name) ? NEUROMODULATOR_RESULT : name);
-
 /**
  * A gallery photo that is one designed image (before on top, after below), told from its shape: those are square,
  * while the combined photos that get split into a slider are wide (431 x 310). Shown whole, nothing to drag.

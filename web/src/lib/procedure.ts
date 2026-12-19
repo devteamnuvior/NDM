@@ -1,5 +1,5 @@
 import "server-only";
-import { comboDir, resultLabel } from "@/config/before-after";
+import { comboDir } from "@/config/before-after";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
 import { withRealLinks } from "@/lib/site-links";
 import { BOTOX } from "@/config/botox";
@@ -190,8 +190,7 @@ function fromWordPress(wp: WPProcedure, prices: SitePrices | null): ProcedureVie
     },
     reel: { ...S.reel, src: c.reel_video, poster: c.reel_poster?.src ?? "", tag: name, text: c.reel_text },
     why: S.why,
-    /* the heading sits right above the result photos, so a prescription drug is not named there either */
-    results: { ...S.results, lead: `${resultLabel(name)} before`, pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) },
+    results: { ...S.results, lead: `${name} before`, pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) },
     prices: { lead: c.prices_lead || `How much does ${name}`, strong: c.prices_strong || S.prices.strong, category: "", unitLabel: "", groups: [] },
     guide: {
       ...S.guide,

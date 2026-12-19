@@ -2,7 +2,7 @@
 
 import { BaCompare } from "@/components/ui/ba-compare";
 import { BaPair } from "@/components/ui/ba-pair";
-import { comboDir, isDesignedPhoto, NEUROMODULATOR_RESULT } from "@/config/before-after";
+import { comboDir, isDesignedPhoto } from "@/config/before-after";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -314,7 +314,7 @@ function CaseViewer({ list, at, page, onClose, onGo }: { list: GalleryCase[]; at
             </span>
             {page && (
               <Link href={page} className="bag-v-about group inline-flex h-12 items-center gap-2 rounded-full px-5 font-inter text-[15px] font-medium transition-colors">
-                About {c.label === NEUROMODULATOR_RESULT ? "this treatment" : c.label}
+                About {c.label}
                 <IconArrow size={14} className="transition-transform group-hover:translate-x-1" />
               </Link>
             )}

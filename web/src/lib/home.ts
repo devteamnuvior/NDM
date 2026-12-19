@@ -1,5 +1,4 @@
 import "server-only";
-import { resultLabel } from "@/config/before-after";
 import { HOME_COPY, TREAT_ALL_TAB } from "@/config/home";
 import { toShopPage } from "@/config/shop";
 import { withRealLinks } from "@/lib/site-links";
@@ -195,7 +194,7 @@ function fromWordPress(wp: WPHomePage): HomeCopy {
             view: "",
             fx: Number.isFinite(fx) ? Math.min(100, Math.max(0, fx)) : 50,
             ...(r.image ? { img: r.image.src } : { before: r.before!.src, after: r.after!.src }),
-            treat: resultLabel((r.treatment ?? "").trim()),
+            treat: (r.treatment ?? "").trim(),
           };
         }),
     },

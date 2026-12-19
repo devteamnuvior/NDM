@@ -1,5 +1,4 @@
 import "server-only";
-import { resultLabel } from "@/config/before-after";
 import { GALLERY } from "@/config/gallery";
 import { plain } from "@/lib/legal";
 import { procedurePath } from "@/lib/post-paths";
@@ -32,7 +31,7 @@ const MIN_CASE_WIDTH = 200;
 
 /** The procedure page each gallery category belongs to, by the procedure's WordPress slug (user, 2026-11-18). */
 const CATEGORY_PAGES: Record<string, string> = {
-  "anti-wrinkle treatment": "botox",
+  botox: "botox",
   belkyra: "belkyra-kybella",
   "chemical peel": "chemical-peels",
   dermamelan: "dermamelan",
@@ -59,8 +58,7 @@ export async function getGallery(): Promise<GalleryView> {
   const paragraphs = page ? Array.from(page.content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi), (m) => plain(m[1])).filter(Boolean) : [];
   const labels: string[] = [];
   const list = cases.map((c): GalleryCase => {
-    /* a prescription drug is never named beside a result photo: see resultLabel */
-    const names = Array.from(new Set(c.categories.map((k) => resultLabel(k.name))));
+    const names = c.categories.map((k) => k.name);
     for (const name of names) if (!labels.includes(name)) labels.push(name);
     return { id: c.id, label: names[0] ?? "", labels: names, photo: c.photo };
   });
