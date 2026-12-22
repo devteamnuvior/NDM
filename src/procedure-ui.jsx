@@ -117,11 +117,22 @@ const PROC = {
     updated: ['2026-11-10', 'November 10, 2026'],
     intro: 'Short answers to what people ask most before their first Botox® visit. Your provider confirms everything at your free consultation.',
     doctor: { name: 'Dr. Negin Mastouri', role: 'Medical Director', img: 'assets/team/negin.jpg' },
-    /* related treatments as photo cards: [title, link to the treatment's own page, photo, group]; slug() opens the page once it
-       exists (PAGE_LINKS) and a #/slug placeholder until then */
-    related: [['Dermal Fillers', slug('Dermal Fillers'), 'assets/home/menu/dermal-fillers.jpg', 'Injectable'], ['Lip Augmentation', slug('Lip Augmentation'), 'assets/home/menu/lip-fillers.jpg', 'Injectable'],
-      ['Skin Boosters', slug('Skin Boosters'), 'assets/home/menu/skin-boosters.jpg', 'Injectable'], ['Aptos Thread Lift', slug('Aptos Thread Lift'), 'assets/aptos/midface-vectors.jpg', 'Bio-stimulator'],
-      ['Sculptra®', slug('Sculptra®'), 'assets/home/menu/sculptra.jpg', 'Bio-stimulator'], ['Microneedling', slug('Microneedling'), 'assets/home/menu/microneedling.jpg', 'Skin']],
+    /* Compare similar treatments (user, 2026-12-18), in place of the six Related cards: this treatment ranked first, beside the two
+       options people most often weigh against it, each linking to its own page (slug(): its page, else its section on the category
+       page). price: the price-list name priceFor() reads */
+    rank: {
+      lead: 'Compare', strong: 'similar treatments',
+      text: 'The two options people most often weigh up beside Botox®. Your provider recommends one at your free consultation.',
+      rows: ['How it works', 'Results may appear', 'Results may last', 'Downtime'],
+      items: [
+        { name: 'Botox®', href: 'botox.html', here: true, badge: 'Top pick', kind: 'Neuromodulator', img: 'assets/botox/hero.jpg', pos: '50% 30%', price: 'Botox',
+          cells: ['Relaxes the muscles behind expression lines for a time', 'Within 3 to 7 days, full effect at about 2 weeks', 'Usually 3 to 4 months', 'Minimal; mild redness or swelling may occur'] },
+        { name: 'Dysport®', href: slug('Dysport®'), kind: 'Neuromodulator', img: 'assets/botox/benefits.webp', pos: '55% 35%', price: 'Dysport',
+          cells: ['Another botulinum toxin type A, with its own formulation and spread', 'Often within 2 to 5 days, full effect at about 2 weeks', 'Usually 3 to 4 months', 'Minimal; mild redness or swelling may occur'] },
+        { name: 'Dermal Fillers', href: slug('Dermal Fillers'), kind: 'Filler', img: 'assets/home/menu/dermal-fillers.jpg', pos: '50% 40%', price: 'Dermal Fillers',
+          cells: ['Hyaluronic acid gel restores volume and support', 'Visible right away, settling over about 2 weeks', 'Often 6 to 18 months, by product and area', 'Possible swelling or bruising for a few days'] },
+      ],
+    },
   },
   faq: { lead: 'FAQ For', strong: 'Botox®', sub: 'Everything you need to know before starting your journey with us.' },
   faqs: [
@@ -152,12 +163,12 @@ const IconTick = (p) => <Svg size={14} vb="0 0 14 14" {...p}><path d="m3 7.3 2.6
 /* the hero and phone form: the shared booking form (BookForm) in its compact layout, after Ray's version (round 12) */
 /* ---------------------------------------------------------------- sale badge on the booking form (user, 2026-11-18)
    The bottom tab's look, small: the % mark, the sale's name and the tab's offer line, linking to the sale page. Since 2026-12-15
-   (user) it is the Holiday Sale (HOL_SALE, Dec 8 to 24) in the tab's red velvet with the champagne gold mark; gone after it ends. */
+   (user) it follows the bottom tab (HOL_SALE): since 2026-12-22 Boxing Day, in the tab's emerald with the champagne gold mark; gone after it ends. */
 if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
   const st = document.createElement('style'); st.id = 'bfb-css';
-  st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(214,34,46,.45),transparent 70%),linear-gradient(172deg,#8A0F1B,#5A0A12);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(30,4,8,.6);transition:box-shadow .2s}
-.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.55),0 10px 24px -16px rgba(30,4,8,.6)}
-.bfb-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(150deg,#F3DDA6,#C9A24E);font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1;color:#5A0A12}
+  st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(33,140,108,.45),transparent 70%),linear-gradient(172deg,#115A44,#0B3B2D);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(4,20,15,.6);transition:box-shadow .2s}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.55),0 10px 24px -16px rgba(4,20,15,.6)}
+.bfb-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(150deg,#F3DDA6,#C9A24E);font-family:Fraunces,Georgia,serif;font-size:17px;line-height:1;color:#0B3B2D}
 .bfb-text{display:flex;flex-direction:column;gap:4px}
 .bfb-label{font:500 13px/1 Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
 .bfb-badge{font:600 11.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#F3DDA6;white-space:nowrap}
@@ -167,7 +178,7 @@ if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
   document.head.appendChild(st);
 }
 function BfFormBadge() {
-  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'holiday-sale.html', name: 'Holiday Sale', end: '2026-12-24T23:59:00-05:00', badge: 'Up to 70% off' };
+  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'boxing-day.html', name: 'Boxing Day', end: '2026-12-31T23:59:00-05:00', badge: 'Up to 70% off' };
   if (Date.now() > new Date(sale.end).getTime()) return null;
   return (
     <a href={sale.href} className="bfb" aria-label={`${sale.name}, ${sale.badge}. See the offers`}>
@@ -237,6 +248,58 @@ function ProcHero({ p }) {
         <ProcForm id="hero-form" className="rv hidden lg:block" />
       </div>
     </section>
+  );
+}
+
+/* Compare similar treatments (user, 2026-12-18): three cards, this treatment first and larger with its rank and "Top pick", then two
+   options of the same kind; the same rows on each card so they read across; a swipe row on phones */
+function ProcRank({ c }) {
+  return (
+    <nav aria-labelledby="rank-title" className={`${TX_WRAP} mt-[clamp(48px,5vw,72px)]`}>
+      <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between md:gap-8">
+        <h3 id="rank-title" className="rv font-aeonik text-[clamp(24px,2.2vw,32px)] font-normal leading-[1.15] tracking-[-0.02em] text-ndm-ink">{c.lead} <span className="tt-strong text-ndm-deep">{c.strong}</span></h3>
+        <p className="rv max-w-[52ch] font-inter text-[14.5px] leading-[1.6] text-ndm-muted" style={{ transitionDelay: '.06s' }}>{c.text}</p>
+      </div>
+      <ol className="no-scrollbar -mx-[var(--gx)] mt-6 flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto px-[var(--gx)] pb-3 md:mx-0 md:grid md:grid-cols-[1.2fr_1fr_1fr] md:overflow-visible md:px-0 md:pb-0" style={{ scrollPaddingInline: 'var(--gx)' }}>
+        {c.items.map((t, i) => {
+          const price = priceFor(t.price);
+          const top = i === 0;
+          return (
+            <li key={t.name} className={`rv w-[84%] shrink-0 snap-start md:w-auto ${top ? '' : 'md:mt-6'}`} style={{ transitionDelay: `${0.06 * i}s` }}>
+              <article className={`rank-card relative flex h-full flex-col rounded-[22px] bg-white p-2.5 ${top ? 'is-top' : 'ring-1 ring-ndm-ink/[.07]'}`}>
+                <span className="relative block aspect-[16/10] overflow-hidden rounded-[16px] bg-ndm-mist">
+                  <img src={t.img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: t.pos || '50% 50%' }} />
+                  <span className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
+                    <span className={`grid size-8 place-items-center rounded-full font-aeonik text-[15px] tabular-nums ${top ? 'rank-num text-white' : 'bg-white/95 text-ndm-ink'}`} aria-label={`Rank ${i + 1}`}>{i + 1}</span>
+                    {t.badge && <span className="rounded-full bg-white/95 px-2.5 py-1 font-inter text-[11.5px] font-semibold text-ndm-deep">{t.badge}</span>}
+                  </span>
+                  <span className="absolute right-2.5 top-2.5 rounded-full bg-ndm-ink/55 px-2.5 py-1 font-inter text-[11.5px] text-white backdrop-blur-[6px]">{t.kind}</span>
+                </span>
+                <div className="flex flex-1 flex-col px-2 pb-2 pt-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h4 className={`font-aeonik font-normal leading-[1.15] tracking-[-0.02em] text-ndm-ink ${top ? 'text-[clamp(22px,1.9vw,27px)]' : 'text-[clamp(20px,1.6vw,23px)]'}`}>{t.name}</h4>
+                    {price && <span className="shrink-0 font-inter text-[13.5px] font-medium text-ndm-deep">{price}</span>}
+                  </div>
+                  <dl className="mt-3 grid gap-0 border-t border-ndm-ink/[.08]">
+                    {c.rows.map((r, k) => (
+                      <div key={r} className="grid grid-cols-[92px_1fr] gap-3 border-b sm:grid-cols-[112px_1fr] border-ndm-ink/[.08] py-2.5">
+                        <dt className="font-inter text-[12.5px] text-ndm-muted">{r}</dt>
+                        <dd className="font-inter text-[13.5px] leading-[1.45] text-ndm-ink/90">{t.cells[k]}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-auto pt-4">
+                    {t.here
+                      ? <span aria-current="page" className="inline-flex h-10 items-center gap-2 rounded-full bg-ndm-deep/[.08] px-4 font-inter text-[13.5px] font-medium text-ndm-deep"><IconCheckBadge />You are on this page</span>
+                      : <a href={t.href} className="group inline-flex h-10 items-center gap-2 rounded-full bg-ndm-paper px-4 font-inter text-[13.5px] font-medium text-ndm-ink ring-1 ring-ndm-ink/[.1] transition-colors hover:bg-ndm-deep hover:text-white">{`About ${t.name}`}<IconArrow size={12} className="transition-transform group-hover:translate-x-0.5" /></a>}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
   );
 }
 
@@ -595,27 +658,7 @@ function ProcGuide({ p }) {
           ))}
         </ol>
       </div>
-      <nav aria-labelledby="related-title" className={`${TX_WRAP} mt-[clamp(48px,5vw,72px)]`}>
-        <div className="flex items-end justify-between gap-4">
-          <h3 id="related-title" className="rv font-aeonik text-[clamp(24px,2.2vw,32px)] font-normal leading-[1.15] tracking-[-0.02em] text-ndm-ink">Related <span className="tt-strong text-ndm-deep">treatments</span></h3>
-        </div>
-        <ul className="no-scrollbar -mx-[var(--gx)] mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gx)] pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 xl:grid-cols-6" role="list" style={{ scrollPaddingInline: 'var(--gx)' }}>
-          {g.related.map(([t, h, img, kind], i) => (
-            <li key={t} className="rv w-[62%] shrink-0 snap-start sm:w-auto" style={{ transitionDelay: `${0.04 * i}s` }}>
-              <a href={h} className="guide-rel group flex h-full flex-col rounded-[20px] bg-white p-2 ring-1 ring-ndm-ink/[.06] transition-shadow duration-500 hover:shadow-[0_24px_44px_-30px_rgba(11,15,19,.4)]">
-                <span className="relative block aspect-square overflow-hidden rounded-[14px] bg-ndm-mist">
-                  <img src={img} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.06]" />
-                  <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 font-inter text-[11.5px] font-medium text-ndm-ink backdrop-blur-[6px]">{kind}</span>
-                </span>
-                <span className="flex flex-1 items-center justify-between gap-2 px-1.5 pb-1 pt-3">
-                  <span className="font-aeonik text-[17px] leading-[1.2] text-ndm-ink">{t}</span>
-                  <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-ndm-blue/10 text-ndm-deep transition-transform duration-500 group-hover:-rotate-45"><IconArrow size={12} /></span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {g.rank && <ProcRank c={g.rank} />}
     </section>
   );
 }

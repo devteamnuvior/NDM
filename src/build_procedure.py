@@ -207,6 +207,10 @@ SPACING = '''
   main>section[aria-labelledby="faq"] .lg\:sticky{top:200px}
   .guide-num{background:linear-gradient(135deg,#26B1E7,#0F80C3);box-shadow:0 10px 20px -12px rgba(15,128,195,.9)}
   .guide-q{box-shadow:0 22px 44px -38px rgba(27,36,43,.35);transition:box-shadow .5s var(--e-out),transform .5s var(--e-out)}
+  /* Compare similar treatments (user, 2026-12-18): the first card is ranked first, with a blue ring and number */
+  .rank-card{box-shadow:0 22px 44px -38px rgba(27,36,43,.35)}
+  .rank-card.is-top{box-shadow:inset 0 0 0 2px #0F80C3,0 30px 56px -36px rgba(15,128,195,.55)}
+  .rank-num{background:linear-gradient(135deg,#26B1E7,#0F80C3);box-shadow:0 8px 18px -8px rgba(15,128,195,.9)}
   .guide-q:hover{transform:translateY(-2px);box-shadow:0 30px 56px -38px rgba(15,128,195,.4)}
   /* round 29: About (ProcOverview) has its own theme: deep navy, drifting light orbs, a turning dotted ring, glass panel */
   main>section#overview.ov2{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,166,23,.08),transparent 65%),linear-gradient(160deg,#F5F9FC 0%,#ECF3F8 100%)}
