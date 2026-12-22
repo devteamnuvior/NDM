@@ -2,7 +2,7 @@
    the Next.js page (web/src/components/procedures/). Data: PH, from src/procedures-data.json (a snapshot of the live WordPress
    procedures and concerns plus the hub's words in web/src/config/procedures-hub.ts). Links to pages this prototype does not have
    open the live site. */
-const PH_NAV = [['treatments', 'Treatments'], ['concerns', 'By concern'], ['compare', 'Compare'], ['technology', 'Technology'], ['your-visit', 'Your visit'], ['clinics', 'Clinics'], ['faq', 'FAQ']];
+const PH_NAV = [['treatments', 'Treatments'], ['concerns', 'By concern'], ['compare', 'Compare'], ['technology', 'Technology'], ['your-visit', 'Your visit'], ['visit', 'Clinics'], ['faq', 'FAQ']];
 const PH_PROOF = [
   ['Physician-led care', <path d="M4 2v3.5a3 3 0 006 0V2M7 8.5v1.8a3 3 0 006 0V9" />],
   ['Top Choice Award, 2019 to 2026', <path d="M5.6 9.1L4.5 14l3.5-1.8 3.5 1.8-1.1-4.9M8 2.2a3.8 3.8 0 110 7.6 3.8 3.8 0 010-7.6z" />],
@@ -48,6 +48,8 @@ function PhCard({ c }) {
   );
 }
 
+/* each group's category guide (user, 2026-12-18): one long page per menu category, linked under the group's intro */
+const PH_GUIDE = { injectables: ['injectables.html', 'injectables'], laser: ['skin.html', 'skin treatments'], skin: ['skin.html', 'skin treatments'], conditions: ['skin.html', 'skin treatments'], body: ['body.html', 'body treatments'], hair: ['hair-loss.html', 'hair loss'], veins: ['veins.html', 'vein treatment'] };
 function PhDirectory() {
   const ref = useRef(null);
   useReveal(ref);
@@ -101,7 +103,7 @@ function PhDirectory() {
         <div key={g.id} id={g.id} hidden={g.cards.length === 0} className="scroll-mt-[190px] pt-[clamp(40px,4.4vw,64px)]">
           <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between md:gap-10">
             <h2 className="font-aeonik text-[clamp(26px,2.5vw,36px)] font-normal leading-[1.1] tracking-[-0.03em] text-ndm-ink">{g.title}<span className="ml-3 align-middle font-inter text-[14px] tabular-nums tracking-normal text-ndm-muted">{g.cards.length}</span></h2>
-            <p className="max-w-[52ch] font-inter text-[14.5px] leading-[1.55] text-ndm-muted">{g.intro}</p>
+            <p className="max-w-[52ch] font-inter text-[14.5px] leading-[1.55] text-ndm-muted">{g.intro}{PH_GUIDE[g.id] && <> <a href={PH_GUIDE[g.id][0]} className="whitespace-nowrap font-medium text-ndm-deep underline-offset-4 hover:underline">{`Read our guide to ${PH_GUIDE[g.id][1]}`}</a></>}</p>
           </div>
           <ul role="list" className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {g.cards.map((c) => <li key={c.slug}><PhCard c={c} /></li>)}
@@ -169,8 +171,8 @@ function PhSection({ id, label, className = '', children }) {
 }
 
 function ProceduresPage() {
-  const [up, down] = PH.clinics;
   return (
+    <>
     <div data-page="procedures" className="ph">
       {/* hero */}
       <section aria-labelledby="ph-title" className="relative px-[var(--gx)] pt-[clamp(24px,3vw,44px)]">
@@ -302,50 +304,9 @@ function ProceduresPage() {
         </div>
       </PhSection>
 
-      {/* clinics */}
-      <PhSection id="clinics" label="ph-clinics">
-        <Eyebrow className="rv">Our clinics</Eyebrow>
-        <TwoTone id="ph-clinics" className="rv mt-5" size="text-[clamp(32px,3.4vw,50px)]" lead={<>Two clinics,<br /></>} strong="North York and Downtown Toronto" style={{ transitionDelay: '.06s' }} />
-        <div className="rv mt-8 grid gap-4 md:grid-cols-2" style={{ transitionDelay: '.1s' }}>
-          {[up, down].map((c) => (
-            <article key={c.id} className="flex flex-col rounded-[24px] bg-white p-[clamp(22px,2.4vw,32px)] ring-1 ring-ndm-ink/[.06]">
-              <p className="font-mont text-[12px] uppercase tracking-[.16em] text-ndm-deep">{c.near}</p>
-              <h3 className="mt-2 font-aeonik text-[clamp(26px,2.4vw,34px)] leading-[1.1] tracking-[-0.03em] text-ndm-ink">NewDermaMed {c.name}</h3>
-              <address className="mt-4 font-inter text-[15.5px] not-italic leading-[1.6] text-ndm-ink/85">{c.address}</address>
-              <p className="mt-1 font-inter text-[14.5px] text-ndm-muted">{c.note}</p>
-              <dl className="mt-5 grid gap-1.5 border-t border-ndm-ink/10 pt-4 font-inter text-[14px]">
-                {PH.hours.map(([d, h]) => <div key={d} className="flex justify-between gap-4"><dt className="text-ndm-muted">{d}</dt><dd className="text-ndm-ink">{h}</dd></div>)}
-              </dl>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <Btn href={phTel(c.phone)} v="ink" sm>{`Call ${c.phone}`}</Btn>
-                <Btn href={c.map} v="line" sm target="_blank" rel="noopener">Directions</Btn>
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="rv mt-4 font-inter text-[13.5px] text-ndm-muted" style={{ transitionDelay: '.12s' }}>Parking and getting there: <a href="about.html#clinics" className="text-ndm-deep underline-offset-4 hover:underline">see our clinics</a>.</p>
-      </PhSection>
-
-      <div id="faq" className="scroll-mt-[150px] pt-[clamp(40px,4vw,64px)]">
-        <Faq items={PH.faqs} lead={<>Choosing a treatment,<br /></>} strong="answered plainly" intro="What people ask us most before their first consultation." />
-      </div>
-
-      {/* closing consultation card */}
-      <section aria-labelledby="ph-book" className="px-[var(--gx)] pb-[clamp(72px,8vw,120px)]">
-        <div className="ph-book relative overflow-hidden rounded-[30px] px-[clamp(24px,4vw,64px)] py-[clamp(40px,5vw,72px)] text-white">
-          <img src="assets/hero/clinic-exterior.jpg" alt="" loading="lazy" className="ph-book-img absolute inset-y-0 right-0 hidden h-full w-[52%] object-cover lg:block" />
-          <div className="relative max-w-[640px]">
-            <Eyebrow dark>Free consultation</Eyebrow>
-            <TwoTone id="ph-book" dark className="mt-5" size="text-[clamp(32px,3.6vw,52px)]" lead={<>Not sure where to start?<br /></>} strong="Let us help you choose" />
-            <p className="mt-5 max-w-[50ch] font-inter text-[16px] leading-[1.6] text-white/80">Book a free, no-obligation consultation with a VISIA® skin analysis. You leave with a clear plan, the costs and the time it may take, then decide in your own time.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Btn href="#/book" v="book" hot>Book Free Consultation</Btn>
-              <Btn href={phTel(up.phone)} v="glass">Call Uptown</Btn>
-              <Btn href={phTel(down.phone)} v="glass">Call Downtown</Btn>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
+    {/* the ending every treatment page shares (user, 2026-12-18), with the Free consultation card last */}
+    <PageEnd faqs={PH.faqs} lead="Choosing a treatment," strong="answered plainly" intro="What people ask us most before their first consultation." />
+    </>
   );
 }

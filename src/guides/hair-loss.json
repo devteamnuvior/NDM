@@ -1,0 +1,199 @@
+{
+  "id": "hair-loss",
+  "seoTitle": "Hair Loss Treatments in Toronto: PRP & Laser | NewDermaMed",
+  "seoDescription": "How NewDermaMed in Toronto assesses thinning hair, and when PRP, exosome scalp treatments or Fotona laser may be part of your plan.",
+  "hero": {
+    "eyebrow": "Hair restoration",
+    "lead": "Thinning hair,",
+    "strong": "starting with the cause",
+    "text": "Hair can thin for many reasons, from genetics and hormones to a stressful year or a recent illness. At our Toronto clinics, your plan begins with a free consultation that looks at the pattern of your hair loss and its likely cause. Then we explain which scalp treatments may help, how many sessions they usually take and what results can look like."
+  },
+  "quick": [
+    [
+      "What actually helps thinning hair?",
+      "What helps depends on why your hair is thinning. Pattern hair loss, shedding after stress or illness, and patchy loss each call for different care. A medical assessment comes first. Then options may include medicated treatments from your doctor, PRP injections into the scalp, Fotona laser sessions or exosome serums with microneedling. Results vary from person to person."
+    ],
+    [
+      "Does PRP work for hair loss?",
+      "PRP may help some people with early pattern thinning, especially when hair follicles are still active. It uses platelets from your own blood, injected into thinning areas over a course of sessions. Studies are encouraging but mixed, and results vary. It tends to suit early to moderate thinning better than areas that have been bald for years."
+    ],
+    [
+      "How long before hair loss treatments show results?",
+      "Most scalp treatments take months, not weeks. Hair grows slowly and follicles move through long growth cycles, so many people wait about three to six months before judging a change, and some take longer. Shedding that follows stress or illness often settles within several months once the trigger has passed. Photos taken at each visit help you compare fairly."
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Start with an assessment",
+      "intro": "Hair loss has several causes, and the right plan depends on which one you have. This is where every hair plan at NewDermaMed begins.",
+      "items": [
+        {
+          "menu": "Hair Loss Treatments",
+          "name": "Hair Loss Treatments",
+          "question": "Why is my hair thinning, and what type of hair loss do I have?",
+          "answer": "Most thinning falls into a few patterns: inherited pattern hair loss in men and women, heavy shedding a few months after illness, surgery, childbirth or stress, and patchy loss from alopecia areata. Each has a different cause and outlook, so we assess your pattern, history and scalp before suggesting any treatment.",
+          "body": [
+            "Androgenetic alopecia, often called pattern hair loss, is the most common type. In men it usually shows as a receding hairline and thinning at the crown. In women it tends to look different: a widening part and less density over the top of the head, with the front hairline often kept. It is inherited and linked to how follicles respond to hormones, and it usually progresses slowly. Follicles gradually shrink and produce finer, shorter hairs, which is why starting early often leaves more to work with.",
+            "Telogen effluvium is different. A shock to the body, such as a high fever, an infection, surgery, childbirth, a crash diet or a very stressful period, can push many hairs into the resting phase at once. About two to three months later, you may notice more hair in the shower and on your brush. It is alarming, but it often settles within six months once the trigger has passed. Alopecia areata is an autoimmune condition that causes smooth, round patches of loss, and it needs a medical diagnosis and medical care.",
+            "Because the cause shapes the plan, your consultation covers when the thinning started, family history, recent illness or life changes, medicines, diet and your scalp itself. Sometimes the right next step is not a clinic treatment. If the pattern is unusual, the loss is sudden or patchy, or your scalp is itchy, scaly or sore, we may suggest you see your family doctor or a dermatologist first. Blood tests for iron stores, thyroid function or vitamin levels can make sense when shedding is new or heavy."
+          ],
+          "facts": [
+            ["Treatment time", "Consultation, usually under an hour"],
+            ["Downtime", "None for the assessment"],
+            ["Results", "Depend on the cause and the plan chosen"],
+            ["Sessions", "One assessment, then a plan if suitable"]
+          ],
+          "goodFor": ["thinning hair", "widening part", "receding hairline", "increased shedding"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Scalp treatments",
+      "intro": "Three in-clinic options that may support thinning hair once the cause is understood. They can be used alone or combined, and none of them is surgery.",
+      "items": [
+        {
+          "menu": "PRP Hair Restoration",
+          "name": "PRP Hair Restoration",
+          "question": "Does PRP for hair loss really work, and how many sessions do you need?",
+          "answer": "PRP can help some people with early to moderate pattern thinning, though results vary and it does not suit every type of hair loss. Most plans start with three or four sessions about a month apart, then a maintenance session every few months, because the underlying cause keeps going.",
+          "body": [
+            "Platelet-rich plasma, or PRP, comes from your own blood. At the visit, a small sample is drawn from your arm, much like a routine blood test, and spun in a centrifuge to separate a concentrated layer of platelets. Platelets carry growth factors that play a part in normal tissue repair. That concentrate is then injected in small amounts across the thinning areas of the scalp. Because it is prepared from your own blood, no foreign substance is involved, though injections still carry some risk.",
+            "PRP tends to fit people whose follicles are still producing hair, even if those hairs have become finer. It is often used for pattern hair loss in men and women, and it can sit alongside medicated treatments your doctor recommends. It is less likely to help areas that have been smooth and bald for years, and it is not a treatment for scarring types of hair loss. Expect tenderness, mild swelling or a little pinpoint bleeding on the scalp for a day or two.",
+            "Changes, if they come, are gradual. Many people look for less shedding and thicker-looking hair from about three to six months into a course. We take standardized photos so you can compare honestly, and we review whether continuing makes sense. Most people go back to work the same day and can wash their hair the following day. The price list shows single sessions and packages of three or six."
+          ],
+          "facts": [
+            ["Treatment time", "About 60 to 90 minutes, including the blood draw"],
+            ["Downtime", "Little to none, with scalp tenderness for a day or two"],
+            ["Results", "Gradual, often assessed after 3 to 6 months"],
+            ["Sessions", "Usually 3 to 4, about a month apart, then maintenance"]
+          ],
+          "goodFor": ["pattern hair loss", "early thinning", "widening part", "thinning crown"],
+          "rx": false
+        },
+        {
+          "menu": "Exosome Therapy for Hair",
+          "name": "Exosome Therapy for Hair",
+          "question": "Are exosomes for hair loss worth trying?",
+          "answer": "Exosome scalp treatment is a newer cosmetic option, and the evidence for it is still developing. A cosmetic exosome serum is applied to the scalp, often straight after gentle microneedling of the thinning areas. It may suit people who want to add a scalp-care step to a wider plan, with realistic expectations.",
+          "body": [
+            "Exosomes are tiny particles that cells release to carry signals to other cells. In aesthetics, exosome products are sold as cosmetic serums, made from different sources depending on the brand. At NewDermaMed they are applied to the skin of the scalp, not injected. A session usually starts with a fine microneedling pass over the thinning areas, followed by the serum and a short rest before you leave. Hair does not need to be cut or shaved for the treatment.",
+            "We describe this treatment carefully because the research on exosomes for hair is early. There are small studies and many clinic reports, but no large, long-term trials, so we do not promise regrowth or present it as a medical treatment for hair loss. It can make sense as an add-on for someone who already has a plan in place, or for someone who prefers a gentle scalp-care option and understands that results are uncertain and vary.",
+            "Expect redness and a tight, warm feeling on the scalp for about a day. Most people wash their hair the next day and avoid hair products, heat and heavy sweating for a day or two. Like PRP, it is often planned as a short series. Sessions are usually spaced a few weeks apart, and your provider suggests how many make sense after looking at your scalp."
+          ],
+          "facts": [
+            ["Treatment time", "About 45 to 60 minutes"],
+            ["Downtime", "Scalp redness for about a day"],
+            ["Results", "Uncertain, evidence still developing"],
+            ["Sessions", "Usually a short series, a few weeks apart"]
+          ],
+          "goodFor": ["thinning hair", "scalp care", "add-on to a hair plan"],
+          "rx": false
+        },
+        {
+          "menu": "Laser Hair Rejuvenation",
+          "name": "Laser Hair Rejuvenation",
+          "question": "Does laser treatment for thinning hair work, and is there downtime?",
+          "answer": "Laser scalp treatment may support thinning hair for some people, particularly with early pattern loss, and results vary. It uses a Fotona laser in a gentle, non-ablative mode, so there are no needles or injections. Most people have little or no downtime and can go straight back to their day.",
+          "body": [
+            "Laser Hair Rejuvenation uses a Fotona laser with a protocol designed for the scalp. The laser warms the skin in controlled pulses without breaking the surface, with the aim of stimulating the scalp around the follicles. You may feel warmth and a light tingling as the handpiece moves across the scalp in sections. Hair does not need to be shaved, and the session is usually finished in under an hour, so it fits into a lunch break for many people.",
+            "It suits people who want a needle-free option, or who would like to pair laser with PRP on alternating visits. Like the other treatments here, it tends to suit early thinning, when follicles are still active, and it does not help every type of hair loss. A course usually involves several sessions a few weeks apart. The price list shows single sessions and packages of three or six, and your provider can tell you which fits your plan.",
+            "Afterwards your scalp may look a little pink for a few hours. You can usually wash and style your hair as normal the same day or the next. Because changes in hair grow in slowly, we review progress with photos after a few months rather than after the first visits. If there is no meaningful change by then, we say so and talk about other options."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Little to none"],
+            ["Results", "Gradual, often reviewed after 3 to 6 months"],
+            ["Sessions", "Usually a series, a few weeks apart"]
+          ],
+          "goodFor": ["early thinning", "pattern hair loss", "needle-free option"],
+          "rx": false
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "question": "How much do hair loss treatments cost in Toronto, and what changes the price?",
+      "body": [
+        "The price of a hair plan depends mostly on which treatment you choose and how many sessions you need. PRP involves a blood draw and preparation of your own plasma at each visit, so it sits at a different level from a laser session. Exosome treatment combines microneedling with the cost of the serum itself. This page shows current \"from\" prices pulled from our live price list, so what you see here matches what the clinic charges.",
+        "Because hair responds slowly, very few people need just one session. PRP and Laser Hair Rejuvenation are both offered as single sessions and as packages of three or six, and for PRP a package lowers the cost of each session. Think about the full course, plus maintenance, when you compare. A plan that looks affordable per session can cost more over a year than one that needs fewer visits.",
+        "Your consultation is free and includes a VISIA® skin analysis, and you leave with a written plan showing the treatments, the number of sessions we suggest and the total. If blood tests or a doctor's visit should come first, we tell you before you spend anything on treatment. We do not suggest a package until we know a treatment suits you."
+      ],
+      "list": [
+        "Which treatment: PRP, exosome or laser",
+        "The number of sessions in your course",
+        "A single session or a package of three or six",
+        "Maintenance visits after the first course",
+        "Combining treatments in one plan"
+      ]
+    },
+    {
+      "id": "safety",
+      "question": "Are PRP and laser hair treatments safe, and who should not have them?",
+      "body": [
+        "In trained hands, these scalp treatments are generally well tolerated, but every treatment carries some risk. PRP involves a blood draw and many small injections, so bruising, tenderness, a headache or brief swelling can happen, and infection is rare but possible. Microneedling with exosome serum can leave redness and sensitivity. Laser treatment can cause warmth, pinkness and, rarely, irritation. Your provider goes through the risks that apply to you before you sign consent.",
+        "Some people should wait or choose a different route. PRP is usually not suitable if you have a platelet or bleeding disorder, take blood thinners, have an active infection or are being treated for cancer. Pregnancy and breastfeeding are reasons to postpone most elective treatments. An active scalp problem, such as an infection, open sores or a flare of psoriasis, needs to settle first. Tell us about every medicine and supplement you take, including anti-inflammatories, which can affect how platelets work.",
+        "Some hair loss needs a doctor before it needs a clinic. Sudden or patchy loss, hair coming out in clumps, a scalp that is painful, burning or scarring, or thinning alongside tiredness, weight change or irregular periods are all reasons to see your family doctor or a dermatologist. Blood tests may find a cause, such as low iron or a thyroid problem, that is treated differently. We tell you plainly if a clinic treatment is not the right next step."
+      ],
+      "list": [
+        "Bleeding or platelet disorders, or blood thinners",
+        "An active scalp infection or open sores",
+        "Pregnancy or breastfeeding",
+        "Current cancer treatment",
+        "Sudden, patchy or scarring hair loss without a diagnosis"
+      ]
+    },
+    {
+      "id": "choose",
+      "question": "PRP, exosomes or laser: which hair loss treatment should you choose?",
+      "body": [
+        "Start with the cause, not the treatment. If your thinning is pattern hair loss and follicles are still active, PRP has the most published research of the three, and many plans are built around it. Laser Hair Rejuvenation suits people who want a needle-free option or a gentler step between PRP courses. Exosome treatment is the newest, with the thinnest evidence, and we usually present it as an add-on rather than a plan on its own.",
+        "Combining treatments is common. One approach pairs a PRP course with laser sessions on alternating visits, alongside medicated treatment from your doctor where that has been recommended. For shedding after illness or stress, the plan may simply be time, a check of iron and other levels, and gentle scalp care while the hair cycle resets. For alopecia areata, medical care comes first, and clinic treatments are only considered with your doctor's input.",
+        "When choosing a clinic, look for a medical assessment before any sale, a clear explanation of which type of hair loss you have, honest timelines and photo reviews. At NewDermaMed, care is overseen by our Medical Director, Dr. Negin Mastouri, and treatments are carried out by trained providers at our Toronto clinics. Be cautious of any provider that promises regrowth, because no scalp treatment can promise that."
+      ],
+      "list": [
+        "PRP: the most studied of the three, made from your own blood",
+        "Laser: needle-free, with little downtime",
+        "Exosomes: the newest, a cosmetic serum with evidence still developing",
+        "Combinations are common and planned in stages",
+        "Medical care first for sudden, patchy or scarring loss"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Can hair grow back after thinning?",
+      "It depends on the cause and how long the follicles have been affected. Shedding after illness or stress often regrows on its own within months. With pattern hair loss, follicles that still produce fine hairs may respond to treatment, while areas that have been bald for many years usually do not. An assessment helps set realistic expectations."
+    ],
+    [
+      "Does PRP for hair hurt?",
+      "Most people describe a series of quick pinches and some pressure. Comfort measures such as numbing or cooling may be used, and the injections are spread across the thinning areas only. The scalp may feel tender for a day or two afterwards. Ask before taking pain relief, because anti-inflammatories are usually avoided around PRP."
+    ],
+    [
+      "How long do PRP hair results last?",
+      "Results, when they come, do not last forever, because pattern hair loss keeps progressing. Many people have a maintenance session every four to six months after the first course to keep the gains they have. If treatment stops, hair may gradually return to the pattern it was following. Your provider reviews your photos and suggests a maintenance rhythm."
+    ],
+    [
+      "Can women have PRP and laser treatments for hair loss?",
+      "Yes. Female pattern hair loss is common and often shows as a widening part or less density over the crown. Women can have PRP, laser and exosome treatments, though we ask about pregnancy, breastfeeding, hormonal changes and iron levels first, because these often play a part in thinning and may call for a doctor's input."
+    ],
+    [
+      "Do I need blood tests before hair loss treatment?",
+      "Not always, but they can be useful. If your shedding is new, heavy or comes with other symptoms, checking iron stores, thyroid function and certain vitamins can reveal a cause that needs its own treatment. Your family doctor can order these. If you already have recent results, bring them to your consultation."
+    ],
+    [
+      "Can I wash or colour my hair after PRP?",
+      "You can usually wash your hair the day after PRP, using a gentle shampoo and lukewarm water. Avoid hair colour, chemical treatments, saunas and hard workouts for about two to three days, or as your provider advises, so the injection sites can settle. Written aftercare instructions are provided at every visit."
+    ],
+    [
+      "Is exosome hair treatment a medical treatment?",
+      "No. At NewDermaMed, exosome products are used as cosmetic serums applied to the scalp, usually with microneedling, not as a medicine. Research into exosomes for hair is still developing, so we do not make claims about regrowth. If you have a diagnosed condition such as alopecia areata, medical care from a doctor comes first."
+    ],
+    [
+      "What happens at a hair loss consultation?",
+      "You meet a member of our medical team and talk through when the thinning started, your health and family history and any medicines you take, and we look closely at your scalp and hair. The consultation is free and includes a VISIA® skin analysis. You leave knowing the likely cause, the options that may suit you, session numbers and costs, or with a suggestion to see your doctor first."
+    ]
+  ]
+}

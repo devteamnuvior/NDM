@@ -1,0 +1,317 @@
+{
+  "id": "body",
+  "seoTitle": "Non-Surgical Body Treatments in Toronto | NewDermaMed",
+  "seoDescription": "Compare CoolSculpting®, TightSculpting®, non-surgical BBL and laser body treatments at NewDermaMed in Toronto, starting with a free consultation.",
+  "hero": {
+    "eyebrow": "Body treatments",
+    "lead": "Shape, skin and comfort,",
+    "strong": "treated without surgery",
+    "text": "This guide covers the non-surgical body treatments at our Uptown and Downtown Toronto clinics, from CoolSculpting® and TightSculpting® to collagen-stimulator contouring and Fotona laser protocols. Each section explains how a treatment works, what recovery looks like and who it may suit. Every plan begins with a free consultation with our medical team."
+  },
+  "quick": [
+    [
+      "Do I need to lose weight before body contouring?",
+      "Usually yes, if you are well above a weight you can comfortably keep. CoolSculpting® and TightSculpting® are not weight-loss treatments. They work on pinchable pockets of fat that stay put despite diet and exercise, and results tend to hold up better when your weight is stable. Your provider looks at this during your consultation."
+    ],
+    [
+      "How long do non-surgical body contouring results last?",
+      "Fat cells cleared by CoolSculpting® or TightSculpting® are not thought to come back, so results can last a long time if your weight stays steady. The fat cells that remain can still grow with weight gain. Collagen-stimulator contouring often lasts one to two years, and laser protocols usually need maintenance sessions. Results vary."
+    ],
+    [
+      "Which non-surgical treatment suits stubborn belly fat?",
+      "For pinchable belly fat with firm skin, CoolSculpting® is a common first option, and TightSculpting® may suit you if you also notice mild loose skin. The right choice depends on how much fat there is, how firm the skin is and your timeline, so it is decided in person after your provider examines the area."
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Fat reduction and contouring",
+      "intro": "Two device-based treatments for stubborn fat, plus a combined plan for cellulite. None of them replaces weight loss, and each starts with an examination of the area.",
+      "items": [
+        {
+          "menu": "CoolSculpting®",
+          "name": "CoolSculpting®",
+          "question": "Does CoolSculpting® really work?",
+          "answer": "CoolSculpting® can reduce a visible layer of stubborn fat in treated areas for many people, though it is not a weight-loss treatment. It uses controlled cooling to target fat cells under the skin, and your body clears the affected cells over the following weeks. Changes usually become noticeable after one to three months, and results vary.",
+          "body": [
+            "CoolSculpting® is a form of cryolipolysis. An applicator either draws the area into a cup or sits flat against it, then cools the fat beneath to a temperature that fat cells handle poorly while the skin above is protected. At our clinics we use three applicator types: Mini for small pockets such as under the chin or above the knees, Smooth for flatter areas, and Double for larger zones where two applicators work at once. Each placement is called a cycle, and your plan sets out how many cycles each area needs.",
+            "The first few minutes feel intensely cold, then the area usually goes numb. You can read, answer emails or rest during the cycle. Afterwards the skin may look red and firm, and numbness, tingling, bruising or a dull ache can linger for a few weeks. Most people return to their normal plans the same day. A second round on the same area is common when more reduction is wanted. A rare side effect called paradoxical adipose hyperplasia causes the treated fat to enlarge instead, and your provider explains it at consultation."
+          ],
+          "facts": [
+            ["Treatment time", "About 35 to 75 minutes per cycle"],
+            ["Downtime", "Usually none, with mild soreness or numbness"],
+            ["Results", "Gradual, often visible at 1 to 3 months"],
+            ["Sessions", "One or more cycles per area"]
+          ],
+          "goodFor": ["stubborn belly fat", "love handles", "inner and outer thighs", "fat under the chin"],
+          "rx": false
+        },
+        {
+          "menu": "TightSculpting®",
+          "name": "TightSculpting®",
+          "question": "How is TightSculpting® different from CoolSculpting®?",
+          "answer": "TightSculpting® uses laser heat rather than cold, and it aims to address fat and mild skin laxity in the same session. CoolSculpting® focuses on fat reduction alone. Because TightSculpting® also works on the skin, it may suit people who notice some looseness along with a stubborn pocket of fat.",
+          "body": [
+            "TightSculpting® is a Fotona laser protocol that combines two wavelengths. One works deeper, gently heating fat to a level that may lead to a gradual reduction. The other warms the surface layers of the skin to encourage collagen, which can improve firmness and texture over time. The handpiece moves continuously over the area, so there is no suction and no applicator to sit under. Common areas include the abdomen, flanks, thighs, arms and the area above the knees, and the treatment is adjusted for smaller or larger zones.",
+            "Most people describe the session as a deep, building warmth, with cooling to keep it comfortable. The skin can look pink for a few hours, and you can usually go back to work straight away. Changes build slowly as fat is cleared and collagen remodels, so plans are usually a short series of sessions a few weeks apart, with progress reviewed along the way. It is a contouring treatment rather than a weight-loss method, so it suits people who are already close to a weight they can maintain."
+          ],
+          "facts": [
+            ["Treatment time", "About 25 to 60 minutes, by area"],
+            ["Downtime", "Usually none"],
+            ["Results", "Build over about 3 months"],
+            ["Sessions", "Usually a series of 3 or more"]
+          ],
+          "goodFor": ["stubborn fat", "mild loose skin", "tummy after weight change", "thighs and arms"],
+          "rx": false
+        },
+        {
+          "menu": "Cellulite & Fat Reduction",
+          "name": "Cellulite & Fat Reduction",
+          "question": "Can you get rid of cellulite without surgery?",
+          "answer": "Cellulite is rarely removed completely, but non-surgical treatments can soften how it looks for many people. Cellulite forms where fibrous bands under the skin pull down while fat pushes up, so a plan that firms the skin and reduces fat in the same area tends to give a smoother look than either step alone.",
+          "body": [
+            "Cellulite is extremely common, and it shows up in people of every size. Its dimpled look comes from the structure of the skin itself: connective bands tether the skin to deeper tissue, fat sits between them, and thinner or looser skin lets the pattern show through. That is why diet alone often leaves it in place. Our approach treats the area rather than a single cause, combining fat reduction where there is a pinchable layer with laser energy that aims to firm the skin and smooth its texture.",
+            "Your plan depends on what your provider sees. Some people need fat reduction first with CoolSculpting® or TightSculpting®. Others mainly need better skin quality, and a series of laser sessions becomes the focus. Expect gradual change over several months rather than a single dramatic result, and keep in mind that cellulite can return as skin ages or weight shifts. Maintenance visits help many people keep their result. Photos taken at your first visit make it easier to judge progress honestly."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 75 minutes, by plan"],
+            ["Downtime", "Usually none"],
+            ["Results", "Gradual, over several months"],
+            ["Sessions", "A planned series, often 3 or more"]
+          ],
+          "goodFor": ["cellulite on the thighs", "dimpling on the buttocks", "uneven skin texture", "stubborn fat"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Shape and contour with collagen stimulators",
+      "intro": "Injectable collagen stimulators can add subtle shape to the buttocks and hips without surgery or fat transfer. The change builds gradually as your own collagen responds.",
+      "items": [
+        {
+          "menu": "Non-Surgical BBL",
+          "name": "Non-Surgical BBL",
+          "question": "How does a non-surgical BBL work without fat transfer?",
+          "answer": "A non-surgical BBL uses injectable collagen stimulators, sometimes called biostimulators, placed in the buttocks and upper hips to improve shape and projection. Instead of moving fat, the product prompts your body to build its own collagen over the following months. The result is a gradual, modest lift rather than a large increase in size.",
+          "body": [
+            "A surgical Brazilian butt lift moves fat from one part of the body to another under anaesthesia. The non-surgical version is a different procedure with a different goal. Your injector plans where shape is needed, often the upper outer buttock for lift and the sides for a rounder outline, then places a diluted collagen stimulator through a small number of entry points using a fine cannula. Local anaesthetic helps keep the treatment comfortable. The amount of product is set by your plan and measured in millilitres.",
+            "Expect tenderness, swelling and some bruising for a few days. You may be asked to massage the area at home for several days to help the product spread evenly, and to skip intense workouts briefly. Because results rely on new collagen, the first weeks show little, and change usually becomes visible over two to three months. Many people need more than one session for the shape they want. Results often last one to two years, and maintenance can be planned when the effect starts to fade."
+          ],
+          "facts": [
+            ["Treatment time", "About 45 to 90 minutes"],
+            ["Downtime", "A few days of tenderness and swelling"],
+            ["Results", "Gradual, over 2 to 3 months"],
+            ["Sessions", "Often 1 to 3, weeks apart"]
+          ],
+          "goodFor": ["flat buttocks", "lack of projection", "mild sagging", "uneven contour"],
+          "rx": false
+        },
+        {
+          "menu": "Hip Dip Contouring",
+          "name": "Hip Dip Contouring",
+          "question": "Can hip dips be filled without surgery?",
+          "answer": "For many people, hip dips can be softened without surgery using injectable collagen stimulators placed into the hollow below the hip bone. The product encourages your own collagen to fill the area gradually, which can create a smoother line from waist to thigh. How much change is possible depends on your bone structure, so expectations are set at your assessment.",
+          "body": [
+            "Hip dips, also called violin hips, are inward curves between the top of the hip and the upper thigh. They are mostly caused by the shape of the pelvis and the way the thigh bone sits, so exercise and weight change rarely remove them. They are not a health issue. Some people simply prefer a smoother curve, and that is where contouring can help. Your injector marks the hollow while you stand, since the dip often looks different lying down, then treats it through a few small entry points.",
+            "Recovery is similar to a non-surgical BBL: some tenderness, swelling and bruising for a few days, with home massage if your injector recommends it. The early fullness from the fluid settles within days, and the longer-term change appears as collagen builds over the following months. A single session is enough for some people, while deeper dips may need a second. Hip dip contouring is often planned together with buttock contouring so the hips and buttocks read as one continuous shape."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 60 minutes"],
+            ["Downtime", "A few days of tenderness"],
+            ["Results", "Gradual, over 2 to 3 months"],
+            ["Sessions", "Often 1 or 2"]
+          ],
+          "goodFor": ["hip dips", "violin hips", "uneven hip line"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Skin, sweat and nails",
+      "intro": "Treatments for concerns that affect comfort and confidence as much as appearance. Each one starts with a medical assessment, and one is a prescription treatment.",
+      "items": [
+        {
+          "menu": "Stretch Marks",
+          "name": "Stretch Marks",
+          "question": "Can old stretch marks fade with treatment?",
+          "answer": "Older white or silver stretch marks can often look softer with treatment, though they rarely disappear. Collagen-building treatments such as microneedling and fractional laser may improve their texture, width and colour over a series of sessions. Newer pink or red marks tend to respond more readily, so starting earlier can help.",
+          "body": [
+            "Stretch marks form when skin stretches faster than its supporting fibres can adapt, as happens in pregnancy, growth spurts, weight change and muscle building. Early marks look red, pink or purple because of the blood vessels beneath them. Over months they fade to a pale, slightly sunken line, which is harder to treat. Treatments aim to remodel the damaged area by creating controlled micro-injuries that prompt new collagen, so the mark sits closer to the level and tone of the skin around it.",
+            "Your provider looks at the age, colour and location of your marks, along with your skin type, before choosing an approach. Microneedling suits many skin tones, while laser settings are chosen carefully for deeper skin tones to lower the risk of pigment change. Expect redness for a day or two after each session. Plans usually run over several months, with sessions about four to six weeks apart, and improvement appears gradually. If you are pregnant, treatment is postponed until after your baby arrives."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 60 minutes"],
+            ["Downtime", "1 to 3 days of redness"],
+            ["Results", "Gradual, over several months"],
+            ["Sessions", "Usually 3 to 6"]
+          ],
+          "goodFor": ["old white stretch marks", "new red stretch marks", "marks after pregnancy", "uneven skin texture"],
+          "rx": false
+        },
+        {
+          "menu": "Hyperhidrosis",
+          "name": "Hyperhidrosis",
+          "question": "What can a doctor do about heavy underarm sweating?",
+          "answer": "Heavy underarm sweating, known as axillary hyperhidrosis, can be assessed by a medical professional, who may suggest prescription treatments if clinical-strength antiperspirants have not helped. At NewDermaMed, one option is a prescription medicine given as small injections into the underarm skin. Whether it suits you is decided at an in-person medical assessment.",
+          "body": [
+            "Hyperhidrosis means sweating more than the body needs to cool down. It often starts in the teens or twenties, can affect the underarms, hands or feet, and may soak through clothing even in cool weather. Primary hyperhidrosis usually has no underlying cause, while sweating that starts suddenly later in life, happens at night or affects the whole body should be checked by your family doctor first. At your assessment we ask about your history, what you have already tried and how sweating affects work, sleep and daily life.",
+            "If your prescriber recommends a prescription neuromodulator, the visit is short. The underarm skin is cleaned and sometimes mapped with a starch-iodine test, then a fine needle places many small injections just under the skin. Most people find it tolerable, and you can return to your day afterwards. Possible side effects include tenderness and small bruises at the injection points, and your prescriber reviews the full list with you. They also explain when the response is checked and when a repeat visit may be considered. Pricing is based on the number of units prescribed."
+          ],
+          "facts": [
+            ["Treatment time", "About 20 to 30 minutes"],
+            ["Downtime", "Usually none"],
+            ["Results", "Reviewed at follow-up with your prescriber"],
+            ["Sessions", "Repeat visits planned by your prescriber"]
+          ],
+          "goodFor": ["heavy underarm sweating", "sweat marks on clothing", "excessive sweating"],
+          "rx": true
+        },
+        {
+          "menu": "Nail Fungus Treatment",
+          "name": "Nail Fungus Treatment",
+          "question": "Does laser treatment work for toenail fungus?",
+          "answer": "Laser treatment can improve the look of nails affected by fungus for many people, though results vary and the infection can come back. The laser heats the nail and nail bed to target the fungus without medication. Because toenails grow slowly, any improvement shows as clearer nail grows out over many months.",
+          "body": [
+            "Nail fungus, or onychomycosis, makes nails thick, yellow or brown, brittle and sometimes lifted from the nail bed. It is common in toenails, and it often returns after treatment because the fungus lives in shoes, socks and damp floors. Oral and topical antifungal medicines are other options your family doctor can discuss. Laser is a drug-free alternative that some people choose when medication is unsuitable or when they prefer to avoid it. Your provider checks the nails first, since other conditions can look similar.",
+            "During a session, the laser passes over each affected nail and the surrounding skin. You feel warmth, sometimes a brief hot pinprick, and you can walk out in normal shoes. Plans are usually a short series a few weeks apart. A toenail takes roughly 12 to 18 months to grow out fully, so patience matters. Good foot hygiene, treating your shoes and keeping feet dry may lower the chance of the fungus returning. If you have diabetes or poor circulation in your feet, speak with your doctor before booking."
+          ],
+          "facts": [
+            ["Treatment time", "About 20 to 45 minutes"],
+            ["Downtime", "None"],
+            ["Results", "Seen as clear nail grows, over 6 to 18 months"],
+            ["Sessions", "Usually 3 or more, weeks apart"]
+          ],
+          "goodFor": ["thick yellow toenails", "nail fungus", "discoloured nails"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Fotona laser protocols for intimate health and snoring",
+      "intro": "Two non-invasive Er:YAG laser protocols that gently heat lining tissue. Both are planned after a medical history, and neither involves cutting or anaesthetic injections.",
+      "items": [
+        {
+          "menu": "Vaginal Tightening",
+          "name": "Vaginal Tightening",
+          "question": "Does laser vaginal tightening hurt, and what is it like?",
+          "answer": "Most people describe laser vaginal tightening as warm and mildly uncomfortable rather than painful, and no anaesthetic is usually needed. The treatment uses a Fotona laser protocol called IntimaLase® to gently heat the vaginal lining, which may encourage collagen and improve the feeling of laxity for some women. Results vary from person to person.",
+          "body": [
+            "Changes in vaginal tissue after childbirth, with age or around menopause can lead to a feeling of looseness, which some women notice during intimacy. IntimaLase® uses Er:YAG laser energy in a non-ablative mode, which means it heats the tissue without removing the surface. The aim is to encourage the vaginal wall to firm up through collagen remodelling. The treatment is done with a speculum and a laser handpiece, takes about 15 to 30 minutes, and you can usually return to normal activity the same day.",
+            "Before treatment you are asked about your pregnancies, symptoms, current health and recent screening, and treatment is postponed if there is an infection, unexplained bleeding or a pregnancy. Afterwards a light watery discharge is common for a few days, and you are usually advised to avoid intercourse for about a week. Plans are often two or three sessions spaced about a month apart, with yearly maintenance for some people. If you have urinary leaking or other pelvic symptoms, mention them, as these need their own assessment."
+          ],
+          "facts": [
+            ["Treatment time", "About 15 to 30 minutes"],
+            ["Downtime", "Usually none, no intercourse for about a week"],
+            ["Results", "Gradual, over weeks to months"],
+            ["Sessions", "Often 2 or 3, about a month apart"]
+          ],
+          "goodFor": ["vaginal laxity", "changes after childbirth", "changes around menopause"],
+          "rx": false
+        },
+        {
+          "menu": "Snoring Treatment",
+          "name": "Snoring Treatment",
+          "question": "Does laser snoring treatment work?",
+          "answer": "Laser snoring treatment may reduce snoring for some people, and results vary. The protocol, called NightLase®, uses Fotona laser heat to firm soft tissue at the back of the mouth and throat, which can make it less likely to vibrate during sleep. It is not a treatment for sleep apnea, which needs its own medical assessment.",
+          "body": [
+            "Snoring happens when relaxed tissue in the throat, such as the soft palate and uvula, vibrates as air passes. NightLase® aims to firm that tissue by heating it in short, controlled passes. There are no incisions, no anaesthetic injections and nothing to wear at night. You sit in a chair, the provider treats the roof and back of the mouth, and you can talk, eat and go back to work afterwards. Some people notice mild throat dryness or a warm feeling for a day or so.",
+            "Plans usually involve three sessions over about six weeks, and the effect tends to fade over time, so many people return for a maintenance session around once a year. Snoring can be a sign of obstructive sleep apnea. If you or your partner notice pauses in breathing, gasping, heavy daytime tiredness or morning headaches, see your family doctor or a sleep clinic before booking, because those symptoms need a medical diagnosis. Laser snoring treatment is offered for simple snoring once apnea has been ruled out."
+          ],
+          "facts": [
+            ["Treatment time", "About 20 to 30 minutes"],
+            ["Downtime", "None, mild throat dryness possible"],
+            ["Results", "May be noticed over the series"],
+            ["Sessions", "Usually 3, about 2 weeks apart"]
+          ],
+          "goodFor": ["simple snoring", "noisy breathing during sleep"],
+          "rx": false
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "question": "How much do non-surgical body treatments cost in Toronto, and what changes the price?",
+      "body": [
+        "The price of a body treatment depends mostly on how much treatment the area needs. For CoolSculpting®, cost is set by the number of cycles and the applicator: Mini, Smooth and Double applicators are priced differently, and treating several zones in one plan changes the total. TightSculpting® is priced by the size of the area, small or medium, and by whether you book a single session or a package of several.",
+        "Collagen-stimulator contouring is priced by the treatment and the amount of product, which is measured in millilitres for a non-surgical BBL, while hip dip contouring is priced as a standard treatment. Prescription treatment for heavy sweating is priced by the number of units prescribed. Laser protocols for snoring, vaginal tightening and nail fungus are priced per session, and packages of several sessions are available for most of them.",
+        "This page shows current \"from\" prices taken from our live price list, so you can see the starting point for each treatment. Your actual quote comes after your free consultation, once your provider has examined the area and agreed a plan with you. You receive the number of sessions, cycles or millilitres of product in writing before anything is booked, so the total is clear from the start."
+      ],
+      "list": [
+        "Size of the area and number of zones",
+        "Number of CoolSculpting® cycles and applicator type",
+        "Amount of product, in millilitres",
+        "Units prescribed for sweating treatment",
+        "A single session or a package",
+        "Number of sessions your plan needs"
+      ]
+    },
+    {
+      "id": "safety",
+      "question": "Are non-surgical body treatments safe, and who should not have them?",
+      "body": [
+        "Non-surgical body treatments carry less risk than surgery, but every one of them has side effects and reasons to wait. Common effects are short-lived: redness, swelling, tenderness, bruising and numbness in the treated area. Less common risks depend on the treatment, such as uneven results after injections, pigment change after laser in some skin types, or the rare enlargement of fat after cooling. Your provider goes through the risks for your plan before you sign a consent form.",
+        "Some health conditions mean a treatment is not suitable. CoolSculpting® should not be used if you have cryoglobulinemia, cold agglutinin disease or paroxysmal cold hemoglobinuria. Injectable treatments may be postponed if you have an active infection, a bleeding disorder or take blood thinners, and lasers need care with a recent tan, photosensitising medicines or a history of keloid scarring. Most elective body treatments are postponed during pregnancy and breastfeeding.",
+        "A few concerns need a doctor's check before any cosmetic treatment. Snoring with breathing pauses may point to sleep apnea. Sweating that is new, happens at night or affects the whole body can have a medical cause. Nail changes in people with diabetes or poor circulation should be seen by their own doctor. Pelvic symptoms such as leaking, pain or unusual bleeding need a gynaecological assessment. Bringing a list of your medicines and conditions to the consultation makes screening quicker and more thorough."
+      ],
+      "list": [
+        "Pregnant or breastfeeding",
+        "Cold-related blood conditions (for CoolSculpting®)",
+        "Active infection or open wounds in the area",
+        "Bleeding disorders or blood thinners (for injectables)",
+        "Recent tan or photosensitising medicines (for lasers)",
+        "Symptoms that suggest sleep apnea (for snoring treatment)"
+      ]
+    },
+    {
+      "id": "choose",
+      "question": "How do I choose between CoolSculpting®, TightSculpting® and injectable body contouring?",
+      "body": [
+        "Start with what you want to change. If the concern is a pinchable pocket of fat and your skin is firm, CoolSculpting® is often the first option discussed. If there is fat together with mild looseness or crepey texture, TightSculpting® may suit you better, since it works on the skin as well. If the goal is more shape rather than less fat, such as lift in the buttocks or a smoother hip line, injectable collagen stimulators are the relevant choice.",
+        "Many plans combine approaches. Someone might reduce fat on the flanks with CoolSculpting® and add shape to the buttocks with a non-surgical BBL, for example, so the waist and hips look balanced. Timing matters when treatments are combined, and your provider sets the order and spacing. It also helps to know how quickly change appears: injectable contouring and fat reduction both take a couple of months to show, while laser series build over several visits.",
+        "The provider matters as much as the device. Look for a clinic with medical oversight, genuine branded equipment and staff trained on each platform, and ask who performs your treatment. At NewDermaMed, treatments run under the direction of our Medical Director, Dr. Negin Mastouri, and every plan starts with a free consultation at our Uptown or Downtown clinic. A good consultation includes an honest answer when a treatment is not right for you."
+      ],
+      "list": [
+        "Pinchable fat, firm skin: CoolSculpting®",
+        "Fat with mild loose skin: TightSculpting®",
+        "Flat or uneven buttocks: non-surgical BBL",
+        "Hollow below the hip bone: hip dip contouring",
+        "Dimpled texture: a combined cellulite plan"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Does CoolSculpting® hurt?",
+      "Most people feel strong cold and some pulling for the first few minutes, then the area goes numb and the rest of the cycle is comfortable enough to read or work. After the applicator comes off, the area is massaged, which can feel tender. Aching, tingling or itching for a few days to weeks is common and usually settles on its own."
+    ],
+    [
+      "Can I combine CoolSculpting® and TightSculpting®?",
+      "Yes, some plans use both, either on different areas or on the same area at different times. CoolSculpting® may reduce a thicker layer of fat first, and TightSculpting® can then focus on skin firmness and finer contouring. Your provider sets the order and spacing so each treatment has time to work before the next one."
+    ],
+    [
+      "How much size can a non-surgical BBL add?",
+      "A non-surgical BBL is designed for shape and lift rather than a large increase in size. Collagen stimulators build structure gradually, so the change is usually modest and natural looking. If you want significant volume, your provider can tell you honestly whether a non-surgical approach can meet that goal or whether a surgical consultation is more realistic."
+    ],
+    [
+      "When can I exercise after a body treatment?",
+      "After CoolSculpting® or TightSculpting®, most people can exercise the same day or the next. After a non-surgical BBL or hip dip contouring, you are usually asked to avoid intense workouts and heavy glute training for a few days. After laser vaginal tightening, intercourse is usually avoided for about a week. Your aftercare sheet confirms the timing for your plan."
+    ],
+    [
+      "Is laser snoring treatment a treatment for sleep apnea?",
+      "No. NightLase® is offered for simple snoring, and it is not a treatment for obstructive sleep apnea. If you have breathing pauses, gasping in your sleep, morning headaches or heavy daytime tiredness, a family doctor or sleep clinic should assess you first. Once apnea has been ruled out, laser treatment for snoring can be discussed."
+    ],
+    [
+      "How long until a toenail looks clearer after laser treatment?",
+      "Clearer nail usually starts to appear at the base after a few months, but a whole toenail can take 12 to 18 months to grow out. The already damaged part of the nail generally does not clear by itself, so progress is judged as healthy nail replaces it. Photos at each visit help you and your provider track the change."
+    ],
+    [
+      "Do I need a referral for hyperhidrosis treatment?",
+      "No referral is needed to book a consultation. Prescription treatment for heavy underarm sweating is only given after an in-person medical assessment, where a prescriber reviews your history and decides whether it is suitable. If your sweating is new, happens at night or affects your whole body, we may ask you to see your family doctor first."
+    ],
+    [
+      "Is the consultation for body treatments free?",
+      "Yes. Every plan at NewDermaMed starts with a free consultation at our Uptown clinic on Yonge Street in North York or our Downtown clinic on Bay Street. Your provider examines the area, talks through your goals and health history, includes a VISIA® skin analysis where it helps, and explains which treatments may suit you and what each one involves."
+    ]
+  ]
+}

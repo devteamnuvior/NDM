@@ -1,0 +1,348 @@
+{
+  "id": "injectables",
+  "seoTitle": "Injectables & Dermal Fillers in Toronto | NewDermaMed",
+  "seoDescription": "A guide to injectables in Toronto, from lip and under-eye filler to biostimulators and skin boosters, with what each involves and what changes the cost.",
+  "hero": {
+    "eyebrow": "Injectables guide",
+    "lead": "Injectables and fillers in Toronto,",
+    "strong": "and how to choose between them",
+    "text": "Fillers, biostimulators, skin boosters and prescription injectables all go into the skin with a needle, but they do very different jobs. This guide explains what each one is, how a visit runs, what recovery looks like and what changes the cost. Every plan at our Uptown and Downtown clinics starts with a free consultation and a VISIA® skin analysis."
+  },
+  "quick": [
+    [
+      "What is the difference between Botox® and filler?",
+      "They are different tools. Botox® Cosmetic is a prescription neuromodulator that temporarily reduces activity in the muscle it is injected into. Dermal fillers are gels, usually hyaluronic acid, that add volume or support where they are placed. A medical assessment decides whether either one, both or neither suits you."
+    ],
+    [
+      "How much do injectables cost in Toronto?",
+      "The cost depends on what is used and how much of it. Prescription neuromodulators are priced per unit, fillers and Radiesse® per syringe, and Sculptra® per vial. This page shows the clinic’s current “from” prices, and your exact quote comes after your free consultation, once your provider knows the areas and amounts involved."
+    ],
+    [
+      "Do injections hurt?",
+      "Most people describe a quick pinch and some pressure rather than real pain. Numbing cream, ice and the lidocaine already mixed into many fillers make the visit more comfortable. Areas with more nerve endings, such as the lips, tend to feel sharper. Tell your provider if you are nervous, since the pace can be adjusted."
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Prescription injectables",
+      "intro": "These are prescription medicines, used only after an in-person medical assessment. Here you can read what each one is, how a visit runs and what aftercare involves, so you arrive at your consultation with good questions.",
+      "items": [
+        {
+          "menu": "Botox®",
+          "name": "Botox® Cosmetic",
+          "question": "Is Botox® a prescription treatment, and what happens at the appointment?",
+          "answer": "Yes. Botox® Cosmetic is a prescription medicine, so a member of our licensed medical team assesses you in person before it is used. If it is appropriate for you, the injections take about 15 to 20 minutes with a very fine needle. Most people go back to their day afterwards, with a short aftercare list.",
+          "body": [
+            "Botox® Cosmetic contains onabotulinumtoxinA, a purified protein made by Allergan that belongs to a group of medicines called neuromodulators. It temporarily reduces the activity of the small muscles it is injected into. Because it is a prescription drug, it is not something you pick off a menu. At a free consultation your provider reviews your health history, medications and how your face moves, then decides with you whether it is appropriate and how many units make sense. If it is not the right fit, you hear about other options instead.",
+            "On the day, your provider cleans the skin, may mark a few points and places small injections. Expect a brief pinch. Afterwards, stay upright for about four hours, avoid rubbing the area, and skip hard exercise, saunas and facials until the next day. Common side effects include redness, small bumps, tenderness or a bruise at the injection points, and occasionally a headache. Less often, a nearby muscle is affected, for example a heavier eyelid, which usually fades. Call the clinic if anything worries you."
+          ],
+          "facts": [
+            ["Treatment time", "About 15 to 20 minutes"],
+            ["Downtime", "Little to none, with a short aftercare list"],
+            ["Results", "Temporary, reviewed at a follow-up visit"],
+            ["Sessions", "One visit, repeated as planned with your provider"]
+          ],
+          "goodFor": ["frown lines", "forehead lines", "crow’s feet"],
+          "rx": true
+        },
+        {
+          "menu": "Dysport®",
+          "name": "Dysport®",
+          "question": "Is Dysport® the same as Botox®?",
+          "answer": "No. They are separate prescription medicines from different makers, although both belong to the same family of neuromodulators. Dysport® contains abobotulinumtoxinA and Botox® Cosmetic contains onabotulinumtoxinA. Their units are measured on different scales, so a dose of one cannot be swapped one for one with the other. Your provider decides which, if either, is appropriate.",
+          "body": [
+            "Dysport® is made by Galderma. Like other botulinum toxin type A products, it is a protein that temporarily reduces activity in the muscles where it is injected. The formulas differ in their accompanying proteins and in how a unit is defined, which is why a Dysport® dose is written as a larger number. That number does not mean a stronger treatment, only a different scale. Some people develop a preference after trying both, and your provider can go over that history with you at your consultation.",
+            "As a prescription drug, Dysport® is used only after an in-person medical assessment that covers your health history, medications, allergies and any earlier neuromodulator treatments. The visit itself is short: a few small injections and a brief pinch. Aftercare is the same as for similar medicines. Stay upright for a few hours, do not massage the area, and wait until the next day for workouts or heat. Possible side effects include redness, tenderness, bruising, headache and, less often, temporary drooping of a nearby muscle."
+          ],
+          "facts": [
+            ["Treatment time", "About 15 to 20 minutes"],
+            ["Downtime", "Little to none"],
+            ["Results", "Temporary, reviewed at a follow-up visit"],
+            ["Sessions", "One visit, repeated as planned with your provider"]
+          ],
+          "goodFor": ["frown lines", "forehead lines", "crow’s feet"],
+          "rx": true
+        },
+        {
+          "menu": "Belkyra® / Kybella® (Double Chin)",
+          "name": "Belkyra® / Kybella®",
+          "question": "How is Belkyra® given, and how many sessions does it take?",
+          "answer": "Belkyra®, sold as Kybella® in the United States, is a prescription injectable given as a series of small injections under the chin, following a marked grid. Many plans involve two to four sessions spaced at least a month apart, and some need up to six. Whether it is appropriate is decided at an in-person medical assessment.",
+          "body": [
+            "The active ingredient is synthetic deoxycholic acid, a lab-made version of a substance your body produces to help break down fat from food. Because it is a prescription medicine, your provider first checks what is behind the fullness under your chin: fat, loose skin or the natural shape of your jaw and neck. Not every case is a match. Prescription treatments for fullness under the chin are one option among several, and CoolSculpting® or an APTOS thread lift may come up at the same consultation.",
+            "Expect noticeable swelling after each session. For many people it lasts several days, sometimes longer, so plan visits around important events. Numbness, bruising, tenderness and firmness in the area are also common and usually settle over a few weeks. A rare but known side effect is temporary irritation of a nerve along the jaw, which can make a smile look uneven for a while. Your provider explains each of these before you consent and gives you written aftercare, including how to use cold compresses."
+          ],
+          "facts": [
+            ["Treatment time", "About 15 to 20 minutes"],
+            ["Downtime", "Swelling for several days is common"],
+            ["Results", "Reviewed over the full course of sessions"],
+            ["Sessions", "Often 2 to 4, at least a month apart"]
+          ],
+          "goodFor": ["fullness under the chin", "double chin"],
+          "rx": true
+        }
+      ]
+    },
+    {
+      "title": "Hyaluronic acid fillers",
+      "intro": "Gels that add volume and shape where they are placed, from the lips to the cheeks. Because hyaluronic acid can be dissolved if needed, these fillers are a common first step.",
+      "items": [
+        {
+          "menu": "Dermal Fillers",
+          "name": "Dermal Fillers",
+          "question": "How long do dermal fillers last?",
+          "answer": "Most hyaluronic acid fillers last somewhere between six months and two years, depending on the product, the area and your own metabolism. Lips and areas that move a lot tend to break filler down sooner. Firmer products placed deeper, in the cheeks or along the jaw, often last longer. Many people book a small top-up before the effect fades completely.",
+          "body": [
+            "Dermal fillers at NewDermaMed are hyaluronic acid gels. Hyaluronic acid is a sugar your skin already contains, and it holds water, which is why a well-placed filler can restore volume and soften folds. Common areas include the cheeks, temples, smile lines, marionette lines, the pre-jowl area, chin, jawline and lips. Your provider chooses each product for its firmness and how it needs to move, then places it with a fine needle or a blunt cannula. A conservative plan often starts with one or two syringes.",
+            "One reason many people start with hyaluronic acid is that it can be dissolved. If a result looks uneven, or in the rare event of a complication, an enzyme called hyaluronidase breaks the gel down, and our clinics keep it on hand. Swelling, tenderness and bruising for a few days are common. You may see a change right away, though it usually settles over about two weeks, which is when a review visit makes sense. Individual results may vary."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 60 minutes"],
+            ["Downtime", "Possible swelling or bruising for a few days"],
+            ["Results", "Visible right away, settling over about 2 weeks"],
+            ["Sessions", "Usually one, with top-ups over time"]
+          ],
+          "goodFor": ["volume loss", "smile lines", "marionette lines", "flat cheeks"],
+          "rx": false
+        },
+        {
+          "menu": "Juvederm®",
+          "name": "Juvéderm®",
+          "question": "Which Juvéderm® filler is used for which area?",
+          "answer": "Juvéderm® is a range of hyaluronic acid fillers by Allergan, and each product has a different firmness and spread. Softer gels such as Volbella® are often used for lips and fine lines, medium ones such as Volift® for folds, and firmer ones such as Voluma® for the cheeks and chin. Your provider matches the product to the area.",
+          "body": [
+            "Several of the newer Juvéderm® products are made with a cross-linking process Allergan calls Vycross®. Cross-linking affects how firm the gel is, how much lift it gives and how long it may last. In practice one brand can cover very different jobs: a subtle lip refresh needs a soft, flexible gel, while cheek support needs something that holds its shape. Many Juvéderm® products also contain lidocaine, a local anaesthetic mixed into the gel to make the injections more comfortable.",
+            "The brand matters less than the plan. At your consultation your provider looks at your face at rest and in motion, checks your health history, and explains which product they would use in each area and why. Some plans combine two Juvéderm® products, a firmer one for structure and a softer one for detail. As with all hyaluronic acid fillers, swelling and bruising are possible for a few days, and the gel can be dissolved if needed. Results vary from person to person."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 60 minutes"],
+            ["Downtime", "Possible swelling or bruising for a few days"],
+            ["Results", "Often 6 to 24 months, by product and area"],
+            ["Sessions", "Usually one, with top-ups as planned"]
+          ],
+          "goodFor": ["lips", "cheek volume", "nasolabial folds", "chin profile"],
+          "rx": false
+        },
+        {
+          "menu": "Lip Augmentation",
+          "name": "Lip Augmentation",
+          "question": "How long does lip filler last, and can it look natural?",
+          "answer": "Lip filler usually lasts about six to twelve months, because the lips move constantly and break the gel down faster than most areas. It can look natural when the amount suits your face and the shape follows your own lip lines. Many first plans use one syringe or less, with the option to add more later.",
+          "body": [
+            "Lip augmentation at NewDermaMed uses soft hyaluronic acid filler made for the lips. The goal can be volume, but just as often it is shape, balance between the upper and lower lip, a clearer border, or hydration for lips that look thinner or more lined with age. Your provider looks at your proportions, your smile and your teeth, and listens to what you want before suggesting an amount. A photo of your own lips from a few years ago is often more useful than a photo of someone else’s.",
+            "Lips swell more than most areas. For the first two or three days they can look larger and a little uneven, and bruising is common, so avoid booking just before an event. Numbing cream and the lidocaine in most lip fillers keep the injections manageable for most people. If you get cold sores, tell your provider, since a preventive prescription may be suggested before treatment. Wait about two weeks before judging the result. That is when a review visit can fine-tune it."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Swelling for 2 to 3 days, sometimes longer"],
+            ["Results", "Often 6 to 12 months"],
+            ["Sessions", "One, with an optional review at 2 weeks"]
+          ],
+          "goodFor": ["thin lips", "uneven lips", "lip lines", "lost lip volume"],
+          "rx": false
+        },
+        {
+          "menu": "Tear Trough Correction",
+          "name": "Tear Trough Correction",
+          "question": "Does under-eye filler work for dark circles?",
+          "answer": "It can, when the darkness is a shadow cast by a hollow between the lower lid and the cheek. Filler placed carefully in that groove may soften the shadow. It does not change pigment, visible blood vessels or puffy bags, which is why your provider first works out what is actually causing your dark circles.",
+          "body": [
+            "The tear trough is one of the most delicate areas to treat. The skin is thin, important blood vessels run nearby, and too much product, or the wrong one, can look puffy or show a bluish tinge under the skin known as the Tyndall effect. For that reason your provider often uses a blunt cannula, a soft hyaluronic acid filler and small amounts. Sometimes they add support in the cheek first, so that less product is needed under the eye itself.",
+            "Not everyone is a good candidate. If you have large under-eye bags, a lot of loose skin or swelling that comes and goes, filler may make the area look heavier, and skin treatments or a surgical opinion may suit you better. When it does suit you, expect some swelling and possible bruising for several days. Because hyaluronic acid can be dissolved, a result that does not sit well can be corrected. Under-eye filler often lasts around nine to eighteen months."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Swelling or bruising for several days"],
+            ["Results", "Often 9 to 18 months"],
+            ["Sessions", "One, with a review at about 2 weeks"]
+          ],
+          "goodFor": ["under-eye hollows", "shadows under the eyes", "tired-looking eyes"],
+          "rx": false
+        },
+        {
+          "menu": "Soft Lift™",
+          "name": "Soft Lift™",
+          "question": "What is a Soft Lift™, and how is it different from regular filler?",
+          "answer": "A Soft Lift™ combines small amounts of hyaluronic acid filler with a low dose of a prescription neuromodulator, in the same visit. Instead of filling a single line, the plan uses modest amounts at a few points to support the face as a whole. The aim is a subtle, rested look rather than an obvious change.",
+          "body": [
+            "A face rarely ages in one spot. Some volume goes from the cheeks and temples, some lines come from movement, and the two affect each other. In a Soft Lift™, small amounts of filler placed at support points may lift and soften the mid and lower face. The prescription part, included only when your medical assessment supports it, works on muscle activity in selected areas. Because every amount is kept low, many people find the change hard to pin down, which is often the point.",
+            "Your provider maps the plan at a free consultation, looking at your face from the front and side, at rest and while you talk and smile. Since part of the treatment is a prescription medicine, a medical assessment decides whether it can be included, and a filler-only plan is always an option. Expect possible swelling, tenderness or a bruise for a few days. The filler may last a year or longer for many people, while the prescription part is usually repeated every few months."
+          ],
+          "facts": [
+            ["Treatment time", "About 45 to 60 minutes"],
+            ["Downtime", "Possible swelling or bruising for a few days"],
+            ["Results", "Subtle, settling over about 2 weeks"],
+            ["Sessions", "One, with maintenance as planned"]
+          ],
+          "goodFor": ["early sagging", "mild volume loss", "a tired-looking face"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Biostimulators and skin boosters",
+      "intro": "Treatments that work more gradually, by supporting your own collagen or improving hydration. The change builds over weeks to months instead of appearing all at once.",
+      "items": [
+        {
+          "menu": "Radiesse®",
+          "name": "Radiesse®",
+          "question": "How is Radiesse® different from hyaluronic acid filler?",
+          "answer": "Radiesse® is made of calcium hydroxylapatite microspheres in a gel, not hyaluronic acid. It adds some structure right away, and as the gel is absorbed it may encourage your own collagen to form around the microspheres. It is often used along the jawline, cheeks and temples, and on the hands. Unlike hyaluronic acid, it cannot be dissolved with an enzyme.",
+          "body": [
+            "Calcium hydroxylapatite is a mineral similar to one found naturally in bone and teeth. In Radiesse® it comes as tiny smooth spheres suspended in a water-based gel. The gel gives immediate support, then breaks down while the spheres act as a scaffold for new collagen over the following months. Your body slowly clears the spheres as well. Because it is firm and structural, it is not used in the lips or directly under the eyes. For many people, results may last around twelve to eighteen months.",
+            "Radiesse® can also be diluted and spread more thinly, an approach some providers use to improve the firmness of the skin on the face, neck or chest rather than to add shape. Your provider decides which approach fits after examining your skin. Swelling, tenderness and bruising for a few days are common. Small firm bumps are possible, which is one reason the experience of your injector matters. Since it cannot be dissolved like hyaluronic acid, a careful, conservative plan comes first."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Possible swelling or bruising for a few days"],
+            ["Results", "Some right away, building over months"],
+            ["Sessions", "Often 1 to 2, with maintenance later"]
+          ],
+          "goodFor": ["jawline definition", "volume loss", "skin laxity"],
+          "rx": false
+        },
+        {
+          "menu": "Hand Rejuvenation",
+          "name": "Hand Rejuvenation",
+          "question": "Can filler make your hands look younger?",
+          "answer": "It can help. With age the backs of the hands lose fat, so veins and tendons show more. At NewDermaMed, hand rejuvenation uses Radiesse®, a calcium hydroxylapatite biostimulator, to restore some volume across the back of the hand and support collagen. It is often planned alongside facial treatments, so the hands do not lag behind.",
+          "body": [
+            "Hands meet sun, soap and daily work every day, and the thin skin on their backs shows it. As volume fades, tendons and veins stand out and the skin can look crepey. Radiesse® is the product the clinic uses for this area. It goes in through a few small entry points, often with a blunt cannula, and is then gently massaged so it spreads evenly over the back of the hand. Many plans use one syringe shared between both hands, and some need a second.",
+            "Expect some swelling in your hands for a few days. It helps to keep them raised, avoid heavy lifting and gripping, and take off rings that feel tight. Bruising and tenderness are possible. For many people the results may last around a year or longer, and the product supports your own collagen as it breaks down. Filler does not change brown spots on the hands, so your provider may also suggest IPL photo rejuvenation for an even tone."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 minutes"],
+            ["Downtime", "Swelling for a few days"],
+            ["Results", "Often a year or longer"],
+            ["Sessions", "Usually 1 to 2"]
+          ],
+          "goodFor": ["visible veins", "visible tendons", "thin skin on the hands"],
+          "rx": false
+        },
+        {
+          "menu": "Sculptra®",
+          "name": "Sculptra®",
+          "question": "How many Sculptra® sessions do you need, and when do results show?",
+          "answer": "Many people need two or three sessions, spaced about four to six weeks apart, though the number depends on how much volume has been lost. Results show gradually, over several weeks to a few months, as your own collagen builds. For many people the effect can last two years or more.",
+          "body": [
+            "Sculptra® is poly-L-lactic acid, a biocompatible material used in medicine for decades, for example in dissolvable stitches. It is not a filler in the usual sense. Right after a session the face can look fuller because of the water it is mixed with, but that settles within days. The real change comes later, as the particles prompt your body to lay down new collagen. That slow pace suits people who want a gradual, natural-looking change that nobody notices overnight.",
+            "Sculptra® is often used for overall volume loss in the temples, cheeks and jawline, and some plans treat areas of the body. Each vial is mixed with sterile water ahead of time, and your provider places it in deeper layers. Afterwards you are usually asked to massage the area, often five minutes, five times a day, for five days, to help the product spread evenly. Side effects can include swelling, bruising and tenderness, and less often small bumps under the skin, which careful technique helps reduce."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Swelling or bruising for a few days"],
+            ["Results", "Gradual, over weeks to months"],
+            ["Sessions", "Often 2 to 3, 4 to 6 weeks apart"]
+          ],
+          "goodFor": ["overall volume loss", "hollow temples", "skin laxity"],
+          "rx": false
+        },
+        {
+          "menu": "Mesotherapy & Skin Boosters",
+          "name": "Mesotherapy & Skin Boosters",
+          "question": "What do skin boosters do, and are they worth it?",
+          "answer": "Skin boosters are fine injections of hyaluronic acid placed just under the surface of the face, neck or hands. They are not meant to change shape. Instead, they may improve hydration, fine lines and the way your skin reflects light. Most plans start with two or three sessions about a month apart, followed by maintenance.",
+          "body": [
+            "Skin boosters treat the quality of the skin rather than the structure underneath. The hyaluronic acid is lightly cross-linked or not cross-linked at all, so it spreads in a thin layer instead of creating lift. Mesotherapy follows a similar idea, using many tiny injections of hyaluronic acid with other ingredients such as vitamins and amino acids. Both can suit skin that looks dull, dehydrated or crepey, and they often sit well alongside filler or other injectable plans.",
+            "A session usually starts with numbing cream. Your provider then places small amounts across the area with a fine needle or cannula. Small bumps at the injection points are normal and usually flatten within a day or two, and some redness or bruising is possible, so leave a little room before a big event. Results tend to build over two to four weeks. Many people come back about every six months to keep the skin hydrated. Results vary with your skin and lifestyle."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 45 minutes"],
+            ["Downtime", "Small bumps for 1 to 2 days"],
+            ["Results", "Gradual, over 2 to 4 weeks"],
+            ["Sessions", "Often 2 to 3, about a month apart"]
+          ],
+          "goodFor": ["dull skin", "dehydrated skin", "fine lines", "crepey skin"],
+          "rx": false
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "question": "How much do injectables cost in Toronto, and what changes the price?",
+      "body": [
+        "Injectables are priced by the amount of product, not by the visit, so two people having the same treatment can pay quite different amounts. Prescription neuromodulators are priced per unit, and the number of units depends on the areas treated and the strength of those muscles. Fillers, Radiesse® and skin boosters are priced per syringe. Sculptra® is priced per vial. This page shows the clinic’s current “from” prices, taken from the live price list.",
+        "The biggest factor is usually how much product your face needs. A lip refresh may use a single syringe, while restoring volume across the cheeks, temples and jaw can take several. Biostimulators and skin boosters are planned as a course, so the number of sessions matters as much as the price of each one. Packages of units, syringes or vials can lower the cost per unit when a larger plan makes sense for you.",
+        "Your exact quote comes after your free consultation, once your provider has assessed you and agreed a plan with you. Be wary of a quote given before anyone has looked at your face. A lower price per syringe means little if the plan calls for more product than you need, or if the person injecting is not working within a medical setting."
+      ],
+      "list": [
+        "The product used and its form: units, syringes or vials",
+        "The number of areas treated",
+        "How much product each area needs",
+        "How many sessions a course involves",
+        "Whether a package suits your plan",
+        "Maintenance visits over the following year"
+      ]
+    },
+    {
+      "id": "safety",
+      "question": "Are injectables safe, and who should not have them?",
+      "body": [
+        "In trained hands, with a proper medical assessment, injectables have a well-known safety profile, but no injection is free of risk. Common side effects are mild and short-lived: redness, swelling, tenderness and bruising at the injection points. Less common ones include small lumps, uneven results, infection and, with prescription neuromodulators, temporary drooping of a nearby muscle. Your provider explains the risks of your specific plan before you sign an informed consent.",
+        "The most serious risk with any filler is that product enters or presses on a blood vessel. It is rare, but it can affect the skin and, very rarely, vision. This is why anatomy training matters, why cannulas are often used in higher-risk areas, and why our clinics keep hyaluronidase and an emergency protocol on hand. Call the clinic right away if you notice increasing pain, skin that turns pale or dusky, or any change in vision after treatment.",
+        "Some people should wait or choose another option, and the list below covers the most common reasons. Your health history is reviewed at every consultation, and your provider may ask for clearance from your family doctor or specialist before going ahead. Telling your provider about all medications and supplements, including blood thinners, fish oil and vitamin E, helps lower the chance of bruising. If you are unsure whether something matters, mention it anyway."
+      ],
+      "list": [
+        "Pregnancy or breastfeeding",
+        "An active infection, cold sore or rash in the area",
+        "Certain neuromuscular conditions, for prescription neuromodulators",
+        "A history of severe allergies or reactions to an ingredient",
+        "Some autoimmune conditions or a tendency to raised scars",
+        "Bleeding disorders or blood thinners, which need a doctor’s review"
+      ]
+    },
+    {
+      "id": "choose",
+      "question": "How do you choose an injector, and the right injectable for your concern?",
+      "body": [
+        "Start with the person, not the product. In Ontario, injectables should be given by a licensed medical professional working under medical oversight, in a clinic set up to handle a complication. At NewDermaMed, treatments are given by our licensed medical team under the medical direction of Dr. Negin Mastouri. A good injector explains what they would not do as clearly as what they would, and is comfortable saying that a treatment is not right for you.",
+        "Next, match the treatment to the concern. Lines that appear only when you move are usually discussed in terms of prescription treatments for expression lines. Hollows and folds that stay at rest often point to hyaluronic acid filler. Gradual, overall volume loss or skin that has lost firmness may suit a biostimulator such as Sculptra® or Radiesse®. Dull, dehydrated skin is often a skin booster question. Many faces need more than one of these, planned over time.",
+        "Finally, take your time and do not feel rushed into a same-day decision. A free consultation with a VISIA® skin analysis gives you a picture of your skin before you commit to anything, and a clear plan lets you start conservatively. Ask to see before and after photos of the specific treatment you are considering, and remember that individual results may vary. A good plan can be adjusted at follow-up visits as your skin changes."
+      ],
+      "list": [
+        "Who is going to inject me, and what is their training?",
+        "Which product do you suggest, and why that one?",
+        "How much product, and how many sessions, do you expect?",
+        "What are the risks for this area?",
+        "What happens if I am not happy with the result?",
+        "Who do I call after hours if something feels wrong?"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Do I need a consultation before injectables, and is it free?",
+      "Yes, and yes. Every injectable plan at NewDermaMed starts with a free, in-person consultation at our Uptown or Downtown clinic. Your provider reviews your health history, looks at your face at rest and in motion, often with a VISIA® skin analysis, and explains your options, the risks and the cost before you decide anything."
+    ],
+    [
+      "Can filler be dissolved if I do not like it?",
+      "Hyaluronic acid fillers, including the Juvéderm® range, can be dissolved with an enzyme called hyaluronidase, usually over a day or two. That is one reason many people start with them. Biostimulators such as Radiesse® and Sculptra® cannot be dissolved this way, which is why plans for those products are especially conservative."
+    ],
+    [
+      "Can people tell if you have had filler?",
+      "When the amount suits your face and the product suits the area, most people simply notice that you look rested. Filler tends to look obvious when too much is placed at once or when the wrong product is used. Starting with a conservative plan and reviewing it at two weeks helps keep the result in proportion."
+    ],
+    [
+      "What should I avoid before my injectable appointment?",
+      "For a few days beforehand, many providers suggest avoiding alcohol and, where your doctor agrees, supplements that thin the blood, such as fish oil, vitamin E and ginkgo. Do not stop a prescribed medication without speaking to your doctor. Arrive with clean skin, and leave about two weeks before a major event in case of bruising."
+    ],
+    [
+      "When can I work out after injectables?",
+      "Most providers suggest waiting until the next day for strenuous exercise, hot yoga or saunas, and a little longer after lip or under-eye filler if you are still swollen. Heat and a raised heart rate can increase swelling and bruising. Your written aftercare gives the timing for your specific treatment."
+    ],
+    [
+      "Is Sculptra® or Radiesse® better for me?",
+      "It depends on what you want to change. Radiesse® adds some structure right away and then supports collagen, so it is often chosen for the jawline, cheeks and hands. Sculptra® works slowly over a course of sessions, suiting overall volume loss and people who prefer a gradual change. Your provider may suggest one, both or neither."
+    ],
+    [
+      "Can I have filler and a prescription injectable in the same visit?",
+      "Often, yes, if your medical assessment supports both. Combining them in one visit is common, and a Soft Lift™ is built on that idea. Your provider may also choose to stage treatments a couple of weeks apart, so each can be reviewed on its own before anything is added."
+    ],
+    [
+      "Do men get injectables at NewDermaMed?",
+      "Yes. Men make up a growing share of people asking about injectables. Plans are adjusted for typically stronger facial muscles, thicker skin and different goals, such as keeping a strong jawline or a natural brow position. The consultation, assessment and aftercare are the same, and results vary from person to person."
+    ]
+  ]
+}

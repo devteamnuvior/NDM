@@ -1,0 +1,238 @@
+{
+  "id": "veins",
+  "seoTitle": "Spider & Varicose Vein Treatment Toronto | NewDermaMed",
+  "seoDescription": "Spider and varicose vein treatment in Toronto, assessed by a vascular surgeon: laser, sclerotherapy, VenaSeal™, EVLT and RFA. Book a free consultation.",
+  "hero": {
+    "eyebrow": "Vein care",
+    "lead": "Spider and varicose veins,",
+    "strong": "assessed by a vascular surgeon",
+    "text": "Some veins are only a cosmetic concern. Others come with aching, swelling or skin changes and point to a circulation problem underneath. At NewDermaMed, leg veins are assessed by vascular surgeon Dr. Luis Figueroa, with a duplex ultrasound where needed, so the treatment fits the vein, from laser and sclerotherapy to VenaSeal™, EVLT and RFA."
+  },
+  "quick": [
+    [
+      "What is the difference between spider veins and varicose veins?",
+      "Spider veins are fine red, blue or purple lines in the top layers of the skin, and they are usually a cosmetic concern. Varicose veins are larger, raised and twisting, and they often come from faulty valves in a vein deeper in the leg. They can cause aching, heaviness, swelling or changes in the skin."
+    ],
+    [
+      "Does OHIP cover varicose vein treatment in Ontario?",
+      "OHIP may cover some medically necessary vein care, such as parts of the assessment for veins that cause swelling, skin changes or ulcers. Treatment done to improve appearance, including spider vein removal, is paid privately. Coverage depends on your situation and the treatment, so NewDermaMed confirms what applies to you at your assessment."
+    ],
+    [
+      "Do I need an ultrasound before vein treatment?",
+      "For larger leg veins, usually yes. A duplex ultrasound shows which veins are leaking and how blood is flowing, and that is how the right treatment is chosen. Small spider veins on the face rarely need one. For spider veins on the legs, your provider decides at the assessment whether a scan is worth doing first."
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Spider veins and small leg veins",
+      "intro": "Fine red, blue or purple veins close to the surface are usually a cosmetic concern. They are treated with laser, injections or both, depending on their size, colour and where they are.",
+      "items": [
+        {
+          "menu": "Spider Vein Removal",
+          "name": "Spider Vein Removal",
+          "question": "Does laser spider vein removal work on the legs as well as the face?",
+          "answer": "It can, though the face usually responds more readily than the legs. Fine red vessels on the cheeks and nose are often well suited to laser alone. Leg veins tend to be larger and deeper, so a plan for the legs often pairs laser with sclerotherapy, and the assessment checks for a hidden source vein first.",
+          "body": [
+            "At NewDermaMed, spider vein removal is done with the Cutera Excel V+, a vascular laser with two wavelengths. One is absorbed by fine red vessels near the surface. The other reaches a little deeper, into bluer veins that can be hard to treat with a needle. The light heats the vessel wall so it closes, and over the following weeks your body clears it away. Each pulse feels like a quick snap, and the handpiece cools the skin as it works.",
+            "Small veins on the legs are sometimes fed by a larger, faulty vein below the surface that you cannot see. When that happens, treating the surface alone may give a short-lived result. That is why leg veins are assessed first, and why a duplex ultrasound may be suggested before any laser work. On the face, the assessment is usually quicker and focuses on your skin type, recent sun exposure and any background redness from rosacea.",
+            "Right after treatment, veins may look darker or slightly raised, and mild redness or swelling is common for a day or two. Some fine vessels fade after one session, while others need a short series spaced several weeks apart. You are asked to avoid heat, hard workouts and sun on the area for a few days, and to wear sunscreen daily on treated facial skin."
+          ],
+          "facts": [
+            ["Treatment time", "15 to 30 minutes, depending on the area"],
+            ["Downtime", "Usually little, with mild redness or swelling for a day or two"],
+            ["Results", "Gradual fading over several weeks"],
+            ["Sessions", "Often 1 to 3 for the face, sometimes more for the legs"]
+          ],
+          "goodFor": ["spider veins", "broken capillaries", "facial redness", "small leg veins"],
+          "rx": false
+        },
+        {
+          "menu": "Sclerotherapy",
+          "name": "Sclerotherapy",
+          "question": "Is sclerotherapy better than laser for spider veins on the legs?",
+          "answer": "For many leg spider veins and the slightly larger reticular veins that feed them, sclerotherapy is often the first choice. Laser can help with vessels too fine to inject, or for people who would rather avoid needles. Plenty of plans use both, and the mix depends on what your vein assessment finds.",
+          "body": [
+            "Sclerotherapy uses a very fine needle to place a medicine called a sclerosant into the vein. The solution irritates the inner lining, the vein walls stick together, and the vessel slowly turns into scar tissue that the body reabsorbs. One session can treat many veins. You may feel small pinches and a brief cramp or sting along the vein, and most people walk out and carry on with their day.",
+            "Compression stockings are usually worn for several days to a couple of weeks afterward, because steady pressure helps the treated vein stay closed. Walking is encouraged. Bruising, brown lines along a treated vein and small clusters of new fine vessels, called matting, can happen. Brown staining usually fades over months, though it can take longer for some people. Your provider explains these risks before you decide.",
+            "Results are gradual. Small veins may look lighter within a few weeks, while larger ones can take three to four months to clear. For that reason, sessions are usually spaced several weeks apart, and many people need two to four. Sclerotherapy is mainly a treatment for the legs. On the face, laser is generally the preferred option. If a larger vein underneath keeps feeding the spider veins, your provider may suggest an ultrasound before more sessions."
+          ],
+          "facts": [
+            ["Treatment time", "20 to 45 minutes"],
+            ["Downtime", "Usually none, with compression stockings for a short time"],
+            ["Results", "Gradual, over several weeks to a few months"],
+            ["Sessions", "Often 2 to 4, spaced several weeks apart"]
+          ],
+          "goodFor": ["spider veins on the legs", "reticular veins", "small varicose veins"],
+          "rx": false
+        }
+      ]
+    },
+    {
+      "title": "Varicose veins and vein closure",
+      "intro": "Larger, bulging veins often trace back to failing valves in a deeper vein. These treatments start with a duplex ultrasound and an assessment by our vascular surgeon, Dr. Luis Figueroa.",
+      "items": [
+        {
+          "menu": "Varicose Vein Treatment",
+          "name": "Varicose Vein Treatment",
+          "question": "Are varicose veins a medical problem or just cosmetic?",
+          "answer": "They can be either. Many varicose veins cause no symptoms and are mainly a cosmetic concern. Others come with aching, heaviness, swelling, itching or skin changes near the ankle, which can point to a circulation problem called venous insufficiency that may need medical care. A vascular assessment with ultrasound tells the two apart.",
+          "body": [
+            "Leg veins have one-way valves that keep blood moving up toward the heart. When those valves weaken, blood can pool and flow backward, a problem called reflux, and veins near the surface stretch and twist. Family history, pregnancy, age, weight and long hours on your feet all play a part. The bulge you see is often only part of the picture, because the leaking vein may sit deeper in the leg.",
+            "At NewDermaMed, varicose veins are assessed by Dr. Luis Figueroa, a vascular surgeon and Fellow of the Royal College of Surgeons of Canada (FRCSC). He trained in the University of Toronto vascular surgery program, later lectured there, and has practised at Humber River Hospital and North Toronto Vascular Surgery. A duplex ultrasound maps which veins are leaking, so the plan rests on what is happening inside your leg.",
+            "Depending on the findings, options can include closing the faulty vein with heat (EVLT or RFA) or with a medical adhesive (VenaSeal™), sclerotherapy for smaller branches, and compression stockings. Sometimes the sensible advice is to wait and keep an eye on things. Closing the source vein first often makes the visible veins shrink, and any that remain can be treated afterward."
+          ],
+          "facts": [
+            ["Treatment time", "Assessment and ultrasound first, then a plan"],
+            ["Downtime", "Depends on the treatment chosen"],
+            ["Results", "Symptoms and appearance may improve, results vary"],
+            ["Sessions", "Often one closure per vein, plus follow-up"]
+          ],
+          "goodFor": ["varicose veins", "aching or heavy legs", "ankle swelling", "skin changes near the ankle"],
+          "rx": false
+        },
+        {
+          "menu": "VenaSeal™",
+          "name": "VenaSeal™",
+          "question": "How does VenaSeal™ vein glue work, and is it safe?",
+          "answer": "VenaSeal™ closes a faulty vein from the inside with a small amount of medical adhesive, placed through a thin catheter under ultrasound guidance. Because it uses no heat, it needs only one numbing injection where the catheter goes in. Like any procedure it has risks, such as inflammation along the vein or, rarely, a reaction to the adhesive.",
+          "body": [
+            "The procedure is done while you are awake. After numbing one small spot on the leg, the surgeon guides a thin catheter into the faulty vein using ultrasound. Tiny amounts of adhesive are placed along the vein while gentle pressure is applied on the skin above it, and the vein seals shut. Blood then reroutes through healthy veins nearby, and the sealed vein slowly shrinks and scars down over the following months.",
+            "Since no heat is used, VenaSeal™ does not need the series of numbing injections along the vein that EVLT and RFA rely on. Many people return to normal activities the same day or the next, and compression stockings are often not required, though your surgeon decides this for you. The adhesive stays in the body, so a known allergy to cyanoacrylate glues is a reason to choose another method.",
+            "Not every vein suits adhesive closure. Very large or very twisting veins, and veins close to the skin, may be better treated another way, and the ultrasound helps make that call. A follow-up visit is usually booked to check that the vein has closed and that any remaining surface veins are noted for later treatment. Because the adhesive is a newer approach than heat-based closure, your surgeon explains how it compares for your particular vein."
+          ],
+          "facts": [
+            ["Treatment time", "About 30 to 60 minutes"],
+            ["Downtime", "Usually a day or less"],
+            ["Results", "The vein closes during treatment, symptoms may ease over weeks"],
+            ["Sessions", "Usually one per treated vein"]
+          ],
+          "goodFor": ["varicose veins", "venous reflux", "aching or heavy legs"],
+          "rx": false
+        },
+        {
+          "menu": "Endovenous Laser (EVLT)",
+          "name": "Endovenous Laser Treatment (EVLT)",
+          "question": "What is recovery like after endovenous laser treatment (EVLT)?",
+          "answer": "Most people walk out of the clinic and are back to desk work within a day or two. Tightness, tenderness and bruising along the treated vein are common, often for one to two weeks. Compression stockings are usually worn for a short period, and daily walking is encouraged while harder exercise waits a little longer.",
+          "body": [
+            "EVLT closes a faulty vein from the inside with laser heat. Under ultrasound guidance, a thin laser fibre is passed into the vein through a needle-sized opening, often near the knee. Numbing fluid, called tumescent anaesthesia, is then placed around the vein. It protects the tissue nearby and squeezes the vein onto the fibre. As the fibre is slowly drawn back, the heat seals the vein wall.",
+            "Because the procedure uses local anaesthetic, you stay awake and go home the same day, ideally with someone to drive you. A follow-up ultrasound is commonly booked to check that the vein has closed. Possible side effects include bruising, a pulling feeling along the thigh or calf, temporary numbness near the treated vein and, uncommonly, a blood clot, which is one reason the follow-up scan matters.",
+            "Once the main leaking vein is closed, the visible branches it fed often look smaller over the following weeks. Any that remain can be treated with sclerotherapy later. Aching and heaviness may ease as circulation in the leg improves, though how much varies from person to person. EVLT does not stop new varicose veins from forming later, so it helps to keep up with walking, leg elevation and compression on long flights or long days standing."
+          ],
+          "facts": [
+            ["Treatment time", "About 45 to 90 minutes"],
+            ["Downtime", "A day or two for most daily tasks"],
+            ["Results", "Symptoms may ease over a few weeks"],
+            ["Sessions", "Usually one per treated vein"]
+          ],
+          "goodFor": ["varicose veins", "venous reflux", "aching or heavy legs"],
+          "rx": false
+        },
+        {
+          "menu": "Radiofrequency Ablation (RFA)",
+          "name": "Radiofrequency Ablation (RFA)",
+          "question": "Is radiofrequency ablation better than laser for varicose veins?",
+          "answer": "Neither is better for everyone. Radiofrequency ablation and EVLT both close a faulty vein from the inside with heat, and both are well established. The choice usually depends on the size and path of the vein, what the ultrasound shows and the surgeon's judgment, which is why it is made at your assessment.",
+          "body": [
+            "RFA uses a thin catheter with a heating element at its tip. Guided by ultrasound, the catheter is placed inside the faulty vein and numbing fluid is added around it. The catheter then heats the vein wall in short segments, so the wall shrinks and the vein closes. Blood flows on through healthier veins nearby. The procedure is done under local anaesthetic, and you walk out afterward.",
+            "Recovery is similar to EVLT for many people. Some tenderness, tightness or bruising along the inner thigh or calf is common for a week or two, and compression stockings are usually worn for a short time. Walking the same day is encouraged. Possible risks include bruising, temporary numbness from nearby nerve irritation, inflammation along the vein and, uncommonly, a blood clot.",
+            "As with the other closure methods, a check-up ultrasound is usually part of the plan, and smaller surface veins that remain can be treated later. Closing the source vein does not stop new varicose veins from forming in future, so a review every so often can make sense if they run in your family. Between visits, regular walking, raising your legs at the end of the day and compression stockings for long periods of standing or travel may help."
+          ],
+          "facts": [
+            ["Treatment time", "About 45 to 60 minutes"],
+            ["Downtime", "A day or two for most daily tasks"],
+            ["Results", "Symptoms may ease over a few weeks"],
+            ["Sessions", "Usually one per treated vein"]
+          ],
+          "goodFor": ["varicose veins", "venous reflux", "leg swelling"],
+          "rx": false
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "cost",
+      "question": "How much does vein treatment cost in Toronto, and does OHIP cover any of it?",
+      "body": [
+        "Cost depends on what is treated and how. For spider veins, laser vein removal is priced by area, small or large, and sessions can be booked one at a time or in packages of three or six. Sclerotherapy depends on how many veins and areas are treated in a session and how many sessions you need. This page shows current \"from\" prices, and your provider confirms the full cost of your plan before anything is booked.",
+        "Varicose vein treatment is priced differently. The duplex ultrasound, the method chosen (VenaSeal™, EVLT or RFA), how many veins need closing, whether one leg or both are involved, and any sclerotherapy for remaining branches all change the total. Because the plan rests on the ultrasound, a firm quote comes after the assessment rather than over the phone. Your provider walks you through each part of the estimate, so you know what is included before you book.",
+        "Coverage is where vein care differs from most of our treatments. In Ontario, OHIP may cover some medically necessary vein care, for example parts of an assessment when you have symptoms such as swelling, skin changes or ulcers. Treatment done for appearance, including spider vein removal, is paid privately. The rules depend on your situation and the treatment, so the clinic confirms what applies to you at your assessment. Some private health plans may reimburse part of the cost, so it is worth asking your insurer too."
+      ],
+      "list": [
+        "Laser vein removal: small or large area, single sessions or packages",
+        "Sclerotherapy: number of veins, areas and sessions",
+        "Varicose veins: ultrasound, method, number of veins and legs",
+        "Follow-up visits and compression stockings may be part of the plan",
+        "Any OHIP coverage is confirmed at your assessment"
+      ]
+    },
+    {
+      "id": "safety",
+      "question": "Is vein treatment safe, and who should wait or avoid it?",
+      "body": [
+        "Vein treatments are minimally invasive and done under local anaesthetic or none at all, and for many healthy adults the chance of a serious problem is low. Side effects are usually mild and short-lived: bruising, tenderness, redness and brown staining along a treated vein. Less common risks include blood clots, skin injury, nerve irritation and allergic reactions. Your provider goes through the risks of your chosen treatment before you sign consent.",
+        "Some people need to wait or need a closer look first. Pregnancy is a common reason to wait, since veins often improve in the months after delivery. A past deep vein thrombosis, a clotting disorder, poor circulation in the arteries of the legs, or being unable to walk around normally after treatment all change the plan. For laser, a recent tan or medicines that make skin sensitive to light matter too.",
+        "Some symptoms need prompt medical care rather than a clinic appointment. A leg that suddenly becomes painful, swollen, warm or red, especially in the calf, can be a sign of a blood clot and should be checked the same day. Chest pain or sudden shortness of breath is an emergency, so call 911. A vein that bleeds and does not stop with firm pressure and a raised leg also needs urgent care."
+      ],
+      "list": [
+        "Pregnant or breastfeeding",
+        "A history of deep vein thrombosis or a clotting disorder",
+        "Poor arterial circulation in the legs",
+        "A skin infection or open wound near the area",
+        "A known allergy to a sclerosant or to medical adhesive",
+        "A recent tan or light-sensitising medicine, for laser"
+      ]
+    },
+    {
+      "id": "choose",
+      "question": "How do you choose between laser, sclerotherapy, VenaSeal™, EVLT and RFA?",
+      "body": [
+        "Start with the size of the vein and the reason it is there. Fine red and purple spider veins near the surface usually suit laser, sclerotherapy or both. Bluish reticular veins and small varicose branches often respond to sclerotherapy. Larger bulging veins, especially with aching or swelling, usually trace back to a leaking vein deeper down, and that source vein is where a closure treatment such as VenaSeal™, EVLT or RFA comes in.",
+        "Among the closure methods, the differences are practical. EVLT and RFA use heat, need numbing fluid placed along the vein and have the longest track record. VenaSeal™ uses adhesive and no heat, needs one numbing spot and often no stockings afterward, though not every vein or person suits it. The ultrasound findings, your health history and your own preferences shape the choice, and you hear the reasons for it.",
+        "The provider matters as much as the method. Ask who reads your ultrasound, who performs the procedure and who you call if something feels wrong afterward. At NewDermaMed, varicose veins are assessed by Dr. Luis Figueroa, a vascular surgeon, and the plan is explained in full, including risks, sessions and cost, before you decide. You are never asked to book on the day, and you can take the plan home to think it over. Individual results may vary."
+      ],
+      "list": [
+        "Is it a spider vein, a reticular vein or a varicose vein?",
+        "Has a duplex ultrasound checked for reflux underneath?",
+        "Who performs the procedure, and what is their training?",
+        "What follow-up and aftercare are included?",
+        "What does the whole plan cost, including every session?"
+      ]
+    }
+  ],
+  "faqs": [
+    [
+      "Can spider veins come back after treatment?",
+      "A vein that has closed and cleared usually does not reopen, but new spider veins can form over time, especially with a family history, pregnancy or long hours on your feet. Many people book a touch-up session every year or two. When a hidden source vein is found and treated first, results may last longer."
+    ],
+    [
+      "Does sclerotherapy hurt?",
+      "Most people describe small pinches from the needle and a brief stinging or cramping feeling along the vein. The needle is very fine, and each injection takes seconds, so no anaesthetic is usually needed. Tenderness or bruising afterward is common and tends to settle over a few days to a couple of weeks."
+    ],
+    [
+      "Do I have to wear compression stockings after vein treatment?",
+      "Often, for a short time. After sclerotherapy, EVLT and RFA, compression helps the treated vein stay closed and can ease bruising and tenderness. How long depends on the treatment and your provider's plan. After VenaSeal™, stockings are often not needed, though your surgeon makes that call for you."
+    ],
+    [
+      "When can I exercise after vein treatment?",
+      "Walking is encouraged from the same day, because it keeps blood moving through the leg. Most people wait one to two weeks before running, heavy lifting or hot yoga, and skip hot tubs and saunas for a similar time. Your provider gives you a timeline that matches the treatment you had."
+    ],
+    [
+      "If a vein is closed, where does the blood go?",
+      "Your legs have many veins, and the one being closed is already working poorly, letting blood flow the wrong way. Once it is sealed, blood reroutes through healthy veins nearby, which for many people helps circulation in the leg. The ultrasound before treatment checks that the deeper veins can take over."
+    ],
+    [
+      "Can I have vein treatment while pregnant?",
+      "Treatment is usually postponed during pregnancy and often while breastfeeding. Veins commonly get worse in pregnancy and can improve in the months after birth, so waiting gives a truer picture. Compression stockings may help with comfort in the meantime. If a vein becomes painful, red or hard, contact your doctor promptly."
+    ],
+    [
+      "Can spider veins on the face be treated?",
+      "Yes. Small red vessels on the nose, cheeks and chin are among the most common reasons people book laser vein removal. On the face, the Cutera Excel V+ laser is generally used rather than injections. One to three sessions is a common range, and redness linked to rosacea may need ongoing care."
+    ],
+    [
+      "Is there a good time of year for vein treatment?",
+      "Many people choose autumn or winter. Compression stockings are more comfortable in cool weather, sun on the area is easier to avoid after laser, and treated veins have time to fade before shorts season. Symptoms such as swelling, skin changes or a sore that is slow to heal should not wait for a season, though."
+    ]
+  ]
+}
