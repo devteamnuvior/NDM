@@ -1,0 +1,122 @@
+/* Boxing Day Sale (user, 2026-12-22): a celebration in emerald, ivory and gold. The user's white gift box (assets/boxing/, its
+   burgundy ribbon re-dyed gold) stands on the hero's price card, floats in the light beside the words and closes the page; small gold
+   coins fall behind everything (boxing-day.js). The drawn gold ribbon bands of the first version are gone (user). Under html.vbox. */
+html.vip.vbox{--pp:#F8F6EF;--bx-deep:#07281E;--bx-green:#0E4A38;--bx-ink:#0B3B2C;--bx-tag:#FBF7EC}
+html.vbox .vip-off{background:linear-gradient(90deg,#07281E,#125A44 50%,#07281E);color:#F3DDA6}
+html.vbox #v2-list-count{background:linear-gradient(135deg,#F3DDA6,#C9A24E);color:#07281E}
+
+/* a shaft of light across the emerald, where the gifts float */
+html.vbox .vip-hero{background:linear-gradient(118deg,transparent 34%,rgba(120,214,172,.20) 47%,rgba(178,236,205,.26) 53%,rgba(120,214,172,.12) 60%,transparent 74%),radial-gradient(60% 80% at 22% 8%,rgba(38,138,104,.5),transparent 70%),linear-gradient(168deg,#125A44 0%,#0C4131 50%,#06241B 100%)}
+html.vbox .vip-hero-pic{opacity:.3}
+html.vbox .vip-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:rgba(14,90,66,.55);mix-blend-mode:color}
+html.vbox .vip-hero::before{display:none}
+html.vbox .vip-hero-in{position:relative;z-index:1}
+/* the gifts */
+.bx-gift{position:absolute;height:auto;max-width:none;pointer-events:none;filter:drop-shadow(0 26px 24px rgba(2,20,14,.5))}
+.bx-float{animation:bxFloat var(--t,8s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes bxFloat{from{transform:translateY(-9px) rotate(calc(var(--r,0deg) - 2deg))}to{transform:translateY(11px) rotate(calc(var(--r,0deg) + 3deg))}}
+.bx-gifts{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bx-g1{--r:14deg;--t:7.5s;left:calc(50% - 158px);top:44px;width:132px}
+.bx-g2{--r:-19deg;--t:9s;--d:-3s;left:calc(50% - 470px);top:34px;width:80px;filter:drop-shadow(0 14px 14px rgba(2,20,14,.4)) blur(1.2px)}
+.bx-g3{--r:-15deg;--t:10s;--d:-5s;left:-74px;bottom:-46px;width:228px;filter:drop-shadow(0 20px 24px rgba(2,20,14,.5)) blur(2.4px)}
+/* the big one stands on the price card */
+.bx-stand{right:30px;bottom:calc(100% - 15px);width:206px;z-index:2}
+.vip-cd:has(.bx-stand)::after{content:"";position:absolute;right:44px;top:-4px;width:196px;height:26px;border-radius:50%;background:rgba(11,59,44,.32);filter:blur(9px);z-index:1;clip-path:inset(4px -20px -20px -20px)}
+@media (min-width:1024px){html.vbox .vip-hero-in{padding-top:clamp(196px,15vw,212px)}}
+html.vbox .v2-shine{font-style:italic;background:linear-gradient(180deg,#FFF3D6 0%,#F0D79B 45%,#C9A24E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.14em}
+
+/* the prices, on ivory */
+html.vbox .vip-cd{background:var(--bx-tag);border:0;box-shadow:0 34px 70px -18px rgba(2,20,14,.75)}
+html.vbox .vip-cd :is(.text-white,b){color:#123B2E}
+html.vbox .vip-cd [class*="text-white/"],html.vbox .vip-cd s{color:#66736B}
+html.vbox .vip-cd [class*="text-[color:var(--v-DCE4EC)]"]{color:#123B2E}
+html.vbox .vip-cd [class*="text-[color:var(--v-F0D79B)]"]{color:#0F6A4D}
+html.vbox .vip-cd li{border-color:rgba(11,59,44,.13)}
+html.vbox .vip-cd .v2-mini{color:#0B3B2C;border-color:rgba(11,59,44,.4)}
+html.vbox .vip-cd .v2-mini:hover{background:rgba(11,59,44,.06)}
+html.vbox .vip-cd .v2-mini.is-on{background:#0E4A38;color:#fff;border-color:#0E4A38}
+html.vbox .bft-bar{background:rgba(11,59,44,.12)}
+html.vbox .v2-tag{background:linear-gradient(118deg,#C99A2E,#F3D57F 45%,#DDB045);color:#07281E}
+
+html.vbox ul[aria-label="About NewDermaMed"]{background:#07281E}
+html.vbox ul[aria-label="About NewDermaMed"] .v2-cell{border-color:rgba(243,221,166,.14)}
+html.vbox body{background:var(--pp)}
+html.vbox .v2-tabs{background:color-mix(in srgb,var(--pp) 92%,transparent)}
+html.vbox .v2-chip[aria-pressed="true"]{background-color:#0E4A38;border-color:#0E4A38}
+html.vbox .bfd-cta{color:#07281E}
+html.vbox .text-ndm-muted{color:#566159}
+html.vbox [class*="border-black"]{border-color:rgba(11,59,44,.14)}
+
+/* the closing band: a pile of gifts in the same light */
+html.vbox .v2-final{background:radial-gradient(46% 60% at 50% 22%,rgba(120,214,172,.34),transparent 70%),linear-gradient(180deg,#125A44,#06241B);color:#fff}
+html.vbox .v2-final .text-ndm-muted{color:rgba(243,238,220,.82)}
+html.vbox .v2-final .tt-strong{background:linear-gradient(180deg,#FFF3D6,#F0D79B 45%,#C9A24E);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:.1em}
+html.vbox .v2-final p:first-of-type{color:#F0D79B}
+html.vbox .v2-rings{display:none}
+html.vbox .v2-call{border-color:rgba(243,221,166,.4);background:rgba(255,255,255,.06);color:#fff}
+html.vbox .v2-call .text-ndm-muted{color:rgba(243,238,220,.75)}
+html.vbox .v2-call svg{color:#F0D79B}
+html.vbox .v2-call:hover{border-color:#F0D79B;background:rgba(255,255,255,.12)}
+.bx-final{position:relative;display:block;width:min(420px,88vw);height:clamp(196px,19vw,250px);margin:0 auto 34px}
+.bx-final .bx-gift{bottom:0}
+.bx-f1{left:50%;width:56%;margin-left:-28%;z-index:2}
+.bx-f2{left:0;width:33%;transform:rotate(-7deg);z-index:1}
+.bx-f3{right:0;width:35%;transform:rotate(6deg) scaleX(-1);z-index:1}
+/* beside the questions' heading, on white */
+.bx-corner{position:absolute;right:max(var(--gx),calc((100% - 1180px)/2));top:clamp(60px,7vw,104px);width:300px;height:210px;pointer-events:none}
+.bx-corner .bx-gift{filter:drop-shadow(0 22px 20px rgba(40,50,44,.24))}
+.bx-c1{right:0;bottom:0;width:190px}.bx-c2{--r:-16deg;--t:8.5s;left:0;top:0;width:88px}
+@media (max-width:1023px){.bx-corner{display:none}}
+/* the falling gold coins: a layer in each section, over its background and under everything else in it */
+.bx-host{position:relative;isolation:isolate}
+.bx-fall{--h:900px;position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.vip-hero>.bx-fall{z-index:0}
+.bx-fall i{position:absolute;left:var(--x);top:0;width:var(--s);height:var(--s);animation:bxDrop var(--t) linear var(--d) infinite}
+@keyframes bxDrop{from{transform:translate3d(0,-24px,0)}to{transform:translate3d(var(--w),var(--h),0)}}
+.bx-fall b{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF6D0 0 12%,#F0CF7C 38%,#CF9F3C 68%,#9C6F1B);box-shadow:inset 0 0 0 .6px rgba(255,240,190,.75);animation:bxTurn var(--k) linear infinite}
+@keyframes bxTurn{from{transform:rotate(var(--z)) rotateY(0)}to{transform:rotate(var(--z)) rotateY(360deg)}}
+.bx-fall .is-strip{height:4px;opacity:.3;filter:blur(1px)}
+.bx-fall .is-strip b{border-radius:2px;background:linear-gradient(90deg,#A97A20,#F3D98F 45%,#B98A2C)}
+.bx-fall.is-light i{opacity:.62}
+.bx-fall.is-light .is-strip{opacity:.18}
+.bx-fall.is-off i,.bx-fall.is-off b{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.bx-float{animation:none;transform:rotate(var(--r,0deg))}}
+html.vbox .v2-foot{background:#F3F0E4}
+html.vbox .v2-foot-glow{background:radial-gradient(34vw 34vw at 100% 62%,rgba(226,194,122,.24),transparent 66%),radial-gradient(30vw 30vw at -4% 104%,rgba(14,74,56,.12),transparent 65%)}
+
+/* before and after */
+html.vbox #results{background:#fff;padding-block:clamp(76px,8.6vw,124px)}
+.bx-cases{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:32px;padding:4px max(var(--gx),calc((100% - 1180px)/2)) 6px;scroll-padding-inline:max(var(--gx),calc((100% - 1180px)/2))}
+.bx-case{flex:none;width:min(78vw,283px);scroll-snap-align:start}
+.bx-frame{--p:50%;position:relative;aspect-ratio:1;overflow:hidden;border-radius:20px;background:#E8E6DC;touch-action:pan-y}
+.bx-one{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx-half{position:absolute;inset:0;overflow:hidden}
+/* the gallery photos carry a thin white edge: each half is drawn 7% larger so it stays outside the frame */
+.bx-half img{position:absolute;top:50%;width:214%;max-width:none;height:auto;transform:translateY(-50%)}
+.bx-front{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.bx-lab{position:absolute;border-radius:99px;padding:5px 9px;background:rgba(7,40,30,.68);color:#fff;font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.04em;pointer-events:none}
+.bx-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.bx-grip{position:absolute;top:50%;left:var(--p);width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;pointer-events:none;box-shadow:0 8px 20px -6px rgba(2,20,14,.6);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%230B3B2C' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6l-4 4 4 4M12.5 6l4 4-4 4'/%3E%3C/svg%3E") center/18px no-repeat}
+.bx-frame input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.bx-frame:focus-within{outline:3px solid #C9A24E;outline-offset:2px}
+
+@media (max-width:1279px){.bx-g3{display:none}.bx-g2{left:5%}.bx-g1{width:112px;left:calc(50% - 128px)}}
+@media (max-width:1023px){
+  html.vbox .vip-hero-pic{opacity:.34}
+  html.vbox .vip-hero-in{padding-top:52px}
+  .bx-g1{left:auto;right:9%;top:70px;width:150px}
+  .bx-g2{left:auto;right:30%;top:250px;width:74px}
+  html.vbox .vip-cd{margin-top:112px}
+  .bx-stand{width:176px;right:24px;bottom:calc(100% - 13px)}
+}
+@media (max-width:639px){
+  html.vbox .vip-hero-pic{opacity:1}
+  html.vbox .vip-hero-in{padding-top:calc(var(--bf-pic,300px) + 8px)}
+  .bx-g1{right:5%;top:calc(var(--bf-pic,300px) - 188px);width:112px}
+  .bx-g2{right:auto;left:7%;top:calc(var(--bf-pic,300px) - 132px);width:54px}
+  html.vbox .vip-cd{margin-top:108px}
+  .bx-stand{width:150px;right:18px;bottom:calc(100% - 11px)}
+  .vip-cd:has(.bx-stand)::after{width:134px;right:28px}
+}
+
+html.vbox.has-bar body>div.fixed.left-3{bottom:calc(84px + env(safe-area-inset-bottom))}
