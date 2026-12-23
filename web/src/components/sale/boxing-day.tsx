@@ -84,7 +84,7 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{BOXING_DAY.page.heading[0]} <span className="tt-strong v2-shine">{BOXING_DAY.page.heading[1]}</span></span>
             <span className="mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
               <small className="font-inter text-[12px] font-semibold uppercase tracking-[.3em] text-[color:var(--v-D5DEE8)]">Up to</small>
-              <b className="bx-num v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]" style={{ "--to": best } as CSSProperties}><span className="sr-only">{best}%</span><i aria-hidden="true" />%</b>
+              <b className="bx-num v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]" style={{ "--to": best } as CSSProperties}><span className="sr-only">{best}</span><i aria-hidden="true" />%</b>
               <span className="tt-strong text-[clamp(40px,4.6vw,62px)] text-white">off</span>
               <span className="bx-plus v2-shine">{h.plus}</span>
             </span>

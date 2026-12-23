@@ -284,3 +284,11 @@ html.vbx .v2-phone{color:#fff;background:linear-gradient(135deg,#26B1E7,#0F80C3)
 html.vbx .bfd-cta{background:#0F80C3;border-color:#0F80C3;color:#fff;box-shadow:0 14px 30px -14px rgba(15,128,195,.9)}
 html.vbx .bfd-cta:hover,html.vbx .bfd-cta:focus-visible{background:#0A4F7A;border-color:#0A4F7A}
 html.vbx .v2-foot-glow{background:radial-gradient(34vw 34vw at 100% 62%,rgba(38,177,231,.2),transparent 66%),radial-gradient(30vw 30vw at -4% 104%,rgba(15,128,195,.08),transparent 65%)}
+html.vbx .v2-roll>span:last-child{color:#0F80C3}
+html.vbx .v2-gold-d{background:linear-gradient(180deg,#26B1E7 0%,#0F80C3 55%,#0A4F7A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.vbx .v2-fig-star.is-done .v2-count{background-image:linear-gradient(105deg,transparent 42%,#E6F6FE 50%,transparent 58%),linear-gradient(180deg,#26B1E7 0%,#0F80C3 55%,#0A4F7A 100%)}
+html.vbx .v2-call svg{color:#0F80C3}
+html.vbx .v2-call:hover{border-color:#26B1E7}
+html.vbx .vip-nav::after{background:linear-gradient(90deg,#5CC8F2,#0F80C3)}
+html.vbx .book-card::before{background:linear-gradient(90deg,#0F80C3,#26B1E7 55%,#0F80C3)}
+html.vbx .v2-fig-star.is-done::before,html.vbx .v2-fig-star.is-done::after{border-color:rgba(38,177,231,.7)}
