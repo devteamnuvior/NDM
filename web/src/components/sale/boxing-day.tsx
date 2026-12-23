@@ -122,18 +122,22 @@ const Price = ({ was, now, unit, low }: { was?: string; now: string; unit?: stri
   <span className="bx-wp">From {was && <s>{was}</s>}<b className={was ? "is-sale" : ""}>{now}</b>{unit && ` ${unit}`}{low && <span className="bx-wsrc">{low.split(", ").pop()}</span>}</span>
 );
 
-/** The gift on a package: a strip that belongs to the card, and opens the sheet. */
+/** The gift on a package: a small dark card with the three gifts' photos, that opens the sheet. */
 const GiftStrip = ({ wide, onClick }: { wide: boolean; onClick: () => void }) => (
   <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className={`bx-gs ${wide ? "is-wide" : "is-narrow"}`}>
-    <img src={withBase(VIALS)} alt="" width="40" height="40" loading="lazy" decoding="async" />
-    <span className="t"><b>Free Exosome treatment</b>{wide ? " + 2 gifts" : `+ 2 gifts, ${BOXING_GIFT.value}`}</span>
-    <span className="v">See gift<IconChevron /></span>
+    <span className="pics">
+      {BOXING_GIFT.items.map((g) => <img key={g.name} src={withBase(g.photo)} alt="" width="56" height="56" loading="lazy" decoding="async" style={{ objectPosition: g.pos }} />)}
+    </span>
+    <span className="t"><small>Free gift</small><b><i>Exosome</i> treatment + 2 gifts</b></span>
+    <span className="val">{BOXING_GIFT.value}</span>
+    <span className="v"><span>See gift</span><IconChevron /></span>
   </button>
 );
 
 function Package({ o, path, onGift }: { o: BoxOpt; path: string; onGift: (from: GiftFrom) => void }) {
   const open = () => onGift({ head: false, label: `${path}, ${o.name}`, price: o.now });
-  const tag = <Badge a={o.a} b={o.b} gift={o.gift} />;
+  /* a package with no offer of its own needs no tag: the gift card beside it says it */
+  const tag = (o.a || o.b) && <Badge a={o.a} b={o.b} gift={o.gift} />;
   return (
     <li className={`bx-wc${o.feat ? " is-feat" : ""}`}>
       <div className="bx-ca">
