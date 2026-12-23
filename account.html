@@ -288,7 +288,7 @@
   .bfd-cta:hover,.bfd-cta:focus-visible{background:#A50E18;border-color:#A50E18}
   @keyframes bfdPulse{70%{box-shadow:0 0 0 8px rgba(238,58,69,0)}100%{box-shadow:0 0 0 0 rgba(238,58,69,0)}}
   @media (prefers-reduced-motion:reduce){.bfd-tab,.bfd-panel,.bfd-scrim{transition:none}.bft-dig,.bft-sep,.bfd-dot{animation:none}}
-  /* the bottom tab and its panel in the Holiday Sale's red velvet (user, 2026-12-08): the hero's velvet, champagne gold
+  /* the bottom tab and its panel in the Boxing Day page's emerald (user, 2026-12-22; the Holiday Sale's red velvet before): champagne gold
      and white words, a soft neutral shadow behind the open panel; same rules as web/src/styles/black-friday.css */
   .bfd-tab{background:linear-gradient(172deg,#115A44,#0B3B2D);color:#fff;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 -12px 30px -16px rgba(4,20,15,.6)}
   .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#0C3D2E 18px)}
@@ -1779,7 +1779,7 @@ function AboutMenu({ open, onLink }) {
 /* ---------------------------------------------------------------- Black Friday (round 24): shared clock and timer, and the bottom tab
    that opens a full-width Black Friday panel. Dates match the black-friday campaign; the badge is the best offer on the landing page. */
 const BF_SALE = { href: 'black-friday-sale.html', start: '2026-11-27T00:00:00-05:00', end: '2026-11-30T23:59:00-05:00', when: 'Nov 27 to 30', badge: 'Up to 70% off' };
-/* the Holiday Sale (user, 2026-12-08): the bottom tab's sale, same campaign and prices, until Dec 24 */
+/* the bottom tab's sale: Boxing Day, Dec 26 to 31 (user, 2026-12-22; the Holiday Sale until then) */
 const HOL_SALE = { href: 'boxing-day.html', name: 'Boxing Day', start: '2026-12-26T00:00:00-05:00', end: '2026-12-31T23:59:00-05:00', when: 'Dec 26 to 31', ends: 'Dec 31, 11:59 pm', starts: 'Dec 26, 12:00 am', badge: 'Up to 70% off' };
 function useBfClock(step = 1000, sale = BF_SALE) {
   const [now, setNow] = useState(() => Date.now());

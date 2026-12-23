@@ -1,4 +1,5 @@
 import "server-only";
+import { comboDir } from "@/config/before-after";
 import { BUILT_IN_CONCERNS, CONCERN_SHARED } from "@/config/concern";
 import { withRealLinks } from "@/lib/site-links";
 import { getArticleSlugs } from "@/lib/blog";
@@ -105,7 +106,7 @@ function fromWordPress(wp: WPConcern, prices: SitePrices | null, articles: strin
     rx: { text: c.rx_text, links: c.rx_links.map((x) => ({ name: x.name, href: linkOr(x.link, x.name) })) },
     compare: ordered.map((o) => o.row),
     expect: { ...CONCERN_SHARED.expect, items: c.expect.map((s) => [s.when, s.title, s.text]) },
-    results: { ...CONCERN_SHARED.results, pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title })) },
+    results: { ...CONCERN_SHARED.results, pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) },
     home: c.home.map((h) => ({
       title: h.title,
       category: h.category,

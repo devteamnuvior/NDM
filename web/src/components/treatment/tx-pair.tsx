@@ -11,7 +11,7 @@ export function TxPair({ pair: t, number }: { pair: TreatmentPage["pair"]; numbe
   return (
     <RevealSection id="combinations" aria-labelledby="pair-title" className="relative z-10 scroll-mt-[170px] bg-ndm-paper px-[var(--gx)] py-[clamp(64px,7vw,104px)]">
       <TxHead number={number} tag={t.tag} headingId="pair-title" lead={t.lead} strong={t.strong} text={t.text} />
-      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-0 md:p-2`}>
+      <ol role="list" className={`${TX_WRAP} rv tx-when relative mt-[clamp(28px,3.4vw,44px)] grid gap-3 rounded-[26px] p-3 md:grid-cols-2 md:gap-4 md:p-2`}>
         {t.groups.map(([when, items], i) => (
           <li key={when} className={`relative rounded-[20px] p-5 md:p-7 ${i ? "bg-white/70" : "bg-white shadow-[0_18px_40px_-30px_rgba(15,60,95,.45)]"}`}>
             <p className="flex items-center gap-3 font-aeonik text-[clamp(19px,1.6vw,22px)] leading-[1.2] tracking-[-0.01em] text-ndm-ink">
@@ -28,7 +28,7 @@ export function TxPair({ pair: t, number }: { pair: TreatmentPage["pair"]; numbe
               ))}
             </ul>
             {i === 0 && (
-              <span aria-hidden="true" className="tx-when-arrow absolute top-1/2 -right-5 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid">
+              <span aria-hidden="true" className="tx-when-arrow absolute top-1/2 -right-7 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full bg-ndm-deep text-white md:grid">
                 <IconArrow />
               </span>
             )}

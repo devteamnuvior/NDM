@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type KeyboardEvent } from "react";
+import { ProcVideos } from "@/components/treatment/proc-videos";
 import { TX_WRAP, TxTag } from "@/components/treatment/tx-head";
 import { Button } from "@/components/ui/button";
 import { IconArrow } from "@/components/ui/icons";
@@ -52,6 +53,7 @@ export function ProcOverview({ overview: o, facts, number }: ProcOverviewProps) 
           <TxTag number={number} dark={dk}>
             {o.tag}
           </TxTag>
+          {o.videos && o.videos.length > 0 && <ProcVideos items={o.videos} />}
           <TwoTone
             id="overview-title"
             dark={dk}

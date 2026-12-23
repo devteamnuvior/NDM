@@ -42,15 +42,16 @@ interface BaCompareProps {
   i: number;
   /** Play the one-time drag hint when the card scrolls into view. */
   nudge?: boolean;
+  className?: string;
 }
 
 /**
  * Compare slider: the AFTER photo underneath, the BEFORE photo on top, clipped to the left of the divider.
  * Mouse and pen grab at once (click to jump, drag to slide). Touch waits for a sideways move or a tap, so
  * a vertical swipe over a photo still scrolls the page. Keyboard and screen readers use the native range
- * input laid over the card.
+ * input laid over the card. The frame is a square; a case with one combined photo (`c.src`) is split into its halves.
  */
-export function BaCompare({ c, i, nudge = true }: BaCompareProps) {
+export function BaCompare({ c, i, nudge = true, className = "" }: BaCompareProps) {
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef<Drag | null>(null);
   const touched = useRef(false);
@@ -176,16 +177,23 @@ export function BaCompare({ c, i, nudge = true }: BaCompareProps) {
   const at = `${pos.toFixed(3)}%`;
   const shown = Math.round(pos);
   const img = "absolute inset-0 h-full w-full object-cover";
-  /* the source photos carry their own Before/After tags in the top corners (about 157x80 of 750x690):
-     zooming 1.16x from the bottom edge crops the top 14% so the tags never show; fx keeps each face in frame */
-  const crop: CSSProperties = { objectPosition: `${c.fx}% 50%`, transformOrigin: `${c.fx}% 100%`, transform: "scale(1.16)" };
+  /* two uploaded photos, each filling the square frame */
+  const crop: CSSProperties = { objectPosition: `${c.fx ?? 50}% ${c.fy ?? 50}%` };
+  /* one combined photo (c.src): side by side (dir "x", before on the left) or stacked (dir "y", before on top); each layer
+     shows one half, enlarged to cover the square frame. Its own Before / After tags show, so ours are left out */
+  const one = c.src;
+  const tall = c.dir === "y";
+  const half = (after: boolean): CSSProperties =>
+    tall
+      ? { position: "absolute", left: "50%", height: "200%", width: "auto", maxWidth: "none", transform: "translateX(-50%)", ...(after ? { bottom: 0 } : { top: 0 }) }
+      : { position: "absolute", top: "50%", width: "200%", height: "auto", maxWidth: "none", transform: "translateY(-50%)", left: after ? "-100%" : 0 };
   const pill = "ba-pill absolute top-3 rounded-full pl-2.5 pr-2 py-[6px] font-inter text-[11.5px] font-medium uppercase leading-none tracking-[.14em] backdrop-blur-[8px]";
   const alt = (w: string) => `${w} ${(c.treat || "Aptos thread lift").toLowerCase()}, model ${c.n}`;
 
   return (
     <div
       ref={box}
-      className={`ba-box relative isolate aspect-[4/5] w-full cursor-ew-resize overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 select-none focus-within:ring-2 focus-within:ring-ndm-sky focus-within:ring-offset-2 focus-within:ring-offset-[#18222A] ${active ? "is-drag" : ""} ${tween ? "is-tween" : ""}`}
+      className={`ba-box relative isolate aspect-square w-full cursor-ew-resize overflow-hidden rounded-[22px] bg-white/5 ring-1 ring-white/10 select-none focus-within:ring-2 focus-within:ring-ndm-sky focus-within:ring-offset-2 focus-within:ring-offset-[#18222A] ${active ? "is-drag" : ""} ${tween ? "is-tween" : ""} ${className}`}
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={end}
@@ -194,16 +202,20 @@ export function BaCompare({ c, i, nudge = true }: BaCompareProps) {
     >
       {/* eslint-disable @next/next/no-img-element -- clinical photos served by the clinic's own site, cropped with a transform */}
       <div className="ba-before absolute inset-0 z-[2]" style={{ clipPath: clip, WebkitClipPath: clip }}>
-        <img src={withBase(c.before)} alt={alt("Before")} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />
-        <span aria-hidden="true" className={`${pill} left-3 bg-ndm-ink/55 text-white`} style={{ opacity: pos < 12 ? 0 : 1 }}>
-          Before
-        </span>
+        {one ? <img src={withBase(one)} alt={alt("Before")} loading="lazy" decoding="async" draggable={false} style={half(false)} /> : <img src={withBase(c.before ?? "")} alt={alt("Before")} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />}
+        {!one && (
+          <span aria-hidden="true" className={`${pill} left-3 bg-ndm-ink/55 text-white`} style={{ opacity: pos < 12 ? 0 : 1 }}>
+            Before
+          </span>
+        )}
       </div>
       <div className="absolute inset-0 z-[1]">
-        <img src={withBase(c.after)} alt={alt("After")} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />
-        <span aria-hidden="true" className={`${pill} right-3 bg-white/85 text-ndm-ink`} style={{ opacity: pos > 88 ? 0 : 1 }}>
-          After
-        </span>
+        {one ? <img src={withBase(one)} alt={alt("After")} loading="lazy" decoding="async" draggable={false} style={half(true)} /> : <img src={withBase(c.after ?? "")} alt={alt("After")} width={750} height={690} loading="lazy" decoding="async" draggable={false} className={img} style={crop} />}
+        {!one && (
+          <span aria-hidden="true" className={`${pill} right-3 bg-white/85 text-ndm-ink`} style={{ opacity: pos > 88 ? 0 : 1 }}>
+            After
+          </span>
+        )}
       </div>
       {/* eslint-enable @next/next/no-img-element */}
       <span aria-hidden="true" className="ba-line absolute inset-y-0 z-[3] w-px -translate-x-1/2 bg-white shadow-[0_0_12px_rgba(11,15,19,.35)]" style={{ left: at }} />

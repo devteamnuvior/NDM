@@ -1,5 +1,6 @@
 import "server-only";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
+import { comboDir } from "@/config/before-after";
 import { APTOS, APTOS_PRICE, APTOS_SLUG, BUILT_IN_APTOS } from "@/config/aptos";
 import { picked, priceValues } from "@/lib/procedure";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
@@ -20,7 +21,7 @@ export interface AptosView {
   description: string;
 }
 
-export type AptosSection = "what" | "how" | "safety" | "duration" | "candidate" | "expect" | "results" | "care" | "combinations" | "prices" | "sessions" | "why" | "faq";
+export type AptosSection = "what" | "about" | "areas" | "centre" | "versus" | "effects" | "how" | "safety" | "duration" | "candidate" | "expect" | "results" | "care" | "combinations" | "prices" | "sessions" | "why" | "faq";
 
 const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
@@ -31,6 +32,11 @@ const plainTitle = (name: string) => `${name.replace(/[®™]/g, "")} Toronto, F
 function sections(p: TreatmentPage, groups: TxPriceGroup[]): Record<AptosSection, boolean> {
   return {
     what: p.intro.text.length > 0,
+    about: !!p.about && p.about.body.length > 0,
+    areas: !!p.areas && p.areas.photos.length > 0,
+    centre: !!p.centre && p.centre.text.length > 0,
+    versus: !!p.versus && !!p.threads && p.threads.rows.length > 0,
+    effects: !!p.effects && p.effects.cards.length > 0,
     how: p.steps.items.length > 0,
     safety: p.safety.text.length > 0,
     duration: !!p.duration.stat,
@@ -171,13 +177,22 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       alt: c.what_image?.alt ?? "",
       position: c.what_position || undefined,
       points: c.what_points.map((x) => [x.title, x.text]),
+      mid: APTOS.intro.mid,
     },
+    /* sections with no WordPress fields yet (2026-12-15): their words and photos are the site's own */
+    about: APTOS.about,
+    areas: APTOS.areas,
+    centre: APTOS.centre,
+    versus: APTOS.versus,
+    threads: APTOS.threads,
+    effects: APTOS.effects,
     steps: {
       tag: c.how_tag || APTOS.steps.tag,
       lead: c.how_lead,
       strong: c.how_strong,
       text: c.how_text,
       items: c.how_steps.map((x) => [x.title, x.text]),
+      photo: APTOS.steps.photo,
     },
     safety: {
       tag: c.safety_tag || APTOS.safety.tag,
@@ -189,7 +204,10 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
         tag: c.product_tag,
         name: c.product_name,
         note: c.product_note,
+        sphere: APTOS.safety.product.sphere,
       },
+      photo: APTOS.safety.photo,
+      licence: APTOS.safety.licence,
       text: c.safety_text,
       safeguards: c.safeguards,
     },
@@ -203,6 +221,9 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       unit: c.lasting_unit,
       label: c.lasting_label,
       note: c.lasting_note,
+      bleed: APTOS.duration.bleed,
+      sphere: APTOS.duration.sphere,
+      facts: APTOS.duration.facts,
     },
     fit: {
       tag: c.fit_tag || APTOS.fit.tag,
@@ -225,10 +246,10 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       lead: c.results_lead,
       strong: c.results_strong,
       text: c.results_text,
-      pics: c.cases.map((r) => ({
-        src: r.image.src,
-        label: r.label || r.title,
-      })),
+      /* no case picked in WordPress: the site's own compare cards (the seven midface cases) and the gallery tile */
+      ...(c.cases.length
+        ? { pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) }
+        : { cases: APTOS.results.cases, max: APTOS.results.max, moreZoom: APTOS.results.moreZoom }),
     },
     care: {
       lead: c.care_lead,
@@ -236,6 +257,7 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       text: c.care_text,
       before: c.care_before,
       after: c.care_after,
+      photos: APTOS.care.photos,
     },
     pair: {
       tag: c.pair_tag || APTOS.pair.tag,

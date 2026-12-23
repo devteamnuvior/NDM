@@ -49,7 +49,7 @@ export function TxIntro({ intro: t, number }: { intro: TxIntroContent; number: s
                   <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-full bg-ndm-blue/10 text-ndm-deep">
                     <IconTick size={15} />
                   </span>
-                  <span className="grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:items-baseline sm:gap-4">
+                  <span className={`grid gap-1 sm:grid-cols-[minmax(110px,190px)_minmax(0,1fr)] sm:gap-4 ${t.mid ? "sm:items-center" : "sm:items-baseline"}`}>
                     <span className="font-aeonik text-[21px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">{h}</span>
                     <span className="font-inter text-[15.5px] leading-[1.55] text-ndm-ink/80">{d}</span>
                   </span>

@@ -403,9 +403,10 @@ function ndm_headless_home_schema() {
 						'type'   => 'repeater',
 						'add'    => 'Add a card',
 						'title'  => 'name',
-						'help'   => 'One card per case, in this order; the visitor drags across it to compare. Four show at a time on wide screens, the rest are reached with the arrows. A card without both photos is left out. With no card, the site\'s own cases show. Use only photos of patients who agreed to be shown, and never a prescription drug\'s name as the treatment.',
+						'help'   => 'One square card per case, in this order. Four show at a time on wide screens, the rest are reached with the arrows. A card is either two photos the visitor drags across to compare (Before photo and After photo), or one designed image that already holds both (Single image), shown whole. A card with neither is left out. With no card, the site\'s own cases show. Use only photos of patients who agreed to be shown, and never a prescription drug\'s name as the treatment.',
 						'fields' => array(
-							array( 'key' => 'before', 'label' => 'Before photo', 'type' => 'image', 'help' => 'A portrait photo, about 750 x 690 or taller. Before and after should be taken from the same angle.' ),
+							array( 'key' => 'image', 'label' => 'Single image', 'type' => 'image', 'help' => 'One square image with before on top and after below (for example 1000 x 1000). When it is set, the card shows this image whole with small Before and After tags, and the two photos below are not used.' ),
+							array( 'key' => 'before', 'label' => 'Before photo', 'type' => 'image', 'help' => 'For a card to drag: a photo that fills a square, the face near the middle. Before and after should be taken from the same angle.' ),
 							array( 'key' => 'after', 'label' => 'After photo', 'type' => 'image', 'help' => 'Same size and angle as the before photo.' ),
 							array( 'key' => 'name', 'label' => 'Name on the card', 'type' => 'text', 'help' => 'For example "Model 01". Never a patient\'s name. Empty: "Model" and the card\'s number.' ),
 							array( 'key' => 'treatment', 'label' => 'Treatment', 'type' => 'text', 'help' => 'For example "Aptos thread lift".' ),

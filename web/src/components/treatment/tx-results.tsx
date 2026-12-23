@@ -1,13 +1,14 @@
+/* eslint-disable @next/next/no-img-element -- case photos, as in the prototype */
 import type { CSSProperties } from "react";
 import { TX_WRAP, TxTag } from "@/components/treatment/tx-head";
 import { BaCompare } from "@/components/ui/ba-compare";
+import { BaPair } from "@/components/ui/ba-pair";
 import { Button } from "@/components/ui/button";
 import { IconArrow, IconInfo } from "@/components/ui/icons";
 import { RevealSection } from "@/components/ui/reveal-section";
 import { TwoTone } from "@/components/ui/two-tone";
-import { BA_DISCLAIMER } from "@/config/before-after";
+import { BA_DISCLAIMER, isStillCase } from "@/config/before-after";
 import { pagePath } from "@/lib/routes";
-import { TxPhoto } from "@/components/treatment/tx-photo";
 import type { TxResultsContent } from "@/types/treatment";
 import { withBase } from "@/lib/base-path";
 
@@ -19,14 +20,16 @@ const FAN = [
 ];
 
 /**
- * Results: compare cards side by side (two per row on phones). With fewer than four real cases the last
+ * Results: square cards side by side (two per row on phones). With fewer than four real cases (or always, when `max` is set) the last
  * place is a "more cases" tile that opens the gallery, rather than a repeated photo.
  * `dark` (procedure and concern pages): a deep navy band with two slow light orbs and dark glass cards.
  */
 export function TxResults({ results: t, number, dark = false }: { results: TxResultsContent; number: string; dark?: boolean }) {
   const gallery = pagePath("beforeAfter");
   const all = t.cases ?? [];
-  const cases = all.slice(0, 4);
+  const cases = all.slice(0, t.max || 4);
+  /* cases that are one still image each (a designed image, or a thread lift pair) */
+  const still = cases.length > 0 && cases.every(isStillCase);
   return (
     <RevealSection id="results" aria-labelledby="results-title" {...(dark ? { "data-nav": "dark" } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? "rs-dark overflow-hidden text-white" : "bg-ndm-paper"}`}>
       {dark && (
@@ -71,9 +74,8 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
             {t.pics.map((c, i) => (
               <li key={c.src} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className={`m-0 overflow-hidden rounded-[22px] p-2.5 ${dark ? "rs-card" : "bg-white shadow-[0_22px_44px_-36px_rgba(27,36,43,.35)] ring-1 ring-ndm-ink/[.06]"}`}>
-                  <span className="relative block aspect-[431/310] overflow-hidden rounded-[16px] bg-ndm-mist">
-                    <TxPhoto src={c.src} alt={`${c.label}, before and after`} sizes="(min-width: 640px) 380px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-                  </span>
+                  {/* a drag slider made from the combined photo, square like every Before & after card */}
+                  <BaCompare c={{ src: c.src, dir: c.dir || "y", treat: c.label, n: i + 1, id: String(i + 1).padStart(2, "0"), view: "", fx: 50 }} i={i} nudge={i === 0} className="!rounded-[16px]" />
                   <figcaption className="flex items-baseline justify-between gap-3 px-1.5 pt-3 pb-1">
                     <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? "text-white" : "text-ndm-ink"}`}>{c.label}</span>
                     <span className={`font-inter text-[12.5px] ${dark ? "text-white/60" : "text-ndm-muted"}`}>Before · After</span>
@@ -87,7 +89,7 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
             {cases.map((c, i) => (
               <li key={c.id} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className="m-0">
-                  <BaCompare c={c} i={i} nudge={i < 2} />
+                  {still ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 2} />}
                   <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? "text-white" : "text-ndm-ink"}`}>Case {c.id}</span>
                     <span className={`font-inter text-[13px] ${dark ? "text-white/60" : "text-ndm-muted"}`}>{c.view}</span>
@@ -95,23 +97,34 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
                 </figure>
               </li>
             ))}
-            {cases.length < 4 && (
+            {(t.max || cases.length < 4) && (
               <li className="rv" style={{ transitionDelay: `${0.06 * cases.length}s` }}>
-                <a href={withBase(gallery)} target="_blank" rel="noopener" className="tx-more group relative flex aspect-[4/5] w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
+                <a href={withBase(gallery)} target="_blank" rel="noopener" className="tx-more group relative flex aspect-square w-full flex-col overflow-hidden rounded-[22px] p-2.5 text-white sm:p-3.5">
                   <span aria-hidden="true" className="tx-more-mesh absolute inset-0" />
-                  <span aria-hidden="true" className="relative mx-auto mt-[6%] h-[50%] w-full">
-                    {all.slice(0, 3).map((c, k) => (
-                      /* eslint-disable-next-line @next/next/no-img-element -- case photo served by the clinic's site, as in the prototype */
-                      <img
-                        key={c.id}
-                        src={withBase(c.after)}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="tx-more-pic absolute"
-                        style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z, objectPosition: `${c.fx || 50}% 30%` } as CSSProperties}
-                      />
-                    ))}
+                  <span aria-hidden="true" className="relative mx-auto mt-[2%] h-[42%] w-full max-sm:hidden">
+                    {/* t.moreZoom: each photo is enlarged from its bottom edge inside its frame, so the eyes stay out of view */}
+                    {all.slice(0, 3).map((c, k) =>
+                      t.moreZoom ? (
+                        <span key={c.id} className="tx-more-pic absolute overflow-hidden" style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z } as CSSProperties}>
+                          {/* a designed image (before on top, after below): only its lower half, the after photo */}
+                          {c.img ? (
+                            <img src={withBase(c.img)} alt="" loading="lazy" decoding="async" style={{ position: "absolute", bottom: 0, left: "50%", height: "200%", width: "auto", maxWidth: "none", transform: "translateX(-50%)" }} />
+                          ) : (
+                            <img src={withBase(c.after ?? "")} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: "50% 100%" }} />
+                          )}
+                        </span>
+                      ) : (
+                        <img
+                          key={c.id}
+                          src={withBase(c.after ?? c.img ?? "")}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          className="tx-more-pic absolute"
+                          style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z, objectPosition: `${c.fx || 50}% 30%` } as CSSProperties}
+                        />
+                      ),
+                    )}
                   </span>
                   <span className="tx-more-glass relative mt-auto flex items-end justify-between gap-2 rounded-[14px] p-2.5 sm:rounded-[16px] sm:p-4">
                     <span className="min-w-0">

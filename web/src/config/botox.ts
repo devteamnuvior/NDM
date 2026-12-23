@@ -144,6 +144,11 @@ export const BOTOX: ProcedurePage = {
     "lead": "What can I expect",
     "strong": "from Botox® treatment?",
     "dark": true,
+    "videos": [
+      { "img": "/assets/botox/video-welcome.webp", "tag": "NewDermaMed", "title": "Welcome to the Scientific Department", "time": "1:12" },
+      { "img": "/assets/botox/video-skin-booster.webp", "tag": "Chapter 01", "title": "What is a skin booster?", "time": "2:48" },
+      { "img": "/assets/botox/video-questions.webp", "tag": "Chapter 09", "title": "Your questions, answered", "time": "3:05" }
+    ],
     "tabs": [
       {
         "label": "Treatment Overview",

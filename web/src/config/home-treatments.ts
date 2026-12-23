@@ -199,7 +199,7 @@ export const TREATMENT_TABS: TreatmentTab[] = [
       },
       {
         "name": "Microneedling",
-        "text": "Collagen induction with Dermapen 4, with options to add PRP, PDRN or exosomes for your skin’s needs.",
+        "text": "Collagen induction, with options to add PRP, PDRN or exosomes for your skin’s needs.",
         "price": "",
         "href": "#/microneedling",
         "image": {

@@ -303,7 +303,7 @@
      "slug": "microneedling",
      "title": "Microneedling",
      "href": "https://newdermamedlaserclinic.com/skin/aesthetic/microneedling",
-     "text": "Collagen induction with Dermapen 4, with PRP or exosomes as options for your skin's needs.",
+     "text": "Collagen induction, with PRP or exosomes as options for your skin's needs.",
      "areas": [
       "face",
       "skin"
@@ -1175,16 +1175,6 @@
     {
      "title": "CoolSculpting®",
      "href": "https://newdermamedlaserclinic.com/body/coolsculpting"
-    }
-   ]
-  },
-  {
-   "name": "Dermapen 4",
-   "what": "A microneedling pen for collagen induction, with PRP or exosomes as options.",
-   "links": [
-    {
-     "title": "Microneedling",
-     "href": "https://newdermamedlaserclinic.com/skin/aesthetic/microneedling"
     }
    ]
   },

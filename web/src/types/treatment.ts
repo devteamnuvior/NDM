@@ -22,20 +22,54 @@ export interface TreatmentPage {
   /** Section bar: [section id, label], in page order. */
   nav: [id: string, label: string][];
   intro: TxIntroContent;
-  steps: { tag: string; lead: string; strong: string; text: string; items: [title: string, text: string][] };
+  /** `photo`: the steps stack on the left, joined by a line down their numbers, beside this photo (an empty `src` keeps a frame in its place). */
+  steps: { tag: string; lead: string; strong: string; text: string; items: [title: string, text: string][]; photo?: { src: string; alt: string; pos?: string } };
+  /** About the treatment: two parts, each beside a photo. */
+  about?: TxAboutContent;
+  /** Treatment areas: tall photo cards with a label each. */
+  areas?: { tag: string; lead: string; strong: string; text: string; photos: { src: string; label: string; alt: string }[] };
+  /** Training centre: words beside a collage of photos. */
+  centre?: TxCentreContent;
+  /** Compare: the heading of the thread table (`threads`). */
+  versus?: { lead: string; strong: string };
+  threads?: { text: string; head: string; cols: string[]; rows: string[][]; note: string };
+  /** Side effects: what is normal and when to call, two cards of [title, points, note]. */
+  effects?: { tag: string; lead: string; strong: string; text: string; cards: [title: string, items: string[], note: string][] };
   safety: {
     tag: string;
     lead: string;
     strong: string;
-    product: { img: string; alt: string; tag: string; name: string; note: string };
+    /** `sphere`: the NAMICA badge beside the box (a file under /assets); left out, the one nuvior.com serves. */
+    product: { img: string; alt: string; tag: string; name: string; note: string; sphere?: string };
+    /** A photo before the words. */
+    photo?: { src: string; alt: string };
+    /** The licence words on the product card: the label beside the red maple leaf and the line under the product. */
+    licence?: { label: string; line: string; sub: string };
     text: string[];
     safeguards: string[];
   };
-  duration: { lead: string; strong: string; text: string; logo: string; logoAlt: string; stat: string; unit: string; label: string; note: string };
+  duration: {
+    lead: string;
+    strong: string;
+    text: string;
+    logo: string;
+    logoAlt: string;
+    stat: string;
+    unit: string;
+    label: string;
+    note: string;
+    /** A full-width band that opens from the content width to both sides as it scrolls into view. */
+    bleed?: boolean;
+    /** The glowing sphere on the band (a file under /assets). */
+    sphere?: string;
+    /** Three numbers under the band's words: [figure, label]. */
+    facts?: [figure: string, label: string][];
+  };
   fit: { tag: string; lead: string; strong: string; text: string; yes: string[]; no: string[]; img: string; alt: string; position: string };
   expect: { tag?: string; lead: string; strong: string; text?: string; items: [when: string, title: string, text: string][] };
   results: TxResultsContent;
-  care: { lead: string; strong: string; text: string; before: string[]; after: string[] };
+  /** `photos`: a photo across the top of each card (before, after), `pos` its focus. */
+  care: { lead: string; strong: string; text: string; before: string[]; after: string[]; photos?: { src: string; pos: string }[] };
   pair: {
     tag: string;
     lead: string;
@@ -80,6 +114,8 @@ export interface TxIntroContent {
   /** The frame's own shape ("1 / 1"), for a diagram that must show whole; left out, the usual wide frame. */
   ratio?: string;
   points: [title: string, text: string][];
+  /** Centre each point's title against its text (baseline when left out). */
+  mid?: boolean;
 }
 
 export interface TxResultsContent {
@@ -88,8 +124,37 @@ export interface TxResultsContent {
   text: string;
   /** Compare cards (a before and an after photo each). */
   cases?: BeforeAfterCase[];
-  /** Or: photos that already show before and after side by side (files under /assets). */
-  pics?: { src: string; label: string }[];
+  /** Or: combined photos that already show before and after; each becomes a slider split into its halves. */
+  /** `dir`: how the photo is laid out, "x" side by side or "y" stacked (stacked when left out). */
+  pics?: { src: string; label: string; dir?: "x" | "y" }[];
+  /** How many compare cards show beside the gallery tile (four, and the tile only when there is room, when left out). */
+  max?: number;
+  /** The gallery tile's three photos enlarged from their bottom edge by this factor, so the eyes stay out of view. */
+  moreZoom?: number;
+}
+
+export interface TxAboutContent {
+  tag: string;
+  lead: string;
+  strong: string;
+  sentence: string;
+  body: string[];
+  diff: string;
+  /** One photo beside each part (files under /assets). */
+  pics: { src: string; alt: string; tag: string }[];
+  checks: string[];
+}
+
+export interface TxCentreContent {
+  tag: string;
+  lead: string;
+  strong: string;
+  text: string[];
+  link: [label: string, href: string];
+  foot: string;
+  /** The collage: `pos` = [column, columns wide, row, rows tall] on a 12 by 8 grid (wide screens), `fit` the photo's focus,
+      `main` the tile that leads on phones, `wide` a tile phones leave out. */
+  photos: { src: string; alt: string; pos: [number, number, number, number]; fit: string; main?: boolean; wide?: boolean }[];
 }
 
 export interface TxWhyContent {
@@ -107,7 +172,7 @@ export interface ProcedurePage extends TxHeroContent {
   nav: [id: string, label: string][];
   intro: TxIntroContent;
   film: { src: string; poster: string; lead: string; strong: string; text: string; chips: string[] };
-  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
+  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; /** Video cards under the tag, above the heading: the first is the large one. */ videos?: ProcVideo[]; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
   choose: { img: string; alt: string; tag: string; lead: string; strong: string; text?: string; cards: [title: string, text: string][] };
   reel: { src: string; poster: string; tag: string; lead: string; strong: string; text: string };
   why: TxWhyContent;
@@ -133,4 +198,12 @@ export interface ProcedurePage extends TxHeroContent {
   };
   faq: { lead: string; strong: string; sub: string };
   faqs: [question: string, answer: string][];
+}
+
+/** One video card of a procedure's About section: its cover (a file under /assets), tag, title and length. */
+export interface ProcVideo {
+  img: string;
+  tag: string;
+  title: string;
+  time: string;
 }
