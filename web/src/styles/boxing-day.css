@@ -34,6 +34,51 @@ html.vbx .bx-num.v2-gold{background:linear-gradient(100deg,#fff 0%,#BDE7FA 22%,#
 
 
 
+/* the four facts under the hero: one slim row, each fact with a two-tone mark that moves on hover */
+.bx-facts{background:#0A1722;border-top:1px solid rgba(255,255,255,.1);padding:0 var(--gx);font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
+.bx-facts ul{list-style:none;margin:0 auto;padding:0;max-width:calc(1280px - 2*var(--gx));display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.bx-facts li{display:flex;align-items:center;gap:10px;min-width:0;padding:11px 0}
+.bx-facts li:nth-child(even){padding-left:14px;border-left:1px solid rgba(255,255,255,.1)}
+.bx-facts li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.1)}
+.bx-mk{flex:none;width:30px;height:30px;overflow:visible;color:#5CC8F2}
+.bx-mk .tint{fill:rgba(38,177,231,.24)}
+.bx-mk *{transform-box:fill-box;transform-origin:center}
+.bx-facts .tx{min-width:0}
+.bx-facts b{display:block;font-size:13.5px;font-weight:700;line-height:1.25}
+.bx-facts small{display:block;margin-top:1px;font-size:12px;line-height:1.3;color:#A9BAC8}
+.bx-mk.is-scan .beam{opacity:0}
+@media (min-width:1024px){
+  .bx-facts ul{grid-template-columns:repeat(4,auto);justify-content:space-between}
+  .bx-facts li,.bx-facts li:nth-child(even){gap:11px;padding:13px 0;border:0}
+  .bx-mk{width:32px;height:32px}
+  .bx-facts b{font-size:14px}
+  .bx-facts small{font-size:12.5px}
+}
+@media (min-width:1280px){
+  .bx-facts .tx{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .bx-facts b,.bx-facts small{display:inline;margin:0;font-size:14px}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .bx-facts li{cursor:default}
+  .bx-facts li b{transition:color .25s}
+  .bx-facts li:hover b{color:#9BDCF7}
+  .bx-facts li:hover .is-award{animation:bxSwing .9s ease-in-out}
+  .bx-facts li:hover .is-award .star{animation:bxStar .9s cubic-bezier(.3,1.4,.5,1)}
+  .bx-facts li:hover .is-award .dash{animation:bxTurn 2.4s linear infinite}
+  .bx-facts li:hover .is-years .ring{animation:bxTurn 2.6s linear infinite}
+  .bx-facts li:hover .is-years .tick{animation:bxTurn 2.6s linear infinite reverse}
+  .bx-facts li:hover .is-scan .beam{animation:bxBeam 1.5s ease-in-out infinite}
+  .bx-facts li:hover .is-pins .p1{animation:bxHop .8s ease-in-out infinite}
+  .bx-facts li:hover .is-pins .p2{animation:bxHop .8s ease-in-out .18s infinite}
+  .bx-facts li:hover .is-pins .wave{animation:bxWave .8s ease-in-out infinite}
+}
+@keyframes bxSwing{0%,100%{transform:rotate(0)}25%{transform:rotate(-11deg)}60%{transform:rotate(8deg)}82%{transform:rotate(-3deg)}}
+@keyframes bxStar{0%{transform:scale(1) rotate(0)}45%{transform:scale(1.5) rotate(72deg)}100%{transform:scale(1) rotate(144deg)}}
+@keyframes bxTurn{to{transform:rotate(360deg)}}
+@keyframes bxBeam{0%{opacity:0;transform:translateY(-9px)}15%,85%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+@keyframes bxHop{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+@keyframes bxWave{0%,100%{transform:scale(1);opacity:.55}45%{transform:scale(.72);opacity:.25}}
+
 /* the price list */
 .bx-sec{background:#FAFAF8}
 .bx-wl{--bx-ink:#1B242B;--bx-muted:#5A646C;--bx-faint:#8A949B;--bx-line:rgba(27,36,43,.24);--bx-soft:#E3E3E0;--bx-bg:#FAFAF8;--bx-red:#C8101C;--bx-badge:#D3121F;--bx-acc:#0F80C3;--bx-save:#0B5F93;list-style:none;margin:0;padding:0;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:var(--bx-ink)}
