@@ -61,7 +61,7 @@ const go = (id: string) => (e?: MouseEvent) => {
 /* ------------------------------------------------------------------ words */
 
 /** The page's words: the VIP Sale's, or Black Friday's on /black-friday (same layout, its own colours). */
-const Words = createContext<SaleWords>(VIP_WORDS);
+export const Words = createContext<SaleWords>(VIP_WORDS);
 const useWords = () => useContext(Words);
 
 /* ------------------------------------------------------------------ tracking */
@@ -142,12 +142,12 @@ const leftWords = (t: Clock): string => {
 
 /* ------------------------------------------------------------------ small pieces */
 
-const Tag = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
+export const Tag = ({ children, dark = false }: { children: ReactNode; dark?: boolean }) => (
   <p className={`flex items-center gap-2.5 font-inter text-[11.5px] font-semibold uppercase tracking-[.17em] ${dark ? "text-[color:var(--v-F0D79B)]" : "text-[color:var(--v-7A5A16)]"}`}><i aria-hidden="true" className="size-[7px] rounded-full bg-[color:var(--v-C9A24E)]" />{children}</p>
 );
 
 /** Every h2: two colours, the second on its own line. */
-const Title = ({ id, lead, strong, dark = false }: { id: string; lead: string; strong: string; dark?: boolean }) => (
+export const Title = ({ id, lead, strong, dark = false }: { id: string; lead: string; strong: string; dark?: boolean }) => (
   <h2 id={id} className={`mt-3 font-aeonik text-[clamp(31px,3.6vw,50px)] font-normal leading-[1.06] tracking-[-0.03em] ${dark ? "text-white" : "text-ndm-ink"}`}>{lead}<br /><span className={`tt-strong ${dark ? "text-[color:var(--v-E2C27A)]" : "text-[color:var(--v-0C72AE)]"}`}>{strong}</span></h2>
 );
 
@@ -212,7 +212,8 @@ function Dropdown({ label, value, options, onChange, wide = false }: { label: st
 
 /* ------------------------------------------------------------------ header */
 
-function Header({ count, day, openList }: { count: number; day: string; openList: () => void }) {
+/** `openList` left out: a page with no list of its own (Boxing Day) shows no list button. */
+export function Header({ count, day, openList }: { count: number; day: string; openList?: () => void }) {
   const VIP2 = useWords();
   const [calls, setCalls] = useState(false);
   return (
@@ -250,9 +251,9 @@ function Header({ count, day, openList }: { count: number; day: string; openList
                 </ul>
               )}
             </div>
-            <button type="button" onClick={openList} className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--v-0B1B29)] pl-3.5 pr-2 font-inter text-[14px] font-semibold text-white min-[360px]:gap-2.5 min-[360px]:pl-4">
+            {openList && <button type="button" onClick={openList} className="inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-full bg-[color:var(--v-0B1B29)] pl-3.5 pr-2 font-inter text-[14px] font-semibold text-white min-[360px]:gap-2.5 min-[360px]:pl-4">
               <span className="max-[359px]:hidden">{VIP2.name}</span><span className="min-[360px]:hidden">My list</span><b id="v2-list-count" className={`vip-off fly-${VIP2.page.fly}-ring grid h-7 min-w-7 place-items-center rounded-full px-1.5 text-[12.5px] tabular-nums`}>{count}</b>
-            </button>
+            </button>}
           </div>
         </div>
       </header>
@@ -309,7 +310,7 @@ const SPARKS: [number, number, number, number][] = [[4, 9, 14, 0], [27, 6, 10, -
 const holiday = (words: SaleWords) => words.page.decor === "holiday";
 
 /** Ornaments hanging on their ribbons: the hero's, with its stars, or a small group (`corner`) for a light section. */
-function HolidayHang({ corner = false }: { corner?: boolean }) {
+export function HolidayHang({ corner = false }: { corner?: boolean }) {
   const list = corner ? CORNER : ORNAMENTS;
   return (
     <div aria-hidden="true" className={corner ? "hol-corner" : "hol-hang"}>
@@ -327,7 +328,7 @@ const SNOW = [[424, 77], [84, 54], [201, 56], [106, 50], [318, 85], [69, 61], [1
 
 /** Snow settled on a button's top edge (the Holiday Sale only; not on "Add to my list" or "My list", user, 2026-12-07).
  * It sits under the button's words and over its colour (the button is its own stacking context, the snow z-index -1). */
-function SnowCap({ kind, flip = false }: { kind: number; flip?: boolean }) {
+export function SnowCap({ kind, flip = false }: { kind: number; flip?: boolean }) {
   const words = useWords();
   if (!holiday(words)) return null;
   const s = SNOW[kind];
@@ -396,7 +397,7 @@ function Hero({ view, t, day, best, top, inList, toggle }: { view: SaleView; t: 
 }
 
 /** Who the clinic is, in one line under the hero: the award, the years, the free first visit, both locations. */
-function Strip() {
+export function Strip() {
   const VIP2 = useWords();
   const s = VIP2.strip;
   return (
@@ -504,7 +505,7 @@ function Awards() {
   );
 }
 
-function Clinic() {
+export function Clinic() {
   const VIP2 = useWords();
   const c = VIP2.clinic;
   return (
@@ -773,7 +774,7 @@ function useOpenNow(): { open: boolean; text: string } | null {
 /* The footer, after dermahub.ca's (a light ground with soft glows, the logo and a status pill above a hairline, then
    cards), kept to what a visitor from an ad needs: both clinics with a number to call, the hours, one button back
    to the prices, and the sale's terms. */
-function Footer() {
+export function Footer() {
   const VIP2 = useWords();
   const f = VIP2.footer;
   const now = useOpenNow();
