@@ -151,12 +151,10 @@ const Price = ({ was, now, unit, low }: { was?: string; now: string; unit?: stri
 /** The gift on a package: a small dark card with the three gifts' photos, that opens the sheet. */
 const GiftStrip = ({ wide, onClick }: { wide: boolean; onClick: () => void }) => (
   <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className={`bx-gs ${wide ? "is-wide" : "is-narrow"}`}>
-    <span className="pics">
-      {BOXING_GIFT.items.map((g) => <img key={g.name} src={withBase(g.photo)} alt="" width="56" height="56" loading="lazy" decoding="async" style={{ objectPosition: g.pos }} />)}
-    </span>
-    <span className="t"><small>Free gift</small><b><i>Exosome</i> treatment + 2 gifts</b></span>
+    <img src={withBase(BOXING_GIFT.items[0].photo)} alt="" width="56" height="56" loading="lazy" decoding="async" />
+    <span className="t"><b>Free gift:</b> Exosome treatment + 2 gifts</span>
     <span className="val">{BOXING_GIFT.value}</span>
-    <span className="v"><span>See gift</span><IconChevron /></span>
+    <IconChevron />
   </button>
 );
 
