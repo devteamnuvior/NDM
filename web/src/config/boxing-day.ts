@@ -4,7 +4,8 @@ import prices from "./boxing-day-prices.json";
 
 /*
  * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build: the Holiday Sale page's header, hero look,
- * clinic and awards sections and footer (components/sale/vip-sale-v2.tsx, class "vip vhol" on <html>) around the
+ * clinic and awards sections and footer (components/sale/vip-sale-v2.tsx) in the site's own blue, with no holiday
+ * dressing (class "vip vbx" on <html>; user, 2026-12-23) around the
  * Boxing Day price list of the team's planning sheet ("NDM Boxing Day: team plan, website material and pricing",
  * tab "Price changed already", read Dec 22, 2026), drawn in that sheet's design "Exosome bar at the bottom".
  *
@@ -52,7 +53,7 @@ export const BOXING_HERO = {
 
 export const BOXING_DAY: SaleWords = {
   ...HOLIDAY_SALE,
-  page: { ...HOLIDAY_SALE.page, name: "Boxing Day", heading: ["Boxing", "Day"], nav: "Boxing Day prices", navLabel: "Boxing Day page", ended: "The Boxing Day sale has ended", event: "boxing_day" },
+  page: { ...HOLIDAY_SALE.page, logo: "/assets/icons/logo-color.svg", decor: "", name: "Boxing Day", heading: ["Boxing", "Day"], nav: "Boxing Day prices", navLabel: "Boxing Day page", ended: "The Boxing Day sale has ended", event: "boxing_day" },
   title: "Boxing Day Sale 2026: Treatment Packages | NewDermaMed Toronto",
   description: `The NewDermaMed Boxing Day sale, ${BOXING_DATES}, at our Uptown and Downtown Toronto clinics. Selected packages come with a free Exosome treatment and two home care gifts.`,
   bar: [`Boxing Day sale, ${BOXING_DATES}`, "New clients welcome", "Free Exosome treatment + 2 gifts with selected packages"],

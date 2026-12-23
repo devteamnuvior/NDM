@@ -9,7 +9,7 @@
  * The prices are a copy of that sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
  */
 import { useEffect, useState, type MouseEvent } from "react";
-import { Clinic, Footer, Header, HolidayHang, SnowCap, Strip, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
+import { Clinic, Footer, Header, Strip, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { BOXING_DATES, BOXING_DAY, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { useOnScroll } from "@/hooks/use-on-scroll";
 import { withBase } from "@/lib/base-path";
@@ -50,7 +50,6 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
   return (
     <section aria-labelledby="v2-title" className="vip-hero bx-hero relative isolate overflow-hidden text-white">
       <img src={optimized(PHOTO.src, 1080)} srcSet={optimizedSrcSet(PHOTO.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={PHOTO.width} height={PHOTO.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
-      <HolidayHang />
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
           <p className="inline-flex items-center gap-2.5 rounded-full border border-white/[.16] bg-white/[.08] px-3.5 py-2 font-inter text-[11px] font-semibold uppercase leading-[1.2] tracking-[.14em] text-[color:var(--v-E6EDF5)] sm:text-[11.5px] sm:tracking-[.17em]"><i aria-hidden="true" className="vip-live shrink-0" />{h.pill}</p>
@@ -66,7 +65,7 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
           <p className="bx-ex"><span>{h.badge[0]}</span><span>{h.badge[1]}</span></p>
           <p className="mt-4 max-w-[44ch] font-inter text-[16px] leading-[1.6] text-[color:var(--v-C4CEDA)] sm:text-[17px]">{h.sub[0]}<strong className="font-semibold text-white">{h.sub[1]}</strong>{h.sub[2]}</p>
           <div id="v2-cta" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3.5">
-            <a href="#vip-list" onClick={toList} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full"><SnowCap kind={0} />{h.button}</a>
+            <a href="#vip-list" onClick={toList} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full">{h.button}</a>
             <button type="button" aria-haspopup="dialog" onClick={openGift} className="bx-ghost max-sm:w-full">{h.gift}</button>
           </div>
           <p className="mt-5 max-w-[52ch] font-inter text-[12.5px] leading-[1.55] text-white/60">{h.fine}</p>
@@ -269,7 +268,6 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
         <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
       </main>
       <Footer />
-      <div aria-hidden="true" className="hol-snow"><i /><i /><i /></div>
       <GiftBar show={past && !gift} onClick={() => setGift(ALL)} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
     </Words.Provider>
