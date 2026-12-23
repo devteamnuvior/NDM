@@ -6,12 +6,76 @@
 
 /* hero: the Holiday Sale hero with one more line and the gift tag */
 .bx-plus{flex:1 0 100%;margin-top:6px;font-family:Fraunces,Georgia,serif;font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.02em}
-.bx-ex{display:inline-flex;flex-wrap:wrap;margin-top:18px;border-radius:14px;overflow:hidden;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:.07em;line-height:1.25;text-transform:uppercase}
-.bx-ex span{padding:10px 15px;background:#fff;color:#0B0B0C}
-.bx-ex span+span{background:#D3121F;color:#fff}
+.bx-ex{display:inline-flex;max-width:100%;margin-top:18px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:min(13px,2.86vw);font-weight:800;letter-spacing:.06em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.bx-ex span{padding:9px 14px 9px 16px;border-radius:999px 0 0 999px;background:#fff;color:#0B0B0C}
+.bx-ex span+span{padding:9px 16px 9px 12px;border-radius:0 999px 999px 0;background:#D3121F;color:#fff}
 .bx-ghost{height:54px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:"Helvetica Neue",Inter,Arial,sans-serif;font-size:15.5px;font-weight:600;cursor:pointer;transition:background .2s}
 .bx-ghost:hover,.bx-ghost:focus-visible{background:rgba(255,255,255,.2)}
-@media (max-width:639px){.bx-ex{display:flex;flex-direction:column;font-size:12.5px}.bx-ex span{padding:9px 13px}}
+@media (max-width:639px){.bx-ex span{padding:8px 9px 8px 12px}.bx-ex span+span{padding:8px 12px 8px 8px}}
+
+/* the big percentage: it counts up, lands with a small pop, then a light keeps passing over it */
+@property --bx-n{syntax:"<integer>";initial-value:0;inherits:false}
+.bx-num{display:inline-block;transform-origin:20% 80%}
+.bx-num i{font-style:normal;--bx-n:var(--to);counter-reset:bxn var(--bx-n)}
+.bx-num i::before{content:counter(bxn)}
+html.vbx .bx-num.v2-gold{background:linear-gradient(100deg,#fff 0%,#BDE7FA 22%,#5CC8F2 38%,#fff 50%,#BDE7FA 64%,#5CC8F2 82%,#fff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(38,177,231,.35))}
+@media (prefers-reduced-motion:no-preference){
+  .bx-num{animation:bxPop 1.7s cubic-bezier(.2,.9,.25,1) both,bxSheen 4.2s linear 1.7s infinite,bxGlow 2.8s ease-in-out 1.7s infinite alternate}
+  .bx-num i{animation:bxCount 1.5s cubic-bezier(.16,.8,.3,1) both}
+  .bx-plus{animation:bxRise .7s ease-out 1.25s both}
+  .bx-ex{animation:bxRise .7s ease-out 1.45s both}
+}
+@keyframes bxCount{from{--bx-n:0}to{--bx-n:var(--to)}}
+@keyframes bxPop{0%{opacity:0;transform:scale(.72) translateY(14px);letter-spacing:.04em}55%{opacity:1}86%{transform:scale(1.07)}100%{transform:none;letter-spacing:-.03em}}
+@keyframes bxSheen{from{background-position:130% 0}to{background-position:-130% 0}}
+@keyframes bxGlow{from{filter:drop-shadow(0 0 18px rgba(38,177,231,.22))}to{filter:drop-shadow(0 0 40px rgba(38,177,231,.6))}}
+@keyframes bxRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* the gift beside the words: one large card and two small ones, on glass */
+.bx-gifts{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
+.bx-gifts-l{margin:0 0 14px;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#CFE6F5}
+.bx-gifts-g{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.bx-gc{position:relative;display:flex;min-width:0;overflow:hidden;border-radius:22px;background:rgba(10,22,33,.74);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -32px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bx-gc .ph{position:relative;display:block;flex:none;background:#EDEDEA;overflow:hidden}
+.bx-gc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bx-gc:hover .ph img{transform:scale(1.05)}
+.bx-gc .tx{display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:1;padding:14px 14px 15px}
+.bx-gc .tg{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0B0B0C;background:#fff;border-radius:999px;padding:4px 9px}
+.bx-gc .tg.is-home{color:#fff;background:#0F80C3}
+.bx-gc b{display:block;margin-top:9px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:18px;line-height:1.14;letter-spacing:-.01em}
+.bx-gc .d{display:block;margin-top:5px;font-size:12.5px;line-height:1.4;color:#B9C7D3}
+.bx-gc .v{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:11px;font-size:13px}
+.bx-gc .v s{color:#93A4B3}
+.bx-gc .v em,.bx-gsum em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:#D3121F;border-radius:999px;padding:4px 9px}
+.bx-gc.is-main{grid-column:1/-1}
+.bx-gc.is-main .ph{width:40%;min-height:176px}
+.bx-gc.is-main b{font-size:21px}
+.bx-gc.is-side{flex-direction:column}
+.bx-gc.is-side .ph{aspect-ratio:4/3}
+.bx-gplus{display:none}
+.bx-gsum{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:11px 12px 11px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.bx-gsum span{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B9C7D3}
+.bx-gsum b{margin-right:auto;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:-.01em}
+@media (max-width:1023px){.bx-gifts{max-width:560px}}
+@media (min-width:1024px){
+  .bx-gifts-g{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:14px}
+  .bx-gc.is-main{grid-column:1;grid-row:1/3;flex-direction:column}
+  .bx-gc.is-main .ph{width:auto;flex:1;min-height:220px}
+  .bx-gc.is-main .tx{flex:none;padding:18px 18px 19px}
+  .bx-gc.is-main b{font-size:25px}
+  .bx-gc.is-side{flex-direction:row}
+  .bx-gc.is-side .ph{width:40%;aspect-ratio:auto;min-height:168px}
+  .bx-gplus{position:absolute;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0A4F7A;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+  .bx-gplus.is-1{left:51%;top:25%;transform:translate(-50%,-50%)}
+  .bx-gplus.is-2{left:75.5%;top:50%;transform:translate(-50%,-50%)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .bx-gifts-l,.bx-gc,.bx-gsum{animation:bxRise .8s cubic-bezier(.2,.8,.2,1) both}
+  .bx-gc.is-main{animation-delay:.25s}.bx-gc.is-side{animation-delay:.42s}.bx-gc.is-side+.bx-gc.is-side{animation-delay:.58s}.bx-gsum{animation-delay:.78s}
+  .bx-gplus{animation:bxPlus .5s cubic-bezier(.3,1.6,.5,1) 1s both}
+}
+@keyframes bxPlus{from{opacity:0;scale:.2}to{opacity:1;scale:1}}
+@media (min-width:1024px){html.vbx .bx-hero .vip-hero-pic{opacity:.34}}
 
 /* the price list */
 .bx-sec{background:#FAFAF8}

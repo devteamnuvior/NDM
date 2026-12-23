@@ -8,7 +8,7 @@
  * the screen and the sheet it opens) follow the team's planning sheet, design "Exosome bar at the bottom".
  * The prices are a copy of that sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
  */
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Strip, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { BOXING_DATES, BOXING_DAY, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { useOnScroll } from "@/hooks/use-on-scroll";
@@ -45,6 +45,34 @@ const IconCross = () => <svg {...svg} strokeWidth="2.6"><path d="M6 6l12 12M18 6
 
 /* ------------------------------------------------------------------ hero */
 
+/** The gift beside the hero's words: the treatment in the clinic as the large card, the two home care gifts beside it. */
+function Gifts() {
+  const [main, ...rest] = BOXING_GIFT.items;
+  const card = (g: (typeof BOXING_GIFT.items)[number], photo: string, pos: string, cls: string) => (
+    <li key={g.name} className={`bx-gc ${cls}`}>
+      <span className="ph"><img src={withBase(photo)} alt="" decoding="async" style={{ objectPosition: pos }} /></span>
+      <span className="tx">
+        <span className={`tg${g.home ? " is-home" : ""}`}>{g.tag}</span>
+        <b>{g.name}</b>
+        <span className="d">{g.text}</span>
+        <span className="v"><s>{g.value}</s><em>Free</em></span>
+      </span>
+    </li>
+  );
+  return (
+    <div className="bx-gifts">
+      <p className="bx-gifts-l">All three, free with selected packages</p>
+      <ul role="list" className="bx-gifts-g">
+        {card(main, HOURGLASS, "center 78%", "is-main")}
+        {rest.map((g) => card(g, g.photo, g.pos, "is-side"))}
+        <li aria-hidden="true" className="bx-gplus is-1">+</li>
+        <li aria-hidden="true" className="bx-gplus is-2">+</li>
+      </ul>
+      <p className="bx-gsum"><span>Together</span><b>{BOXING_GIFT.value}</b><em>Free</em></p>
+    </div>
+  );
+}
+
 function Hero({ best, openGift }: { best: number; openGift: () => void }) {
   const h = BOXING_HERO;
   return (
@@ -52,12 +80,11 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
       <img src={optimized(PHOTO.src, 1080)} srcSet={optimizedSrcSet(PHOTO.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={PHOTO.width} height={PHOTO.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-white/[.16] bg-white/[.08] px-3.5 py-2 font-inter text-[11px] font-semibold uppercase leading-[1.2] tracking-[.14em] text-[color:var(--v-E6EDF5)] sm:text-[11.5px] sm:tracking-[.17em]"><i aria-hidden="true" className="vip-live shrink-0" />{h.pill}</p>
-          <h1 id="v2-title" className="mt-5 font-aeonik font-normal text-white">
+          <h1 id="v2-title" className="font-aeonik font-normal text-white">
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{BOXING_DAY.page.heading[0]} <span className="tt-strong v2-shine">{BOXING_DAY.page.heading[1]}</span></span>
             <span className="mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
               <small className="font-inter text-[12px] font-semibold uppercase tracking-[.3em] text-[color:var(--v-D5DEE8)]">Up to</small>
-              <b className="v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]">{best}%</b>
+              <b className="bx-num v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]" style={{ "--to": best } as CSSProperties}><span className="sr-only">{best}%</span><i aria-hidden="true" />%</b>
               <span className="tt-strong text-[clamp(40px,4.6vw,62px)] text-white">off</span>
               <span className="bx-plus v2-shine">{h.plus}</span>
             </span>
@@ -70,7 +97,7 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
           </div>
           <p className="mt-5 max-w-[52ch] font-inter text-[12.5px] leading-[1.55] text-white/60">{h.fine}</p>
         </div>
-        <div aria-hidden="true" className="hidden lg:block" />
+        <Gifts />
       </div>
     </section>
   );
