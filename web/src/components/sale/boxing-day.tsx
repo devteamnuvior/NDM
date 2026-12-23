@@ -9,8 +9,9 @@
  * The prices are a copy of that sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
  */
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import { Clinic, Footer, Header, Strip, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
+import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { BOXING_DATES, BOXING_DAY, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
+import { CLINICS } from "@/config/site";
 import { useOnScroll } from "@/hooks/use-on-scroll";
 import { withBase } from "@/lib/base-path";
 import { byId } from "@/lib/dom";
@@ -68,7 +69,63 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
         </div>
         <div aria-hidden="true" className="hidden lg:block" />
       </div>
+      <Facts />
     </section>
+  );
+}
+
+/* ------------------------------------------------------------------ the four facts at the foot of the hero */
+
+/* Two-tone marks drawn for this strip; each has a part that moves when its fact is hovered (styles/boxing-day.css). */
+const mark = { viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+const MarkAward = () => (
+  <svg {...mark} className="bx-mk is-award">
+    <path className="tint rb" d="M11 18.5 8.5 28l7.5-3.6L23.5 28 21 18.5" />
+    <circle className="tint" cx="16" cy="12" r="8.5" />
+    <circle className="dash" cx="16" cy="12" r="5.7" strokeDasharray="1.2 2.38" strokeWidth="1.2" />
+    <path className="star" d="M16 8.3l1.15 2.33 2.57.37-1.86 1.81.44 2.56L16 14.16l-2.3 1.21.44-2.56-1.86-1.81 2.57-.37z" fill="#fff" stroke="none" />
+  </svg>
+);
+const MarkYears = () => (
+  <svg {...mark} className="bx-mk is-years">
+    <circle className="tint" cx="16" cy="16" r="9.5" stroke="none" />
+    <circle className="ring" cx="16" cy="16" r="13" strokeDasharray="5.2 3" />
+    <path className="tick" d="M16 1.5v2.6M16 27.9v2.6M1.5 16h2.6M27.9 16h2.6" strokeWidth="1.2" opacity=".6" />
+    <text x="16" y="20.1" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#fff" stroke="none" fontFamily="Manrope, Helvetica Neue, Arial, sans-serif">16</text>
+  </svg>
+);
+const MarkScan = () => (
+  <svg {...mark} className="bx-mk is-scan">
+    <path d="M4 10V7a3 3 0 0 1 3-3h3M22 4h3a3 3 0 0 1 3 3v3M28 22v3a3 3 0 0 1-3 3h-3M10 28H7a3 3 0 0 1-3-3v-3" />
+    <path className="tint" d="M16 8.5c3.3 0 5.2 2.3 5.2 5.6 0 3.9-2.3 7.4-5.2 7.4s-5.2-3.5-5.2-7.4c0-3.3 1.9-5.6 5.2-5.6z" />
+    <path d="M13.6 14.3h.01M18.4 14.3h.01" strokeWidth="2" /><path d="M14.2 17.9c1.1.8 2.5.8 3.6 0" strokeWidth="1.2" />
+    <path className="beam" d="M6.5 16h19" stroke="#fff" strokeWidth="1.4" />
+  </svg>
+);
+const MarkPins = () => (
+  <svg {...mark} className="bx-mk is-pins">
+    <ellipse className="wave" cx="16" cy="27" rx="9" ry="2.4" strokeWidth="1.2" opacity=".55" />
+    <g className="pin p2"><path className="tint" d="M22.5 21.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8z" /><circle cx="22.5" cy="13.5" r="1.5" fill="#fff" stroke="none" /></g>
+    <g className="pin p1"><path className="tint" d="M11.5 25.5s6.5-6 6.5-11.3a6.5 6.5 0 0 0-13 0c0 5.3 6.5 11.3 6.5 11.3z" /><circle cx="11.5" cy="14.2" r="2.2" fill="#fff" stroke="none" /></g>
+  </svg>
+);
+
+/** The row at the foot of the hero, over the photo: the Holiday Sale page's four facts in one slim row, each with its own mark. */
+function Facts() {
+  const s = BOXING_DAY.strip;
+  const [visit, extra] = s.visit.split(" and ");
+  const rows = [
+    { mark: <MarkAward />, a: s.award, b: s.awardYears },
+    { mark: <MarkYears />, a: s.years, b: s.yearsIn },
+    { mark: <MarkScan />, a: visit, b: extra ? `and ${extra}` : "" },
+    { mark: <MarkPins />, a: `${CLINICS.length} clinics`, b: CLINICS.map((c) => c.near).join(" · ") },
+  ];
+  return (
+    <div className="bx-facts">
+      <ul role="list" aria-label="About NewDermaMed">
+        {rows.map((r) => <li key={r.a}>{r.mark}<span className="tx"><b>{r.a}</b>{r.b && <small>{r.b}</small>}</span></li>)}
+      </ul>
+    </div>
   );
 }
 
@@ -263,7 +320,6 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       <Header count={0} day="" />
       <main id="main" data-page="vip2-sale">
         <Hero best={best} openGift={() => setGift(ALL)} />
-        <Strip />
         <Clinic />
         <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
       </main>
