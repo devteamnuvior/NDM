@@ -45,34 +45,6 @@ const IconCross = () => <svg {...svg} strokeWidth="2.6"><path d="M6 6l12 12M18 6
 
 /* ------------------------------------------------------------------ hero */
 
-/** The gift beside the hero's words: the treatment in the clinic as the large card, the two home care gifts beside it. */
-function Gifts() {
-  const [main, ...rest] = BOXING_GIFT.items;
-  const card = (g: (typeof BOXING_GIFT.items)[number], photo: string, pos: string, cls: string) => (
-    <li key={g.name} className={`bx-gc ${cls}`}>
-      <span className="ph"><img src={withBase(photo)} alt="" decoding="async" style={{ objectPosition: pos }} /></span>
-      <span className="tx">
-        <span className={`tg${g.home ? " is-home" : ""}`}>{g.tag}</span>
-        <b>{g.name}</b>
-        <span className="d">{g.text}</span>
-        <span className="v"><s>{g.value}</s><em>Free</em></span>
-      </span>
-    </li>
-  );
-  return (
-    <div className="bx-gifts">
-      <p className="bx-gifts-l">All three, free with selected packages</p>
-      <ul role="list" className="bx-gifts-g">
-        {card(main, HOURGLASS, "center 78%", "is-main")}
-        {rest.map((g) => card(g, g.photo, g.pos, "is-side"))}
-        <li aria-hidden="true" className="bx-gplus is-1">+</li>
-        <li aria-hidden="true" className="bx-gplus is-2">+</li>
-      </ul>
-      <p className="bx-gsum"><span>Together</span><b>{BOXING_GIFT.value}</b><em>Free</em></p>
-    </div>
-  );
-}
-
 function Hero({ best, openGift }: { best: number; openGift: () => void }) {
   const h = BOXING_HERO;
   return (
@@ -86,18 +58,15 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
               <small className="font-inter text-[12px] font-semibold uppercase tracking-[.3em] text-[color:var(--v-D5DEE8)]">Up to</small>
               <b className="bx-num v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]" style={{ "--to": best } as CSSProperties}><span className="sr-only">{best}</span><i aria-hidden="true" />%</b>
               <span className="tt-strong text-[clamp(40px,4.6vw,62px)] text-white">off</span>
-              <span className="bx-plus v2-shine">{h.plus}</span>
+              <span className="bx-plus">{h.plus}</span>
             </span>
           </h1>
-          <p className="bx-ex"><span>{h.badge[0]}</span><span>{h.badge[1]}</span></p>
-          <p className="mt-4 max-w-[44ch] font-inter text-[16px] leading-[1.6] text-[color:var(--v-C4CEDA)] sm:text-[17px]">{h.sub[0]}<strong className="font-semibold text-white">{h.sub[1]}</strong>{h.sub[2]}</p>
           <div id="v2-cta" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3.5">
             <a href="#vip-list" onClick={toList} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full">{h.button}</a>
             <button type="button" aria-haspopup="dialog" onClick={openGift} className="bx-ghost max-sm:w-full">{h.gift}</button>
           </div>
-          <p className="mt-5 max-w-[52ch] font-inter text-[12.5px] leading-[1.55] text-white/60">{h.fine}</p>
         </div>
-        <Gifts />
+        <div aria-hidden="true" className="hidden lg:block" />
       </div>
     </section>
   );

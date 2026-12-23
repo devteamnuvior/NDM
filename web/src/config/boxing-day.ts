@@ -43,7 +43,7 @@ export const BOXING_GIFT = {
 
 export const BOXING_HERO = {
   pill: `${BOXING_DATES} · Uptown and Downtown`,
-  plus: "+ $512 free",
+  plus: "+ $512 free Exosome treatment + 2 gifts",
   badge: ["Free Exosome treatment + 2 gifts", "$512 value"] as [string, string],
   sub: ["Selected packages come with ", "one Exosome treatment in our clinic and two home care gifts", ", free."] as [string, string, string],
   button: "Shop the Boxing Day sale",
