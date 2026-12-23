@@ -109,17 +109,19 @@ type ListedOption = PriceCategory["items"][number]["options"][number] & { produc
  * The deals of a sale, from the price list in WooCommerce: one per category named in `groups` (category
  * id -> its tab), in price-list order.
  *
- * While a sale campaign runs (`campaign`), a deal holds exactly the lines WooCommerce has in the campaign:
- * single sessions and everything outside the sale are left out, and `pct` is the best saving against the
- * struck-through price, with the checkout code where it applies. A prescription product is then listed by
- * name, quantity and price only (Health Canada C.01.044): it carries no percentage.
+ * While a sale campaign runs (`campaign`), a deal holds the lines WooCommerce has in the campaign and the lines
+ * outside it that carry an offer of their own (a struck-through price: the December offers, such as "buy one,
+ * get the second 50% off"), so the page lists every promotion the price list shows. Single sessions at their
+ * regular price are left out, and `pct` is the best saving against the struck-through price, with the checkout
+ * code where it applies. A prescription product is then listed by name, quantity and price only (Health Canada
+ * C.01.044): it carries no struck-through price, so no percentage or saving is shown beside it.
  * Without a campaign a deal holds the lines with an offer, and prescription drugs are left out.
  */
 export const saleDeals = (categories: PriceCategory[], groups: Record<string, string>, campaign = false): Deal[] =>
   categories.filter((c) => (campaign || !BFS_SKIP.includes(c.id)) && groups[c.id])
   .map((c) => {
-    const inSale = (o: Opt | ListedOption): boolean => (Array.isArray(o) ? (campaign ? o[5] !== undefined : o[2] > 0 || !!o[3]) : campaign ? !!o.sale : o.regular > 0 || !!o.tag);
-    const all: Item[] = c.items.map((it) => [it.name, it.note, (it.options as ListedOption[]).filter((o) => !campaign || inSale(o)).map((o): Opt => (campaign ? [o.label, o.price, o.regular, o.tag, o.code ?? 0, o.productId ?? 0, o.variationId ?? 0] : [o.label, o.price, o.regular, o.tag]))]);
+    const inSale = (o: Opt | ListedOption): boolean => (Array.isArray(o) ? (campaign ? o[5] !== undefined : o[2] > 0 || !!o[3]) : campaign ? !!o.sale || o.regular > 0 : o.regular > 0 || !!o.tag);
+    const all: Item[] = c.items.map((it) => [it.name, it.note, (it.options as ListedOption[]).filter((o) => !campaign || inSale(o)).map((o): Opt => (campaign ? [o.label, o.price, c.perUnit ? 0 : o.regular, c.perUnit ? undefined : o.tag, o.code ?? 0, o.productId ?? 0, o.variationId ?? 0] : [o.label, o.price, o.regular, o.tag]))]);
     const items = all.filter((it) => it[2].some(inSale));
     const offered = items.flatMap((it) => it[2].filter(inSale));
     const tags = offered.map((o) => o[3]).filter((t): t is string => !!t);

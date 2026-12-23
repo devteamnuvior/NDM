@@ -36,6 +36,7 @@ export const SALE_PRICE_CARDS: { title: string; qty: string; product: string[]; 
 
 const GROUPS: SaleCopy["deals"]["groups"] = [
   { category: "laser-hair-removal", tab: "Laser" },
+  { category: "laser-vein", tab: "Laser" },
   { category: "laser-acne-treatment", tab: "Laser" },
   { category: "laser-skin-resurfacing", tab: "Laser" },
   { category: "photo-rejuvenation", tab: "Laser" },
@@ -44,6 +45,8 @@ const GROUPS: SaleCopy["deals"]["groups"] = [
   { category: "2d-3d-laser-rejuvenation", tab: "Laser" },
   { category: "microneedling", tab: "Skin" },
   { category: "chemical-peel", tab: "Skin" },
+  { category: "facial", tab: "Skin" },
+  { category: "depigmenting-treatment", tab: "Skin" },
   { category: "botox-dysport", tab: "Injectables" },
   { category: "dermal-fillers", tab: "Injectables" },
   { category: "skin-booster-and-bio-stimulators", tab: "Injectables" },
@@ -51,9 +54,11 @@ const GROUPS: SaleCopy["deals"]["groups"] = [
   { category: "coolsculpting-tight-sculpting", tab: "Body" },
   { category: "hair-loss", tab: "Hair" },
   { category: "laser-vaginal-tightening", tab: "Wellness" },
+  { category: "snoring-treatment", tab: "Wellness" },
+  { category: "toenail-fungus-removal", tab: "Wellness" },
 ];
 
-/* the prescription product sits under no concern; facials, depigmenting and vein treatments are not in the sale */
+/* the prescription product sits under no concern */
 const CONCERNS: SaleCopy["concerns"]["items"] = [
   { name: "Unwanted hair", text: "Choose your area and laser hair removal package.", categories: ["laser-hair-removal"] },
   { name: "Lines and wrinkles", text: "Treatments that may soften lines and refresh the skin.", categories: ["dermal-fillers", "skin-booster-and-bio-stimulators", "microneedling", "laser-skin-resurfacing", "4d-rejuvalift"] },
@@ -68,7 +73,7 @@ const CONCERNS: SaleCopy["concerns"]["items"] = [
 
 const GIFT = "+$200 gift with your purchase · first 20 purchases · given in clinic";
 const FINE_PRINT =
-  "Selected packages only; single sessions at regular price. Code {{code}} applies to eligible packages. Injectables and Aptos at fixed sale prices. Not included: laser vein, facials, depigmenting, non-surgical butt lift, hip dip, snoring, toenail, Latisse, Dysport, hyperhidrosis, laser hair rejuvenation, filler single syringes, filler 3 and 4 syringes, filler combination packages, Belkyra. Consultation required. Individual results may vary.";
+  "Selected packages only; single sessions at regular price. Code {{code}} applies to eligible packages. Injectables and Aptos at fixed sale prices. Not included: non-surgical butt lift, hip dip, Latisse, laser hair rejuvenation, filler single syringes, filler combination packages, Belkyra. Consultation required. Individual results may vary.";
 const HOW: SaleCopy["how"] = [
   { title: "Choose", text: "your treatment" },
   { title: "Pick", text: "your package and add it to your plan" },

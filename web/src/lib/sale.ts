@@ -11,7 +11,7 @@ import type { SaleCopy, SalePhase, SalePriceCard, SaleView } from "@/types/sale"
 
 /*
  * What a sale landing page shows: the page's words joined with WooCommerce. The deals are the lines WooCommerce
- * has in the campaign (or, without a campaign, the lines with an offer), the sale prices are read from the price
+ * has in the campaign plus the lines with an offer of their own (or, without a campaign, the lines with an offer), the sale prices are read from the price
  * list, the phases, dates and the checkout code are the campaign's. No price or date is typed on this site.
  */
 
@@ -87,7 +87,7 @@ export async function buildSale({ look, planKey, copy: raw, mine, after }: SaleO
     : SALE_PRICE_CARDS.flatMap((card): SalePriceCard[] => {
         for (const c of categories) {
           const item = c.items.find((it) => card.product.some((name) => same(it.name, name)));
-          const option = item?.options.find((o) => same(o.label, card.option) && o.sale);
+          const option = item?.options.find((o) => same(o.label, card.option) && (o.sale || o.regular > 0));
           if (!item || !option) continue;
           const photo = photos.get(item.id);
           return [{ title: card.title, qty: card.qty, price: option.price, regular: option.regular, drug: !!card.drug, img: card.drug ? "" : (photo?.src ?? ""), set: card.drug ? undefined : photo?.set, pos: photo?.pos ?? "50% 40%", item: item.name, cat: deals.some((d) => d.id === c.id) ? c.id : null }];
