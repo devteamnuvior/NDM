@@ -56,8 +56,12 @@ sudo -u "$ACCOUNT" -H git -C "$SITE" log --oneline -1 | cut -c1-70
 echo "running from $current, building into $next"
 
 rm -rf "${WEB:?}/$next"
+# The build asks WordPress for every page: 3 workers and a 30 s limit (for the build only) keep those requests from
+# timing out, and the site's address is pinned so a failed DNS lookup in the container cannot stop a build (2026-12-23).
+site_ip=$(getent hosts newdermamedlaserclinic.com | cut -d" " -f1 | head -1)
 podman --root /root/ndm-build/storage --runroot /run/ndm-build run --rm --network host \
-  --cpus 8 --memory 4g --user 1005:1009 -e HOME=/tmp -e NEXT_DIST_DIR="$next" -e NEXT_BUILD_CPUS=8 \
+  ${site_ip:+--add-host "newdermamedlaserclinic.com:$site_ip"} \
+  --cpus 8 --memory 4g --user 1005:1009 -e HOME=/tmp -e NEXT_DIST_DIR="$next" -e NEXT_BUILD_CPUS=3 -e WORDPRESS_TIMEOUT_MS=30000 \
   -v "$WEB":/app -w /app docker.io/library/node:22-bookworm-slim npx next build
 built=$?
 
