@@ -69,11 +69,12 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
         </div>
         <div aria-hidden="true" className="hidden lg:block" />
       </div>
+      <Facts />
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ the four facts under the hero */
+/* ------------------------------------------------------------------ the four facts at the foot of the hero */
 
 /* Two-tone marks drawn for this strip; each has a part that moves when its fact is hovered (styles/boxing-day.css). */
 const mark = { viewBox: "0 0 32 32", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -109,7 +110,7 @@ const MarkPins = () => (
   </svg>
 );
 
-/** The strip under the hero: the Holiday Sale page's four facts in one slim row, each with its own mark. */
+/** The row at the foot of the hero, over the photo: the Holiday Sale page's four facts in one slim row, each with its own mark. */
 function Facts() {
   const s = BOXING_DAY.strip;
   const [visit, extra] = s.visit.split(" and ");
@@ -319,7 +320,6 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       <Header count={0} day="" />
       <main id="main" data-page="vip2-sale">
         <Hero best={best} openGift={() => setGift(ALL)} />
-        <Facts />
         <Clinic />
         <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
       </main>
