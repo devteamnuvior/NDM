@@ -9,7 +9,7 @@ done
 python3 src/build_blackfriday.py . >/dev/null 2>&1 || echo "FAIL build_blackfriday"
 python3 src/nbsp_off.py $(ls *.html | grep -v -e black-friday-live -e holiday-sale -e boxing-day) # the static copies stay as they are
 for f in *.html; do
-  case "$f" in index-fraunces.html|black-friday-live.html|holiday-sale.html|boxing-day.html) continue;; esac # no JSX in these
+  case "$f" in index-fraunces.html|black-friday-live.html|holiday-sale.html|boxing-day.html|boxing-day-ali.html) continue;; esac # no JSX in these
   node tools/jsxcheck.js "$f" --html 2>&1 | grep -q "^OK" || { echo "JSX FAIL $f"; node tools/jsxcheck.js "$f" --html 2>&1 | head -3; }
   d=$(node tools/jsxcheck.js "$f" --html | sed 's/.*top-level: //' | tr ',' '\n' | sed 's/ //g' | sort | uniq -d | tr '\n' ' ')
   [ -n "$d" ] && echo "DUP $f: $d"

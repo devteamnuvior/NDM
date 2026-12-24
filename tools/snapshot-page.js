@@ -11,13 +11,17 @@
  *   - no scripts at all: no Next.js, and no Tag Manager or Meta pixel, so opening the copy reports nothing to the
  *     clinic's analytics. While the copy is made, requests to the trackers are blocked too.
  * So the copy looks like the page but does not respond: pickers, the plan and the countdown (frozen at the moment the
- * copy was made) work only on the site itself.
+ * copy was made) work only on the site itself. A fourth argument may name a file that keeps a page's own parts working
+ * (user, 2026-12-23: tools/snapshot-boxing-day.js): `prep(page)` runs before the copy is made, `finish` in the page
+ * just before it is saved, and `script` is written into the copy.
  */
 const path = require('path');
 const fs = require('fs');
 const { chromium } = require(path.join(__dirname, '../web/node_modules/playwright'));
 
-const [, , pagePath = '/black-friday', outFile = 'black-friday-live.html', origin = 'https://newdermamedlaserclinic.com'] = process.argv;
+const [, , pagePath = '/black-friday', outFile = 'black-friday-live.html', origin = 'https://newdermamedlaserclinic.com', hookFile] = process.argv;
+const hook = hookFile ? require(path.resolve(process.cwd(), hookFile)) : {};
+const LIVE = 'https://newdermamedlaserclinic.com';
 const TRACKERS = /googletagmanager|google-analytics|doubleclick|facebook\.(net|com)|connect\.facebook|clarity\.ms|hotjar/i;
 
 const abs = (u, base) => {
@@ -57,12 +61,14 @@ async function inlineCss(css, cssUrl) {
   const page = await ctx.newPage();
   await page.goto(url, { waitUntil: 'load', timeout: 180000 });
   await page.waitForTimeout(4000);
+  if (hook.prep) await hook.prep(page);
   /* scroll through, so lazy photos load and every section's reveal has run */
   const h = await page.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < h; y += 600) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(150); }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(1500);
 
+  if (hook.finish) await page.evaluate(hook.finish);
   const snap = await page.evaluate(() => {
     const sheets = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.href);
     /* lazy photos: keep the loaded address so the copy shows them at once */
@@ -102,11 +108,14 @@ async function inlineCss(css, cssUrl) {
       inlined.set(src, `data:${type};base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`);
     }
     html = html.replace(/(<(?:img|video)\b[^>]*?\b(?:src|poster)=")([^"]+)"/g, (m, pre, src) => (inlined.has(src) ? `${pre}${inlined.get(src)}"` : m));
+    /* links to other pages open the live site: the local one is not running when the copy is read */
+    html = html.replace(/(<a\b[^>]*?\bhref=")([^"]+)"/g, (m, pre, u) => (u.startsWith(origin) ? `${pre}${LIVE}${u.slice(origin.length)}"` : m));
     console.log(`${inlined.size} photos put inside the file`);
   }
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
-  const note = `<!-- Static copy of ${url}, made ${stamp} UTC by tools/snapshot-page.js. No scripts: it looks like the page but does not respond. Refresh: node tools/snapshot-page.js ${pagePath} ${outFile} -->\n`;
-  html = html.replace(/<html\b[^>]*>/i, (m) => `${m}\n`).replace(/<\/head>/i, `${styles}</head>`);
+  const note = `<!-- Static copy of ${url}, made ${stamp} UTC by tools/snapshot-page.js. ${hook.script ? 'Its only script is the copy\'s own.' : 'No scripts: it looks like the page but does not respond.'} Refresh: node tools/snapshot-page.js ${process.argv.slice(2).join(' ')} -->\n`;
+  html = html.replace(/<html\b[^>]*>/i, (m) => `${m}\n`).replace(/<\/head>/i, () => `${styles}</head>`);
+  if (hook.script) html = html.replace(/<\/body>/i, () => `<script>${hook.script}</script></body>`);
   fs.writeFileSync(path.resolve(process.cwd(), outFile), `<!DOCTYPE html>\n${note}${html}\n`);
   console.log(`${outFile}: ${(fs.statSync(outFile).size / 1024).toFixed(0)} KB, ${snap.sheets.length} stylesheets, from ${url}`);
 })().catch((e) => { console.error(e.message); process.exit(1); });
