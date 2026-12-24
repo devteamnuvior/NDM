@@ -1,6 +1,8 @@
 /* boxing-day-ali-v2.html: the user's changes on Ali's Boxing Day page (src/build_boxing_day_2.py, 2026-12-24) */
 /* header */
-.g5-plus{flex:1 0 100%;margin-top:10px;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(40px,4.6vw,62px);line-height:1.04;letter-spacing:-.02em;color:#9BDCF7}
+.g5-big{font-size:clamp(100px,11.8vw,162px);font-weight:400;line-height:.98;letter-spacing:-.035em}
+.g5-off{margin:14px 0 0;font-family:Fraunces,Georgia,serif;font-size:clamp(26px,2.5vw,34px);line-height:1.15;letter-spacing:-.01em;color:#F0DCA6}
+.g5-off b{font-weight:400;color:#fff}
 .g5-sub{margin:14px 0 0;display:flex;flex-wrap:wrap;gap:2px 7px;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:clamp(16.5px,1.45vw,19px);line-height:1.45;color:#D9E6F0}
 .g5-sub b{font-weight:700;color:#fff}
 .g5-ghost{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
@@ -68,22 +70,36 @@
 .is-clinic .g6-pr{margin-top:auto;padding-top:14px}
 @media (max-width:719px){.g6-p h3{gap:8px;font-size:17.5px}}
 
-/* the gift in a price row: an extra that comes with the package, with a button that opens the pop-up */
-.bx-gs.g6-tag{gap:10px;padding:6px 6px 6px 12px;border:1px solid #A9D5EC;border-radius:12px;background:#EAF5FB;color:#1B242B}
-.bx-gs.g6-tag:hover,.bx-gs.g6-tag:focus-visible{background:#DCEFF9;border-color:#0F80C3}
-.bx-gs.g6-tag>svg{width:20px;height:20px;color:#C4101C;transform:none}
-.bx-gs.g6-tag .t{font-size:14px;line-height:1.35;color:#1B242B}
-.bx-gs.g6-tag .t b{margin-right:3px;font-size:15px;font-weight:800;color:#C4101C}
-.g6-tag .see{flex:none;margin-left:6px;padding:7px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px #0F80C3;color:#0A5E96;font-size:13.5px;font-weight:700;line-height:1.25;white-space:nowrap;transition:background .2s,color .2s}
-.g6-tag:hover .see,.g6-tag:focus-visible .see{background:#0F80C3;color:#fff}
+/* the gift in the price list: a badge of its own beside the offer's, the whole of it one button (user) */
+.g8-two{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-width:0}
+.bx-gs.g6-tag{position:relative;display:inline-flex;flex:none;align-items:stretch;gap:0;height:23px;max-width:none;padding:0;border:0;border-radius:999px;background:none;font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;white-space:nowrap;transition:box-shadow .2s}
+.g6-tag::after{content:"";position:absolute;inset:-10px -4px}
+.g6-tag>span{display:inline-flex;align-items:center}
+.g6-tag .a{padding:0 9px 0 10px;border-radius:999px 0 0 999px;background:#0F4232;color:#fff}
+.g6-tag .b{gap:5px;padding:0 9px 0 9px;border-radius:0 999px 999px 0;background:linear-gradient(180deg,#EBD28F,#CFA854);color:#0B2A20;letter-spacing:.02em;transition:background .2s}
+.bx-gs.g6-tag:hover,.bx-gs.g6-tag:focus-visible{background:none;box-shadow:0 0 0 2px #fff,0 0 0 3.5px #C9A24E}
+.g6-tag:hover .b,.g6-tag:focus-visible .b{background:linear-gradient(180deg,#F6E6BB,#DDB968)}
+.bx-gs.g6-tag:focus-visible{outline:0}
+.bx-gs.g6-tag svg{width:15px;height:15px;color:#0B2A20;transform:none;overflow:visible}
+/* the cursor comes to the badge and clicks */
+.g6-tag .p,.g6-tag .r{transform-box:view-box;transform-origin:9px 9px}
+@media (prefers-reduced-motion:no-preference){
+  .g6-tag .p{animation:g8Tap 2.6s cubic-bezier(.4,0,.3,1) infinite}
+  .g6-tag .r{animation:g8Ray 2.6s ease-out infinite}
+}
+@keyframes g8Tap{0%,100%{transform:translate(3px,1.5px)}30%,38%{transform:none}46%{transform:scale(.78)}56%,74%{transform:none}}
+@keyframes g8Ray{0%,44%{opacity:0;transform:scale(.4)}54%{opacity:1;transform:none}72%,100%{opacity:0;transform:scale(1.25)}}
+@media (min-width:900px){
+  .g8-two{justify-content:flex-end}
+  .is-g .bx-gs.g6-tag{height:29px;font-size:13px}.is-g .g6-tag>.a{padding:0 11px 0 13px}.is-g .g6-tag>.b{padding:0 12px 0 11px}
+  .is-g .bx-gs.g6-tag svg{width:18px;height:18px}
+  .is-i .bx-gs.g6-tag{height:25px;font-size:11.5px}
+}
+@media (min-width:900px) and (max-width:1199px){.g8-two{flex-direction:column;align-items:flex-end}}
 @media (max-width:899px){
-  .bx-gs.g6-tag.is-narrow{justify-self:stretch;gap:9px;padding:9px 9px 9px 11px}
-  .bx-gs.g6-tag .t{flex:1}
-  .bx-gs.g6-tag .t b{display:block;margin:0}
-  .g6-tag .see{margin-left:0}
-  /* as on the site's price list: the offer first, the price and its button last */
-  .bx-wc .g6-tag{order:1}
-  .bx-wc .bx-cz,.bx-wc .bx-cu{order:2}
+  /* a package with the gift and no discount: the badge has the whole line, then the price and its button */
+  .bx-wc:not(.is-feat):has(.g6-tag) .bx-ca{grid-column:1/-1}
+  .bx-wc:not(.is-feat):has(.g6-tag) .bx-cu{grid-area:2/2}
 }
 
 /* the gift bar stays on the screen the whole time */
@@ -127,7 +143,6 @@
 .g7 .bx-pop-with b{font-size:16.5px;line-height:1.3}
 .g7 .bx-pop-cta{flex:none;justify-content:center;gap:0;width:auto;min-height:50px;margin:0;padding:0 26px;font-weight:600}
 .g7 .bx-pop-cta:hover{background:#0A5E96}
-.g7-t{margin:12px 0 0;font-size:13px;line-height:1.5;color:#4C5963}
 .bx-pop:has(.g7) .bx-pop-x{top:18px;right:20px;width:40px;height:40px;background:#EDF2F5;box-shadow:none}
 @media (min-width:720px){
   .g7-s{grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:min(320px,46dvh)}
@@ -144,7 +159,6 @@
   .g7-nav{margin-top:10px}
   .g7-f{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;margin-top:8px;padding-top:12px}
   .g7 .bx-pop-cta{width:100%}
-  .g7-t{margin-top:9px;font-size:12.5px}
   .bx-pop:has(.g7) .bx-pop-x{top:12px;right:14px}
 }
 /* the photo never makes a slide taller */
@@ -155,3 +169,53 @@
 /* phones: the two home gifts have less text, so their photos take the room */
 @media (max-width:719px){.g7-s.is-home{grid-template-rows:minmax(0,1fr) auto}}
 @media (max-width:719px) and (max-height:700px){.g7-s.is-home{grid-template-rows:minmax(150px,1fr) auto}}
+
+/* velvet green and gold (user, 2026-12-24). The blues above and in Ali's styles are turned by velvet() in the build; these are the pieces it cannot decide */
+html.vbx .vip-hero{background:radial-gradient(60% 70% at 78% 12%,rgba(38,112,82,.55),transparent 66%),radial-gradient(50% 60% at 0% 100%,rgba(201,162,78,.16),transparent 70%),linear-gradient(158deg,#0F4232,#0A2E22 52%,#06201A)}
+html.vbx .bx-hero .bfd-cta{border-color:transparent;background:linear-gradient(180deg,#F3E2B0,#D2AD5C 60%,#BF953F);color:#0B2A20;box-shadow:0 16px 34px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.55)}
+html.vbx .bx-hero .bfd-cta:hover,html.vbx .bx-hero .bfd-cta:focus-visible{border-color:transparent;background:linear-gradient(180deg,#F8EBC6,#DBB96C 60%,#C9A24E);color:#0B2A20}
+html.vbx .v2-gold-d{background:linear-gradient(180deg,#26705A 0%,#14513B 55%,#0B3527 100%);-webkit-background-clip:text;background-clip:text}
+.g5-video.is-empty{background:rgba(6,32,24,.78);border-color:rgba(226,194,122,.5)}
+.g5-video .pl{background:linear-gradient(180deg,#F3E2B0,#CFA854);color:#0B2A20}
+html.vbx .v2-phone{background:linear-gradient(160deg,#26705A,#0F4232);color:#F0DCA6}
+/* offer pills: green for the offer, gold for the gift; red stays on the sale prices only */
+.bx-wb .a{background:#0F4232}
+.bx-wb .b,.bx-wb .gf{background:linear-gradient(180deg,#EBD28F,#CFA854);color:#0B2A20}
+.bx-wb .b+.gf{border-left-color:rgba(11,42,32,.3)}
+/* "Free" */
+.g6-pr em{color:#14513B}
+.g6-p.is-clinic .g6-pr em,.g7-s.is-clinic .g6-pr em{color:#F0DCA6}
+.g6-p.is-clinic h3 svg,.g7-s.is-clinic .wh svg{color:#E2C27A}
+.g6-p.is-clinic,.g7-s.is-clinic{background:linear-gradient(158deg,#17553F,#0B3527)}
+/* the gift bar: velvet with a gold edge, so it stands off the header */
+.bx-gx{background:linear-gradient(172deg,#1D6148,#0D3D2D);box-shadow:inset 0 0 0 1.5px #D2AD5C,0 -14px 30px -14px rgba(4,24,17,.7)}
+.bx-gx .t b i{color:#F0DCA6}
+.bx-gx .gold{background:linear-gradient(180deg,#F3E2B0,#CFA854);color:#0B2A20}
+.bx-gx .t small svg{background:linear-gradient(180deg,#EBD28F,#CFA854);color:#0B2A20}
+.bx-gx .up{border-color:#D2AD5C}.bx-gx .up svg{color:#F0DCA6}
+.g7-nav .dots button::before{background:#E3D9C0}
+.g7-nav .dots button[aria-current="true"]::before{background:#19543E}
+/* the film: its cover is one large button */
+.g5-video:not(.is-empty){box-shadow:0 0 0 1px rgba(226,194,122,.55),0 40px 80px -40px rgba(0,0,0,.85)}
+.g5-play{position:absolute;inset:0;display:flex;align-items:flex-end;width:100%;padding:0 0 5.6% 5.6%;border:0;background:none;cursor:pointer;font-family:Manrope,"Helvetica Neue",Arial,sans-serif}
+.g5-play[hidden]{display:none}
+.g5-play>span{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 15px 0 11px;border-radius:999px;background:#0F4232;color:#fff;font-size:14px;font-weight:700;line-height:1;transition:background .2s}
+.g5-play:hover>span{background:#19543E}
+.g5-play:focus-visible{outline:3px solid #F0DCA6;outline-offset:-5px;border-radius:22px}
+.g5-play svg{width:17px;height:17px;color:#F0DCA6}
+.g5-play small{font-size:13px;font-weight:500;color:#F0DCA6}
+@media (max-width:1100px){.g5-play>span{height:30px;font-size:13px;padding:0 12px 0 9px}.g5-play small{font-size:12px}}
+/* $512 comes in once, whole, and stays still */
+@media (prefers-reduced-motion:no-preference){.g5-big,.g5-free{animation:g5In .8s cubic-bezier(.22,.7,.3,1) .1s both}}
+@keyframes g5In{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:719px){.g6 h2 span{display:block}}
+/* a gold line, so the white box reads as large as the green one beside it (user) */
+.g6-p.is-home{box-shadow:inset 0 0 0 1.5px #C9A24E}
+/* "$512 free / gift with selected packages": the condition is part of the headline */
+.g5-with{margin-top:6px;font-family:Fraunces,Georgia,serif;font-size:clamp(20px,2vw,27px);line-height:1.25;color:#F0DCA6}
+.g5-off span{display:inline-block;font-size:.72em}
+@media (max-width:639px){.g5-off span{font-size:.62em}}
+/* phones: a shorter photo, so the main button is on the first screen, above the gift bar */
+@media (max-width:639px){html.vbx .bx-hero.bx-hero{--bf-pic:clamp(190px,33svh,310px)}}
+/* "You save $1000 + $512": the saving and the gift's value */
+.g6-save span{font-weight:700;white-space:nowrap}
