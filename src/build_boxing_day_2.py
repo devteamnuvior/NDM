@@ -50,11 +50,12 @@ swap('<div aria-hidden="true" class="hidden lg:block"></div></div><div class="bx
 
 # ---- the gift: two panels, the clinic's and the home's, right after the header
 def uri(f):
-    return 'data:image/webp;base64,' + base64.b64encode((ROOT / f).read_bytes()).decode()
+    return f'data:image/{"jpeg" if f.endswith("jpg") else "webp"};base64,' + base64.b64encode((ROOT / f).read_bytes()).decode()
 
 
-# one copy of each photo, on the page; the pop-up and the price list borrow it (data-gift) through the script
-PHOTOS = {'clinic': 'assets/home/v3/facial-1000.webp', 'mask': 'assets/boxing/gift-mask.webp', 'oxy': 'assets/boxing/gift-oxybiome.webp'}
+# each photo is in the file once (data-pic); the script lends it to the other places that show it (data-gift).
+# The treatment, and the two home gifts in use, on the page and in the pop-up (user, 2026-12-24)
+PHOTOS = {'clinic': 'assets/home/v3/facial-1000.webp', 'mask-on': 'assets/boxing/gift-mask-on-face.jpg', 'oxy-on': 'assets/boxing/gift-oxybiome-model.webp'}
 
 
 def pic(k, first, alt=''):
@@ -69,8 +70,8 @@ def pair(first=True):
             f'<div class="tx"><{h}>{CLINIC}Done in our clinic</{h}><p class="nm">Exosome + 360° Retinol treatment</p>'
             f'<p class="d">A treatment visit, like a chemical peel.</p>{price.format("$399")}</div></div>'
             f'<div class="g6-p is-home"><{h}>{HOME}Yours to take home</{h}><ul role="list">'
-            f'<li><span class="ph">{pic("mask", first)}</span><span class="tx"><b>1 Crystal Fiber Mask</b>{price.format("$65")}</span></li>'
-            f'<li><span class="ph is-two">{pic("oxy", first)}{pic("oxy", False)}</span><span class="tx"><b>2 Oxybiome makeup removers</b>{price.format("$48")}</span></li>'
+            f'<li><span class="ph">{pic("mask-on", first, "A sheet mask on the face")}</span><span class="tx"><b>1 Crystal Fiber Mask</b>{price.format("$65")}</span></li>'
+            f'<li><span class="ph is-oxy">{pic("oxy-on", first, "Removing makeup with Oxybiome micellar water")}</span><span class="tx"><b>2 Oxybiome makeup removers</b>{price.format("$48")}</span></li>'
             '</ul></div></div>')
 
 
@@ -88,12 +89,12 @@ assert n and n % 2 == 0, n
 tags = n // 2
 
 # ---- the pop-up: three slides, first to last, no loop (the page's script fills in the package's name and the button's words)
-SLIDES = [('is-clinic', CLINIC, 'Done in our clinic', ['clinic'], '1 Exosome + 360° Retinol treatment', 'A treatment visit at our clinic, like a chemical peel. It may help skin look smoother and brighter.', '$399'),
-          ('is-home', HOME, 'Yours to take home', ['mask'], '1 Crystal Fiber Mask', 'A hydrating sheet mask to use at home.', '$65'),
-          ('is-home', HOME, 'Yours to take home', ['oxy', 'oxy'], '2 Oxybiome makeup removers', 'Micellar water that removes makeup and cleanses in one step.', '$48')]
-slides = ''.join(f'<li class="g7-s {cls}" aria-label="{k} of {len(SLIDES)}"><span class="ph">{"".join(pic(f, False) for f in pics)}</span><div class="tx"><p class="wh">{icon}{where}</p>'
+SLIDES = [('is-clinic', CLINIC, 'Done in our clinic', 'clinic', '1 Exosome + 360° Retinol treatment', 'A treatment visit at our clinic, like a chemical peel. It may help skin look smoother and brighter.', '$399'),
+          ('is-home', HOME, 'Yours to take home', 'mask-on', '1 Crystal Fiber Mask', 'A hydrating sheet mask to use at home.', '$65'),
+          ('is-home', HOME, 'Yours to take home', 'oxy-on', '2 Oxybiome makeup removers', 'Micellar water that removes makeup and cleanses in one step.', '$48')]
+slides = ''.join(f'<li class="g7-s {cls}" aria-label="{k} of {len(SLIDES)}"><span class="ph is-{photo}">{pic(photo, False)}</span><div class="tx"><p class="wh">{icon}{where}</p>'
                  f'<h3>{name}</h3><p class="d">{text}</p><span class="g6-pr"><s>{value}</s><em>Free</em></span></div></li>'
-                 for k, (cls, icon, where, pics, name, text, value) in enumerate(SLIDES, 1))
+                 for k, (cls, icon, where, photo, name, text, value) in enumerate(SLIDES, 1))
 dots = ''.join(f'<button type="button" aria-label="Gift {k} of {len(SLIDES)}"></button>' for k in range(1, len(SLIDES) + 1))
 i = s.index('<div class="bx-pop-in">'); j = s.index('<button type="button" aria-label="Close" class="bx-pop-x">')
 s = (s[:i] + f'<div class="g7"><h2 id="bx-pop-title">Your free gift <span>$512 value</span></h2><ul role="list" class="g7-track" tabindex="0" aria-label="The three parts of the gift">{slides}</ul>'
