@@ -820,7 +820,7 @@ export function Footer() {
             <p>© 2026 NewDermaMed Cosmetic Surgery and Laser Clinic</p>
             <p className="flex flex-wrap gap-x-5 gap-y-2"><Link href="/about" prefetch={false} className="hover:text-ndm-ink">About the clinic</Link><Link href="/privacy" prefetch={false} className="hover:text-ndm-ink">Privacy</Link><Link href="/terms" prefetch={false} className="hover:text-ndm-ink">Terms</Link></p>
           </div>
-          <p className="mt-4 max-w-[110ch] font-inter text-[12px] leading-[1.6] text-ndm-muted">{VIP2.terms}</p>
+          <p className="v2-terms mt-4 max-w-[110ch] font-inter text-[12px] leading-[1.6] text-ndm-muted">{VIP2.terms}</p>
         </div>
       </div>
     </footer>
