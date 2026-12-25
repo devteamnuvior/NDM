@@ -511,3 +511,6 @@ html.vbx .v2-phone{background:linear-gradient(160deg,#26705A,#0F4232);color:#F0D
 @media (max-width:639px){html.vbx .bx-hero.bx-hero{--bf-pic:clamp(190px,33svh,310px)}}
 /* "You save $1000 + $512": the saving and the gift's value */
 .g6-save span{font-weight:700;white-space:nowrap}
+/* sale prices in the Boxing Day green, never red (user, 2026-12-24) */
+html.vbx .bx-wl{--bx-red:#14513B;--bx-badge:#0F4232}
+html.vbx .bx-pop-it .pv small{color:#14513B}
