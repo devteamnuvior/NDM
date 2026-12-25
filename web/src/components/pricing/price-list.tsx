@@ -13,7 +13,9 @@ import { scrollToY } from "@/lib/smooth-scroll";
 import { byId } from "@/lib/dom";
 import { jumpToPriceGroup, PRICE_GROUP_HASH } from "@/lib/price-jump";
 import { FromPrice, IconHalfProvider, OfferTag, SaleNameProvider, type SaleLook } from "@/components/pricing/sale-tags";
+import { GiftTag } from "@/components/pricing/gift-tag";
 import { ExtraRow, OptionRow } from "@/components/pricing/option-row";
+import { hasBoxingGift } from "@/lib/boxing-gift";
 import { JumpMenu } from "@/components/pricing/jump-menu";
 
 const Stroke = ({ d }: { d: string }) => (
@@ -58,6 +60,7 @@ function OptionList({ cat, it, mark, className = "grid gap-2 pb-5" }: { cat: Pri
             codePercent={sale?.percent}
             tag={o.tag}
             unit={o.unit}
+            gift={hasBoxingGift(cat.name, it.name, o.label) ? <GiftTag where={`${it.name}, ${o.label}`} /> : undefined}
             action={<QtyControl fly line={line} label={`${it.name}, ${o.label}`} />}
           />
         );

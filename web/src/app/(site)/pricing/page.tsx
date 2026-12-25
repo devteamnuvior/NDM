@@ -13,11 +13,7 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Faq } from "@/components/ui/faq";
 import { PRICE_FAQS, PRICE_SPECIALS } from "@/config/pricing";
 import { PRICE_NAMES } from "@/config/price-names";
-import { SALE_HEADLINE } from "@/config/sale";
 import { priceSpecials } from "@/lib/offer-prices";
-import { BF_SALE } from "@/config/black-friday";
-import { pagePath } from "@/lib/routes";
-import { dateWords } from "@/lib/campaign";
 import type { WooCampaign } from "@/types/pricing";
 import type { WooPromotion } from "@/types/promotions";
 import { buildPricingView } from "@/lib/pricing-view";
@@ -39,14 +35,9 @@ export const metadata: Metadata = {
  */
 function saleOnPriceList(campaign: WooCampaign | null | undefined): PriceListSale | null {
   if (!campaign || campaign.over || !campaign.phase) return null;
-  const banner = {
-    name: BF_SALE.name,
-    text: `up to ${SALE_HEADLINE}%\u00a0off selected packages. Eligible packages take an extra ${campaign.percent}%\u00a0off, applied at checkout.`,
-    cta: `See the ${BF_SALE.name} deals`,
-    href: pagePath("holidaySale"),
-    ends: dateWords(Date.parse(campaign.end)),
-  };
-  return { code: campaign.code, percent: campaign.percent, banner, look: "bf" };
+  /* no banner (user, 2026-12-24): it named the campaign in WooCommerce, the Holiday Sale, and the site now names only
+     Boxing Day, which is not a WooCommerce campaign; the countdown card above the list carries Boxing Day */
+  return { code: campaign.code, percent: campaign.percent, look: "bf" };
 }
 
 /**

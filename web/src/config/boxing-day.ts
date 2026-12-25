@@ -11,9 +11,10 @@ import prices from "./boxing-day-prices.json";
  *
  * THE PRICES ARE A COPY OF THAT SHEET (boxing-day-prices.json), NOT WOOCOMMERCE'S: 84 rows differ from the live price
  * list. That is why the page is kept out of search engines, is linked from nowhere and its "Add to cart" does nothing.
- * Before the page goes live the Boxing Day prices must be in WooCommerce (a campaign for Dec 26 to 31) and this list
+ * Before the page goes live the Boxing Day prices must be in WooCommerce (a campaign for Dec 24 to 31) and this list
  * must be read from there, like every other price on the site.
- * The gift is left off Botox / Dysport (the plan's decision 3), although the sheet marks two of their packages.
+ * The gift shows on the Botox / Dysport packages of 120, 180 and 220 units, as the sheet marks them (user, 2026-12-24;
+ * the first build left it off after the plan's decision 3). A gift beside a prescription drug's name: Raymond to confirm.
  * Before publishing: Raymond's written approval of the prices, the gift wording, the $512 value and every claim.
  */
 
@@ -27,7 +28,7 @@ export const BOXING_PRICES = prices as { read: string; best: number; groups: Box
 export const BOXING_DAY_PATH = "/boxing-day";
 
 /** The sale's days, as the team plan gives them. */
-export const BOXING_DATES = "Dec 26 to 31";
+export const BOXING_DATES = "Dec 24 to 31";
 
 /** The gift that comes with selected packages: the words and values of the team plan, as slides of the gift pop-up
  *  and panels of the gift section (Pooria's revision, 2026-12-24). The photos are the user's own files, unedited. */

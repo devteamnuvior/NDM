@@ -41,13 +41,15 @@ export interface OptionRowProps {
   data?: Record<string, string | number | undefined>;
   /** The blue dot: the "from" price above is read from this option. */
   mark?: boolean;
+  /** The Boxing Day gift tag, on the packages that include it. */
+  gift?: ReactNode;
 }
 
 /**
  * One option of a treatment, in the stacked-discount layout: its name, how many it covers and the price of
  * one, the offer pill; on the right the earlier prices struck through, the price to pay large, and the saving.
  */
-export function OptionRow({ label, price, was, code, codePercent, tag, unit, action, data, mark }: OptionRowProps) {
+export function OptionRow({ label, price, was, code, codePercent, tag, unit, action, data, mark, gift }: OptionRowProps) {
   const sale = useSaleTags();
   const words = useSaleWords();
   const withBest = useWithIconHalf();
@@ -61,7 +63,7 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
   if (found.length === 1 && coded && pct) found.push(`+ EXTRA ${pct}%`);
   const pill = withBest(found);
   return (
-    <li {...data} className={`pr-opt pr-opt2 ${struck.length || tag ? "is-featured" : ""}`}>
+    <li {...data} className={`pr-opt pr-opt2 ${struck.length || tag || gift ? "is-featured" : ""}`}>
       <span className="pr-opt2-info">
         <span className="pr-opt2-name">{label}</span>
         {cnt && cnt.n > 1 && (
@@ -83,6 +85,7 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
           ) : (
             <span className="pr-tag pr-opt2-offer">{tag}</span>
           ))}
+        {gift}
       </span>
       <span className={`pr-opt2-price ${struck.length ? "" : "is-single"}`}>
         {struck.length > 0 && (
