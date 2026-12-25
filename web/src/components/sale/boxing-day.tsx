@@ -75,7 +75,7 @@ function Film() {
   return (
     <div className="g5-video">
       <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label="The Boxing Day offer explained" />
-      {!on && <button type="button" onClick={play} className="g5-play"><span><IconPlay />Watch the offer <small>{BOXING_FILM.length}</small></span></button>}
+      {!on && <button type="button" onClick={play} className="g5-play g5-play-mid" aria-label="Play the Boxing Day offer video"><span><IconPlay /></span></button>}
     </div>
   );
 }

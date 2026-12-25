@@ -556,3 +556,14 @@ html.vbx .bx-cq .pr-qty output{font:600 15px/1.5 Manrope,"Helvetica Neue",Arial,
   .g9-num.g5-big{font-size:60px}.g9-word{font-size:30px}.g9-up{font-size:20px}.g9-plus{font-size:32px}
 }
 .g9-row+.g5-with,.bx-hero h1+.g5-with{margin-top:clamp(12px,1.2vw,16px)}
+/* the offer video's play button (user, 2026-12-24): a large round button in the middle of the picture, no length */
+.g5-play.g5-play-mid{align-items:center;justify-content:center;padding:0;background:radial-gradient(closest-side,rgba(11,41,30,.26),rgba(11,41,30,0) 62%)}
+.g5-play.g5-play-mid>span{position:relative;justify-content:center;gap:0;width:clamp(72px,7vw,92px);height:clamp(72px,7vw,92px);padding:0;border-radius:50%;background:#0F4232;box-shadow:0 0 0 5px rgba(255,255,255,.9),0 18px 36px -12px rgba(11,41,30,.7);transition:transform .25s cubic-bezier(.22,.7,.3,1),background .2s}
+.g5-play.g5-play-mid svg{display:block;width:44%;height:44%;margin:0;color:#F0DCA6}
+.g5-play.g5-play-mid:hover>span{background:#19543E;transform:scale(1.06)}
+.g5-play.g5-play-mid>span::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.g5-play.g5-play-mid>span::after{animation:g5Ring 2.2s ease-out infinite}}
+@keyframes g5Ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
+@media (max-width:639px){.g5-play.g5-play-mid>span{width:64px;height:64px}}
+/* the fixed gift bar (user, 2026-12-24): no gold edge, only a small soft shadow on its top, left and right */
+html.vbx .bx-gx,html.vbx .bx-gx.is-on,html.vbx .bx-gx:hover{box-shadow:0 -4px 14px -2px rgba(4,24,17,.22),-5px 0 12px -8px rgba(4,24,17,.2),5px 0 12px -8px rgba(4,24,17,.2)}
