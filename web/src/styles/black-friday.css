@@ -152,3 +152,5 @@
 .bfd-gifts b{display:block;width:auto;height:auto;border-radius:0;background:none;font:600 14px/1.3 Manrope,"Helvetica Neue",Arial,sans-serif;color:#EBD28F;white-space:nowrap}
 .bfd-gifts s{font-size:14px;color:rgba(240,220,166,.72);font-variant-numeric:tabular-nums}
 @media (max-width:639px){.bfd-gifts li{padding:8px 2px;font-size:14px}}
+/* phones (user, 2026-12-24): the card is the Boxing Day picture alone, no countdown or its labels */
+@media (max-width:639px){.bfd-card{padding:0;border:0;background:none;box-shadow:none}.bfd-card>:not(.bfd-pic){display:none}}
