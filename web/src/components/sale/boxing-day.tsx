@@ -2,17 +2,17 @@
 /* eslint-disable @next/next/no-img-element -- the page's photos are plain images, as on /holiday-sale */
 
 /*
- * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build. The header, the strip, "See the clinic" with
- * the awards and the footer are the Holiday Sale page's own (components/sale/vip-sale-v2.tsx); the hero is that
- * page's hero with the Boxing Day words and the clinic photo; the price list and the gift (the bar at the bottom of
- * the screen and the sheet it opens) follow the team's planning sheet, design "Exosome bar at the bottom".
- * The prices are a copy of that sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
+ * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build, in Pooria's revision of 2026-12-24 (the
+ * prototype's boxing-day-ali-v2.html, src/build_boxing_day_2.py): velvet green and gold, "$512 free" as the header's
+ * figure beside the explainer film, a section that shows the gift in two panels, a "+ $512 FREE" badge on the
+ * packages that include it and the gift pop-up as three slides. The header, "See our clinics" with the awards and the
+ * footer are the Holiday Sale page's own (components/sale/vip-sale-v2.tsx).
+ * The prices are a copy of the team's sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
  */
-import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
-import { BOXING_DATES, BOXING_DAY, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
+import { BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { CLINICS } from "@/config/site";
-import { useOnScroll } from "@/hooks/use-on-scroll";
 import { withBase } from "@/lib/base-path";
 import { byId } from "@/lib/dom";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
@@ -21,19 +21,20 @@ import { scrollToY } from "@/lib/smooth-scroll";
 /** The clinic from the street, the Holiday Sale hero's photo. */
 const PHOTO = { src: "/assets/hero/clinic-exterior.jpg", width: 1536, height: 1024 };
 const VIALS = "/assets/boxing-day/vials.jpg";
-const HOURGLASS = "/assets/boxing-day/skinretin-hourglass.jpg";
 const GIFT_LABEL = `${BOXING_GIFT.label}, ${BOXING_GIFT.value}. See what you get`;
 
 /** What the gift sheet was opened from: the whole sale, a category or treatment (`head`), or one package. */
 type GiftFrom = { head: boolean; label: string; price?: string; group?: string; item?: string };
 const ALL: GiftFrom = { head: true, label: "selected Boxing Day packages" };
 
-const toList = (e?: MouseEvent) => {
-  const el = byId("vip-list");
+const toId = (id: string) => (e?: MouseEvent) => {
+  const el = byId(id);
   if (!el) return;
   e?.preventDefault();
-  scrollToY(el.getBoundingClientRect().top + window.scrollY - 76);
+  scrollToY(el.getBoundingClientRect().top + window.scrollY - (id === "gift" ? 64 : 76));
 };
+const toList = toId("vip-list");
+const toGift = toId("gift");
 
 /* ------------------------------------------------------------------ icons */
 
@@ -41,12 +42,37 @@ const svg = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", stroke
 const IconGift = () => <svg {...svg} strokeWidth="2"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5" /></svg>;
 const IconFlame = () => <svg {...svg} strokeWidth="2"><path d="M12 3c1 3-1.5 5-3 7.2C7.8 12 7 13.4 7 15a5 5 0 0 0 10 0c0-2-1-3.6-2-5-.4 1-1 1.6-2 2 .6-3 0-6-1-9z" /></svg>;
 const IconChevron = () => <svg {...svg} strokeWidth="3"><path d="M9 6l6 6-6 6" /></svg>;
-const IconArrow = () => <svg {...svg} strokeWidth="2.2"><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
+const IconClinic = () => <svg {...svg} strokeWidth="1.8"><path d="M4 21V6.5L12 3l8 3.5V21" /><path d="M2.5 21h19M9.5 21v-4.5h5V21M12 7.5v5M9.5 10h5" /></svg>;
+const IconHome = () => <svg {...svg} strokeWidth="1.8"><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20" /></svg>;
+const IconNext = () => <svg {...svg} strokeWidth="2.6"><path d="M9 6l6 6-6 6" /></svg>;
+const IconPlay = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z" /></svg>;
+/** The pointer that comes to the gift badge and clicks (its two parts move in styles/boxing-day.css). */
+const IconCursor = () => (
+  <svg {...svg} strokeWidth="2.2">
+    <g className="r"><path d="M14 4.1 12 6M5.1 8l-2.9-.8M6 12l-1.9 2M7.2 2.2 8 5.1" /></g>
+    <path className="p" fill="currentColor" d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z" />
+  </svg>
+);
 const IconCross = () => <svg {...svg} strokeWidth="2.6"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 /* ------------------------------------------------------------------ hero */
 
-function Hero({ best, openGift }: { best: number; openGift: () => void }) {
+/** The explainer film: its cover is one large button; the film is asked for on the click only, plays with sound and
+ *  goes back to its cover at the end. */
+function Film() {
+  const [on, setOn] = useState(false);
+  const film = useRef<HTMLVideoElement>(null);
+  const play = () => { setOn(true); const v = film.current; if (v) { v.focus(); v.play().catch(() => {}); } };
+  const ended = () => { if (document.fullscreenElement) void document.exitFullscreen(); film.current?.load(); setOn(false); };
+  return (
+    <div className="g5-video">
+      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label="The Boxing Day offer explained" />
+      {!on && <button type="button" onClick={play} className="g5-play"><span><IconPlay />Watch the offer <small>{BOXING_FILM.length}</small></span></button>}
+    </div>
+  );
+}
+
+function Hero({ best }: { best: number }) {
   const h = BOXING_HERO;
   return (
     <section aria-labelledby="v2-title" className="vip-hero bx-hero relative isolate overflow-hidden text-white">
@@ -56,20 +82,57 @@ function Hero({ best, openGift }: { best: number; openGift: () => void }) {
           <h1 id="v2-title" className="font-aeonik font-normal text-white">
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{BOXING_DAY.page.heading[0]} <span className="tt-strong v2-shine">{BOXING_DAY.page.heading[1]}</span></span>
             <span className="mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
-              <small className="font-inter text-[12px] font-semibold uppercase tracking-[.3em] text-[color:var(--v-D5DEE8)]">Up to</small>
-              <b className="bx-num v2-gold text-[clamp(96px,11.5vw,156px)] font-normal leading-[.98] tracking-[-0.03em]" style={{ "--to": best } as CSSProperties}><span className="sr-only">{best}</span><i aria-hidden="true" />%</b>
-              <span className="tt-strong text-[clamp(40px,4.6vw,62px)] text-white">off</span>
-              <span className="bx-plus">{h.plus}</span>
+              <b className="v2-gold g5-big">{BOXING_GIFT.total}</b>
+              <span className="tt-strong g5-free text-[clamp(40px,4.6vw,62px)] text-white">free</span>
             </span>
           </h1>
+          <p className="g5-with">gift with selected packages</p>
+          <p className="g5-sub"><span>1 Exosome <b>clinic treatment</b></span> <span>+ 2 <b>home care gifts</b></span></p>
+          <p className="g5-off">+ up to <b>{best}% off</b> <span>selected treatments</span></p>
           <div id="v2-cta" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3.5">
             <a href="#vip-list" onClick={toList} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full">{h.button}</a>
-            <button type="button" aria-haspopup="dialog" onClick={openGift} className="bx-ghost max-sm:w-full">{h.gift}</button>
+            <a href="#gift" onClick={toGift} className="bx-ghost g5-ghost max-sm:w-full">{h.gift}</a>
           </div>
         </div>
-        <div aria-hidden="true" className="hidden lg:block" />
+        <Film />
       </div>
       <Facts />
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ the gift, in two panels */
+
+const Free = ({ value }: { value: string }) => <span className="g6-pr"><s>{value}</s><em>Free</em></span>;
+
+/** "What’s inside your free $512 gift?": the clinic's part and the two for home, right after the header. */
+function GiftSection() {
+  const [clinic, ...home] = BOXING_GIFT.items;
+  return (
+    <section id="gift" aria-labelledby="g6-title" className="g6">
+      <div className="g6-in">
+        <h2 id="g6-title">What’s inside <span>your free {BOXING_GIFT.total} gift?</span></h2>
+        <div className="g6-pair">
+          <div className="g6-p is-clinic">
+            <span className="ph"><img src={optimized(clinic.photo, 828)} alt={clinic.alt} loading="lazy" decoding="async" /></span>
+            <div className="tx">
+              <h3><IconClinic />{clinic.where}</h3>
+              <p className="nm">{clinic.name}</p>
+              <p className="d">{clinic.short}</p>
+              <Free value={clinic.value} />
+            </div>
+          </div>
+          <div className="g6-p is-home">
+            <h3><IconHome />Home care</h3>
+            <ul role="list">
+              {home.map((g) => (
+                <li key={g.key}><span className={`ph${g.key === "oxy-on" ? " is-oxy" : ""}`}><img src={withBase(g.photo)} alt={g.alt} loading="lazy" decoding="async" /></span><span className="tx"><b>{g.count} {g.name}</b><Free value={g.value} /></span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div className="g6-foot"><a href="#vip-list" onClick={toList} className="g6-cta">See packages with the gift</a></div>
+      </div>
     </section>
   );
 }
@@ -148,43 +211,40 @@ const Price = ({ was, now, unit, low }: { was?: string; now: string; unit?: stri
   <span className="bx-wp">From {was && <s>{was}</s>}<b className={was ? "is-sale" : ""}>{now}</b>{unit && ` ${unit}`}{low && <span className="bx-wsrc">{low.split(", ").pop()}</span>}</span>
 );
 
-/** The gift on a package: a small dark card with the three gifts' photos, that opens the sheet. */
-const GiftStrip = ({ wide, onClick }: { wide: boolean; onClick: () => void }) => (
-  <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className={`bx-gs ${wide ? "is-wide" : "is-narrow"}`}>
-    <img src={withBase(BOXING_GIFT.items[0].photo)} alt="" width="56" height="56" loading="lazy" decoding="async" />
-    <span className="t"><b>Free gift:</b> Exosome treatment + 2 gifts</span>
-    <span className="val">{BOXING_GIFT.value}</span>
-    <IconChevron />
+/** The gift on a package or a heading: a badge of its own beside the offer's, the whole of it one button that opens
+ *  the pop-up. */
+const GiftTag = ({ where, onClick }: { where: string; onClick: () => void }) => (
+  <button type="button" aria-haspopup="dialog" aria-label={`${BOXING_GIFT.total} free gift with ${where}: an Exosome treatment in clinic and 2 home care gifts. See the gift`} onClick={onClick} className="bx-gs g6-tag">
+    <span className="a">+ {BOXING_GIFT.total} FREE</span><span className="b">See gift<IconCursor /></span>
   </button>
 );
 
 function Package({ o, path, onGift }: { o: BoxOpt; path: string; onGift: (from: GiftFrom) => void }) {
   const open = () => onGift({ head: false, label: `${path}, ${o.name}`, price: o.now });
-  /* a package with no offer of its own needs no tag: the gift card beside it says it */
+  /* a package with no offer of its own needs no tag: the gift badge beside it says it */
   const tag = (o.a || o.b) && <Badge a={o.a} b={o.b} gift={o.gift} />;
   return (
     <li className={`bx-wc${o.feat ? " is-feat" : ""}`}>
       <div className="bx-ca">
         <span className="bx-cn">{o.name}</span>
         {o.per && <span className="bx-cp">{o.per}</span>}
-        {(o.a || o.b || o.gift) && <div className="bx-cb">{tag}{o.gift && <GiftStrip wide onClick={open} />}</div>}
+        {(o.a || o.b || o.gift) && <div className="bx-cb">{tag}{o.gift && <GiftTag where="this package" onClick={open} />}</div>}
       </div>
-      <div className="bx-cz">{o.was && <s>{o.was}</s>}<b className={o.was ? "is-sale" : ""}>{o.now}</b>{o.save && <small>{o.save}</small>}</div>
+      <div className="bx-cz">{o.was && <s>{o.was}</s>}<b className={o.was ? "is-sale" : ""}>{o.now}</b>{o.save && (o.gift ? <small className="g6-save">{o.save} <span>+ {BOXING_GIFT.total}</span></small> : <small>{o.save}</small>)}</div>
       {/* review build: the prices are not WooCommerce's yet, so nothing can be added to the cart from here */}
       <span className="bx-cu" aria-hidden="true">Add to cart</span>
-      {o.gift && <GiftStrip wide={false} onClick={open} />}
     </li>
   );
 }
 
-function Head({ level, d, count, low, open, toggle }: { level: "g" | "i"; d: BoxGroup | BoxItem; count?: string; low?: string; open: boolean; toggle: () => void }) {
+function Head({ level, d, count, low, open, toggle, onGift }: { level: "g" | "i"; d: BoxGroup | BoxItem; count?: string; low?: string; open: boolean; toggle: () => void; onGift: () => void }) {
   const Name = level === "g" ? "h3" : "h4";
   return (
     <div className={`bx-wh is-${level}`} onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) toggle(); }}>
       <div className="bx-wtop">{count && <span className="bx-ct">{count}</span>}</div>
-      <Name className="bx-nm">{d.name.replace("Skin Booster and Bio-stimulators", "Skin Booster & Bio-stimulators")}</Name>
+      <Name className="bx-nm">{d.name}</Name>
       {"sub" in d && d.sub && <span className="bx-sb2">{d.sub}</span>}
-      <div className="bx-mt"><Badge a={d.a} b={d.b} gift={d.gift} /><Price was={d.was} now={d.now} unit={d.unit} low={low} /></div>
+      <div className="bx-mt">{d.gift ? <span className="g8-two"><Badge a={d.a} b={d.b} gift /><GiftTag where="selected packages" onClick={onGift} /></span> : <Badge a={d.a} b={d.b} />}<Price was={d.was} now={d.now} unit={d.unit} low={low} /></div>
       <button type="button" aria-expanded={open} aria-label={`Show or hide ${d.name}`} onClick={toggle} className="bx-wt" />
     </div>
   );
@@ -197,20 +257,20 @@ function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opene
       <div className="mx-auto max-w-[1180px]">
         <Tag>{BOXING_DATES}</Tag>
         <Title id="bx-list-title" lead={w.lead} strong={w.strong} />
-        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">Packages marked with the gift come with a free Exosome treatment and two home care gifts.</p>
+        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
         <ul role="list" className="bx-wl mt-7">
           {groups.map((g) => {
             const on = opened.has(g.id);
             return (
               <li key={g.id} id={g.id} className={`bx-wg${on ? " is-open" : ""}`}>
-                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={() => flip(g.id)} />
+                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={() => flip(g.id)} onGift={() => onGift({ ...ALL, group: g.id })} />
                 {on && (
                   <div className="bx-wn">
                     {g.items.map((t) => {
                       const up = opened.has(t.id);
                       return (
                         <div key={t.id} id={t.id} className="bx-wi">
-                          <Head level="i" d={t} open={up} toggle={() => flip(t.id)} />
+                          <Head level="i" d={t} open={up} toggle={() => flip(t.id)} onGift={() => onGift({ ...ALL, group: g.id, item: t.id })} />
                           {up && <ul role="list" className="bx-wo">{t.opts.map((o) => <Package key={o.name} o={o} path={t.name} onGift={onGift} />)}</ul>}
                         </div>
                       );
@@ -230,21 +290,25 @@ function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opene
 
 /* ------------------------------------------------------------------ the gift: bar and sheet */
 
-/** The Exosome bar at the bottom of the screen: it stays while the list scrolls, and opens the gift sheet. */
-const GiftBar = ({ show, onClick }: { show: boolean; onClick: () => void }) => (
-  <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className={`bx-gx${show ? " is-on" : ""}`} tabIndex={show ? 0 : -1}>
+/** The Exosome bar at the bottom of the screen: always there, and it opens the gift pop-up. */
+const GiftBar = ({ onClick }: { onClick: () => void }) => (
+  <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className="bx-gx is-on">
     <img src={withBase(VIALS)} alt="" width="50" height="50" decoding="async" />
     <span className="t">
-      <b>Free <i>Exosome</i> treatment<span className="bx-gx-more"> + 2 gifts</span></b>
-      <small>+ 2 gifts on packages with<IconGift /></small>
+      <b>Free <i>Exosome</i> treatment<span className="bx-gx-more"> + 2 home care gifts</span></b>
+      <small>+ 2 gifts with selected packages</small>
     </span>
     <span className="gold">{BOXING_GIFT.value}</span>
     <span className="up"><IconChevron /></span>
   </button>
 );
 
+/** The gift pop-up: three slides, one gift each, first to last without a loop (bars, arrows, swipe, arrow keys). */
 function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; see: () => void }) {
   const [closing, setClosing] = useState(false);
+  const [at, setAt] = useState(0);
+  const track = useRef<HTMLUListElement>(null);
+  const slides = BOXING_GIFT.items;
   const shut = (then?: () => void) => {
     if (closing) return;
     const done = () => { close(); then?.(); };
@@ -252,39 +316,59 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
     setClosing(true);
     window.setTimeout(done, 280);
   };
+  const go = (k: number) => {
+    const el = track.current;
+    if (!el) return;
+    const cards = el.children as HTMLCollectionOf<HTMLElement>;
+    const to = Math.max(0, Math.min(cards.length - 1, k));
+    el.scrollTo({ left: cards[to].offsetLeft - cards[0].offsetLeft, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  const scrolled = () => {
+    const el = track.current;
+    if (!el || el.children.length < 2) return;
+    const cards = el.children as HTMLCollectionOf<HTMLElement>;
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    if (step) setAt(Math.max(0, Math.min(cards.length - 1, Math.round(el.scrollLeft / step))));
+  };
+  const goRef = useRef(go);
+  const atRef = useRef(at);
+  useEffect(() => { goRef.current = go; atRef.current = at; });
   useEffect(() => {
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") close();
+      if (e.key === "ArrowRight") { e.preventDefault(); goRef.current(atRef.current + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); goRef.current(atRef.current - 1); }
+    };
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
   }, [close]);
   return (
     <div className={`bx-ovl${closing ? " is-closing" : ""}`} onClick={(e) => { if (e.target === e.currentTarget) shut(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="bx-pop-title" data-lenis-prevent className="bx-pop">
-        <div className="bx-pop-in">
-          <div className="bx-pop-hero">
-            <div className="bx-pop-tx">
-              <span className="bx-pop-eb"><IconFlame />Boxing Day gift</span>
-              <h2 id="bx-pop-title" className="bx-pop-h"><span className="f">Free</span><i>Exosome</i><span className="r">treatment + 2 gifts</span></h2>
-              <span className="bx-pop-v">{BOXING_GIFT.value}</span>
-            </div>
-            <div className="bx-pop-ph"><img src={withBase(HOURGLASS)} alt="The mesoestetic hourglass with the two Skinretin Xpert vials" loading="lazy" decoding="async" /></div>
+      <div role="dialog" aria-modal="true" aria-labelledby="bx-pop-title" data-lenis-prevent className="bx-pop is-slides">
+        <div className="g7">
+          <h2 id="bx-pop-title">Your free gift <span>{BOXING_GIFT.value}</span></h2>
+          <ul role="list" ref={track} onScroll={scrolled} className="g7-track" tabIndex={0} aria-label="The three parts of the gift">
+            {slides.map((g, k) => (
+              <li key={g.key} className={`g7-s ${g.home ? "is-home" : "is-clinic"}`} aria-label={`${k + 1} of ${slides.length}`} inert={k !== at}>
+                <span className={`ph is-${g.key}`}><img src={g.home ? withBase(g.photo) : optimized(g.photo, 828)} alt="" loading="lazy" decoding="async" /></span>
+                <div className="tx">
+                  <p className="wh">{g.home ? <IconHome /> : <IconClinic />}{g.where}</p>
+                  <h3>{g.count} {g.name}</h3>
+                  <p className="d">{g.text}</p>
+                  <Free value={g.value} />
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="g7-nav">
+            <span className="n" aria-live="polite">{at + 1} of {slides.length}</span>
+            <div className="dots">{slides.map((g, k) => <button key={g.key} type="button" aria-label={`Gift ${k + 1} of ${slides.length}`} aria-current={k === at} onClick={() => go(k)} />)}</div>
+            <button type="button" className="ar is-prev" aria-label="Previous gift" disabled={at === 0} onClick={() => go(at - 1)}><IconNext /></button>
+            <button type="button" className="ar is-next" aria-label="Next gift" disabled={at === slides.length - 1} onClick={() => go(at + 1)}><IconNext /></button>
           </div>
-          <div className="bx-pop-body">
-            <span className="bx-pop-l">{from.head ? "What you get with selected packages" : "What you get"}</span>
-            <ul role="list" className="bx-pop-items">
-              {BOXING_GIFT.items.map((g) => (
-                <li key={g.name} className={`bx-pop-it${g.home ? " is-home" : ""}`}>
-                  <img src={withBase(g.photo)} alt="" width="68" height="68" loading="lazy" decoding="async" style={{ objectPosition: g.pos }} />
-                  <div className="mid"><span className="tg">{g.tag}</span><b>{g.name}</b><span className="d">{g.text}</span></div>
-                  <div className="pv"><s>{g.value}</s><small>Free</small></div>
-                </li>
-              ))}
-            </ul>
-            <div className="bx-pop-foot">
-              <p className="bx-pop-with">{from.head ? "Free with" : "Free with this package"}<b>{from.head ? from.label : `${from.label} · ${from.price}`}</b></p>
-              <button type="button" onClick={() => (from.head ? shut(see) : shut())} className="bx-pop-cta">{from.head ? "See the packages" : "Back to the price list"}<span className="arr"><IconArrow /></span></button>
-              <p className="bx-pop-terms">{BOXING_GIFT.terms}</p>
-            </div>
+          <div className="g7-f">
+            <div><p className="bx-pop-with">{from.head ? "Free with" : "Free with this package"}<b>{from.head ? from.label : `${from.label} · ${from.price}`}</b></p></div>
+            <button type="button" onClick={() => (from.head ? shut(see) : shut())} className="bx-pop-cta">{from.head ? "See the packages" : "Back to the price list"}</button>
           </div>
         </div>
         <button type="button" aria-label="Close" onClick={() => shut()} className="bx-pop-x"><IconCross /></button>
@@ -298,9 +382,6 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
 export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }) {
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [gift, setGift] = useState<GiftFrom | null>(null);
-  const [past, setPast] = useState(false);
-  /* the gift bar comes in once the hero's own buttons have left the screen */
-  useOnScroll(() => { const cta = byId("v2-cta"); setPast(!!cta && cta.getBoundingClientRect().bottom < 0); });
 
   const flip = (id: string) => setOpened((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   /* "See the packages": opens the category or treatment the sheet was opened from, else goes to the list */
@@ -317,12 +398,13 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-ndm-deep focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
       <Header count={0} day="" />
       <main id="main" data-page="vip2-sale">
-        <Hero best={best} openGift={() => setGift(ALL)} />
+        <Hero best={best} />
+        <GiftSection />
         <Clinic />
         <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
       </main>
       <Footer />
-      <GiftBar show={past && !gift} onClick={() => setGift(ALL)} />
+      <GiftBar onClick={() => setGift(ALL)} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
     </Words.Provider>
   );

@@ -29,35 +29,35 @@ export const BOXING_DAY_PATH = "/boxing-day";
 /** The sale's days, as the team plan gives them. */
 export const BOXING_DATES = "Dec 26 to 31";
 
-/** The gift that comes with selected packages: the words and values of the team plan. */
+/** The gift that comes with selected packages: the words and values of the team plan, as slides of the gift pop-up
+ *  and panels of the gift section (Pooria's revision, 2026-12-24). The photos are the user's own files, unedited. */
 export const BOXING_GIFT = {
   label: "Free Exosome treatment + 2 gifts",
   value: "$512 value",
+  total: "$512",
   items: [
-    { tag: "In clinic", home: false, name: "Exosome + 360° Retinol treatment", text: "To help skin look smoother and brighter", value: "$399", photo: "/assets/boxing-day/vials.jpg", pos: "center" },
-    { tag: "Home care", home: true, name: "Crystal Fiber Mask", text: "A hydrating sheet mask", value: "$65", photo: "/assets/boxing-day/mask-on-face.jpg", pos: "64% center" },
-    { tag: "Home care", home: true, name: "2 Oxybiome makeup removers", text: "Removes makeup and cleanses in one step", value: "$48", photo: "/assets/boxing-day/oxybiome-model.jpg", pos: "center 14%" },
+    { home: false, where: "Clinic treatment", name: "Exosome + 360° Retinol treatment", count: "1", short: "A professional skin treatment, similar to a chemical peel.", text: "A professional skin treatment, similar to a chemical peel. It may help skin look smoother and brighter.", value: "$399", photo: "/assets/home/v3/facial-1000.webp", alt: "A facial treatment at a clinic", key: "clinic" },
+    { home: true, where: "Home care", name: "Crystal Fiber Mask", count: "1", short: "", text: "A hydrating sheet mask for a facial at home.", value: "$65", photo: "/assets/boxing-day/gift-mask-on-face.jpg", alt: "A sheet mask on the face", key: "mask-on" },
+    { home: true, where: "Home care", name: "Oxybiome makeup removers", count: "2", short: "", text: "Micellar water that removes makeup and cleanses the skin in one step.", value: "$48", photo: "/assets/boxing-day/gift-oxybiome-model.webp", alt: "Removing makeup with Oxybiome micellar water", key: "oxy-on" },
   ],
-  terms: "On selected packages. One gift per client, while quantities last. Individual results may vary.",
 };
 
+/** The header's film: a light copy (1280 x 720) of the team's explainer, asked for only when it is played. */
+export const BOXING_FILM = { src: "/assets/boxing-day/boxing-day-explainer.mp4", poster: "/assets/boxing-day/boxing-day-explainer.webp", length: "1:15" };
+
 export const BOXING_HERO = {
-  pill: `${BOXING_DATES} · Uptown and Downtown`,
-  plus: "+ $512 free Exosome treatment + 2 gifts",
-  badge: ["Free Exosome treatment + 2 gifts", "$512 value"] as [string, string],
-  sub: ["Selected packages come with ", "one Exosome treatment in our clinic and two home care gifts", ", free."] as [string, string, string],
   button: "Shop the Boxing Day sale",
-  gift: "What is in the gift",
-  fine: "Discounts vary by treatment. One gift per client. Terms apply. Individual results may vary.",
+  gift: "See your free gift",
 };
 
 export const BOXING_DAY: SaleWords = {
   ...HOLIDAY_SALE,
-  page: { ...HOLIDAY_SALE.page, logo: "/assets/icons/logo-color.svg", decor: "", name: "Boxing Day", heading: ["Boxing", "Day"], nav: "Boxing Day prices", navLabel: "Boxing Day page", ended: "The Boxing Day sale has ended", event: "boxing_day" },
+  page: { ...HOLIDAY_SALE.page, logo: "/assets/icons/logo-boxing.svg", decor: "", name: "Boxing Day", heading: ["Boxing", "Day"], nav: "Boxing Day prices", navLabel: "Boxing Day page", ended: "The Boxing Day sale has ended", event: "boxing_day" },
   title: "Boxing Day Sale 2026: Treatment Packages | NewDermaMed Toronto",
-  description: `The NewDermaMed Boxing Day sale, ${BOXING_DATES}, at our Uptown and Downtown Toronto clinics. Selected packages come with a free Exosome treatment and two home care gifts.`,
-  bar: [`Boxing Day sale, ${BOXING_DATES}`, "New clients welcome", "Free Exosome treatment + 2 gifts with selected packages"],
+  description: `The NewDermaMed Boxing Day sale, ${BOXING_DATES}, at our Uptown and Downtown Toronto clinics. Selected packages include a free $512 gift: an Exosome treatment and two home care gifts.`,
+  bar: [`Boxing Day sale, ${BOXING_DATES}`, "New clients welcome", "Free $512 gift with selected packages: Exosome clinic treatment + 2 home care gifts"],
   barPhone: [BOXING_DATES, "New clients welcome"],
+  clinic: { ...HOLIDAY_SALE.clinic, lead: "See our clinics" },
   list: { ...HOLIDAY_SALE.list, lead: "The Boxing Day", strong: "price list", text: `Sale prices shown. No code needed. ${BOXING_DATES}.` },
-  terms: `Boxing Day sale, ${BOXING_DATES}, at both clinics. Discounts vary by treatment. The gift (one Exosome + 360° Retinol treatment in clinic, one Crystal Fiber Mask and two Oxybiome makeup removers) comes with selected packages, the ones marked with the gift on the price list: one gift per client, while quantities last, collected in clinic once your clinician confirms the treatment suits your skin. Prices in CAD, before tax. Individual results may vary.`,
+  terms: `Boxing Day sale, ${BOXING_DATES}, 2026, at both clinics. Discounts vary by treatment and package. The free $512 gift (one Exosome + 360° Retinol treatment in clinic, one Crystal Fiber Mask and two Oxybiome makeup removers) comes only with the packages marked “+ $512 free” on the price list; the 70% off PRP packages do not include it. The “+ $512” beside a saving is the regular value of this gift. One gift per client, while quantities last, collected in clinic once your clinician confirms the treatment suits your skin. Prices in CAD, before tax. Individual results may vary.`,
 };
