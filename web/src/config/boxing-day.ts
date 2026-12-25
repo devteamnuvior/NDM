@@ -1,6 +1,7 @@
 import { HOLIDAY_SALE } from "@/config/holiday-sale";
 import type { SaleWords } from "@/config/vip-sale-v2";
 import prices from "./boxing-day-prices.json";
+import lines from "@/config/boxing-day-lines.json";
 
 /*
  * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build: the Holiday Sale page's header, hero look,
@@ -24,6 +25,17 @@ export type BoxGroup = { id: string; count: string; name: string; now: string; a
 
 /** The sheet's price list; `best` is the largest saving one of its packages reaches, worked out from its two prices. */
 export const BOXING_PRICES = prices as { read: string; best: number; groups: BoxGroup[] };
+
+/**
+ * The WooCommerce line of a package (user, 2026-12-24: Add to cart must work): product and variation IDs from
+ * config/boxing-day-lines.json, found by matching the sheet's names with the price list. Only IDs: the cart reads the
+ * name and the price of the line from WooCommerce itself.
+ */
+const LINES = (lines as { rows: Record<string, number[]> }).rows;
+export const boxingLine = (group: string, item: string, option: string): { productId: number; variationId: number } | null => {
+  const ids = LINES[`${group}|${item}|${option.toLowerCase().replace(/[^a-z0-9]/g, "")}`];
+  return ids ? { productId: ids[0], variationId: ids[1] } : null;
+};
 
 export const BOXING_DAY_PATH = "/boxing-day";
 

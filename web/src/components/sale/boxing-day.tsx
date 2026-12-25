@@ -7,13 +7,15 @@
  * figure beside the explainer film, a section that shows the gift in two panels, a "+ $512 FREE" badge on the
  * packages that include it and the gift pop-up as three slides. The header, "See our clinics" with the awards and the
  * footer are the Holiday Sale page's own (components/sale/vip-sale-v2.tsx).
- * The prices are a copy of the team's sheet, not WooCommerce's: see config/boxing-day.ts before this page goes live.
+ * The prices shown are a copy of the team's sheet; Add to cart puts the package's WooCommerce line in the site's cart
+ * (user, 2026-12-24), where the name and the price are WooCommerce's own.
  */
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
-import { BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
+import { boxingLine, BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { CLINICS } from "@/config/site";
 import { withBase } from "@/lib/base-path";
+import { cartKey, checkCart, getCartLines, setCartQty, subscribeCart } from "@/lib/cart";
 import { byId } from "@/lib/dom";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import { scrollToY } from "@/lib/smooth-scroll";
@@ -219,7 +221,18 @@ const GiftTag = ({ where, onClick }: { where: string; onClick: () => void }) => 
   </button>
 );
 
-function Package({ o, path, onGift }: { o: BoxOpt; path: string; onGift: (from: GiftFrom) => void }) {
+/** "$1018.50" -> 1018.5: only the first figure the cart shows until WooCommerce answers with its own. */
+const amount = (text: string): number => Number((text.replace(/,/g, "").match(/[\d.]+/) ?? ["0"])[0]);
+
+function Package({ o, path, cat, line, onGift }: { o: BoxOpt; path: string; cat: string; line: { productId: number; variationId: number } | null; onGift: (from: GiftFrom) => void }) {
+  const key = line ? cartKey(line.productId, line.variationId) : "";
+  const inCart = useSyncExternalStore(subscribeCart, () => !!key && getCartLines().some((l) => l.key === key), () => false);
+  /* the line goes in with its WooCommerce IDs, then the cart asks WooCommerce for its name and price (lib/cart.ts) */
+  const add = () => {
+    if (!line) return;
+    setCartQty({ key, cat, name: path, label: o.name, price: amount(o.now), was: o.was ? amount(o.was) : undefined, productId: line.productId, variationId: line.variationId }, 1);
+    void checkCart();
+  };
   const open = () => onGift({ head: false, label: `${path}, ${o.name}`, price: o.now });
   /* a package with no offer of its own needs no tag: the gift badge beside it says it */
   const tag = (o.a || o.b) && <Badge a={o.a} b={o.b} gift={o.gift} />;
@@ -231,8 +244,9 @@ function Package({ o, path, onGift }: { o: BoxOpt; path: string; onGift: (from: 
         {(o.a || o.b || o.gift) && <div className="bx-cb">{tag}{o.gift && <GiftTag where="this package" onClick={open} />}</div>}
       </div>
       <div className="bx-cz">{o.was && <s>{o.was}</s>}<b className={o.was ? "is-sale" : ""}>{o.now}</b>{o.save && (o.gift ? <small className="g6-save">{o.save} <span>+ {BOXING_GIFT.total}</span></small> : <small>{o.save}</small>)}</div>
-      {/* review build: the prices are not WooCommerce's yet, so nothing can be added to the cart from here */}
-      <span className="bx-cu" aria-hidden="true">Add to cart</span>
+      {line && (inCart
+        ? <a href={withBase("/cart")} className="bx-cu is-in" aria-label={`${path}, ${o.name} is in your cart. View cart`}>View cart</a>
+        : <button type="button" onClick={add} className="bx-cu" aria-label={`Add ${path}, ${o.name} to cart`}>Add to cart</button>)}
     </li>
   );
 }
@@ -271,11 +285,11 @@ function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opene
                       return (
                         <div key={t.id} id={t.id} className="bx-wi">
                           <Head level="i" d={t} open={up} toggle={() => flip(t.id)} onGift={() => onGift({ ...ALL, group: g.id, item: t.id })} />
-                          {up && <ul role="list" className="bx-wo">{t.opts.map((o) => <Package key={o.name} o={o} path={t.name} onGift={onGift} />)}</ul>}
+                          {up && <ul role="list" className="bx-wo">{t.opts.map((o) => <Package key={o.name} o={o} path={t.name} cat={g.name} line={boxingLine(g.id, t.id, o.name)} onGift={onGift} />)}</ul>}
                         </div>
                       );
                     })}
-                    {g.opts.length > 0 && <ul role="list" className="bx-wo">{g.opts.map((o) => <Package key={o.name} o={o} path={g.name} onGift={onGift} />)}</ul>}
+                    {g.opts.length > 0 && <ul role="list" className="bx-wo">{g.opts.map((o) => <Package key={o.name} o={o} path={g.name} cat={g.name} line={boxingLine(g.id, "", o.name)} onGift={onGift} />)}</ul>}
                   </div>
                 )}
               </li>

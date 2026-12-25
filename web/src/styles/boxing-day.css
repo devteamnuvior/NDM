@@ -514,3 +514,8 @@ html.vbx .v2-phone{background:linear-gradient(160deg,#26705A,#0F4232);color:#F0D
 /* sale prices in the Boxing Day green, never red (user, 2026-12-24) */
 html.vbx .bx-wl{--bx-red:#14513B;--bx-badge:#0F4232}
 html.vbx .bx-pop-it .pv small{color:#14513B}
+/* Add to cart works (user, 2026-12-24): a real button; once the package is in the cart it is a gold "View cart" link */
+button.bx-cu{cursor:pointer;transition:background-color .25s ease,transform .2s ease}
+button.bx-cu:hover{background:#0A2E22}
+button.bx-cu:active{transform:scale(.97)}
+a.bx-cu.is-in{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22;font-weight:600}
