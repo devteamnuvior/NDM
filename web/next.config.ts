@@ -213,6 +213,8 @@ const nextConfig: NextConfig = {
       /* the short address sent in text messages: it lands on the sale page tagged as coming from SMS,
          so an order placed after it is saved with that source */
       { source: "/black-friday/sms", destination: "/boxing-day?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
+      /* the short address of the Boxing Day page that opens with its video over the whole window (user, 2026-12-25) */
+      { source: "/bd", destination: "/boxing-day?video=1", permanent: false },
       { source: "/privacy.html", destination: "/privacy", permanent: false },
       { source: "/terms.html", destination: "/terms", permanent: false },
       { source: "/refunds.html", destination: "/refunds", permanent: false },
