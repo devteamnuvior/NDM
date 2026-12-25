@@ -117,6 +117,7 @@ function TreatmentRow({ cat, it, uid, open, onToggle }: { cat: PriceCategoryView
           </span>
           <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
             <OfferTag offer={it.offer} badge={it.badge} coded={it.coded} small />
+            {it.options.some((o) => hasBoxingGift(cat.name, it.name, o.label)) && <GiftTag where={`selected ${it.name} packages`} still />}
             {/* inside a category the prices carry no note of where they come from (only the category's own "from" does) */}
             <FromPrice from={it.from} unit={it.fromUnit} source={it.fromSource && { ...it.fromSource, label: "", count: 1 }} mark={isSource} />
           </span>
@@ -172,6 +173,7 @@ function PriceGroup({ c, on, onToggle, hits, openItem, toggleItem, setItems }: P
           </span>
           <span className="pr-gmeta col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
             <OfferTag offer={c.offer} badge={c.badge} coded={c.coded} />
+            {c.items.some((it) => it.options.some((o) => hasBoxingGift(c.name, it.name, o.label))) && <GiftTag where={`selected ${c.name} packages`} still />}
             <FromPrice from={c.from} unit={c.fromUnit} big source={c.fromSource} withItem={c.items.length > 1} />
           </span>
           <span aria-hidden="true" className="pr-plus pr-gplus col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">

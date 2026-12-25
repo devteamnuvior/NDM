@@ -24,8 +24,17 @@ function useBoxingLive() {
  * The Boxing Day gift on a package of the price list (user, 2026-12-24): "+ $512 FREE · See gift", a link to the
  * gift on the Boxing Day page. Shown only on the sale's days.
  */
-export function GiftTag({ where }: { where: string }) {
+export function GiftTag({ where, still }: { where: string; still?: boolean }) {
   if (!useBoxingLive()) return null;
+  /* on a heading the whole row is a button that opens the list, so the tag is words only, not a link */
+  if (still)
+    return (
+      <span className="bxg bxg-still" aria-label={`$512 free gift with ${where}`}>
+        <span className="bxg-a">
+          <GiftGlyph size={13} />+ $512 FREE
+        </span>
+      </span>
+    );
   return (
     <a href={withBase(`${pagePath(BF_SALE.page)}#gift`)} className="bxg" aria-label={`$512 free gift with ${where}: an Exosome treatment in clinic and 2 home care gifts. See the gift`}>
       <span className="bxg-a">
@@ -34,4 +43,9 @@ export function GiftTag({ where }: { where: string }) {
       <span className="bxg-b">See gift</span>
     </a>
   );
+}
+
+/** "+ $512" after a package's saving, as on the Boxing Day page; only on the sale's days. */
+export function GiftPlus() {
+  return useBoxingLive() ? <span className="bxg-plus"> + $512</span> : null;
 }

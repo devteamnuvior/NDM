@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { GiftPlus } from "@/components/pricing/gift-tag";
 import { money } from "@/lib/cart";
 import { PillPart, useSaleTags, useSaleWords, useWithIconHalf } from "@/components/pricing/sale-tags";
 
@@ -117,7 +118,7 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
                 <span className="pr-opt2-sep"> · </span>
               </>
             )}
-            {save > 0 && <span className="pr-opt2-save">You save {money(save)}</span>}
+            {save > 0 && <span className="pr-opt2-save">You save {money(save)}{gift && <GiftPlus />}</span>}
           </span>
         )}
       </span>

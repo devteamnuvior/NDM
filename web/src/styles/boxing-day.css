@@ -514,8 +514,13 @@ html.vbx .v2-phone{background:linear-gradient(160deg,#26705A,#0F4232);color:#F0D
 /* sale prices in the Boxing Day green, never red (user, 2026-12-24) */
 html.vbx .bx-wl{--bx-red:#14513B;--bx-badge:#0F4232}
 html.vbx .bx-pop-it .pv small{color:#14513B}
-/* Add to cart works (user, 2026-12-24): a real button; once the package is in the cart it is a gold "View cart" link */
-button.bx-cu{cursor:pointer;transition:background-color .25s ease,transform .2s ease}
-button.bx-cu:hover{background:#0A2E22}
-button.bx-cu:active{transform:scale(.97)}
-a.bx-cu.is-in{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22;font-weight:600}
+/* Add to cart is the Pricing page's control (user, 2026-12-24): the same button, flying ticket and quantity stepper,
+   in the Boxing Day green; the site's cart bar sits above the gift bar on phones */
+.bx-cu.bx-cq{display:block;width:auto;height:auto;border-radius:0;background:none}
+html.vbx .bx-cq .btn-buy{background:#0F4232;border-color:#0F4232;color:#fff}
+html.vbx .bx-cq .btn-buy:is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+html.vbx .cart-pill{background:#0F4232}
+html.vbx .cart-pill #cart-pill-count{background:#CFA854;color:#0A2E22}
+@media (max-width:639px){html.vbx .cart-pill{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media (min-width:640px) and (max-width:1279px){html.vbx .cart-pill{bottom:84px}}
+html.vbx .bx-cq .pr-qty,html.vbx .bx-cq .pr-qty output,html.vbx .bx-cq .pr-qty button{color:#1B242B}

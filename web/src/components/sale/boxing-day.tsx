@@ -10,12 +10,14 @@
  * The prices shown are a copy of the team's sheet; Add to cart puts the package's WooCommerce line in the site's cart
  * (user, 2026-12-24), where the name and the price are WooCommerce's own.
  */
-import { useEffect, useRef, useState, useSyncExternalStore, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { boxingLine, BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { CLINICS } from "@/config/site";
 import { withBase } from "@/lib/base-path";
-import { cartKey, checkCart, getCartLines, setCartQty, subscribeCart } from "@/lib/cart";
+import { CartPill } from "@/components/cart/cart-pill";
+import { QtyControl } from "@/components/cart/qty-control";
+import { cartKey, checkCart } from "@/lib/cart";
 import { byId } from "@/lib/dom";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import { scrollToY } from "@/lib/smooth-scroll";
@@ -225,14 +227,8 @@ const GiftTag = ({ where, onClick }: { where: string; onClick: () => void }) => 
 const amount = (text: string): number => Number((text.replace(/,/g, "").match(/[\d.]+/) ?? ["0"])[0]);
 
 function Package({ o, path, cat, line, onGift }: { o: BoxOpt; path: string; cat: string; line: { productId: number; variationId: number } | null; onGift: (from: GiftFrom) => void }) {
-  const key = line ? cartKey(line.productId, line.variationId) : "";
-  const inCart = useSyncExternalStore(subscribeCart, () => !!key && getCartLines().some((l) => l.key === key), () => false);
-  /* the line goes in with its WooCommerce IDs, then the cart asks WooCommerce for its name and price (lib/cart.ts) */
-  const add = () => {
-    if (!line) return;
-    setCartQty({ key, cat, name: path, label: o.name, price: amount(o.now), was: o.was ? amount(o.was) : undefined, productId: line.productId, variationId: line.variationId }, 1);
-    void checkCart();
-  };
+  /* the line goes in with its WooCommerce IDs; after a change the cart asks WooCommerce for its name and price (lib/cart.ts) */
+  const cartLine = line && { key: cartKey(line.productId, line.variationId), cat, name: path, label: o.name, price: amount(o.now), was: o.was ? amount(o.was) : undefined, productId: line.productId, variationId: line.variationId };
   const open = () => onGift({ head: false, label: `${path}, ${o.name}`, price: o.now });
   /* a package with no offer of its own needs no tag: the gift badge beside it says it */
   const tag = (o.a || o.b) && <Badge a={o.a} b={o.b} gift={o.gift} />;
@@ -244,9 +240,8 @@ function Package({ o, path, cat, line, onGift }: { o: BoxOpt; path: string; cat:
         {(o.a || o.b || o.gift) && <div className="bx-cb">{tag}{o.gift && <GiftTag where="this package" onClick={open} />}</div>}
       </div>
       <div className="bx-cz">{o.was && <s>{o.was}</s>}<b className={o.was ? "is-sale" : ""}>{o.now}</b>{o.save && (o.gift ? <small className="g6-save">{o.save} <span>+ {BOXING_GIFT.total}</span></small> : <small>{o.save}</small>)}</div>
-      {line && (inCart
-        ? <a href={withBase("/cart")} className="bx-cu is-in" aria-label={`${path}, ${o.name} is in your cart. View cart`}>View cart</a>
-        : <button type="button" onClick={add} className="bx-cu" aria-label={`Add ${path}, ${o.name} to cart`}>Add to cart</button>)}
+      {/* the Pricing page's own control (user, 2026-12-24): Add to cart flies a ticket into the cart bar, then it is a quantity stepper */}
+      {cartLine && <div className="bx-cu bx-cq" onClick={() => window.setTimeout(() => void checkCart(), 0)}><QtyControl line={cartLine} label={`${path}, ${o.name}`} fly /></div>}
     </li>
   );
 }
@@ -419,6 +414,8 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       </main>
       <Footer />
       <GiftBar onClick={() => setGift(ALL)} />
+      {/* the site's floating cart bar; this page has no cart panel, so it opens the cart page */}
+      <CartPill onOpen={() => window.location.assign(withBase("/cart"))} hidden={!!gift} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
     </Words.Provider>
   );

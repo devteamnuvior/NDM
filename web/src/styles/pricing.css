@@ -323,3 +323,8 @@
 @media (min-width:640px){#specials#specials .psx-tag .sb-split{flex-wrap:nowrap}}
 #prices .btn-buy.pr-add,#specials .psx .btn-buy{background:#0F4232;border-color:#0F4232;color:#fff;box-shadow:0 10px 22px -14px rgba(10,46,34,.8)}
 #prices .btn-buy.pr-add:is(:hover,:focus-visible),#specials .psx .btn-buy:is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+/* the gift on a category's or a treatment's heading (words only), and "+ $512" after a package's saving */
+.bxg-still{margin-top:0;cursor:inherit}
+.bxg-still .bxg-a{padding-right:11px}
+.bxg-still:hover{transform:none;box-shadow:none}
+.bxg-plus{font-weight:800;color:#8A6A1F}
