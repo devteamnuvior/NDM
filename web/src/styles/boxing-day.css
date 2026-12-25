@@ -531,3 +531,10 @@ html.vbx .fly-card small{color:#F0DCA6}
 html.vbx .bx-cq .pr-qty{box-shadow:inset 0 0 0 1px rgba(15,66,50,.35)}
 html.vbx .bx-cq .pr-qty button:hover{background:#EEF3EF}
 html.vbx .bx-cq :is(.pr-add,.pr-qty button):focus-visible{outline:3px solid rgba(207,168,84,.6);outline-offset:2px}
+/* the cart panel on this page: the site's own panel in the Boxing Day green and gold, no blue */
+[data-shell="boxing"] .text-ndm-deep{color:#14513B}
+[data-shell="boxing"] .btn-buy,[data-shell="boxing"] .btn-ink{background:#0F4232;border-color:#0F4232;color:#fff}
+[data-shell="boxing"] :is(.btn-buy,.btn-ink):is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+[data-shell="boxing"] .pr-qty,[data-shell="boxing"] .pr-qty output,[data-shell="boxing"] .pr-qty button{color:#1B242B}
+[data-shell="boxing"] aside{color:#1B242B}
+[data-shell="boxing"] .pr-was{color:#8A949B}

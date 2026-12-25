@@ -15,12 +15,16 @@ import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip
 import { boxingLine, BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { CLINICS } from "@/config/site";
 import { withBase } from "@/lib/base-path";
+import dynamic from "next/dynamic";
 import { CartPill } from "@/components/cart/cart-pill";
 import { QtyControl } from "@/components/cart/qty-control";
 import { cartKey, checkCart } from "@/lib/cart";
 import { byId } from "@/lib/dom";
+import { lockScroll } from "@/lib/scroll-lock";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import { scrollToY } from "@/lib/smooth-scroll";
+
+const CartDrawer = dynamic(() => import("@/components/cart/cart-drawer").then((m) => m.CartDrawer), { ssr: false });
 
 /** The clinic from the street, the Holiday Sale hero's photo. */
 const PHOTO = { src: "/assets/hero/clinic-exterior.jpg", width: 1536, height: 1024 };
@@ -391,6 +395,12 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
 export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }) {
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [gift, setGift] = useState<GiftFrom | null>(null);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [cartUsed, setCartUsed] = useState(false);
+  useEffect(() => {
+    lockScroll(cartOpen);
+    return () => lockScroll(false);
+  }, [cartOpen]);
 
   const flip = (id: string) => setOpened((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   /* "See the packages": opens the category or treatment the sheet was opened from, else goes to the list */
@@ -414,8 +424,9 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       </main>
       <Footer />
       <GiftBar onClick={() => setGift(ALL)} />
-      {/* the site's floating cart bar; this page has no cart panel, so it opens the cart page */}
-      <CartPill onOpen={() => window.location.assign(withBase("/cart"))} hidden={!!gift} />
+      {/* the site's floating cart bar and the cart panel it opens from the right, as on the Pricing page (user, 2026-12-24) */}
+      {cartUsed && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell="boxing" />}
+      <CartPill onOpen={() => { setCartUsed(true); setCartOpen(true); }} hidden={!!gift || cartOpen} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
     </Words.Provider>
   );
