@@ -89,14 +89,23 @@ function Hero({ best }: { best: number }) {
         <div>
           <h1 id="v2-title" className="font-aeonik font-normal text-white">
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{BOXING_DAY.page.heading[0]} <span className="tt-strong v2-shine">{BOXING_DAY.page.heading[1]}</span></span>
-            <span className="mt-1 flex flex-wrap items-baseline gap-x-3 leading-none">
-              <b className="v2-gold g5-big">{BOXING_GIFT.total}</b>
-              <span className="tt-strong g5-free text-[clamp(40px,4.6vw,62px)] text-white">free</span>
+            {/* the two offers side by side (user, 2026-12-24): "up to 70% off" and "+ $512 free"; on phones one under the other */}
+            <span className="g9-row">
+              <span className="g9-part g9-lead">
+                <small className="g9-up">up to</small>
+                <b className="v2-gold g5-big g9-num">{best}%</b>
+                <span className="tt-strong g5-free g9-word text-white">off</span>
+              </span>
+              <span className="g9-part">
+                <span className="g9-plus" aria-hidden="true">+</span>
+                <span className="sr-only">plus </span>
+                <b className="v2-gold g5-big g9-num">{BOXING_GIFT.total}</b>
+                <span className="tt-strong g5-free g9-word text-white">free</span>
+              </span>
             </span>
           </h1>
           <p className="g5-with">gift with selected packages</p>
           <p className="g5-sub"><span>1 Exosome <b>clinic treatment</b></span> <span>+ 2 <b>home care gifts</b></span></p>
-          <p className="g5-off">+ up to <b>{best}% off</b> <span>selected treatments</span></p>
           <div id="v2-cta" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3.5">
             <a href="#vip-list" onClick={toList} className="btn bfd-cta h-[54px] px-8 text-[16.5px] font-semibold max-sm:w-full">{h.button}</a>
             <a href="#gift" onClick={toGift} className="bx-ghost g5-ghost max-sm:w-full">{h.gift}</a>
