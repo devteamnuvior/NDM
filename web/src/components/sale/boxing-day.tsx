@@ -80,6 +80,50 @@ function Film() {
   );
 }
 
+/** The link "/boxing-day?video=1" (user, 2026-12-25): the page opens with the explainer film over the whole window,
+ *  playing. Close, Escape or the film's end stops it and shows the page. A browser that refuses sound before the
+ *  visitor's first tap gets the film muted with a "Tap for sound" button. */
+function FilmFirst() {
+  const [on, setOn] = useState(false);
+  const [quiet, setQuiet] = useState(false);
+  const film = useRef<HTMLVideoElement>(null);
+  const x = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    /* the address is the browser's, so it is read after the page is in place */
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (new URLSearchParams(window.location.search).has("video")) setOn(true);
+  }, []);
+  const close = () => {
+    film.current?.pause();
+    setOn(false);
+    /* the address loses "video", so a reload or a shared link shows the page itself */
+    const url = new URL(window.location.href);
+    url.searchParams.delete("video");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  };
+  const closeRef = useRef(close);
+  useEffect(() => { closeRef.current = close; });
+  useEffect(() => {
+    if (!on) return;
+    lockScroll(true);
+    x.current?.focus();
+    const v = film.current;
+    if (v) v.play().catch(() => { v.muted = true; setQuiet(true); v.play().catch(() => {}); });
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") closeRef.current(); };
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("keydown", key); lockScroll(false); };
+  }, [on]);
+  if (!on) return null;
+  const sound = () => { const v = film.current; if (v) { v.muted = false; void v.play().catch(() => {}); } setQuiet(false); };
+  return (
+    <div role="dialog" aria-modal="true" aria-label="The Boxing Day offer explained" data-lenis-prevent className="bx-first">
+      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls playsInline preload="auto" onEnded={close} />
+      {quiet && <button type="button" onClick={sound} className="bx-first-sound">Tap for sound</button>}
+      <button ref={x} type="button" onClick={close} className="bx-first-x" aria-label="Close the video"><IconCross /><span>Close</span></button>
+    </div>
+  );
+}
+
 function Hero({ best }: { best: number }) {
   const h = BOXING_HERO;
   return (
@@ -437,6 +481,7 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
       {cartUsed && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell="boxing" />}
       <CartPill onOpen={() => { setCartUsed(true); setCartOpen(true); }} hidden={!!gift || cartOpen} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
+      <FilmFirst />
     </Words.Provider>
   );
 }

@@ -567,3 +567,11 @@ html.vbx .bx-cq .pr-qty output{font:600 15px/1.5 Manrope,"Helvetica Neue",Arial,
 @media (max-width:639px){.g5-play.g5-play-mid>span{width:64px;height:64px}}
 /* the fixed gift bar (user, 2026-12-24): no gold edge, only a small soft shadow on its top, left and right */
 html.vbx .bx-gx,html.vbx .bx-gx.is-on,html.vbx .bx-gx:hover{box-shadow:0 -4px 14px -2px rgba(4,24,17,.22),-5px 0 12px -8px rgba(4,24,17,.2),5px 0 12px -8px rgba(4,24,17,.2)}
+/* "/boxing-day?video=1" (user, 2026-12-25): the explainer film over the whole window before the page */
+.bx-first{position:fixed;inset:0;z-index:120;display:grid;place-items:center;background:#000;animation:bxFade .25s ease-out}
+.bx-first video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.bx-first-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:#1B242B;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;line-height:1;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer}
+.bx-first-x svg{width:14px;height:14px}
+.bx-first-x:focus-visible,.bx-first-sound:focus-visible{outline:3px solid #F0DCA6;outline-offset:3px}
+.bx-first-sound{position:absolute;top:calc(14px + env(safe-area-inset-top));left:calc(14px + env(safe-area-inset-left));height:44px;padding:0 18px;border:0;border-radius:999px;background:linear-gradient(180deg,#F3E2B0,#CFA854);color:#0B2A20;font-family:Manrope,"Helvetica Neue",Arial,sans-serif;font-size:15px;font-weight:700;line-height:1;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.bx-first{animation:none}}
