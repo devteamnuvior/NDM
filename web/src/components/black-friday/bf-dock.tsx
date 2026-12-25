@@ -91,9 +91,6 @@ export function BfDock() {
               <a href={withBase(pagePath(sale.page))} className="btn bfd-cta max-sm:w-full">
                 See the {name} deals
               </a>
-              <a href={withBase(`${pagePath(sale.page)}#gift`)} className="bfd-ghost max-sm:w-full">
-                See your free gift
-              </a>
             </div>
           </div>
           {/* the Boxing Day picture with the countdown under it, on one card */}
