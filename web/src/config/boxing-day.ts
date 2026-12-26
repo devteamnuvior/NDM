@@ -55,8 +55,8 @@ export const BOXING_GIFT = {
   ],
 };
 
-/** The header's film: a light copy (1280 x 720) of the team's explainer, asked for only when it is played. */
-export const BOXING_FILM = { src: "/assets/boxing-day/boxing-day-explainer.mp4", poster: "/assets/boxing-day/boxing-day-explainer.webp", length: "1:15" };
+/** The header's film: a light copy (1920 x 1080; the new film of 2026-12-25, at the same address because it was emailed) of the team's explainer, asked for only when it is played. */
+export const BOXING_FILM = { src: "/assets/boxing-day/boxing-day-explainer.mp4", poster: "/assets/boxing-day/boxing-day-explainer.webp", length: "1:42" };
 
 export const BOXING_HERO = {
   button: "Shop the Boxing Day sale",
