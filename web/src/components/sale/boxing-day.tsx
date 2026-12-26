@@ -61,6 +61,7 @@ const IconCursor = () => (
     <path className="p" fill="currentColor" d="M9.04 9.69a.5.5 0 0 1 .65-.65l11 4.5a.5.5 0 0 1-.07.95l-4.35 1.04a1 1 0 0 0-.74.74l-1.04 4.35a.5.5 0 0 1-.95.07z" />
   </svg>
 );
+const IconMuted = () => <svg {...svg} strokeWidth="2.2"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" stroke="none" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>;
 const IconCross = () => <svg {...svg} strokeWidth="2.6"><path d="M6 6l12 12M18 6L6 18" /></svg>;
 
 /* ------------------------------------------------------------------ hero */
@@ -117,9 +118,13 @@ function FilmFirst() {
   const sound = () => { const v = film.current; if (v) { v.muted = false; void v.play().catch(() => {}); } setQuiet(false); };
   return (
     <div role="dialog" aria-modal="true" aria-label="The Boxing Day offer explained" data-lenis-prevent className="bx-first">
-      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls playsInline preload="auto" onEnded={close} />
-      {quiet && <button type="button" onClick={sound} className="bx-first-sound">Tap for sound</button>}
-      <button ref={x} type="button" onClick={close} className="bx-first-x" aria-label="Close the video"><IconCross /><span>Close</span></button>
+      {/* the two buttons have a bar of their own above the film (user, 2026-12-26): over the film they covered the
+          phone player's own sound and full-screen buttons */}
+      <div className="bx-first-bar">
+        {quiet ? <button type="button" onClick={sound} className="bx-first-sound"><IconMuted /><span>Tap for sound</span></button> : <span />}
+        <button ref={x} type="button" onClick={close} className="bx-first-x" aria-label="Close the video"><IconCross /><span>Close</span></button>
+      </div>
+      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls playsInline preload="auto" onEnded={close} onVolumeChange={(e) => { if (!e.currentTarget.muted) setQuiet(false); }} />
     </div>
   );
 }
