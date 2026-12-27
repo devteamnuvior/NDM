@@ -109,6 +109,33 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       place: "faq",
     },
   ],
+  "/laser/laser-hair-removal": [
+    {
+      id: "NnJoJstgeg8",
+      title: "How Laser Hair Removal Works & Who It Suits",
+      tag: "Introduction",
+      description: "Laser hair removal in Toronto, explained by the NewDermaMed Scientific Department: how the laser works, who it may suit, and when it’s best to wait.",
+      uploaded: "2026-12-18T15:14:09-08:00",
+      length: "PT1M16S",
+    },
+    {
+      id: "nv-DkWWj294",
+      title: "Laser Hair Removal Step by Step: Before, During & After",
+      tag: "Step by step",
+      description: "Your laser hair removal journey, step by step: how to prepare, what happens during your session, and how to care for your skin afterwards. From the NewDermaMed Scientific Department in Toronto.",
+      uploaded: "2026-12-18T15:14:04-08:00",
+      length: "PT1M31S",
+    },
+    {
+      id: "5vjRtqbmJ7M",
+      title: "Laser Hair Removal FAQ: 8 Questions Answered",
+      tag: "FAQ",
+      description: "Laser hair removal FAQ: the eight questions patients ask us most at NewDermaMed in Toronto, from how many sessions you may need to whether it works on darker skin and how laser compares with IPL.",
+      uploaded: "2026-12-18T15:13:59-08:00",
+      length: "PT1M29S",
+      place: "faq",
+    },
+  ],
   "/promotion": [
     {
       id: "E-wZd2DIAVo",
