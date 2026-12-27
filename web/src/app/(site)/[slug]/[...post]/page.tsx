@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { ProcedurePage } from "@/components/treatment/procedure-page";
+import { JsonLd } from "@/components/ui/json-ld";
 import { BUILT_IN_PROCEDURES } from "@/config/procedure";
 import { isProcedureFolder, procedurePath } from "@/lib/post-paths";
 import { getProcedurePaths, getProcedureView } from "@/lib/procedure";
+import { videoObjects } from "@/lib/seo";
 
 /**
  * A procedure page, in the Botox page's design: a post of one of the procedure post types, at its type's
@@ -30,7 +32,8 @@ async function viewAt(folder: string, post: string[]) {
   return isProcedureFolder(folder) ? getProcedureView(post[post.length - 1]) : null;
 }
 
-/* SEO (structured data, canonical and social tags) is out of scope for now: only the title and description */
+/* SEO (canonical and social tags, the page's own structured data) is out of scope for now: only the title and description,
+   and the structured data of the page's videos */
 export async function generateMetadata({ params }: PageProps<"/[slug]/[...post]">): Promise<Metadata> {
   const { slug, post } = await params;
   const view = await viewAt(slug, post);
@@ -43,5 +46,10 @@ export default async function Procedure({ params }: PageProps<"/[slug]/[...post]
   const view = await viewAt(slug, post);
   if (!view) notFound();
   if (view.path !== `/${slug}/${post.join("/")}`) redirect(view.path);
-  return <ProcedurePage view={view} />;
+  return (
+    <>
+      {view.videos.length > 0 && <JsonLd graph={videoObjects(view.videos)} />}
+      <ProcedurePage view={view} />
+    </>
+  );
 }

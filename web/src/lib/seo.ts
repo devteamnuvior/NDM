@@ -1,5 +1,6 @@
 import "server-only";
 import { BASE_PATH, withBase } from "@/lib/base-path";
+import { videoCover, videoEmbedUrl, type SiteVideo } from "@/config/videos";
 
 /**
  * This site's public address (SITE_URL, see .env.example), without a trailing slash; null while it is
@@ -36,4 +37,21 @@ export function breadcrumbList(trail: [name: string, path: string][]): Record<st
     "@type": "BreadcrumbList",
     itemListElement: [["Home", "/"] as [string, string], ...trail].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(path) })),
   };
+}
+
+/**
+ * The videos of a page for search engines, one VideoObject each: the video's own name, description, cover,
+ * upload date and length on YouTube (config/videos.ts), and the address of the player the page embeds.
+ */
+export function videoObjects(videos: SiteVideo[]): Record<string, unknown>[] {
+  return videos.map((v) => ({
+    "@type": "VideoObject",
+    name: v.title,
+    description: v.description,
+    thumbnailUrl: [videoCover(v.id), videoCover(v.id, "hqdefault")],
+    uploadDate: v.uploaded,
+    duration: v.length,
+    embedUrl: videoEmbedUrl(v.id),
+    publisher: publisher(),
+  }));
 }

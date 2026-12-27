@@ -2,8 +2,8 @@ import "server-only";
 import { comboDir } from "@/config/before-after";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
 import { withRealLinks } from "@/lib/site-links";
-import { BOTOX } from "@/config/botox";
 import { BUILT_IN_PROCEDURES, PROCEDURE_SHARED } from "@/config/procedure";
+import { videosAt, type SiteVideo } from "@/config/videos";
 import { parentCrumbs, postPath, procedurePath, type PostCrumb, type PostPath } from "@/lib/post-paths";
 import { toSlug } from "@/lib/routes";
 import { formatPrice } from "@/lib/price-book";
@@ -24,6 +24,10 @@ export interface ProcedureView {
   path: string;
   /** The pages above this one, from the top down, for the breadcrumb. Empty for a page without a parent. */
   parents: PostCrumb[];
+  /** Every video of the page (config/videos.ts), in order: the structured data names them all. */
+  videos: SiteVideo[];
+  /** The videos that sit beside the questions. */
+  faqVideos: SiteVideo[];
 }
 
 type Category = SitePrices["categories"][number];
@@ -117,13 +121,19 @@ function build(raw: ProcedurePage, sources: Source[], seo: { title: string; desc
   const values = priceValues(groups, [raw, seo]);
   const filled = fillPricesDeep(raw, values);
   const has = sections(filled, groups);
+  /* the page's videos are a list of their own, by address (config/videos.ts): beside the questions, or in About
+     (a page without questions shows them all in About) */
+  const videos = videosAt(path);
+  const faqVideos = has.faq ? videos.filter((v) => v.place === "faq") : [];
+  const about = videos.filter((v) => !faqVideos.includes(v));
   const page: ProcedurePage = {
     ...filled,
+    overview: { ...filled.overview, videos: about.length ? about : undefined },
     nav: filled.nav.filter(([id]) => has[id] ?? true),
     /* the offer card only while WooCommerce has an offer on the first product */
     offer: values.maxoff ? filled.offer : undefined,
   };
-  return { page, groups, title: fillPrices(seo.title, values) || seo.fallback, description: fillPrices(seo.description, values) || filled.sub, path, parents };
+  return { page, groups, videos, faqVideos, title: fillPrices(seo.title, values) || seo.fallback, description: fillPrices(seo.description, values) || filled.sub, path, parents };
 }
 
 /** The page title when none is written, or when its price is not known. */
@@ -171,9 +181,6 @@ function fromWordPress(wp: WPProcedure, prices: SitePrices | null): ProcedureVie
     film: { ...S.film, lead: name },
     overview: {
       ...S.overview,
-      /* the About videos are the Botox page's own (prototype, 2026-12-10): no WordPress field yet, so they are
-         read from the built-in page; the covers are placeholders until the videos come */
-      videos: wp.slug === "botox" ? BOTOX.overview.videos : undefined,
       lead: c.about_lead,
       strong: c.about_strong,
       /* no procedure shows a "Pricing" tab under About (user, 2026-11-18): prices have their own section. The tab
