@@ -17,15 +17,20 @@ import { priceSpecials } from "@/lib/offer-prices";
 import type { WooCampaign } from "@/types/pricing";
 import type { WooPromotion } from "@/types/promotions";
 import { buildPricingView } from "@/lib/pricing-view";
+import { shareTags } from "@/lib/seo";
 import { getPricingTree, getPromotions } from "@/lib/wordpress";
 import { PriceListNotice } from "@/components/pricing/price-list-notice";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+const TITLE = "Treatments & Pricing, NewDermaMed Toronto";
+const DESCRIPTION = "Treatment prices and current offers at NewDermaMed, Toronto. Every treatment begins with a free consultation at our Uptown or Downtown clinic.";
+
 export const metadata: Metadata = {
-  title: "Treatments & Pricing, NewDermaMed Toronto",
-  description: "Treatment prices and current offers at NewDermaMed, Toronto. Every treatment begins with a free consultation at our Uptown or Downtown clinic.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...shareTags({ title: TITLE, description: DESCRIPTION, path: "/pricing" }),
 };
 
 /**

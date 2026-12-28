@@ -1,4 +1,5 @@
 import "server-only";
+import type { Metadata } from "next";
 import { BASE_PATH, withBase } from "@/lib/base-path";
 import { videoCover, videoEmbedUrl, videoFile, videoPoster, type SiteVideo } from "@/config/videos";
 
@@ -29,6 +30,23 @@ export function absolute(path: string): string {
 export function publisher(): Record<string, unknown> {
   const origin = siteOrigin();
   return { "@type": "MedicalOrganization", name: "NewDermaMed", ...(origin ? { url: `${origin}${BASE_PATH}` } : {}) };
+}
+
+/** The photo a shared link shows when its page has none of its own: the clinic's reception. */
+export const SHARE_PHOTO = { src: "/assets/home/hero/reception.jpg", alt: "The NewDermaMed clinic reception in Toronto" };
+
+/**
+ * What a link to a page shows when it is shared in a message or on social media: the page's own title and
+ * description, and its header photo (or SHARE_PHOTO when it has none). Without these tags an app picks a
+ * photo from the page by itself, and takes the clinic photos in the menu, the same on every page.
+ */
+export function shareTags(page: { title: string; description?: string; path: string; photo?: string; alt?: string }): Pick<Metadata, "openGraph" | "twitter"> {
+  const { title, description } = page;
+  const image = page.photo ? { url: absolute(page.photo), alt: page.alt || title } : { url: absolute(SHARE_PHOTO.src), alt: SHARE_PHOTO.alt };
+  return {
+    openGraph: { type: "website", url: absolute(page.path), siteName: "NewDermaMed", locale: "en_CA", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
 }
 
 /** A breadcrumb trail for search engines: [name, path] pairs after Home. */

@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { BUILT_IN_PROCEDURES } from "@/config/procedure";
 import { isProcedureFolder, procedurePath } from "@/lib/post-paths";
 import { getProcedurePaths, getProcedureView } from "@/lib/procedure";
-import { videoObjects } from "@/lib/seo";
+import { shareTags, videoObjects } from "@/lib/seo";
 
 /**
  * A procedure page, in the Botox page's design: a post of one of the procedure post types, at its type's
@@ -32,13 +32,13 @@ async function viewAt(folder: string, post: string[]) {
   return isProcedureFolder(folder) ? getProcedureView(post[post.length - 1]) : null;
 }
 
-/* SEO (canonical and social tags, the page's own structured data) is out of scope for now: only the title and description,
-   and the structured data of the page's videos */
+/* SEO (canonical, the page's own structured data) is out of scope for now: only the title and description, what a shared
+   link shows, and the structured data of the page's videos */
 export async function generateMetadata({ params }: PageProps<"/[slug]/[...post]">): Promise<Metadata> {
   const { slug, post } = await params;
   const view = await viewAt(slug, post);
   /* no page here: the 404's own title, not the site's default */
-  return view ? { title: view.title, description: view.description } : { title: "Page not found | NewDermaMed", robots: { index: false } };
+  return view ? { title: view.title, description: view.description, ...shareTags({ title: view.title, description: view.description, path: view.path, photo: view.page.hero.desktop, alt: view.page.hero.alt }) } : { title: "Page not found | NewDermaMed", robots: { index: false } };
 }
 
 export default async function Procedure({ params }: PageProps<"/[slug]/[...post]">) {

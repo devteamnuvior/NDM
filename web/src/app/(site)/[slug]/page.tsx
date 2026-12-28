@@ -7,6 +7,7 @@ import { getArticleView } from "@/lib/blog";
 import { getConcernView } from "@/lib/concern";
 import { articlePath } from "@/lib/post-paths";
 import { getProcedureView } from "@/lib/procedure";
+import { shareTags } from "@/lib/seo";
 
 /**
  * One-part addresses. The Aptos Thread Lift page (/aptos-thread-lift, a standard WordPress page with the
@@ -27,7 +28,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const view = await getAptosView(slug);
-  if (view) return { title: view.title, description: view.description };
+  if (view) return { title: view.title, description: view.description, ...shareTags({ title: view.title, description: view.description, path: `/${slug}`, photo: view.page.hero.desktop, alt: view.page.hero.alt }) };
   /* an address with no page keeps the 404's own title once the page has streamed in (it would turn into the site's default) */
   return (await movedTo(slug)) ? {} : { title: "Page not found | NewDermaMed", robots: { index: false } };
 }

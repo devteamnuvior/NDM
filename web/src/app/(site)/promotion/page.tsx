@@ -14,15 +14,19 @@ import { PromoNotice } from "@/components/promotion/promo-notice";
 import { PromoVideo } from "@/components/promotion/promo-video";
 import { JsonLd } from "@/components/ui/json-ld";
 import { videosAt } from "@/config/videos";
-import { videoObjects } from "@/lib/seo";
+import { shareTags, videoObjects } from "@/lib/seo";
 import { getOffers } from "@/lib/offers";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+const TITLE = "Promotions, NewDermaMed Toronto";
+const DESCRIPTION = "NewDermaMed is Toronto's award-winning cosmetic and laser clinic, with Uptown and Downtown locations. Book a free consultation and VISIA® skin analysis.";
+
 export const metadata: Metadata = {
-  title: "Promotions, NewDermaMed Toronto",
-  description: "NewDermaMed is Toronto's award-winning cosmetic and laser clinic, with Uptown and Downtown locations. Book a free consultation and VISIA® skin analysis.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...shareTags({ title: TITLE, description: DESCRIPTION, path: "/promotion" }),
 };
 
 /** The page's videos (config/videos.ts), shown right under the page header. */
