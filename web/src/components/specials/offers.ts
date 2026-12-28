@@ -24,5 +24,7 @@ export interface Offer {
   price: string;
   unit: string;
   deal: string;
+  /** A package of it includes the Boxing Day gift. */
+  gift?: boolean;
   href: string;
 }

@@ -9,7 +9,7 @@ import { pagePath } from "@/lib/routes";
 const noop = () => () => {};
 
 /** Whether Boxing Day is running now, by the browser's clock; false on the server. `?boxing` in the address previews it. */
-function useBoxingLive() {
+export function useBoxingLive() {
   return useSyncExternalStore(
     noop,
     () => {

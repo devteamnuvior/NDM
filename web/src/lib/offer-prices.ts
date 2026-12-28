@@ -1,3 +1,4 @@
+import { hasBoxingGift } from "@/lib/boxing-gift";
 import { createPriceBook } from "@/lib/price-book";
 import { badgeCoded, saleBadge, toCategories, type PriceSpecialView } from "@/lib/pricing-view";
 import type { WooPricingTree, WooSpecial } from "@/types/pricing";
@@ -27,6 +28,8 @@ export interface OfferPriceChoice {
   tag: string;
   product: OfferPrice | null;
   category: OfferPrice | null;
+  /** Whether a package of this treatment, or of its whole category, includes the Boxing Day gift (the team sheet's mark, lib/boxing-gift.ts). */
+  gift: { product: boolean; category: boolean };
 }
 
 /**
@@ -42,12 +45,14 @@ export function offerPriceChoices(tree: WooPricingTree): Map<number, OfferPriceC
     low ? { price: low.value % 1 ? low.value.toFixed(2) : String(low.value), unit: low.per, deal: low.offer, was: low.source.was, badge: saleBadge(options), coded: badgeCoded(options) } : null;
   const choices = new Map<number, OfferPriceChoice>();
   for (const category of categories) {
+    const gifted = (item: (typeof category.items)[number]) => item.options.some((o) => hasBoxingGift(category.name, item.name, o.label));
+    const anyGift = category.items.some(gifted);
     const all = show(whole.lowestPrice(category.id), category.items.flatMap((it) => it.options));
     for (const item of category.items) {
       if (choices.has(item.id)) continue;
       /* a price list of this one treatment, so nothing with a similar name is counted in */
       const own = show(createPriceBook([{ ...category, items: [item] }]).lowestPrice(category.id), item.options);
-      choices.set(item.id, { slug: category.id, tag: category.name, product: own, category: all });
+      choices.set(item.id, { slug: category.id, tag: category.name, product: own, category: all, gift: { product: gifted(item), category: anyGift } });
     }
   }
   return choices;

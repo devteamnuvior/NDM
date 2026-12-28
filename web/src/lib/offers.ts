@@ -37,6 +37,7 @@ export async function getOffers(): Promise<Offer[]> {
         icon: p.icon,
         text: p.text,
         ...shown,
+        gift: p.scope === "product" ? choice.gift.product : choice.gift.category,
         href: `${pagePath("pricing")}#pg-${choice.slug}-h`,
       },
     ];
@@ -73,6 +74,7 @@ export async function getCarousel(): Promise<WheelOffer[]> {
         position: offer?.focus ?? "50% 50%",
         tag: choice.tag,
         ...shown,
+        gift: s.scope === "product" ? choice.gift.product : choice.gift.category,
         href: `${pagePath("pricing")}#pg-${choice.slug}-h`,
       },
     ];
