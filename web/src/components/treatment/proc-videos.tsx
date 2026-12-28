@@ -1,5 +1,5 @@
 import { YouTubeVideo } from "@/components/ui/youtube-video";
-import type { SiteVideo } from "@/config/videos";
+import { videoKey, type SiteVideo } from "@/config/videos";
 
 /**
  * The About videos, under the section's tag and above its heading. The layout follows the number of videos:
@@ -21,7 +21,7 @@ export function ProcVideos({ items, dark = false }: { items: SiteVideo[]; dark?:
     return (
       <div className={`${wrap} grid gap-7 md:grid-cols-2 md:gap-6`} style={delay}>
         {items.map((v) => (
-          <YouTubeVideo key={v.id} video={v} dark={dark} big />
+          <YouTubeVideo key={videoKey(v)} video={v} dark={dark} big />
         ))}
       </div>
     );
@@ -30,7 +30,7 @@ export function ProcVideos({ items, dark = false }: { items: SiteVideo[]; dark?:
       <YouTubeVideo video={first} dark={dark} big />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-1 lg:gap-5">
         {rest.map((v) => (
-          <YouTubeVideo key={v.id} video={v} dark={dark} />
+          <YouTubeVideo key={videoKey(v)} video={v} dark={dark} />
         ))}
       </div>
     </div>

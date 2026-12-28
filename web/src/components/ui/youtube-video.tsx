@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { videoCover, videoEmbedUrl, videoTime, type SiteVideo } from "@/config/videos";
+import { videoCover, videoEmbedUrl, videoFile, videoPoster, videoTime, type SiteVideo } from "@/config/videos";
 
 interface YouTubeVideoProps {
   video: SiteVideo;
@@ -13,19 +13,23 @@ interface YouTubeVideoProps {
 }
 
 /**
- * One YouTube video, 16:9, with its tag, title and length under it. Nothing of YouTube's player loads with the
- * page: the frame shows the video's cover with a play button, and the player (YouTube's no-cookie domain) takes
- * its place, playing, when it is pressed. The cover is a plain lazy image from YouTube's image server.
+ * One video, 16:9, with its tag, title and length under it. No player and no video data loads with the page:
+ * the frame shows the video's cover with a play button, and the player takes its place, playing, when it is
+ * pressed. A YouTube video plays in YouTube's player (its no-cookie domain); a video kept on our own server
+ * (`file`) plays in the browser's own player. The cover is a plain lazy image.
  */
 export function YouTubeVideo({ video: v, dark = false, big = false, className = "" }: YouTubeVideoProps) {
   const [playing, setPlaying] = useState(false);
   const time = videoTime(v.length);
+  const file = videoFile(v);
   return (
     <figure className={`text-left ${className}`}>
       <div className={`relative aspect-video overflow-hidden rounded-[18px] bg-[#0B1B29] ${dark ? "shadow-[0_0_0_1px_rgba(255,255,255,.12),0_30px_60px_-36px_rgba(0,0,0,.8)]" : "shadow-[0_0_0_1px_rgba(27,36,43,.08),0_30px_60px_-40px_rgba(27,36,43,.45)]"}`}>
-        {playing ? (
+        {playing && file ? (
+          <video src={file} poster={videoPoster(v)} title={v.title} controls autoPlay playsInline preload="auto" className="absolute inset-0 h-full w-full bg-black" />
+        ) : playing ? (
           <iframe
-            src={`${videoEmbedUrl(v.id)}?autoplay=1&rel=0`}
+            src={`${videoEmbedUrl(v.id ?? "")}?autoplay=1&rel=0`}
             title={v.title}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -39,15 +43,15 @@ export function YouTubeVideo({ video: v, dark = false, big = false, className = 
             aria-label={`Play video: ${v.title}${time ? `, ${time}` : ""}`}
             className="group absolute inset-0 block h-full w-full cursor-pointer focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-ndm-sky"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- the video's cover on YouTube's image server; the smaller cover when the large one is missing */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- the video's cover (YouTube's image server, or beside the file on our server); YouTube's smaller cover when the large one is missing */}
             <img
-              src={videoCover(v.id)}
+              src={videoPoster(v)}
               alt=""
               loading="lazy"
               decoding="async"
               onError={(e) => {
                 const img = e.currentTarget;
-                if (!img.src.includes("hqdefault")) img.src = videoCover(v.id, "hqdefault");
+                if (v.id && !img.src.includes("hqdefault")) img.src = videoCover(v.id, "hqdefault");
               }}
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1100ms] ease-[var(--e-out)] group-hover:scale-[1.03] motion-reduce:transition-none"
             />

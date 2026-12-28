@@ -1,15 +1,22 @@
 /**
- * The YouTube videos shown on the site's pages: one list per page address, in the order they show.
+ * The videos shown on the site's pages: one list per page address, in the order they show. A video plays from
+ * YouTube (`id`) or from a file on our own server (`file`): a row has one of the two.
  * To add a video, add a row to its page's list; the layout follows the list (components/ui/youtube-video.tsx,
  * components/treatment/proc-videos.tsx) and the structured data is written from it (lib/seo.ts `videoObjects`).
  *
  * Every value is the video's own on YouTube (read 2026-12-27): `title` without the channel's " | NewDermaMed"
  * ending, `description` its first paragraph, `uploaded` its upload date and `length` its running time.
- * Never guess a date: read it from the video's page.
+ * Never guess a date: read it from the video's page. A video on our own server has no YouTube page: its
+ * `uploaded` is the day its file was put on the server, and its `length` is read from the file.
  */
 export interface SiteVideo {
-  /** The video's id on YouTube (the `v=` part of its address). */
-  id: string;
+  /** A YouTube video: its id (the `v=` part of its address). */
+  id?: string;
+  /**
+   * A video on our own server: the file's name without its ending. `<name>.mp4` (H.264, so every browser plays
+   * it) and its cover `<name>.jpg` are both in the folder `HOSTED_VIDEOS`.
+   */
+  file?: string;
   /** The caption under the video, the player's title and the name in the structured data. */
   title: string;
   /** The small tag above the caption. */
@@ -136,6 +143,169 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       place: "faq",
     },
   ],
+  /* The rows below play from our own server (user, 2026-12-27): these series are not on YouTube. */
+  "/injectables/juvederm": [
+    {
+      file: "juvederm-1-discover",
+      title: "What Is Juvéderm?",
+      tag: "Introduction",
+      description: "What Juvéderm hyaluronic acid fillers are, the areas they may suit, what a session is like and who they are not recommended for.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M19S",
+    },
+    {
+      file: "juvederm-2-journey",
+      title: "Juvéderm Step by Step: Before, During & After",
+      tag: "Step by step",
+      description: "A Juvéderm visit from start to finish: how to prepare, what happens on the day, care afterwards and planning touch-ups.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M29S",
+    },
+    {
+      file: "juvederm-3-questions",
+      title: "Juvéderm FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about Juvéderm fillers, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M28S",
+      place: "faq",
+    },
+  ],
+  "/injectables/tear-trough-correction": [
+    {
+      file: "teartrough-1-discover",
+      title: "What Is Tear Trough Correction?",
+      tag: "Introduction",
+      description: "What tear trough correction is, how it may help with under-eye hollows and who it may suit.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M18S",
+    },
+    {
+      file: "teartrough-2-journey",
+      title: "Tear Trough Correction Step by Step",
+      tag: "Step by step",
+      description: "A tear trough visit from start to finish: how to prepare, what happens on the day and care afterwards.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M24S",
+    },
+    {
+      file: "teartrough-3-questions",
+      title: "Tear Trough FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about tear trough correction, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M24S",
+      place: "faq",
+    },
+  ],
+  "/injectables/soft-lift": [
+    {
+      file: "softlift-1-discover",
+      title: "What Is a Soft Lift?",
+      tag: "Introduction",
+      description: "What a soft lift combines, how long a session takes, when results may show and who it is not recommended for.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M29S",
+    },
+    {
+      file: "softlift-2-journey",
+      title: "Soft Lift Step by Step: Before, During & After",
+      tag: "Step by step",
+      description: "A soft lift visit from start to finish: how to prepare, what happens on the day and care afterwards.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M26S",
+    },
+    {
+      file: "softlift-3-questions",
+      title: "Soft Lift FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about the soft lift, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M26S",
+      place: "faq",
+    },
+  ],
+  "/injectables/dermal-fillers": [
+    {
+      file: "fillers-1-discover",
+      title: "What Are Dermal Fillers?",
+      tag: "Introduction",
+      description: "What hyaluronic acid dermal fillers are, the areas they may suit, how long they may last and who they are not recommended for.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M59S",
+    },
+    {
+      file: "fillers-2-journey",
+      title: "Dermal Fillers Step by Step",
+      tag: "Step by step",
+      description: "A dermal filler visit from start to finish, beginning with a free consultation.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M55S",
+    },
+    {
+      file: "fillers-3-questions",
+      title: "Dermal Fillers FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about dermal fillers, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M47S",
+      place: "faq",
+    },
+  ],
+  "/injectables/lip-augmentation": [
+    {
+      file: "lip-fillers-1-discover",
+      title: "What Are Lip Fillers?",
+      tag: "Introduction",
+      description: "What lip fillers are, what they may do, how long they may last and why your health history is reviewed first.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M49S",
+    },
+    {
+      file: "lip-fillers-2-journey",
+      title: "Lip Fillers Step by Step",
+      tag: "Step by step",
+      description: "A lip filler visit from start to finish.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT2M1S",
+    },
+    {
+      file: "lip-fillers-3-questions",
+      title: "Lip Fillers FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about lip fillers, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT2M2S",
+      place: "faq",
+    },
+  ],
+  "/injectables/double-chin": [
+    {
+      file: "doublechin-1-discover",
+      title: "What Are Double Chin Injections?",
+      tag: "Introduction",
+      description: "How injections for fullness under the chin work, how many sessions most people need and who they are not recommended for.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M27S",
+    },
+    {
+      file: "doublechin-2-journey",
+      title: "Double Chin Injections Step by Step",
+      tag: "Step by step",
+      description: "A double chin treatment from start to finish: before your visit, on the day and the weeks after.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M47S",
+    },
+    {
+      file: "doublechin-3-questions",
+      title: "Double Chin FAQ: Your Questions Answered",
+      tag: "FAQ",
+      description: "Common questions about double chin injections, answered by the NewDermaMed team.",
+      uploaded: "2026-12-27T15:00:00-05:00",
+      length: "PT1M46S",
+      place: "faq",
+    },
+  ],
   "/promotion": [
     {
       id: "E-wZd2DIAVo",
@@ -151,6 +321,21 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
 
 /** The videos of the page at this address, in order; none for a page without a list. */
 export const videosAt = (path: string): SiteVideo[] => PAGE_VIDEOS[path] ?? [];
+
+/**
+ * The folder of the videos kept on our own server, with its full address so a local copy of the site plays them
+ * too. On the live server it is `public_html/media/videos`, served as plain files (not by Next.js).
+ */
+export const HOSTED_VIDEOS = "https://newdermamedlaserclinic.com/media/videos";
+
+/** The address of a video kept on our own server; nothing for a YouTube video. */
+export const videoFile = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.mp4` : undefined);
+
+/** The picture shown before the video plays: YouTube's cover, or the cover beside the file on our server. */
+export const videoPoster = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.jpg` : videoCover(v.id ?? ""));
+
+/** What tells one video of a list from another. */
+export const videoKey = (v: SiteVideo) => v.id ?? v.file ?? v.title;
 
 /** The player's address: YouTube's no-cookie domain. */
 export const videoEmbedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
