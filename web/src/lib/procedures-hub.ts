@@ -1,6 +1,7 @@
 import "server-only";
 import { APTOS_SLUG } from "@/config/aptos";
 import { HUB_COMPARE, HUB_CONCERN_GROUPS, HUB_GROUPS, HUB_SKIP, HUB_TECH, type HubArea } from "@/config/procedures-hub";
+import { getHomeCopy } from "@/lib/home";
 import { concernPath, procedurePath } from "@/lib/post-paths";
 import { getConcernList, getProcedure, getProcedureList, settle } from "@/lib/wordpress";
 
@@ -12,7 +13,7 @@ export interface HubCard {
   text: string;
   areas: HubArea[];
   concerns: string[];
-  /** The card photo: the chosen one, else the page's own header photo from WordPress; empty when neither exists. */
+  /** The card photo: the treatment's card on the home page (WordPress), else the chosen one, else the page's own header photo from WordPress; empty when none exists. */
   img: string;
   /** Where the photo is cropped (WordPress's "photo focus"), "50% 50%" when not set. */
   pos: string;
@@ -38,10 +39,14 @@ const APTOS = { slug: APTOS_SLUG, title: "Aptos Thread Lift", path: `/${APTOS_SL
  * "More treatments", so a new page is never missing from the hub.
  */
 export async function getProceduresHub(): Promise<HubView> {
-  const [procs, concernsRead] = await Promise.all([settle(getProcedureList), settle(getConcernList)]);
+  const [procs, concernsRead, home] = await Promise.all([settle(getProcedureList), settle(getConcernList), getHomeCopy()]);
   const list = procs.ok ? procs.data : [];
   const pages = new Map<string, { title: string; path: string }>(list.map((p) => [p.slug, { title: p.title, path: procedurePath(p.type, p.slug, p.parents) }]));
   if (procs.ok) pages.set(APTOS.slug, { title: APTOS.title, path: APTOS.path });
+
+  /* the photos of the home page's treatment cards, by the page each one opens: changed there, changed here */
+  const homePhotos = new Map<string, string>();
+  for (const c of home.treatments.tabs.flatMap((t) => t.cards)) if (!homePhotos.has(c.href)) homePhotos.set(c.href, c.image.src);
 
   /* the page's own header photo for every card without a chosen one (the same cached read the procedure page makes) */
   const known = new Set(HUB_GROUPS.flatMap((g) => g.items.map((i) => i.slug)));
@@ -59,7 +64,8 @@ export async function getProceduresHub(): Promise<HubView> {
     const page = pages.get(slug);
     if (!page) return null;
     const own = slug === APTOS.slug ? { src: "/assets/aptos/midface-vectors.jpg", pos: "50% 40%" } : heroes.get(slug);
-    return { slug, title: page.title, path: page.path, text, areas, concerns, img: img ?? own?.src ?? "", pos: img ? "50% 40%" : (own?.pos ?? "50% 50%") };
+    const chosen = homePhotos.get(page.path) ?? img;
+    return { slug, title: page.title, path: page.path, text, areas, concerns, img: chosen ?? own?.src ?? "", pos: chosen ? "50% 40%" : (own?.pos ?? "50% 50%") };
   };
 
   const groups = HUB_GROUPS.map((g) => ({
