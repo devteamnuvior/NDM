@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
-import { FEATURES } from "./src/config/features";
+
+/**
+ * The same switch as FEATURES.categoryGuides in src/config/features.ts: change both together. It is written
+ * out here because this file must not import project files: the live server reads it without Next.js's own
+ * compiler (its glibc is too old), where such an import stops the site from starting (2026-12-29).
+ */
+const CATEGORY_GUIDES: boolean = false;
 
 /**
  * While the site is migrated section by section, pages that Next.js does not serve yet can be passed
@@ -200,7 +206,7 @@ const nextConfig: NextConfig = {
       { source: "/before-after.html", destination: "/before-after", permanent: false },
       { source: "/aptos-thread-lift.html", destination: "/aptos-thread-lift", permanent: false },
       /* the category guides (src/config/guides.ts), under the prototype's names too; none while they are switched off */
-      ...(FEATURES.categoryGuides
+      ...(CATEGORY_GUIDES
         ? [
             ...["injectables", "skin", "body", "veins"].map((slug) => ({ source: `/${slug}.html`, destination: `/${slug}`, permanent: false })),
             { source: "/hair-loss.html", destination: "/hair", permanent: false },

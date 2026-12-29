@@ -11,7 +11,8 @@
  *
  * categoryGuides: the five category guides (/injectables, /skin, /body, /veins, /hair; config/guides.ts).
  * Off until Raymond's written approval of their copy is on file (user, 2026-12-29): their addresses have no
- * page, and no menu, breadcrumb, link, redirect or sitemap entry leads to them. Set to true to publish them.
+ * page, and no menu, breadcrumb, link, redirect or sitemap entry leads to them. Set to true to publish them,
+ * together with CATEGORY_GUIDES in next.config.ts (their redirects).
  */
 export const FEATURES = {
   offerPopup: false,
