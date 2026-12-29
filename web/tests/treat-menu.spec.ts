@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { NEXT_URL } from "../playwright.config";
+import { FEATURES } from "../src/config/features";
 
 /** Behaviour of the migrated treatments carousel on the Next.js build. */
 
@@ -32,7 +33,7 @@ test.describe("desktop", () => {
     await section(page).getByRole("tab", { name: "Veins" }).click();
     await expect(cards(page)).toHaveCount(3);
     await expect(page.locator("#tm-panel")).toHaveAttribute("aria-labelledby", "tm-t-veins");
-    await expect(section(page).getByRole("link", { name: "All veins" })).toHaveAttribute("href", "/veins");
+    await expect(section(page).getByRole("link", { name: "All veins" })).toHaveAttribute("href", FEATURES.categoryGuides ? "/veins" : "/procedures#veins");
     await page.keyboard.press("ArrowRight");
     await expect(section(page).getByRole("tab", { name: "Hair" })).toBeFocused();
     await expect(cards(page)).toHaveCount(2);

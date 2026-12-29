@@ -8,8 +8,13 @@
  *
  * liveChat: the live chat that opens after the consultation form was sent (user, 2026-11-29). It is offered
  * only while an operator has the Live Chat screen open in wp-admin; false switches it off for everyone.
+ *
+ * categoryGuides: the five category guides (/injectables, /skin, /body, /veins, /hair; config/guides.ts).
+ * Off until Raymond's written approval of their copy is on file (user, 2026-12-29): their addresses have no
+ * page, and no menu, breadcrumb, link, redirect or sitemap entry leads to them. Set to true to publish them.
  */
 export const FEATURES = {
   offerPopup: false,
   liveChat: true,
+  categoryGuides: false,
 } as const;
