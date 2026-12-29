@@ -242,6 +242,17 @@ The site's `/before-after` page shows what WordPress holds:
 - **Page "Before & After"** (slug `before-after`): the page every case is shown on. Its paragraphs are
   the intro under the site's heading (the built-in intro shows when the page is empty or unpublished).
 
+- **Box "Cards On Other Pages"** (post meta `_ndm_ba_card`): the before and after photos a visitor drags, the
+  treatment's words, the photo focus and the view. The home page's row (also on Pricing and Promotion) picks its
+  cases in the home page's "Before And After" box (`results_picks`) and shows them this way: the two photos when
+  both are set, else the case's own photo (square: whole; wide: split into its halves). A case without a
+  before & after photo shows in that row only, not in the gallery. The Aptos page shows its picked cases'
+  own photos, every one of them, then the "More cases" tile.
+
+`wp eval-file campaigns/ba-cases-everywhere.php <aptos-sample-1.webp> [apply | restore=<file>]` moved the older
+typed cards and the Aptos page's built-in photos onto cases. On a live site: the Next.js site first, then this
+script, then the mu-plugin.
+
 | Route (`ndm/v1`) | Who | What |
 |---|---|---|
 | `GET /before-after` | public | the page and every published case with its categories and photo, in gallery order |

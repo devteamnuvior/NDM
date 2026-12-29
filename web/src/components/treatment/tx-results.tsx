@@ -11,6 +11,10 @@ import { BA_DISCLAIMER, isStillCase } from "@/config/before-after";
 import { pagePath } from "@/lib/routes";
 import type { TxResultsContent } from "@/types/treatment";
 import { withBase } from "@/lib/base-path";
+import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
+
+/* a photo of WordPress's media library, not one of the site's own files */
+const fromWordPress = (src: string | undefined): src is string => /^https?:\/\//.test(src ?? "");
 
 /* the fanned stack of photos on the "more cases" tile: tilt, sideways shift and stacking order */
 const FAN = [
@@ -28,8 +32,6 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
   const gallery = pagePath("beforeAfter");
   const all = t.cases ?? [];
   const cases = all.slice(0, t.max || 4);
-  /* cases that are one still image each (a designed image, or a thread lift pair) */
-  const still = cases.length > 0 && cases.every(isStillCase);
   return (
     <RevealSection id="results" aria-labelledby="results-title" {...(dark ? { "data-nav": "dark" } : {})} className={`relative z-10 scroll-mt-[170px] px-[var(--gx)] py-[clamp(64px,7vw,104px)] ${dark ? "rs-dark overflow-hidden text-white" : "bg-ndm-paper"}`}>
       {dark && (
@@ -89,7 +91,8 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
             {cases.map((c, i) => (
               <li key={c.id} className="rv" style={{ transitionDelay: `${0.06 * i}s` }}>
                 <figure className="m-0">
-                  {still ? <BaPair c={c} /> : <BaCompare c={c} i={i} nudge={i < 2} />}
+                  {/* one still image (a designed image, or a thread lift pair), or a slider; a WordPress photo is far larger than its card */}
+                  {isStillCase(c) ? <BaPair c={c} srcSet={fromWordPress(c.img) ? optimizedSrcSet(c.img, [384, 640, 828]) : undefined} sizes="(min-width:1024px) 290px, 50vw" /> : <BaCompare c={c} i={i} nudge={i < 2} />}
                   <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
                     <span className={`font-aeonik text-[18px] leading-[1.2] tracking-[-0.01em] ${dark ? "text-white" : "text-ndm-ink"}`}>Case {c.id}</span>
                     <span className={`font-inter text-[13px] ${dark ? "text-white/60" : "text-ndm-muted"}`}>{c.view}</span>
@@ -108,7 +111,7 @@ export function TxResults({ results: t, number, dark = false }: { results: TxRes
                         <span key={c.id} className="tx-more-pic absolute overflow-hidden" style={{ "--r": `${FAN[k].r}deg`, "--x": `${FAN[k].x}%`, zIndex: FAN[k].z } as CSSProperties}>
                           {/* a designed image (before on top, after below): only its lower half, the after photo */}
                           {c.img ? (
-                            <img src={withBase(c.img)} alt="" loading="lazy" decoding="async" style={{ position: "absolute", bottom: 0, left: "50%", height: "200%", width: "auto", maxWidth: "none", transform: "translateX(-50%)" }} />
+                            <img src={fromWordPress(c.img) ? optimized(c.img, 640) : withBase(c.img)} alt="" loading="lazy" decoding="async" style={{ position: "absolute", bottom: 0, left: "50%", height: "200%", width: "auto", maxWidth: "none", transform: "translateX(-50%)" }} />
                           ) : (
                             <img src={withBase(c.after ?? "")} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: `${c.fx || 50}% 100%`, transform: `scale(${t.moreZoom})`, transformOrigin: "50% 100%" }} />
                           )}

@@ -65,7 +65,7 @@ export interface HomeCopy {
   };
   space: Head;
   team: Head & { text: string };
-  /** `cases`: the compare cards picked in WordPress; empty or missing, the built-in cases (`BA_MODELS`). `button`: empty, "See all before & after". */
+  /** `cases`: the cases of the "Before & After" post type picked in WordPress; empty or missing, the built-in cases (`BA_MODELS`). `button`: empty, "See all before & after". */
   results: Head & { text: string; button?: string; cases?: BeforeAfterCase[] };
   process: Head & { steps: { title: string; text: string; button: string }[] };
   reviews: Head & { note: string };
@@ -187,7 +187,8 @@ export interface WPHomePage {
     results_strong: string;
     results_text: string;
     results_button?: string;
-    results_cases?: { before: WPConcernImage | null; after: WPConcernImage | null; image?: WPConcernImage | null; name: string; treatment: string; focus: string }[];
+    /** The picked cases of the "Before & After" post type: `before` and `after`, or `image` (one square image holding both), or `combined` (one wide photo to split). */
+    results_cases?: { before: WPConcernImage | null; after: WPConcernImage | null; image?: WPConcernImage | null; combined?: WPConcernImage | null; name: string; treatment: string; focus: string }[];
     process_tag: string;
     process_lead: string;
     process_strong: string;

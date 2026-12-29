@@ -1,6 +1,6 @@
 import "server-only";
 import type { TxPriceGroup } from "@/components/treatment/price-group";
-import { comboDir } from "@/config/before-after";
+import { comboDir, isDesignedPhoto } from "@/config/before-after";
 import { APTOS, APTOS_PRICE, APTOS_SLUG, BUILT_IN_APTOS } from "@/config/aptos";
 import { picked, priceValues } from "@/lib/procedure";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
@@ -241,14 +241,25 @@ function fromWordPress(wp: WPAptosPage, prices: SitePrices | null): AptosView {
       strong: c.expect_strong,
       items: c.expect_steps.map((x) => [x.when, x.title, x.text]),
     },
-    /* the cases of the "Before & After" post type picked for this page: each is one photo that shows before and after */
+    /* the cases of the "Before & After" post type picked for this page: each is one photo that shows before and after,
+       a square one whole and a wide one as a slider; every picked case shows, then the gallery tile */
     results: {
       lead: c.results_lead,
       strong: c.results_strong,
       text: c.results_text,
       /* no case picked in WordPress: the site's own compare cards (the seven midface cases) and the gallery tile */
       ...(c.cases.length
-        ? { pics: c.cases.map((r) => ({ src: r.image.src, label: r.label || r.title, dir: comboDir(r.image.src) })) }
+        ? {
+            cases: c.cases.map((r, i) => ({
+              n: i + 1,
+              id: String(i + 1).padStart(2, "0"),
+              view: r.view ?? "",
+              treat: r.label || r.title,
+              ...(isDesignedPhoto(r.image.width, r.image.height) ? { img: r.image.src } : { src: r.image.src, dir: comboDir(r.image.src) }),
+            })),
+            max: c.cases.length,
+            moreZoom: APTOS.results.moreZoom,
+          }
         : { cases: APTOS.results.cases, max: APTOS.results.max, moreZoom: APTOS.results.moreZoom }),
     },
     care: {

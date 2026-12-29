@@ -9,6 +9,10 @@
  * - The WordPress page with the slug `before-after` ("Before & After") is the page that shows every
  *   case: its paragraphs are the intro text under the site's heading.
  * - `GET ndm/v1/before-after` gives the site the page and every published case in one answer.
+ * - The box "Cards On Other Pages" (post meta `_ndm_ba_card`) holds what a case needs outside the gallery: a before
+ *   and an after photo for the cards a visitor drags, the photo focus, the treatment's words and the view. The home
+ *   page (also shown on Pricing and Promotion), the Aptos page, the procedures and the concerns pick cases; nothing
+ *   about a case is typed on those pages.
  * - When a case, a category or the page changes, the Next.js site is told to drop its cached copy
  *   (tag `before-after`), so an edit shows on the site at once.
  * - `wp ndm before-after-import` creates the page and the original cases once.
@@ -21,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
 define( 'NDM_BA_POST_TYPE', 'ndm_before_after' );
 define( 'NDM_BA_TAXONOMY', 'ndm_ba_category' );
 define( 'NDM_BA_PAGE_SLUG', 'before-after' );
+define( 'NDM_BA_CARD_META', '_ndm_ba_card' );
 
 /**
  * Registers the post type and its taxonomy.
@@ -121,6 +126,147 @@ function ndm_headless_ba_thumbnails() {
 	add_theme_support( 'post-thumbnails', array( NDM_BA_POST_TYPE ) );
 }
 add_action( 'after_setup_theme', 'ndm_headless_ba_thumbnails', 99 );
+
+/**
+ * The fields of a case besides its title, photo, category and place: what its card shows on the pages that pick it.
+ *
+ * @return array[]
+ */
+function ndm_headless_ba_card_fields() {
+	return array(
+		array( 'key' => 'before', 'label' => 'Before photo', 'type' => 'image', 'help' => 'For a card the visitor drags across to compare: a photo that fills a square, the face near the middle. Leave both photos empty when the before & after photo of this case is one square image with before on top and after below: that image is then shown whole.' ),
+		array( 'key' => 'after', 'label' => 'After photo', 'type' => 'image', 'help' => 'Same size and angle as the before photo. Both are needed; one alone is not used.' ),
+		array( 'key' => 'treatment', 'label' => 'Treatment on the card', 'type' => 'text', 'help' => 'For example "Aptos thread lift". Empty: the first category. Never a prescription drug\'s name.' ),
+		array( 'key' => 'focus', 'label' => 'Photo focus', 'type' => 'text', 'help' => 'Where the face sits across the before and after photos, from 0 (left edge) to 100 (right edge). Empty: 50, the middle.' ),
+		array( 'key' => 'view', 'label' => 'View', 'type' => 'text', 'help' => 'The small words beside the case number on the Aptos page, for example "Side view".' ),
+	);
+}
+
+/**
+ * The stored card fields of a case, complete (missing ones come back empty).
+ *
+ * @param int $post_id Post ID.
+ * @return array
+ */
+function ndm_headless_ba_card_values( $post_id ) {
+	$stored = get_post_meta( $post_id, NDM_BA_CARD_META, true );
+	$values = array();
+
+	foreach ( ndm_headless_ba_card_fields() as $field ) {
+		$values[ $field['key'] ] = ndm_headless_concern_clean( $field, is_array( $stored ) && isset( $stored[ $field['key'] ] ) ? $stored[ $field['key'] ] : null );
+	}
+
+	return $values;
+}
+
+/**
+ * A case as a card of the home page. One of three: `before` and `after` (two photos to drag), `image` (one square
+ * image that already holds both, shown whole) or `combined` (one wide photo the site splits into its halves).
+ * Null when the case is not published or has no photo to show.
+ *
+ * @param int $post_id Post ID.
+ * @return array|null
+ */
+function ndm_headless_ba_card( $post_id ) {
+	$post = get_post( $post_id );
+
+	if ( ! $post instanceof WP_Post || NDM_BA_POST_TYPE !== $post->post_type || 'publish' !== $post->post_status ) {
+		return null;
+	}
+
+	$values = ndm_headless_ba_card_values( $post->ID );
+	$before = ndm_headless_concern_image( $values['before'] );
+	$after  = ndm_headless_concern_image( $values['after'] );
+	$pair   = $before && $after;
+	$photo  = $pair ? null : ndm_headless_concern_image( (int) get_post_thumbnail_id( $post ) );
+
+	if ( ! $pair && ! $photo ) {
+		return null;
+	}
+
+	$treatment = $values['treatment'];
+	if ( '' === $treatment ) {
+		$terms     = get_the_terms( $post, NDM_BA_TAXONOMY );
+		$treatment = is_array( $terms ) && $terms ? html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '';
+	}
+
+	// The same rule as the site's isDesignedPhoto().
+	$square = $photo && $photo['height'] > 0 && abs( $photo['width'] / $photo['height'] - 1 ) < 0.08;
+
+	return array(
+		'id'        => $post->ID,
+		'before'    => $pair ? $before : null,
+		'after'     => $pair ? $after : null,
+		'image'     => $square ? $photo : null,
+		'combined'  => $photo && ! $square ? $photo : null,
+		// The card's name is its place in the row ("Model 01"), worked out by the site.
+		'name'      => '',
+		'treatment' => $treatment,
+		'focus'     => $values['focus'],
+	);
+}
+
+/**
+ * The fields' styles and script (from the Concerns post type) load on a case's edit screen.
+ *
+ * @param string[] $types Post types.
+ * @return string[]
+ */
+function ndm_headless_ba_field_types( $types ) {
+	$types[] = NDM_BA_POST_TYPE;
+
+	return $types;
+}
+add_filter( 'ndm_headless_field_post_types', 'ndm_headless_ba_field_types' );
+
+/**
+ * The box "Cards On Other Pages" of a case.
+ */
+function ndm_headless_ba_meta_box() {
+	add_meta_box(
+		'ndm-ba-card',
+		'Cards On Other Pages',
+		function ( $post ) {
+			wp_nonce_field( 'ndm_ba_save', 'ndm_ba_nonce' );
+			echo '<p class="ndm-cn-note">How this case looks in the row on the home, Pricing and Promotion pages, once it is picked on the home page. The gallery, Aptos, procedure and concern pages always show the case\'s own before &amp; after photo; a case without one shows only in that row. Use only photos of patients who agreed to be shown.</p>';
+
+			$values = ndm_headless_ba_card_values( $post->ID );
+			foreach ( ndm_headless_ba_card_fields() as $field ) {
+				ndm_headless_concern_field( $field, 'ndm_ba[' . $field['key'] . ']', $values[ $field['key'] ] );
+			}
+		},
+		NDM_BA_POST_TYPE,
+		'normal',
+		'default'
+	);
+}
+add_action( 'add_meta_boxes_' . NDM_BA_POST_TYPE, 'ndm_headless_ba_meta_box' );
+
+/**
+ * Saves the box.
+ *
+ * @param int $post_id Post ID.
+ */
+function ndm_headless_ba_save( $post_id ) {
+	if ( ! isset( $_POST['ndm_ba_nonce'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['ndm_ba_nonce'] ) ), 'ndm_ba_save' ) ) {
+		return;
+	}
+
+	if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is cleaned by its type below.
+	$input  = isset( $_POST['ndm_ba'] ) ? wp_unslash( $_POST['ndm_ba'] ) : array();
+	$values = array();
+
+	foreach ( ndm_headless_ba_card_fields() as $field ) {
+		$values[ $field['key'] ] = ndm_headless_concern_clean( $field, is_array( $input ) && isset( $input[ $field['key'] ] ) ? $input[ $field['key'] ] : null );
+	}
+
+	update_post_meta( $post_id, NDM_BA_CARD_META, wp_slash( $values ) );
+}
+add_action( 'save_post_' . NDM_BA_POST_TYPE, 'ndm_headless_ba_save' );
 
 /**
  * The published "Before & After" page, or null.

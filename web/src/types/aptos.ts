@@ -68,7 +68,7 @@ export interface WPAptosPage {
     results_strong: string;
     results_text: string;
     /** Before and after photos: the cases of the "Before & After" post type chosen for this page, in order. */
-    cases: { id: number; title: string; label: string; image: WPConcernImage }[];
+    cases: { id: number; title: string; label: string; view?: string; image: WPConcernImage }[];
     care_lead: string;
     care_strong: string;
     care_text: string;

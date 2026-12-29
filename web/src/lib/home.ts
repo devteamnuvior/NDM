@@ -1,4 +1,5 @@
 import "server-only";
+import { comboDir } from "@/config/before-after";
 import { HOME_COPY, TREAT_ALL_TAB } from "@/config/home";
 import { toShopPage } from "@/config/shop";
 import { withRealLinks } from "@/lib/site-links";
@@ -181,8 +182,8 @@ function fromWordPress(wp: WPHomePage): HomeCopy {
       text: c.results_text,
       button: c.results_button ?? "",
       cases: (c.results_cases ?? [])
-        /* a card is one designed image, or a before photo and an after photo; anything else is left out */
-        .flatMap((r) => (r.image || (r.before && r.after) ? [r] : []))
+        /* a card is one designed image, a before photo and an after photo, or one wide photo split into its halves; anything else is left out */
+        .flatMap((r) => (r.image || (r.before && r.after) || r.combined ? [r] : []))
         .map((r, i) => {
           const fx = Number.parseFloat(r.focus ?? "");
           const n = i + 1;
@@ -193,7 +194,7 @@ function fromWordPress(wp: WPHomePage): HomeCopy {
             name: (r.name ?? "").trim() || `Model ${id}`,
             view: "",
             fx: Number.isFinite(fx) ? Math.min(100, Math.max(0, fx)) : 50,
-            ...(r.image ? { img: r.image.src } : { before: r.before!.src, after: r.after!.src }),
+            ...(r.image ? { img: r.image.src } : r.before && r.after ? { before: r.before.src, after: r.after.src } : { src: r.combined!.src, dir: comboDir(r.combined!.src) }),
             treat: (r.treatment ?? "").trim(),
           };
         }),
