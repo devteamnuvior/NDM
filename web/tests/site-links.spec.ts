@@ -11,7 +11,7 @@ test.use({ viewport: { width: 1440, height: 900 } });
 
 const SHOP = "https://shop.newdermamedlaserclinic.com/shop/";
 
-for (const path of ["/", "/concerns/wrinkles-fine-lines", "/injectables/botox", "/aptos-thread-lift", "/about", "/pricing", "/promotion", "/procedures", "/concerns"]) {
+for (const path of ["/", "/concerns/wrinkles-fine-lines", "/injectables/botox", "/aptos-thread-lift", "/about", "/pricing", "/promotion", "/procedures", "/concerns", "/injectables", "/skin", "/body", "/veins", "/hair"]) {
   test(`${path}: no link points to a #/ placeholder, and every link to the site answers`, async ({ page, request }) => {
     await page.goto(NEXT_URL + path);
     await page.waitForTimeout(1500);
@@ -54,7 +54,7 @@ test("breadcrumbs: Procedures and the procedure list's name are links", async ({
   await page.goto(`${NEXT_URL}/injectables/botox`);
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(crumbs.getByRole("link", { name: "Procedures" })).toHaveAttribute("href", "/procedures");
-  await expect(crumbs.getByRole("link", { name: "Injectables" })).toHaveAttribute("href", "/procedures#injectables");
+  await expect(crumbs.getByRole("link", { name: "Injectables" })).toHaveAttribute("href", "/injectables");
   await page.goto(`${NEXT_URL}/concerns/wrinkles-fine-lines`);
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Concerns" })).toHaveAttribute("href", "/concerns");
 });

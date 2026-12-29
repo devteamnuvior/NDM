@@ -32,7 +32,7 @@ test.describe("desktop", () => {
     await section(page).getByRole("tab", { name: "Veins" }).click();
     await expect(cards(page)).toHaveCount(3);
     await expect(page.locator("#tm-panel")).toHaveAttribute("aria-labelledby", "tm-t-veins");
-    await expect(section(page).getByRole("link", { name: "All veins" })).toHaveAttribute("href", "/procedures#veins");
+    await expect(section(page).getByRole("link", { name: "All veins" })).toHaveAttribute("href", "/veins");
     await page.keyboard.press("ArrowRight");
     await expect(section(page).getByRole("tab", { name: "Hair" })).toBeFocused();
     await expect(cards(page)).toHaveCount(2);

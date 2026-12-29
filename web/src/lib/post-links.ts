@@ -1,3 +1,4 @@
+import { guidePath, guideSection } from "@/lib/guide-links";
 import { SHOP_PAGE } from "@/config/shop";
 import { FINANCING_URL } from "@/config/specials";
 import { postNamed, PROCEDURE_FOLDERS, type PostPath } from "@/lib/post-paths";
@@ -50,12 +51,15 @@ const CONCERN_ALIASES: Readonly<Record<string, string>> = {
   "varicose-veins": "spider-varicose-veins",
 };
 
-/** Placeholders that are not a post: the two lists, a procedure list's section, the shop, financing. */
+/** A procedure list: its category guide ("/skin"), else its section on the list of procedures ("/procedures#laser"). */
+const listPath = (folder: string): string => guidePath(folder) ?? `${PROCEDURES_INDEX}#${folder}`;
+
+/** Placeholders that are not a post: the two lists, a procedure list, the shop, financing. */
 const FIXED: Readonly<Record<string, string>> = {
   treatments: PROCEDURES_INDEX,
   procedures: PROCEDURES_INDEX,
   concerns: CONCERNS_INDEX,
-  ...Object.fromEntries(Object.values(PROCEDURE_FOLDERS).filter((f) => f !== "procedures").map((f) => [f, `${PROCEDURES_INDEX}#${f}`])),
+  ...Object.fromEntries(Object.values(PROCEDURE_FOLDERS).filter((f) => f !== "procedures").map((f) => [f, listPath(f)])),
   shop: SHOP_PAGE,
   "skincare-shop": SHOP_PAGE,
   financing: FINANCING_URL,
@@ -77,7 +81,7 @@ export function realLink(href: string, lists: PostLists, prefer: "concerns" | "p
   const concern = () => find(lists.concerns, slug, CONCERN_ALIASES);
   const procedure = () => find(lists.procedures, slug, PROCEDURE_ALIASES);
   const post = prefer === "concerns" ? (concern() ?? procedure()) : (procedure() ?? concern());
-  return post?.path ?? (prefer === "concerns" ? CONCERNS_INDEX : PROCEDURES_INDEX);
+  return post?.path ?? guideSection(slug) ?? (prefer === "concerns" ? CONCERNS_INDEX : PROCEDURES_INDEX);
 }
 
 /** A page's old one-part address ("/wrinkles-fine-lines") as its address now, when a post has that slug. */
@@ -104,9 +108,9 @@ export function linkPlaceholders<T>(content: T, lists: PostLists): T {
   return walk(content, "") as T;
 }
 
-/** The breadcrumb's links above a procedure or a concern: "Procedures" and "Concerns" open their list, a procedure list's name ("Injectables") its section there. */
+/** The breadcrumb's links above a procedure or a concern: "Procedures" and "Concerns" open their list, a procedure list's name ("Injectables") its category guide, or its section there. */
 export function crumbLink(label: string): { href: string; internal: true } {
   if (label === "Concerns") return { href: CONCERNS_INDEX, internal: true };
   const folder = (PROCEDURE_FOLDERS as Record<string, string>)[label];
-  return { href: folder && folder !== "procedures" ? `${PROCEDURES_INDEX}#${folder}` : PROCEDURES_INDEX, internal: true };
+  return { href: folder && folder !== "procedures" ? listPath(folder) : PROCEDURES_INDEX, internal: true };
 }

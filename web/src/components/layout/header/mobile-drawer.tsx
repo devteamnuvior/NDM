@@ -11,6 +11,7 @@ import { PAGE_SECTION } from "@/config/navigation";
 import { ACTIONS, type PageId } from "@/config/routes";
 import { CLINICS } from "@/config/site";
 import { useDeferredOpen } from "@/hooks/use-deferred-open";
+import { guidePath } from "@/lib/guide-links";
 import { sectionLink, tel } from "@/lib/routes";
 import type { NavSectionId, ResolvedLink } from "@/types/navigation";
 import type { MenuLink } from "@/types/site-settings";
@@ -121,6 +122,11 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                             {c.label}
                             <span className="text-[18px] leading-none text-ndm-muted">{cat === c.id ? "–" : "+"}</span>
                           </button>
+                          {cat === c.id && guidePath(c.id) && (
+                            <div className="pl-3">
+                              <SubLink entry={{ label: `All ${c.label}`, link: guidePath(c.id)! }} current={current} onClick={onClose} />
+                            </div>
+                          )}
                           {cat === c.id &&
                             c.groups.map((g, gi) => (
                               <div key={`${gi}-${g.title}`} className="pb-3 pl-3">

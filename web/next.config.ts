@@ -198,6 +198,10 @@ const nextConfig: NextConfig = {
       { source: "/promotion.html", destination: "/promotion", permanent: false },
       { source: "/before-after.html", destination: "/before-after", permanent: false },
       { source: "/aptos-thread-lift.html", destination: "/aptos-thread-lift", permanent: false },
+      /* the category guides (src/config/guides.ts), under the prototype's names too */
+      ...["injectables", "skin", "body", "veins"].map((slug) => ({ source: `/${slug}.html`, destination: `/${slug}`, permanent: false })),
+      { source: "/hair-loss.html", destination: "/hair", permanent: false },
+      { source: "/hair-loss", destination: "/hair", permanent: true },
       { source: "/botox.html", destination: "/injectables/botox", permanent: false },
       { source: "/about.html", destination: "/about", permanent: false },
       { source: "/blog.html", destination: "/blog", permanent: false },
