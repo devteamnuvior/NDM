@@ -6,6 +6,7 @@ import { BfTimer, useBfClock } from "@/components/black-friday/bf-timer";
 import { BF_SALE } from "@/config/black-friday";
 import { pageFromPathname, pagePath } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
+import { NEW_YEAR } from "@/config/new-year";
 import { GiftGlyph } from "@/components/black-friday/gift-glyph";
 
 /**
@@ -56,8 +57,9 @@ export function BfDock() {
           <GiftGlyph />
         </span>
         <span className="bfd-label">
-          {name}
+          {sale.hello}
         </span>
+        <span aria-hidden="true" className="bfd-spark"><img src={withBase(NEW_YEAR.gold)} width={820} height={820} alt="" decoding="async" /></span>
         <span className="bfd-badge">{sale.badge}</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 15 6-6 6 6" />
@@ -65,22 +67,27 @@ export function BfDock() {
       </button>
       <section id="bfd-panel" role="dialog" aria-modal="false" aria-label={name} className={`bfd-panel ${open ? "is-open" : ""}`} inert={!open}>
         <span aria-hidden="true" className="bfd-tape" />
+        {/* the New Year sky (user, 2026-12-30): two fireworks that open once with the panel */}
+        <span aria-hidden="true" className="bfd-sky">
+          <img src={withBase(NEW_YEAR.gold)} width={820} height={820} alt="" loading="lazy" decoding="async" className="is-gold" />
+          <img src={withBase(NEW_YEAR.blue)} width={560} height={560} alt="" loading="lazy" decoding="async" className="is-blue" />
+        </span>
         <button type="button" onClick={close} aria-label={`Close the ${name} panel`} className="bfd-close">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 9 6 6 6-6" />
           </svg>
         </button>
-        <div className="mx-auto grid max-w-[1180px] gap-7 px-[var(--gx)] pt-9 pb-[calc(24px+env(safe-area-inset-bottom))] lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:items-center lg:gap-14 lg:pt-12 lg:pb-11">
+        <div className="mx-auto grid max-w-[1180px] gap-7 px-[var(--gx)] relative pt-9 pb-[calc(24px+env(safe-area-inset-bottom))] lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:items-center lg:gap-14 lg:pt-12 lg:pb-11">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3.5 py-1.5 font-inter text-[12px] font-semibold tracking-[.16em] text-white/85 uppercase">
               <i aria-hidden="true" className="bfd-dot" />
-              {name} · {sale.when}
+              {sale.hello} · {sale.when}
             </p>
             {/* the gift is the headline (user, 2026-12-24): the figure large in gold, what it is in one line */}
             <h2 className="bfd-h font-aeonik">
               <b className="bfd-512">$512</b> <span className="tt-strong">free gift</span>
             </h2>
-            <p className="bfd-with font-aeonik">included with selected {name} packages</p>
+            <p className="bfd-with font-aeonik">included with selected packages</p>
             <ul role="list" className="bfd-gifts">
               <li><b>1 ×</b><span>Exosome clinic treatment</span><s>$399</s></li>
               <li><b>1 ×</b><span>Crystal Fiber Mask</span><s>$65</s></li>
@@ -89,17 +96,17 @@ export function BfDock() {
             <p className="bfd-off font-aeonik">+ {sale.off.toLowerCase()} <span>selected treatments</span></p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a href={withBase(pagePath(sale.page))} className="btn bfd-cta max-sm:w-full">
-                See the {name} deals
+                See the deals
               </a>
             </div>
           </div>
           {/* the Boxing Day picture with the countdown under it, on one card */}
           <div className="bfd-card">
             <a href={withBase(pagePath(sale.page))} className="bfd-pic" aria-label={`${name}: see the offer`} tabIndex={-1}>
-              <img src={withBase("/assets/boxing-day/boxing-day-explainer.webp")} width={1280} height={720} alt="" loading="lazy" decoding="async" />
+              <img src={withBase("/assets/boxing-day/boxing-day-film-blue.webp")} width={1280} height={720} alt="" loading="lazy" decoding="async" />
             </a>
             <p className="mt-4 mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold tracking-[.16em] text-white/65 uppercase">
-              <span>{t.live ? "Offers end in" : `${name} starts in`}</span>
+              <span>{t.live ? "Offers end in" : `${name} sale starts in`}</span>
               <span className="hidden text-white/45 sm:inline">{t.live ? BF_SALE.ends : sale.when}</span>
             </p>
             <BfTimer t={t} size="md" />

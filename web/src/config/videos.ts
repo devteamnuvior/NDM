@@ -17,6 +17,8 @@ export interface SiteVideo {
    * it) and its cover `<name>.jpg` are both in the folder `HOSTED_VIDEOS`.
    */
   file?: string;
+  /** A picture of our own shown before the video plays, in place of YouTube's cover (a path in `public`). */
+  cover?: string;
   /** The caption under the video, the player's title and the name in the structured data. */
   title: string;
   /** The small tag above the caption. */
@@ -309,10 +311,12 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
   "/promotion": [
     {
       id: "E-wZd2DIAVo",
-      title: "Boxing Day Sale 2026: Up to 70% Off Selected Packages",
-      tag: "Boxing Day Sale",
+      /* the New Year page's blue cover (user, 2026-12-30); the film itself still says Boxing Day */
+      cover: "/assets/boxing-day/boxing-day-film-blue.webp",
+      title: "New Year Sale: Up to 70% Off Selected Packages",
+      tag: "New Year Sale",
       /* the first sentence only: the description's second sentence names a dollar amount, and no amount is typed on this site */
-      description: "NewDermaMed's Boxing Day sale is on until December 31 at both Toronto clinics.",
+      description: "NewDermaMed's New Year sale is on until December 31 at both Toronto clinics.",
       uploaded: "2026-12-25T15:10:23-08:00",
       length: "PT1M43S",
     },
@@ -331,8 +335,8 @@ export const HOSTED_VIDEOS = "https://newdermamedlaserclinic.com/media/videos";
 /** The address of a video kept on our own server; nothing for a YouTube video. */
 export const videoFile = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.mp4` : undefined);
 
-/** The picture shown before the video plays: YouTube's cover, or the cover beside the file on our server. */
-export const videoPoster = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.jpg` : videoCover(v.id ?? ""));
+/** The picture shown before the video plays: its own `cover`, else YouTube's cover, or the cover beside the file on our server. */
+export const videoPoster = (v: SiteVideo) => v.cover ?? (v.file ? `${HOSTED_VIDEOS}/${v.file}.jpg` : videoCover(v.id ?? ""));
 
 /** What tells one video of a list from another. */
 export const videoKey = (v: SiteVideo) => v.id ?? v.file ?? v.title;

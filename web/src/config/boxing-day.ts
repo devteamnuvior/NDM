@@ -4,6 +4,9 @@ import prices from "./boxing-day-prices.json";
 import lines from "@/config/boxing-day-lines.json";
 
 /*
+ * Since 2026-12-30 (user) this is the New Year page at /new-year: the same offers, renamed; /boxing-day sends visitors
+ * here, and only the code still says "boxing". "Happy New Year" is said once per section.
+ *
  * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build: the Holiday Sale page's header, hero look,
  * clinic and awards sections and footer (components/sale/vip-sale-v2.tsx) in the site's own blue, with no holiday
  * dressing (class "vip vbx" on <html>; user, 2026-12-23) around the
@@ -37,7 +40,7 @@ export const boxingLine = (group: string, item: string, option: string): { produ
   return ids ? { productId: ids[0], variationId: ids[1] } : null;
 };
 
-export const BOXING_DAY_PATH = "/boxing-day";
+export const BOXING_DAY_PATH = "/new-year";
 
 /** The sale's days, as the team plan gives them. */
 export const BOXING_DATES = "Dec 24 to 31";
@@ -56,21 +59,21 @@ export const BOXING_GIFT = {
 };
 
 /** The header's film: a light copy (1920 x 1080; the new film of 2026-12-25, at the same address because it was emailed) of the team's explainer, asked for only when it is played. */
-export const BOXING_FILM = { src: "/assets/boxing-day/boxing-day-explainer.mp4", poster: "/assets/boxing-day/boxing-day-explainer.webp", length: "1:42" };
+export const BOXING_FILM = { src: "/assets/boxing-day/boxing-day-explainer.mp4", poster: "/assets/boxing-day/boxing-day-film-blue.webp", length: "1:42" };
 
 export const BOXING_HERO = {
-  button: "Shop the Boxing Day sale",
+  button: "Shop the sale",
   gift: "See your free gift",
 };
 
 export const BOXING_DAY: SaleWords = {
   ...HOLIDAY_SALE,
-  page: { ...HOLIDAY_SALE.page, logo: "/assets/icons/logo-boxing.svg", decor: "", name: "Boxing Day", heading: ["Boxing", "Day"], nav: "Boxing Day prices", navLabel: "Boxing Day page", ended: "The Boxing Day sale has ended", event: "boxing_day" },
-  title: "Boxing Day Sale 2026: Treatment Packages | NewDermaMed Toronto",
-  description: `The NewDermaMed Boxing Day sale, ${BOXING_DATES}, at our Uptown and Downtown Toronto clinics. Selected packages include a free $512 gift: an Exosome treatment and two home care gifts.`,
-  bar: [`Boxing Day sale, ${BOXING_DATES}`, "New clients welcome", "Free $512 gift with selected packages: Exosome clinic treatment + 2 home care gifts"],
+  page: { ...HOLIDAY_SALE.page, logo: "/assets/icons/logo-color.svg", decor: "", name: "New Year", heading: ["Happy", "New Year"], nav: "New Year prices", navLabel: "New Year page", ended: "The New Year sale has ended", event: "boxing_day" },
+  title: "New Year Sale: Treatment Packages | NewDermaMed Toronto",
+  description: `The NewDermaMed New Year sale, ${BOXING_DATES}, at our Uptown and Downtown Toronto clinics. Selected packages include a free $512 gift: an Exosome treatment and two home care gifts.`,
+  bar: [`New Year sale, ${BOXING_DATES}`, "New clients welcome", "Free $512 gift with selected packages: Exosome clinic treatment + 2 home care gifts"],
   barPhone: [BOXING_DATES, "New clients welcome"],
   clinic: { ...HOLIDAY_SALE.clinic, lead: "See our clinics" },
-  list: { ...HOLIDAY_SALE.list, lead: "The Boxing Day", strong: "price list", text: `Sale prices shown. No code needed. ${BOXING_DATES}.` },
-  terms: `Boxing Day sale, ${BOXING_DATES}, 2026, at both clinics. Discounts vary by treatment and package. The free $512 gift (one Exosome + 360° Retinol treatment in clinic, one Crystal Fiber Mask and two Oxybiome makeup removers) comes only with the packages marked “+ $512 free” on the price list; the 70% off PRP packages do not include it. The “+ $512” beside a saving is the regular value of this gift. One gift per client, while quantities last, collected in clinic once your clinician confirms the treatment suits your skin. Prices in CAD, before tax. Individual results may vary.`,
+  list: { ...HOLIDAY_SALE.list, lead: "The New Year", strong: "price list", text: `Sale prices shown. No code needed. ${BOXING_DATES}.` },
+  terms: `New Year sale, ${BOXING_DATES}, 2026, at both clinics. Discounts vary by treatment and package. The free $512 gift (one Exosome + 360° Retinol treatment in clinic, one Crystal Fiber Mask and two Oxybiome makeup removers) comes only with the packages marked “+ $512 free” on the price list; the 70% off PRP packages do not include it. The “+ $512” beside a saving is the regular value of this gift. One gift per client, while quantities last, collected in clinic once your clinician confirms the treatment suits your skin. Prices in CAD, before tax. Individual results may vary.`,
 };

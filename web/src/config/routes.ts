@@ -24,7 +24,8 @@ export const PAGES = {
   /* the Holiday Sale (user, 2026-12-07): the Black Friday page renamed and dressed for the holidays; /black-friday sends visitors here */
   holidaySale: { path: "/holiday-sale", migrated: true },
   /* Boxing Day (user, 2026-12-24): the sale the site names after the Holiday Sale; /holiday-sale sends visitors here */
-  boxingDay: { path: "/boxing-day", migrated: true },
+  /* renamed New Year (user, 2026-12-30): /boxing-day sends visitors to /new-year */
+  boxingDay: { path: "/new-year", migrated: true },
   vipSale: { path: "/vip-sale", migrated: true },
   privacy: { path: "/privacy", migrated: true },
   terms: { path: "/terms", migrated: true },

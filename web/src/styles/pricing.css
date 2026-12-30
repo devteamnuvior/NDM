@@ -287,9 +287,9 @@
 .pr-extra-note{margin-top:5px;max-width:56ch;font-family:Manrope,sans-serif;font-size:13.5px;line-height:1.5;color:#5A646C}
 @media (max-width:639px){.pr-opt.pr-opt2.pr-extra .pr-opt2-info{grid-column:1 / -1;grid-row:1}.pr-opt.pr-opt2.pr-extra .pr-opt2-price{grid-column:1;grid-row:2;align-self:center}.pr-opt.pr-opt2.pr-extra .pr-opt2-act{grid-column:2;grid-row:2}}
 
-/* Boxing Day on the Pricing page (user, 2026-12-24): the countdown card in the Boxing Day page's velvet green and gold,
+/* Boxing Day on the Pricing page (user, 2026-12-24): the countdown card in the New Year page's NewDermaMed blue and gold (user, 2026-12-30; velvet green before),
    and the gift tag on the packages that include the free $512 gift. Same names as the rules above, later in the file. */
-.pcd{background:radial-gradient(70% 140% at 88% 0%,rgba(38,112,82,.6),transparent 66%),radial-gradient(50% 120% at 0% 100%,rgba(201,162,78,.18),transparent 70%),linear-gradient(158deg,#0F4232,#0A2E22 52%,#06201A)}
+.pcd{background:radial-gradient(60% 140% at 84% 0%,rgba(32,158,217,.38),transparent 68%),radial-gradient(50% 120% at 0% 100%,rgba(15,128,195,.42),transparent 72%),linear-gradient(160deg,#0A4A7E,#073158 50%,#041E38)}
 .pcd::before{background:conic-gradient(from var(--pcd-a),transparent 0deg,rgba(240,220,166,.95) 28deg,transparent 70deg,transparent 360deg)}
 .pcd::after{box-shadow:inset 0 0 0 1px rgba(235,210,143,.24)}
 .pcd-tag,.pcd-title .tt-strong{color:#EBD28F}
@@ -300,29 +300,29 @@
 .pcd-cell{box-shadow:inset 0 0 0 1px rgba(235,210,143,.24)}
 .pcd-lab{color:rgba(240,220,166,.78)}
 .pcd-sep{color:#EBD28F}
-.pcd .pcd-btn{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22}
-.pcd .pcd-btn:is(:hover,:focus-visible){background:linear-gradient(135deg,#F5E4B4,#D9B866);color:#0A2E22}
-.bxg{display:inline-flex;align-items:stretch;margin-top:8px;overflow:hidden;border-radius:999px;font:700 11px/1 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(10,46,34,.7);transition:box-shadow .2s,transform .2s}
-.bxg-a{display:inline-flex;align-items:center;gap:5px;padding:7px 9px 7px 10px;background:#0F4232;color:#fff}
+.pcd .pcd-btn{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#06233A}
+.pcd .pcd-btn:is(:hover,:focus-visible){background:linear-gradient(135deg,#F5E4B4,#D9B866);color:#06233A}
+.bxg{display:inline-flex;align-items:stretch;margin-top:8px;overflow:hidden;border-radius:999px;font:700 11px/1 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.06em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 14px -10px rgba(6,35,58,.7);transition:box-shadow .2s,transform .2s}
+.bxg-a{display:inline-flex;align-items:center;gap:5px;padding:7px 9px 7px 10px;background:#093355;color:#fff}
 .bxg-a svg{color:#EBD28F}
-.bxg-b{display:inline-flex;align-items:center;padding:7px 11px 7px 9px;background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22;letter-spacing:.02em}
-.bxg:hover{transform:translateY(-1px);box-shadow:0 10px 18px -10px rgba(10,46,34,.8)}
+.bxg-b{display:inline-flex;align-items:center;padding:7px 11px 7px 9px;background:linear-gradient(135deg,#EBD28F,#CFA854);color:#06233A;letter-spacing:.02em}
+.bxg:hover{transform:translateY(-1px);box-shadow:0 10px 18px -10px rgba(6,35,58,.8)}
 .bxg:focus-visible{outline:3px solid rgba(32,158,217,.45);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.bxg{transition:none}.bxg:hover{transform:none}}
-/* No red on the Pricing page during Boxing Day (user, 2026-12-24): the offer pills are velvet green and gold, the sale
-   prices and savings deep green, whatever look the price list's own sale carries. */
-#prices#prices .sb,#specials#specials .sb,#prices .pr-from[data-look],#specials .psx-now[data-look]{--a-bg:#0F4232;--a-fg:#fff;--a-ring:#0F4232;--b-bg:linear-gradient(135deg,#EBD28F,#CFA854);--b-fg:#0A2E22;--now:#14513B}
-#prices .pr-from.is-sale,#specials#specials .psx-now.is-sale{color:#14513B}
-#prices .pr-opt2-price:not(.is-single) .pr-opt2-now,#prices .pr-opt2-save{color:#14513B}
-#prices .pr-badge,#prices .pr-tag,#specials .pr-badge,#specials .pr-tag{color:#0F4232;box-shadow:inset 0 0 0 1.5px rgba(15,66,50,.5)}
-#prices#prices .pr-sale{background:radial-gradient(70% 140% at 0% 0%,rgba(38,112,82,.5),transparent 60%),linear-gradient(158deg,#0F4232,#0A2E22 52%,#06201A)}
-#prices#prices .pr-sale .sb{--a-bg:linear-gradient(135deg,#EBD28F,#CFA854);--a-fg:#0A2E22;--a-ring:#CFA854;--b-bg:rgba(235,210,143,.16);--b-fg:#F0DCA6}
-#prices#prices .pr-sale .btn-line:is(:hover,:focus-visible){background:#CFA854;border-color:#CFA854;color:#0A2E22}
+/* No red on the Pricing page during Boxing Day (user, 2026-12-24): the offer pills are blue and gold, the sale
+   prices and savings deep blue, whatever look the price list's own sale carries. */
+#prices#prices .sb,#specials#specials .sb,#prices .pr-from[data-look],#specials .psx-now[data-look]{--a-bg:#093355;--a-fg:#fff;--a-ring:#093355;--b-bg:linear-gradient(135deg,#EBD28F,#CFA854);--b-fg:#06233A;--now:#0C588B}
+#prices .pr-from.is-sale,#specials#specials .psx-now.is-sale{color:#0C588B}
+#prices .pr-opt2-price:not(.is-single) .pr-opt2-now,#prices .pr-opt2-save{color:#0C588B}
+#prices .pr-badge,#prices .pr-tag,#specials .pr-badge,#specials .pr-tag{color:#093355;box-shadow:inset 0 0 0 1.5px rgba(9,51,85,.5)}
+#prices#prices .pr-sale{background:radial-gradient(70% 140% at 0% 0%,rgba(18,131,207,.5),transparent 60%),linear-gradient(158deg,#093355,#06233A 52%,#041828)}
+#prices#prices .pr-sale .sb{--a-bg:linear-gradient(135deg,#EBD28F,#CFA854);--a-fg:#06233A;--a-ring:#CFA854;--b-bg:rgba(235,210,143,.16);--b-fg:#F0DCA6}
+#prices#prices .pr-sale .btn-line:is(:hover,:focus-visible){background:#CFA854;border-color:#CFA854;color:#06233A}
 /* Monthly specials cards (user, 2026-12-24): the pills give the offer without the sale's name, so the two halves stay joined on one line
-   (on phones they are two whole pills, as before); Buy, and Add to cart in the price list, are the Boxing Day green with a gold hover. */
+   (on phones they are two whole pills, as before); Buy, and Add to cart in the price list, are the brand blue with a gold hover. */
 @media (min-width:640px){#specials#specials .psx-tag .sb-split{flex-wrap:nowrap}}
-#prices .btn-buy.pr-add,#specials .psx .btn-buy{background:#0F4232;border-color:#0F4232;color:#fff;box-shadow:0 10px 22px -14px rgba(10,46,34,.8)}
-#prices .btn-buy.pr-add:is(:hover,:focus-visible),#specials .psx .btn-buy:is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+#prices .btn-buy.pr-add,#specials .psx .btn-buy{background:#0C6CA8;border-color:#0C6CA8;color:#fff;box-shadow:0 10px 22px -14px rgba(6,35,58,.8)}
+#prices .btn-buy.pr-add:is(:hover,:focus-visible),#specials .psx .btn-buy:is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#06233A}
 /* the gift on a category's or a treatment's heading (words only), and "+ $512" after a package's saving */
 .bxg-still{margin-top:0;cursor:inherit}
 .bxg-still .bxg-a{padding-right:11px}

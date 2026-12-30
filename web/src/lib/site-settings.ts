@@ -165,7 +165,7 @@ const isPromotion = (href: string) => /(^|\/)promotion\/?(#.*)?$/.test(href.trim
 function withSaleLinks(settings: SiteSettings): SiteSettings {
   const sale = pagePath(BF_SALE.page);
   const message = (wide: boolean) => (m: Announcement): Announcement =>
-    m.kind === "message" && isPromotion(m.href) ? { ...m, text: wide ? `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off selected packages ` : `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off `, cta: "\u2192", href: sale } : m;
+    m.kind === "message" && isPromotion(m.href) ? { ...m, text: wide ? `${BF_SALE.name} sale: up to ${SALE_HEADLINE}%\u00a0off selected packages ` : `${BF_SALE.name} sale: up to ${SALE_HEADLINE}%\u00a0off `, cta: "\u2192", href: sale } : m;
   const a = settings.header.announcement;
   return {
     ...settings,

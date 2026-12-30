@@ -14,10 +14,10 @@ test("a buy link puts one package in the cart and opens the checkout, also when 
   }
 });
 
-test("a buy link for something that is not on the price list opens the Boxing Day page", async ({ page }) => {
+test("a buy link for something that is not on the price list opens the New Year page", async ({ page }) => {
   for (const item of ["54-999999", "abc"]) {
     await page.goto(`${NEXT_URL}/buy?item=${item}`);
-    await expect(page).toHaveURL(`${NEXT_URL}/boxing-day`);
+    await expect(page).toHaveURL(`${NEXT_URL}/new-year`);
     expect(await saved(page)).toEqual([]);
   }
 });

@@ -100,15 +100,15 @@
 /* Boxing Day (user, 2026-12-24): the tab, its panel and the form badge in the Boxing Day page's velvet green and gold,
    the panel told around the free $512 gift with the Boxing Day picture above the countdown. No snow or bow.
    Same names as the rules above, later in the file. */
-.bfd-tab{background:linear-gradient(172deg,#17553F,#0B3527);box-shadow:inset 0 1px 0 rgba(255,236,190,.2),0 0 0 1px rgba(235,210,143,.22),0 -12px 30px -16px rgba(4,20,15,.6)}
-.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#0C3828 18px)}
-.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#0C3828 18px)}
-@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#0C3828 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#0C3828 14px)}}
-.bfd-mark,.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#0F4232}
-.bfd-badge{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22}
+.bfd-tab{background:linear-gradient(172deg,#0D5F95,#072843);box-shadow:inset 0 1px 0 rgba(255,236,190,.2),0 0 0 1px rgba(235,210,143,.22),0 -12px 30px -16px rgba(3,15,25,.6)}
+.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#082B47 18px)}
+.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#082B47 18px)}
+@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#082B47 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#082B47 14px)}}
+.bfd-mark,.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#093355}
+.bfd-badge{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#06233A}
 @media (max-width:639px){.bfd-mark svg{width:14px;height:14px}}
-.bfd-scrim{background:rgba(10,20,16,.38)}
-.bfd-panel{background:radial-gradient(60% 80% at 78% 0%,rgba(38,112,82,.6),transparent 68%),radial-gradient(44% 70% at 0% 100%,rgba(201,162,78,.2),transparent 70%),linear-gradient(158deg,#0F4232,#0A2E22 52%,#06201A);box-shadow:0 -24px 60px -34px rgba(4,20,15,.55)}
+.bfd-scrim{background:rgba(3,19,31,.38)}
+.bfd-panel{background:radial-gradient(60% 80% at 78% 0%,rgba(18,131,207,.6),transparent 68%),radial-gradient(44% 70% at 0% 100%,rgba(201,162,78,.2),transparent 70%),linear-gradient(158deg,#093355,#06233A 52%,#041828);box-shadow:0 -24px 60px -34px rgba(3,15,25,.55)}
 .bfd-tape{display:block;height:3px;background:linear-gradient(90deg,transparent,#CFA854 25%,#F0DCA6 50%,#CFA854 75%,transparent)}
 .bfd-close{top:18px;border-color:rgba(235,210,143,.32);color:#F0DCA6}
 .bfd-dot{background:#EBD28F;box-shadow:0 0 0 0 rgba(235,210,143,.7)}
@@ -120,30 +120,30 @@
 .bfd-with{margin-top:8px;font-size:clamp(19px,1.9vw,25px);line-height:1.2;letter-spacing:-.01em;color:#F0DCA6}
 .bfd-gifts{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .bfd-gifts li{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid rgba(235,210,143,.26);background:rgba(255,255,255,.06);padding:7px 13px 7px 8px;font:500 13.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
-.bfd-gifts b{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:linear-gradient(135deg,#EBD28F,#CFA854);font:700 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#0A2E22}
+.bfd-gifts b{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:linear-gradient(135deg,#EBD28F,#CFA854);font:700 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#06233A}
 .bfd-gifts s{color:rgba(240,220,166,.7);font-weight:400}
 .bfd-off{margin-top:14px;font-size:clamp(19px,1.9vw,24px);line-height:1.2;color:#fff}
 .bfd-off span{font-size:.72em;color:rgba(255,255,255,.72)}
-.bfd-panel .bfd-cta{position:static;isolation:auto;height:50px;padding:0 26px;font-weight:600;background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
-.bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F5E4B4,#D9B866);border-color:#D9B866;color:#0A2E22}
+.bfd-panel .bfd-cta{position:static;isolation:auto;height:50px;padding:0 26px;font-weight:600;background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#06233A;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
+.bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F5E4B4,#D9B866);border-color:#D9B866;color:#06233A}
 .bfd-ghost{display:inline-flex;height:50px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(255,255,255,.3);padding:0 22px;font:600 14.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;text-decoration:none;transition:background-color .2s,border-color .2s}
 .bfd-ghost:hover,.bfd-ghost:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(235,210,143,.6)}
 .bfd-panel .border-white\/15{border-color:rgba(235,210,143,.24)}
-.bfd-card{margin-top:0;padding:14px 14px 18px;background:rgba(6,32,26,.55);border:1px solid rgba(235,210,143,.24);box-shadow:0 30px 60px -34px rgba(2,14,10,.8),inset 0 1px 0 rgba(255,236,200,.08)}
+.bfd-card{margin-top:0;padding:14px 14px 18px;background:rgba(4,24,40,.55);border:1px solid rgba(235,210,143,.24);box-shadow:0 30px 60px -34px rgba(2,10,17,.8),inset 0 1px 0 rgba(255,236,200,.08)}
 .bfd-card>p:first-of-type{padding-left:4px;padding-right:4px}
 .bfd-pic{display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(235,210,143,.3)}
 .bfd-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .bfd-pic:hover img{transform:scale(1.03)}
-.bfd-panel .bft-tile{border-radius:12px;background:linear-gradient(180deg,rgba(23,85,63,.9) 0%,rgba(15,66,50,.9) 49.5%,rgba(9,44,33,.92) 50.5%,rgba(12,56,40,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.14),0 0 0 1px rgba(235,210,143,.18),0 18px 30px -22px rgba(2,14,10,.8)}
+.bfd-panel .bft-tile{border-radius:12px;background:linear-gradient(180deg,rgba(13,95,149,.9) 0%,rgba(9,51,85,.9) 49.5%,rgba(6,33,55,.92) 50.5%,rgba(8,43,71,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.14),0 0 0 1px rgba(235,210,143,.18),0 18px 30px -22px rgba(2,10,17,.8)}
 .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(235,210,143,.16),transparent 70%)}
-.bfd-panel .bft-tile::after{background:rgba(2,14,10,.55);box-shadow:0 1px 0 rgba(255,236,190,.08)}
+.bfd-panel .bft-tile::after{background:rgba(2,10,17,.55);box-shadow:0 1px 0 rgba(255,236,190,.08)}
 .bfd-panel .bft-sep{color:#EBD28F}
 .bfd-panel .bft-lab{color:rgba(240,228,200,.72)}
 @media (max-width:1023px){.bfd-card{max-width:520px}}
 @media (max-width:639px){.bfd-card{padding:10px 10px 14px}.bfd-pic{aspect-ratio:2/1}.bfd-gifts li{font-size:12.5px;padding:6px 11px 6px 7px}}
 @media (prefers-reduced-motion:reduce){.bfd-512{animation:none}.bfd-pic img{transition:none}}
-.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(38,112,82,.6),transparent 70%),linear-gradient(172deg,#17553F,#0B3527);box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(4,20,15,.6)}
-.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.6),0 10px 24px -16px rgba(4,20,15,.6)}
+.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(18,131,207,.6),transparent 70%),linear-gradient(172deg,#0D5F95,#072843);box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.6),0 10px 24px -16px rgba(3,15,25,.6)}
 .bfb-badge{color:#F0DCA6}
 /* the gift's three parts as a plain list (user, 2026-12-24: the pills were untidy): one row each, the count in gold, the
    name, the regular value struck at the right edge, thin gold lines between */
@@ -154,3 +154,38 @@
 @media (max-width:639px){.bfd-gifts li{padding:8px 2px;font-size:14px}}
 /* phones (user, 2026-12-24): the card is the Boxing Day picture alone, no countdown or its labels */
 @media (max-width:639px){.bfd-card{padding:0;border:0;background:none;box-shadow:none}.bfd-card>:not(.bfd-pic){display:none}}
+
+/* New Year (user, 2026-12-30): the tab, its panel and the form badge in NewDermaMed blue and gold, a night sky with one
+   gold and one blue firework that open once with the panel; the tab and the badge carry a corner of the gold one. */
+.bfd-tab{background:linear-gradient(172deg,#0F80C3,#0A4A7E 62%,#083C68);box-shadow:inset 0 1px 0 rgba(255,236,190,.35),0 0 0 1px rgba(235,210,143,.3),0 -12px 30px -16px rgba(4,30,56,.6)}
+.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#083C68 18px)}
+.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#083C68 18px)}
+@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#083C68 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#083C68 14px)}}
+.bfd-tab>*:not(.bfd-spark),.bfb>*:not(.bfb-spark){position:relative}
+.bfd-spark,.bfb-spark{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.bfd-spark img{position:absolute;right:-46px;top:-62px;width:140px;height:auto;max-width:none;opacity:.75}
+@media (max-width:639px){.bfd-spark img{width:84px;right:-40px;top:-38px}.bfd-tab{padding-right:22px}}
+.bfb{position:relative}
+.bfb-spark img{position:absolute;right:-42px;top:-46px;width:96px;height:auto;max-width:none;opacity:.8}
+.bfd-scrim{background:rgba(5,22,40,.42)}
+.bfd-panel{background:radial-gradient(46% 78% at 76% 12%,rgba(32,158,217,.4),transparent 70%),radial-gradient(44% 70% at 0% 100%,rgba(15,128,195,.45),transparent 72%),linear-gradient(162deg,#0A4A7E,#073158 48%,#041E38);box-shadow:0 -24px 60px -34px rgba(4,30,56,.6)}
+.bfd-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.bfd-sky img{position:absolute;height:auto;max-width:none}
+.bfd-sky .is-gold{width:500px;left:62%;top:-150px;translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 36%);mask-image:linear-gradient(90deg,transparent 6%,#000 36%)}
+.bfd-sky .is-blue{width:300px;right:-60px;top:-60px}
+.bfd-sky img{opacity:.72}
+@media (max-width:1023px){.bfd-sky .is-gold{width:270px;left:auto;right:-104px;top:-96px;translate:none;-webkit-mask-image:none;mask-image:none}.bfd-sky .is-blue{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .bfd-sky img{transform:scale(.12);opacity:0}
+  .bfd-panel.is-open .bfd-sky img{animation:nyOpen 1.8s cubic-bezier(.12,.75,.2,1) .35s both}
+  .bfd-panel.is-open .bfd-sky .is-blue{animation-delay:.9s}
+}
+@keyframes nyOpen{from{transform:scale(.12);opacity:0}to{transform:none;opacity:.72}}
+.bfd-card{background:rgba(4,30,56,.62)}
+.bfd-panel .bft-tile{background:linear-gradient(180deg,rgba(13,95,150,.95) 0%,rgba(10,74,126,.95) 49.5%,rgba(7,52,92,.96) 50.5%,rgba(9,62,107,.96) 100%)}
+.bfb{background:linear-gradient(150deg,#0F80C3,#0A4A7E 60%,#073158);box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.35),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.8),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfd-close{background:rgba(6,41,74,.72)}
+.bfd-close:hover{background:rgba(15,128,195,.6)}
+.bfb{padding-right:20px}
+.bfb-spark{-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 88%);mask-image:linear-gradient(90deg,transparent 52%,#000 88%)}

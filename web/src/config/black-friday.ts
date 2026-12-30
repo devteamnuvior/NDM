@@ -11,7 +11,9 @@ const day = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", 
 const LAST_DAY = day(END);
 
 export const BF_SALE = {
-  name: "Boxing Day",
+  name: "New Year",
+  /** The greeting on the bottom tab and at the top of its panel; said once in each. */
+  hello: "Happy New Year",
   /** The sale's own page (a key of config/routes.ts). */
   page: "boxingDay" as const,
   start: START,

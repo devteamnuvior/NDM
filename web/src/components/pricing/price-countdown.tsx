@@ -30,10 +30,10 @@ export function PriceCountdown() {
         <div className="pcd-copy">
           <p className="pcd-tag">
             <i aria-hidden="true" />
-            {BF_SALE.name} · {BF_SALE.when}
+            {BF_SALE.when}
           </p>
           <p className="pcd-title font-aeonik">
-            {BF_SALE.name} <span className="tt-strong">{t.live ? "ends in" : "starts in"}</span>
+            {BF_SALE.name} sale <span className="tt-strong">{t.live ? "ends in" : "starts in"}</span>
           </p>
           <p className="pcd-text">
             <b>A free $512 gift with selected packages</b>: an Exosome treatment in clinic and two home care gifts. {t.live ? `Offers end ${BF_SALE.ends}, Toronto time.` : `${BF_SALE.when}, at both clinics.`}

@@ -3,7 +3,7 @@
 
 /*
  * The Boxing Day page (/boxing-day, user, 2026-12-23), a review build, in Pooria's revision of 2026-12-24 (the
- * prototype's boxing-day-ali-v2.html, src/build_boxing_day_2.py): velvet green and gold, "$512 free" as the header's
+ * prototype's boxing-day-ali-v2.html, src/build_boxing_day_2.py), since 2026-12-30 in NewDermaMed blue and gold for the New Year, "$512 free" as the header's
  * figure beside the explainer film, a section that shows the gift in two panels, a "+ $512 FREE" badge on the
  * packages that include it and the gift pop-up as three slides. The header, "See our clinics" with the awards and the
  * footer are the Holiday Sale page's own (components/sale/vip-sale-v2.tsx).
@@ -13,6 +13,7 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { boxingLine, BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
+import { NEW_YEAR } from "@/config/new-year";
 import { CLINICS } from "@/config/site";
 import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
@@ -33,7 +34,7 @@ const GIFT_LABEL = `${BOXING_GIFT.label}, ${BOXING_GIFT.value}. See what you get
 
 /** What the gift sheet was opened from: the whole sale, a category or treatment (`head`), or one package. */
 type GiftFrom = { head: boolean; label: string; price?: string; group?: string; item?: string };
-const ALL: GiftFrom = { head: true, label: "selected Boxing Day packages" };
+const ALL: GiftFrom = { head: true, label: "selected New Year packages" };
 
 const toId = (id: string) => (e?: MouseEvent) => {
   const el = byId(id);
@@ -75,8 +76,8 @@ function Film() {
   const ended = () => { if (document.fullscreenElement) void document.exitFullscreen(); film.current?.load(); setOn(false); };
   return (
     <div className="g5-video">
-      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label="The Boxing Day offer explained" />
-      {!on && <button type="button" onClick={play} className="g5-play g5-play-mid" aria-label="Play the Boxing Day offer video"><span><IconPlay /></span></button>}
+      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label="The New Year offer explained" />
+      {!on && <button type="button" onClick={play} className="g5-play g5-play-mid" aria-label="Play the New Year offer video"><span><IconPlay /></span></button>}
     </div>
   );
 }
@@ -117,7 +118,7 @@ function FilmFirst() {
   if (!on) return null;
   const sound = () => { const v = film.current; if (v) { v.muted = false; void v.play().catch(() => {}); } setQuiet(false); };
   return (
-    <div role="dialog" aria-modal="true" aria-label="The Boxing Day offer explained" data-lenis-prevent className="bx-first">
+    <div role="dialog" aria-modal="true" aria-label="The New Year offer explained" data-lenis-prevent className="bx-first">
       {/* the two buttons have a bar of their own above the film (user, 2026-12-26): over the film they covered the
           phone player's own sound and full-screen buttons */}
       <div className="bx-first-bar">
@@ -134,6 +135,10 @@ function Hero({ best }: { best: number }) {
   return (
     <section aria-labelledby="v2-title" className="vip-hero bx-hero relative isolate overflow-hidden text-white">
       <img src={optimized(PHOTO.src, 1080)} srcSet={optimizedSrcSet(PHOTO.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={PHOTO.width} height={PHOTO.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
+      <span className="ny-sky" aria-hidden="true">
+        <img src={withBase(NEW_YEAR.gold)} width={820} height={820} alt="" decoding="async" className="is-gold" />
+        <img src={withBase(NEW_YEAR.blue)} width={560} height={560} alt="" decoding="async" className="is-blue" />
+      </span>
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
           <h1 id="v2-title" className="font-aeonik font-normal text-white">
