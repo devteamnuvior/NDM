@@ -332,12 +332,91 @@
   @media (max-width:639px){.bfd-card{padding:18px 14px 16px}}
   .bfd-card-gift{position:absolute;left:-34px;top:-62px;z-index:2;width:104px;height:auto;filter:drop-shadow(0 14px 14px rgba(2,20,14,.5));pointer-events:none}
   @media (max-width:1023px){.bfd-card-gift{left:-6px;top:-46px;width:70px}.bfd-card{margin-top:34px}}
-  /* small gold coins drifting down behind the panel's words: one repeating tile moved by its own height */
-  .bfd-coins{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
-  .bfd-coins::before{content:"";position:absolute;left:0;right:0;top:-320px;bottom:0;opacity:.75;background-size:420px 320px;background-image:radial-gradient(circle at 40px 60px,#F6DC92 0 2.6px,#B98A2C 3.2px,transparent 3.8px),radial-gradient(circle at 168px 212px,#F6DC92 0 1.8px,#B98A2C 2.4px,transparent 3px),radial-gradient(circle at 262px 38px,#E9C870 0 2.2px,#A97A20 2.8px,transparent 3.4px),radial-gradient(circle at 338px 268px,#F6DC92 0 3.2px,#B98A2C 3.8px,transparent 4.4px),radial-gradient(circle at 396px 132px,#E9C870 0 1.6px,#A97A20 2.2px,transparent 2.8px),radial-gradient(circle at 104px 296px,#E9C870 0 2px,#A97A20 2.6px,transparent 3.2px);animation:bfdCoins 15s linear infinite;animation-play-state:paused}
-  .bfd-panel.is-open .bfd-coins::before{animation-play-state:running}
-  @keyframes bfdCoins{to{transform:translate3d(0,320px,0)}}
-  @media (prefers-reduced-motion:reduce){.bfd-coins::before{animation:none}}
+  .bfd-card>p:first-of-type{padding-left:4px}
+  .bfd-tape{position:absolute;left:0;right:0;top:0}
+  /* Boxing Day (user, 2026-12-24): the tab, its panel and the form badge in the Boxing Day page's velvet green and gold,
+     the panel told around the free $512 gift with the Boxing Day picture above the countdown. No snow or bow.
+     Same names as the rules above, later in the file. */
+  .bfd-tab{background:linear-gradient(172deg,#0D5F95,#072843);box-shadow:inset 0 1px 0 rgba(255,236,190,.2),0 0 0 1px rgba(235,210,143,.22),0 -12px 30px -16px rgba(3,15,25,.6)}
+  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#082B47 18px)}
+  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#082B47 18px)}
+  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#082B47 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#082B47 14px)}}
+  .bfd-mark,.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#093355}
+  .bfd-badge{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#06233A}
+  @media (max-width:639px){.bfd-mark svg{width:14px;height:14px}}
+  .bfd-scrim{background:rgba(3,19,31,.38)}
+  .bfd-panel{background:radial-gradient(60% 80% at 78% 0%,rgba(18,131,207,.6),transparent 68%),radial-gradient(44% 70% at 0% 100%,rgba(201,162,78,.2),transparent 70%),linear-gradient(158deg,#093355,#06233A 52%,#041828);box-shadow:0 -24px 60px -34px rgba(3,15,25,.55)}
+  .bfd-tape{display:block;height:3px;background:linear-gradient(90deg,transparent,#CFA854 25%,#F0DCA6 50%,#CFA854 75%,transparent)}
+  .bfd-close{top:18px;border-color:rgba(235,210,143,.32);color:#F0DCA6}
+  .bfd-dot{background:#EBD28F;box-shadow:0 0 0 0 rgba(235,210,143,.7)}
+  .bfd-h{margin-top:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 .16em;font-weight:400;line-height:.9;letter-spacing:-.04em;color:#fff}
+  .bfd-512{font-weight:400;font-size:clamp(76px,10.5vw,148px);background:linear-gradient(176deg,#FFF3CF 8%,#EBD28F 46%,#C9A24E 88%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:bfd512 .9s cubic-bezier(.2,.7,.2,1) both}
+  .bfd-panel:not(.is-open) .bfd-512{animation:none}
+  @keyframes bfd512{from{opacity:0;transform:translateY(18px) scale(.96);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  .bfd-panel h2.bfd-h>span{font-size:clamp(38px,4.8vw,66px);color:#fff}
+  .bfd-with{margin-top:8px;font-size:clamp(19px,1.9vw,25px);line-height:1.2;letter-spacing:-.01em;color:#F0DCA6}
+  .bfd-gifts{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .bfd-gifts li{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid rgba(235,210,143,.26);background:rgba(255,255,255,.06);padding:7px 13px 7px 8px;font:500 13.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
+  .bfd-gifts b{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:linear-gradient(135deg,#EBD28F,#CFA854);font:700 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#06233A}
+  .bfd-gifts s{color:rgba(240,220,166,.7);font-weight:400}
+  .bfd-off{margin-top:14px;font-size:clamp(19px,1.9vw,24px);line-height:1.2;color:#fff}
+  .bfd-off span{font-size:.72em;color:rgba(255,255,255,.72)}
+  .bfd-panel .bfd-cta{position:static;isolation:auto;height:50px;padding:0 26px;font-weight:600;background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#06233A;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
+  .bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F5E4B4,#D9B866);border-color:#D9B866;color:#06233A}
+  .bfd-ghost{display:inline-flex;height:50px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(255,255,255,.3);padding:0 22px;font:600 14.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;text-decoration:none;transition:background-color .2s,border-color .2s}
+  .bfd-ghost:hover,.bfd-ghost:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(235,210,143,.6)}
+  .bfd-panel .border-white\/15{border-color:rgba(235,210,143,.24)}
+  .bfd-card{margin-top:0;padding:14px 14px 18px;background:rgba(4,24,40,.55);border:1px solid rgba(235,210,143,.24);box-shadow:0 30px 60px -34px rgba(2,10,17,.8),inset 0 1px 0 rgba(255,236,200,.08)}
+  .bfd-card>p:first-of-type{padding-left:4px;padding-right:4px}
+  .bfd-pic{display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(235,210,143,.3)}
+  .bfd-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .bfd-pic:hover img{transform:scale(1.03)}
+  .bfd-panel .bft-tile{border-radius:12px;background:linear-gradient(180deg,rgba(13,95,149,.9) 0%,rgba(9,51,85,.9) 49.5%,rgba(6,33,55,.92) 50.5%,rgba(8,43,71,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.14),0 0 0 1px rgba(235,210,143,.18),0 18px 30px -22px rgba(2,10,17,.8)}
+  .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(235,210,143,.16),transparent 70%)}
+  .bfd-panel .bft-tile::after{background:rgba(2,10,17,.55);box-shadow:0 1px 0 rgba(255,236,190,.08)}
+  .bfd-panel .bft-sep{color:#EBD28F}
+  .bfd-panel .bft-lab{color:rgba(240,228,200,.72)}
+  @media (max-width:1023px){.bfd-card{max-width:520px}}
+  @media (max-width:639px){.bfd-card{padding:10px 10px 14px}.bfd-pic{aspect-ratio:2/1}.bfd-gifts li{font-size:12.5px;padding:6px 11px 6px 7px}}
+  @media (prefers-reduced-motion:reduce){.bfd-512{animation:none}.bfd-pic img{transition:none}}
+  /* the gift's three parts as a plain list (user, 2026-12-24: the pills were untidy): one row each, the count in gold, the
+     name, the regular value struck at the right edge, thin gold lines between */
+  .bfd-gifts{display:block;max-width:440px;margin-top:16px;border-top:1px solid rgba(235,210,143,.22)}
+  .bfd-gifts li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:baseline;gap:0 6px;border:0;border-bottom:1px solid rgba(235,210,143,.22);border-radius:0;background:none;padding:10px 2px;font:500 15px/1.3 Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
+  .bfd-gifts b{display:block;width:auto;height:auto;border-radius:0;background:none;font:600 14px/1.3 Manrope,"Helvetica Neue",Arial,sans-serif;color:#EBD28F;white-space:nowrap}
+  .bfd-gifts s{font-size:14px;color:rgba(240,220,166,.72);font-variant-numeric:tabular-nums}
+  @media (max-width:639px){.bfd-gifts li{padding:8px 2px;font-size:14px}}
+  /* phones (user, 2026-12-24): the card is the Boxing Day picture alone, no countdown or its labels */
+  @media (max-width:639px){.bfd-card{padding:0;border:0;background:none;box-shadow:none}.bfd-card>:not(.bfd-pic){display:none}}
+
+  /* New Year (user, 2026-12-30): the tab, its panel and the form badge in NewDermaMed blue and gold, a night sky with one
+     gold and one blue firework that open once with the panel; the tab and the badge carry a corner of the gold one. */
+  .bfd-tab{background:linear-gradient(172deg,#0F80C3,#0A4A7E 62%,#083C68);box-shadow:inset 0 1px 0 rgba(255,236,190,.35),0 0 0 1px rgba(235,210,143,.3),0 -12px 30px -16px rgba(4,30,56,.6)}
+  .bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#083C68 18px)}
+  .bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#083C68 18px)}
+  @media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#083C68 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#083C68 14px)}}
+  .bfd-tab>*:not(.bfd-spark),.bfb>*:not(.bfb-spark){position:relative}
+  .bfd-spark,.bfb-spark{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+  .bfd-spark img{position:absolute;right:-46px;top:-62px;width:140px;height:auto;max-width:none;opacity:.75}
+  @media (max-width:639px){.bfd-spark img{width:84px;right:-40px;top:-38px}.bfd-tab{padding-right:22px}}
+  .bfd-scrim{background:rgba(5,22,40,.42)}
+  .bfd-panel{background:radial-gradient(46% 78% at 76% 12%,rgba(32,158,217,.4),transparent 70%),radial-gradient(44% 70% at 0% 100%,rgba(15,128,195,.45),transparent 72%),linear-gradient(162deg,#0A4A7E,#073158 48%,#041E38);box-shadow:0 -24px 60px -34px rgba(4,30,56,.6)}
+  .bfd-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+  .bfd-sky img{position:absolute;height:auto;max-width:none}
+  .bfd-sky .is-gold{width:500px;left:62%;top:-150px;translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 36%);mask-image:linear-gradient(90deg,transparent 6%,#000 36%)}
+  .bfd-sky .is-blue{width:300px;right:-60px;top:-60px}
+  .bfd-sky img{opacity:.72}
+  @media (max-width:1023px){.bfd-sky .is-gold{width:270px;left:auto;right:-104px;top:-96px;translate:none;-webkit-mask-image:none;mask-image:none}.bfd-sky .is-blue{display:none}}
+  @media (prefers-reduced-motion:no-preference){
+    .bfd-sky img{transform:scale(.12);opacity:0}
+    .bfd-panel.is-open .bfd-sky img{animation:nyOpen 1.8s cubic-bezier(.12,.75,.2,1) .35s both}
+    .bfd-panel.is-open .bfd-sky .is-blue{animation-delay:.9s}
+  }
+  @keyframes nyOpen{from{transform:scale(.12);opacity:0}to{transform:none;opacity:.72}}
+  .bfd-card{background:rgba(4,30,56,.62)}
+  .bfd-panel .bft-tile{background:linear-gradient(180deg,rgba(13,95,150,.95) 0%,rgba(10,74,126,.95) 49.5%,rgba(7,52,92,.96) 50.5%,rgba(9,62,107,.96) 100%)}
+  .bfd-close{background:rgba(6,41,74,.72)}
+  .bfd-close:hover{background:rgba(15,128,195,.6)}
   /* submenu items: a thin line under each item (dropdown panels and the phone menu) */
   .menu-item-m{border-bottom:1px solid rgba(27,36,43,.08)}
 
@@ -1775,8 +1854,10 @@ function AboutMenu({ open, onLink }) {
 /* ---------------------------------------------------------------- Black Friday (round 24): shared clock and timer, and the bottom tab
    that opens a full-width Black Friday panel. Dates match the black-friday campaign; the badge is the best offer on the landing page. */
 const BF_SALE = { href: 'black-friday-sale.html', start: '2026-11-27T00:00:00-05:00', end: '2026-11-30T23:59:00-05:00', when: 'Nov 27 to 30', badge: 'Up to 70% off' };
-/* the bottom tab's sale: Boxing Day, Dec 26 to 31 (user, 2026-12-22; the Holiday Sale until then) */
-const HOL_SALE = { href: 'boxing-day.html', name: 'Boxing Day', start: '2026-12-26T00:00:00-05:00', end: '2026-12-31T23:59:00-05:00', when: 'Dec 26 to 31', ends: 'Dec 31, 11:59 pm', starts: 'Dec 26, 12:00 am', badge: 'Up to 70% off' };
+/* the bottom tab's sale: New Year (Boxing Day until 2026-12-30), Dec 24 to 31, told around its free $512 gift (the live site's words) */
+const HOL_SALE = { href: 'new-year.html', name: 'New Year', hello: 'Happy New Year', start: '2026-12-24T00:00:00-05:00', end: '2026-12-31T23:59:00-05:00', when: 'Dec 24 to 31', ends: 'Dec 31 at 11:59 pm', starts: 'Dec 24, 12:00 am', badge: '$512 free gift', off: 'up to 70% off' };
+/* the New Year look (user, 2026-12-30): NewDermaMed blue and gold with drawn fireworks; the gift is the tab's mark, as on the live site */
+const SaleGift = ({ size = 18 }) => <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12v8h16v-8M3 8h18v4H3zM12 8v12" /><path d="M12 8c-1.2-3.3-5.500-4-5.500-1.500C6.500 8 9 8 12 8zm0 0c1.2-3.3 5.500-4 5.500-1.500C17.500 8 15 8 12 8z" /></svg>;
 function useBfClock(step = 1000, sale = BF_SALE) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), step); return () => clearInterval(t); }, [step]);
@@ -1821,33 +1902,37 @@ function BfDock() {
       <div className={`bfd-scrim ${open ? 'is-on' : ''}`} onClick={close} aria-hidden="true" />
       <button ref={tab} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="bfd-panel"
         className={`bfd-tab ${shown && !open ? 'is-on' : ''}`}>
-        <span aria-hidden="true" className="bfd-mark font-aeonik">%</span>
-        <span className="bfd-label">{S.name}</span>
+        <span aria-hidden="true" className="bfd-spark"><img src="assets/boxing/firework-gold.webp" width="820" height="820" alt="" /></span>
+        <span aria-hidden="true" className="bfd-mark"><SaleGift /></span>
+        <span className="bfd-label">{S.hello}</span>
         <span className="bfd-badge">{S.badge}</span>
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 15 6-6 6 6" /></svg>
       </button>
       <section id="bfd-panel" role="dialog" aria-modal="false" aria-label={S.name} className={`bfd-panel ${open ? 'is-open' : ''}`} {...(open ? {} : { inert: '' })}>
         <span aria-hidden="true" className="bfd-tape" />
-        <span aria-hidden="true" className="bfd-coins" />
+        <span aria-hidden="true" className="bfd-sky"><img src="assets/boxing/firework-gold.webp" width="820" height="820" alt="" className="is-gold" /><img src="assets/boxing/firework-blue.webp" width="560" height="560" alt="" className="is-blue" /></span>
         <button type="button" onClick={close} aria-label={`Close the ${S.name} panel`} className="bfd-close">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </button>
-        <div className="relative mx-auto grid max-w-[1180px] gap-8 px-[var(--gx)] pb-[calc(28px+env(safe-area-inset-bottom))] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] lg:items-center lg:gap-14 lg:pb-12 lg:pt-14">
+        <div className="relative mx-auto grid max-w-[1180px] gap-7 px-[var(--gx)] pb-[calc(24px+env(safe-area-inset-bottom))] pt-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,470px)] lg:items-center lg:gap-14 lg:pb-11 lg:pt-12">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3.5 py-1.5 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/85"><i aria-hidden="true" className="bfd-dot" />{S.name} · {S.when}</p>
-            <h2 className="mt-4 font-aeonik text-[clamp(44px,6vw,84px)] font-normal leading-[.92] tracking-[-0.04em] text-white">{S.name}<span className="text-[#EE3A45]">.</span></h2>
-            <p className="mt-4 max-w-[46ch] font-inter text-[15.5px] leading-[1.6] text-white/75"><b className="font-semibold text-white">{S.badge} selected treatments</b> at both Toronto clinics. Build your plan, then book a free consultation to claim it.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a href={S.href} className="btn bfd-cta">See the {S.name} deals</a>
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-3.5 py-1.5 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/85"><i aria-hidden="true" className="bfd-dot" />{S.hello} · {S.when}</p>
+            <h2 className="bfd-h font-aeonik"><b className="bfd-512">$512</b> <span className="tt-strong">free gift</span></h2>
+            <p className="bfd-with font-aeonik">included with selected packages</p>
+            <ul role="list" className="bfd-gifts">
+              <li><b>1 ×</b><span>Exosome clinic treatment</span><s>$399</s></li>
+              <li><b>1 ×</b><span>Crystal Fiber Mask</span><s>$65</s></li>
+              <li><b>2 ×</b><span>Oxybiome makeup removers</span><s>$48</s></li>
+            </ul>
+            <p className="bfd-off font-aeonik">+ {S.off} <span>selected treatments</span></p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <a href={S.href} className="btn bfd-cta max-sm:w-full">See the deals</a>
             </div>
           </div>
           <div className="bfd-card">
-            <img src="assets/boxing/gift-gold.webp" width="720" height="729" alt="" aria-hidden="true" decoding="async" className="bfd-card-gift" />
-            <p className="mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/65"><span>{t.live ? 'Offers end in' : `${S.name} starts in`}</span><span className="hidden text-white/45 sm:inline">{t.live ? S.ends : S.starts}</span></p>
-            <BfTimer t={t} size="lg" name={S.name} />
-            {t.live
-              ? <div className="mt-5"><div className="bft-bar"><i style={{ width: `${(t.pct * 100).toFixed(1)}%` }} /></div><p className="mt-2 font-inter text-[12.5px] text-white/55">{Math.round(t.pct * 100)}% of the {S.name} has passed</p></div>
-              : <p className="mt-5 font-inter text-[13px] text-white/55">Doors open {S.starts}. Plan ahead now, the deals are live on the page.</p>}
+            <a href={S.href} className="bfd-pic" aria-label={`${S.name}: see the offer`} tabIndex={-1}><img src="assets/boxing/boxing-day-film-blue.webp" width="1280" height="720" alt="" decoding="async" /></a>
+            <p className="mb-3 mt-4 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold uppercase tracking-[.16em] text-white/65"><span>{t.live ? 'Offers end in' : `${S.name} sale starts in`}</span><span className="hidden text-white/45 sm:inline">{t.live ? S.ends : S.starts}</span></p>
+            <BfTimer t={t} size="md" name={S.name} />
           </div>
         </div>
       </section>
@@ -5664,7 +5749,7 @@ const IconTick = (p) => <Svg size={14} vb="0 0 14 14" {...p}><path d="m3 7.3 2.6
 /* the hero and phone form: the shared booking form (BookForm) in its compact layout, after Ray's version (round 12) */
 /* ---------------------------------------------------------------- sale badge on the booking form (user, 2026-11-18)
    The bottom tab's look, small: the % mark, the sale's name and the tab's offer line, linking to the sale page. Since 2026-12-15
-   (user) it follows the bottom tab (HOL_SALE): since 2026-12-22 Boxing Day, in the tab's emerald with the champagne gold mark; gone after it ends. */
+   (user) it follows the bottom tab (HOL_SALE): since 2026-12-30 Boxing Day in NewDermaMed blue and gold with a firework for the New Year; gone after it ends. */
 if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
   const st = document.createElement('style'); st.id = 'bfb-css';
   st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(33,140,108,.45),transparent 70%),linear-gradient(172deg,#115A44,#0B3B2D);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(4,20,15,.6);transition:box-shadow .2s}
@@ -5673,17 +5758,28 @@ if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
 .bfb-text{display:flex;flex-direction:column;gap:4px}
 .bfb-label{font:500 13px/1 Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
 .bfb-badge{font:600 11.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#F3DDA6;white-space:nowrap}
+.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(18,131,207,.6),transparent 70%),linear-gradient(172deg,#0D5F95,#072843);box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.6),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb-badge{color:#F0DCA6}
+.bfb{position:relative}
+.bfb-spark img{position:absolute;right:-42px;top:-46px;width:96px;height:auto;max-width:none;opacity:.8}
+.bfb{background:linear-gradient(150deg,#0F80C3,#0A4A7E 60%,#073158);box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.35),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.8),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb{padding-right:20px}
+.bfb-spark{-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 88%);mask-image:linear-gradient(90deg,transparent 52%,#000 88%)}
+.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#093355}
 .proc-form-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:12px}
 .proc-form-head .bfb{margin-top:2px}
 @media (max-width:479px){.proc-form-head{grid-template-columns:minmax(0,1fr) auto}.proc-form-head .bfb{grid-column:1 / -1;grid-row:2;justify-self:start;margin-top:0}}`;
   document.head.appendChild(st);
 }
 function BfFormBadge() {
-  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'boxing-day.html', name: 'Boxing Day', end: '2026-12-31T23:59:00-05:00', badge: 'Up to 70% off' };
+  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'new-year.html', name: 'New Year', end: '2026-12-31T23:59:00-05:00', badge: '$512 free gift' };
   if (Date.now() > new Date(sale.end).getTime()) return null;
   return (
     <a href={sale.href} className="bfb" aria-label={`${sale.name}, ${sale.badge}. See the offers`}>
-      <span aria-hidden="true" className="bfb-mark">%</span>
+      <span aria-hidden="true" className="bfb-spark"><img src="assets/boxing/firework-gold.webp" width="820" height="820" alt="" /></span>
+      <span aria-hidden="true" className="bfb-mark">{typeof SaleGift !== 'undefined' ? <SaleGift /> : '%'}</span>
       <span className="bfb-text" aria-hidden="true">
         <span className="bfb-label">{sale.name}</span>
         <span className="bfb-badge">{sale.badge}</span>

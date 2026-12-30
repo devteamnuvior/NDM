@@ -163,7 +163,7 @@ const IconTick = (p) => <Svg size={14} vb="0 0 14 14" {...p}><path d="m3 7.3 2.6
 /* the hero and phone form: the shared booking form (BookForm) in its compact layout, after Ray's version (round 12) */
 /* ---------------------------------------------------------------- sale badge on the booking form (user, 2026-11-18)
    The bottom tab's look, small: the % mark, the sale's name and the tab's offer line, linking to the sale page. Since 2026-12-15
-   (user) it follows the bottom tab (HOL_SALE): since 2026-12-22 Boxing Day, in the tab's emerald with the champagne gold mark; gone after it ends. */
+   (user) it follows the bottom tab (HOL_SALE): since 2026-12-30 Boxing Day in NewDermaMed blue and gold with a firework for the New Year; gone after it ends. */
 if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
   const st = document.createElement('style'); st.id = 'bfb-css';
   st.textContent = `.bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(33,140,108,.45),transparent 70%),linear-gradient(172deg,#115A44,#0B3B2D);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(4,20,15,.6);transition:box-shadow .2s}
@@ -172,17 +172,28 @@ if (typeof document !== 'undefined' && !document.getElementById('bfb-css')) {
 .bfb-text{display:flex;flex-direction:column;gap:4px}
 .bfb-label{font:500 13px/1 Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
 .bfb-badge{font:600 11.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#F3DDA6;white-space:nowrap}
+.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(18,131,207,.6),transparent 70%),linear-gradient(172deg,#0D5F95,#072843);box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.6),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb-badge{color:#F0DCA6}
+.bfb{position:relative}
+.bfb-spark img{position:absolute;right:-42px;top:-46px;width:96px;height:auto;max-width:none;opacity:.8}
+.bfb{background:linear-gradient(150deg,#0F80C3,#0A4A7E 60%,#073158);box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.35),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.8),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb{padding-right:20px}
+.bfb-spark{-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 88%);mask-image:linear-gradient(90deg,transparent 52%,#000 88%)}
+.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#093355}
 .proc-form-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:start;gap:12px}
 .proc-form-head .bfb{margin-top:2px}
 @media (max-width:479px){.proc-form-head{grid-template-columns:minmax(0,1fr) auto}.proc-form-head .bfb{grid-column:1 / -1;grid-row:2;justify-self:start;margin-top:0}}`;
   document.head.appendChild(st);
 }
 function BfFormBadge() {
-  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'boxing-day.html', name: 'Boxing Day', end: '2026-12-31T23:59:00-05:00', badge: 'Up to 70% off' };
+  const sale = typeof HOL_SALE !== 'undefined' ? HOL_SALE : { href: 'new-year.html', name: 'New Year', end: '2026-12-31T23:59:00-05:00', badge: '$512 free gift' };
   if (Date.now() > new Date(sale.end).getTime()) return null;
   return (
     <a href={sale.href} className="bfb" aria-label={`${sale.name}, ${sale.badge}. See the offers`}>
-      <span aria-hidden="true" className="bfb-mark">%</span>
+      <span aria-hidden="true" className="bfb-spark"><img src="assets/boxing/firework-gold.webp" width="820" height="820" alt="" /></span>
+      <span aria-hidden="true" className="bfb-mark">{typeof SaleGift !== 'undefined' ? <SaleGift /> : '%'}</span>
       <span className="bfb-text" aria-hidden="true">
         <span className="bfb-label">{sale.name}</span>
         <span className="bfb-badge">{sale.badge}</span>
