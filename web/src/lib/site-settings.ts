@@ -163,7 +163,7 @@ const isPromotion = (href: string) => /(^|\/)promotion\/?(#.*)?$/.test(href.trim
  * they are written in WordPress again (the Black Friday phases set their own links).
  */
 function withSaleLinks(settings: SiteSettings): SiteSettings {
-  const sale = pagePath("holidaySale");
+  const sale = pagePath(BF_SALE.page);
   const message = (wide: boolean) => (m: Announcement): Announcement =>
     m.kind === "message" && isPromotion(m.href) ? { ...m, text: wide ? `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off selected packages ` : `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off `, cta: "\u2192", href: sale } : m;
   const a = settings.header.announcement;

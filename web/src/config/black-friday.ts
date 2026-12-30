@@ -1,22 +1,29 @@
 /**
  * The sale the site names outside the sale page itself: the tab at the bottom of every page, the badge on the
- * treatment pages' form and the Pricing page's banner and countdown. Since 2026-12-08 (user) it is the Holiday Sale
- * (/holiday-sale); until then these pieces said Black Friday. The dates match the last phase of the campaign in
- * WooCommerce: change `start` and `end` here when the campaign's dates change, the words are worked out from them.
+ * treatment pages' form and the Pricing page's countdown. Since 2026-12-24 (user) it is Boxing Day (/boxing-day,
+ * Dec 24 to 31), told around its free $512 gift; before it was the Holiday Sale (Dec 8 to 24) and Black Friday.
+ * Boxing Day is not a campaign in WooCommerce: the dates here are the team plan's.
  */
-const END = "2026-12-24T23:59:00-05:00";
-/** "Dec 24": the sale's last day in Toronto time. */
-const LAST_DAY = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Toronto" }).format(new Date(END));
+const START = "2026-12-24T00:00:00-05:00";
+const END = "2026-12-31T23:59:00-05:00";
+const day = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Toronto" }).format(new Date(iso));
+/** "Dec 31": the sale's last day in Toronto time. */
+const LAST_DAY = day(END);
 
 export const BF_SALE = {
-  name: "Holiday Sale",
-  /* the countdowns and the tab's progress line count from the Holiday Sale's first day */
-  start: "2026-12-08T00:00:00-05:00",
+  name: "Boxing Day",
+  /** The sale's own page (a key of config/routes.ts). */
+  page: "boxingDay" as const,
+  start: START,
   end: END,
-  when: `Until ${LAST_DAY}`,
-  /** "Dec 24 at 11:59 pm" */
+  /** "Dec 24 to 31" */
+  when: `${day(START)} to ${LAST_DAY.replace(/^\D+/, "")}`,
+  /** "Dec 31 at 11:59 pm" */
   ends: `${LAST_DAY} at 11:59 pm`,
-  badge: "Up to 70% off",
+  /** What the tab and the form badge lead with: the gift (user, 2026-12-24). */
+  badge: "$512 free gift",
+  /** The sale's other line. */
+  off: "Up to 70% off",
 };
 
 /** The VIP Sale, the campaign's first phase (over since Nov 19; kept for the pieces that still read it). */

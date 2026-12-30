@@ -11,6 +11,7 @@ import { FINANCING_URL } from "@/config/specials";
 import { useReveal } from "@/hooks/use-reveal";
 import { scrollToY } from "@/lib/smooth-scroll";
 import { DealPill } from "@/components/specials/deal-pill";
+import { GiftTag, useBoxingLive } from "@/components/pricing/gift-tag";
 
 const FILTERS = ["All", "Face", "Body"] as const;
 type Filter = (typeof FILTERS)[number];
@@ -20,6 +21,8 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
   const section = useRef<HTMLElement>(null);
   useReveal(section);
   const [pick, setPick] = useState<Filter>("All");
+  /* Boxing Day (user, 2026-12-27): green and gold cards and the gift mark on the sale's days */
+  const boxing = useBoxingLive();
 
   /* A visit to "#offers" (the wheel's button from another page, a link in a message): the offers arrive
      after the page's first paint, in place of a loading note, so the browser's own jump lands on whatever was
@@ -52,7 +55,7 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
   const list = pick === "All" ? offers : offers.filter((s) => s.area === pick);
 
   return (
-    <section ref={section} aria-labelledby="offers" className="relative z-10 bg-ndm-paper px-[var(--gx)] py-[clamp(72px,8vw,128px)]">
+    <section ref={section} aria-labelledby="offers" className={`relative z-10 bg-ndm-paper px-[var(--gx)] py-[clamp(72px,8vw,128px)] ${boxing ? "is-boxing" : ""}`}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
         <div>
           <Eyebrow className="rv">Promotions</Eyebrow>
@@ -102,6 +105,11 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
                   style={{ transitionTimingFunction: "var(--e-out)", objectPosition: s.position }}
                 />
                 {s.deal && <DealPill deal={s.deal} className="absolute top-3 left-3" />}
+                {boxing && s.gift && (
+                  <span className="absolute top-3 right-3">
+                    <GiftTag where={`selected ${s.name} packages`} still />
+                  </span>
+                )}
               </div>
               <div className="relative mt-5 flex items-center justify-between gap-2 px-3">
                 <span className="promo-badge grid size-12 shrink-0 place-items-center rounded-full">

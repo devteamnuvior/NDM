@@ -4,13 +4,15 @@ import { getBlog } from "@/lib/blog";
 import { getConcernPaths } from "@/lib/concern";
 import { CONCERN_FOLDER } from "@/lib/post-paths";
 import { getProcedurePaths } from "@/lib/procedure";
+import { GUIDE_SLUGS } from "@/lib/guide-links";
 import { pagePath } from "@/lib/routes";
 import { absolute, siteOrigin } from "@/lib/seo";
 
 /**
  * /sitemap.xml: every page of the site a search engine should list.
  *
- *   - the fixed pages (home, pricing, promotion, about, before and after, the two lists, the legal pages)
+ *   - the fixed pages (home, pricing, promotion, about, before and after, the two lists, the category
+ *     guides, the legal pages)
  *   - every procedure and concern published in WordPress, and the Aptos page, at their own addresses
  *   - the blog and every article that has a page on this site, with the day each was last changed
  *
@@ -32,6 +34,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     pagePath("about"),
     pagePath("beforeAfter"),
     "/procedures",
+    ...GUIDE_SLUGS.map((slug) => `/${slug}`),
     `/${CONCERN_FOLDER}`,
     ...aptos.map((slug) => `/${slug}`),
     ...procedures.map((p) => p.path),

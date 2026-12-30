@@ -17,3 +17,27 @@
 .site-root[data-sale="bf"] article.promo-card .promo-badge,.site-root[data-sale="bf"] li.ps-card > span:nth-child(2){box-shadow:inset 0 0 0 1px rgba(211,18,31,.35)}
 .site-root[data-sale="bf"] :is(.specials-wheel:not(.sw-dark) .sw-card,article.promo-card,li.ps-card) :is(.btn-ink,.btn-buy){background:#0B0B0C;border-color:#0B0B0C}
 .site-root[data-sale="bf"] :is(.specials-wheel:not(.sw-dark) .sw-card,article.promo-card,li.ps-card) :is(.btn-ink,.btn-buy):is(:hover,:focus-visible){background:#D3121F;border-color:#D3121F;color:#fff}
+
+/* Boxing Day on the offer cards (user, 2026-12-27): on the sale's days (the browser's clock, `useBoxingLive`) the offers wheel and the
+   Promotion page's cards carry `.is-boxing` and wear the Boxing Day page's velvet green and champagne gold, as the Pricing page's list
+   and Monthly specials already do; after Dec 31 the class is gone and the black and gold come back by themselves. */
+.is-boxing .dp-a{background:#0F4232;color:#fff}
+.is-boxing .dp-b{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#0A2E22}
+.specials-wheel.is-boxing{--sw-panel:#EEF3EF}
+.specials-wheel.is-boxing .tt-strong{color:#14513B}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-stage{background:radial-gradient(34% 42% at 30% 56%,rgba(38,112,82,.16),transparent 70%),radial-gradient(28% 40% at 70% 60%,rgba(207,168,84,.22),transparent 72%),radial-gradient(30% 36% at 50% 34%,rgba(15,66,50,.1),transparent 70%)}
+section.is-boxing:has(article.promo-card){background-image:radial-gradient(40% 32% at 16% 42%,rgba(38,112,82,.1),transparent 70%),radial-gradient(36% 32% at 84% 72%,rgba(207,168,84,.16),transparent 72%)}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card :is(.sw-price,.sw-title){color:#0F4232}
+.is-boxing :is(.sw-card,article.promo-card) .sw-cur.sw-cur{color:#B8964F}
+.is-boxing article.promo-card .text-ndm-deep{color:#0F4232}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card .sw-tag.is-feature{background:#0F4232;border-color:#0F4232;color:#EBD28F}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card :is(.btn-ink,.btn-buy),html:not(.bf) section.is-boxing:not(.sw-dark) article.promo-card :is(.btn-ink,.btn-buy){background:#0F4232;border-color:#0F4232;color:#fff;box-shadow:0 10px 22px -14px rgba(10,46,34,.8)}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card :is(.btn-ink,.btn-buy):is(:hover,:focus-visible),html:not(.bf) section.is-boxing:not(.sw-dark) article.promo-card :is(.btn-ink,.btn-buy):is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card .btn-line{color:#0F4232;border-color:rgba(15,66,50,.22)}
+html:not(.bf) .specials-wheel.is-boxing:not(.sw-dark) .sw-card .btn-line:is(:hover,:focus-visible){background:#0F4232;border-color:#0F4232;color:#fff}
+@media (hover:hover){.is-boxing article.promo-card:hover .promo-badge{background:#0F4232;color:#EBD28F}}
+/* the wheel's own controls: View offers in green with a gold hover, the arrows and the current dot */
+.specials-wheel.is-boxing .sw-panel>div>.relative .btn-ink{background:#0F4232;border-color:#0F4232;color:#fff}
+.specials-wheel.is-boxing .sw-panel>div>.relative .btn-ink:is(:hover,:focus-visible){background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#0A2E22}
+.specials-wheel.is-boxing .sw-ctrl:hover{background:#0F4232;border-color:#0F4232;color:#fff}
+.specials-wheel.is-boxing .sw-dot.is-on{background:#CFA854}

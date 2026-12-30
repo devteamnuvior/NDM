@@ -20,7 +20,7 @@ export async function getShopSale(): Promise<ShopSale | null> {
     now: now ? { label: now.label, to: now.to } : null,
     blackFriday: { label: bf.label, from: bf.from, to: bf.to, days: `${dateWords(bf.from)} to ${dateWords(bf.to)}` },
     headline: `Up to ${SALE_HEADLINE}% off selected treatments`,
-    link: campaign.phase === "vip" ? "/vip-sale" : "/holiday-sale",
+    link: campaign.phase === "vip" ? "/vip-sale" : "/boxing-day",
     cta: campaign.phase === "vip" ? "Shop the VIP Sale" : `See ${now?.label ?? bf.label} offers`,
   };
 }

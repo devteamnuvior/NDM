@@ -391,28 +391,13 @@ function ndm_headless_home_schema() {
 		array(
 			'id'     => 'results',
 			'title'  => 'Before And After',
-			'help'   => 'The words above the compare cards and the cards themselves. The "Individual results may vary" line is the site\'s and always shows.' . $only,
+			'help'   => 'The words above the row and the cases in it, in this order; the Pricing and Promotion pages show the same section. Cases are searched and picked from the "Before & After" post type: a case\'s photos, treatment and focus are edited there (box "Cards On Other Pages"). Four show at a time on wide screens, the rest are reached with the arrows. No case picked: the site\'s own cases show. The "Individual results may vary" line is the site\'s and always shows.',
 			'fields' => array_merge(
 				$head( 'results' ),
 				array(
 					array( 'key' => 'results_text' ) + $text,
 					array( 'key' => 'results_button', 'label' => 'Button words', 'type' => 'text', 'help' => 'The button to the full gallery. Empty: "See all before & after".' ),
-					array(
-						'key'    => 'results_cases',
-						'label'  => 'Compare cards',
-						'type'   => 'repeater',
-						'add'    => 'Add a card',
-						'title'  => 'name',
-						'help'   => 'One square card per case, in this order. Four show at a time on wide screens, the rest are reached with the arrows. A card is either two photos the visitor drags across to compare (Before photo and After photo), or one designed image that already holds both (Single image), shown whole. A card with neither is left out. With no card, the site\'s own cases show. Use only photos of patients who agreed to be shown, and never a prescription drug\'s name as the treatment.',
-						'fields' => array(
-							array( 'key' => 'image', 'label' => 'Single image', 'type' => 'image', 'help' => 'One square image with before on top and after below (for example 1000 x 1000). When it is set, the card shows this image whole with small Before and After tags, and the two photos below are not used.' ),
-							array( 'key' => 'before', 'label' => 'Before photo', 'type' => 'image', 'help' => 'For a card to drag: a photo that fills a square, the face near the middle. Before and after should be taken from the same angle.' ),
-							array( 'key' => 'after', 'label' => 'After photo', 'type' => 'image', 'help' => 'Same size and angle as the before photo.' ),
-							array( 'key' => 'name', 'label' => 'Name on the card', 'type' => 'text', 'help' => 'For example "Model 01". Never a patient\'s name. Empty: "Model" and the card\'s number.' ),
-							array( 'key' => 'treatment', 'label' => 'Treatment', 'type' => 'text', 'help' => 'For example "Aptos thread lift".' ),
-							array( 'key' => 'focus', 'label' => 'Photo focus', 'type' => 'text', 'help' => 'Where the face sits across the photo, from 0 (left edge) to 100 (right edge), so it stays in the frame. Empty: 50, the middle.' ),
-						),
-					),
+					array( 'key' => 'results_picks', 'label' => 'Cases', 'type' => 'posts', 'post_type' => NDM_BA_POST_TYPE, 'rest' => 'before-after-cases', 'noun' => 'cases' ),
 				)
 			),
 		),
@@ -687,7 +672,7 @@ function ndm_headless_home_intro( $post ) {
 		$from = ndm_headless_home_previous_page( $post->ID );
 		echo '<p><strong>No home page words are saved on this page yet</strong>, so the site shows its built-in copy. ' . ( $from ? 'The boxes below start from the words of "' . esc_html( get_the_title( $from ) ) . '", the page that held them before; Update' : 'Update' ) . ' saves them to this page.</p>';
 	}
-	echo '<p>Filled in by the site, not typed here: the films, every price (WooCommerce), the team members, the monthly specials (WooCommerce), the reviews and awards, the two clinics, the booking form, the journal posts and the reels. The words of a section that other pages also show (Our Team, Before And After, How It Works, Testimonials, Booking, Social) change on the home page only.</p>';
+	echo '<p>Filled in by the site, not typed here: the films, every price (WooCommerce), the team members, the monthly specials (WooCommerce), the reviews and awards, the two clinics, the booking form, the journal posts and the reels. The words of a section that other pages also show (Our Team, How It Works, Testimonials, Booking, Social) change on the home page only; Before And After changes on Pricing and Promotion too.</p>';
 	echo '</div>';
 }
 add_action( 'edit_form_after_title', 'ndm_headless_home_intro' );
@@ -818,6 +803,9 @@ function ndm_headless_home_field_text( $field, $value ) {
 		case 'lines':
 			return implode( "\n", is_array( $value ) ? $value : array() );
 
+		case 'posts':
+			return implode( "\n", array_map( 'get_the_title', is_array( $value ) ? $value : array() ) );
+
 		case 'repeater':
 			$rows = array();
 			foreach ( is_array( $value ) ? $value : array() as $i => $row ) {
@@ -892,9 +880,13 @@ add_filter( 'wp_get_revision_ui_diff', 'ndm_headless_home_revision_diff', 10, 3 
 function ndm_headless_home_answer( $post ) {
 	$content = ndm_headless_home_content( $post->ID );
 
+	// The picked Before & After cases go out as the cards the site draws; a case that is no longer published is left out.
+	$content['results_cases'] = array_values( array_filter( array_map( 'ndm_headless_ba_card', $content['results_picks'] ) ) );
+
 	foreach ( ndm_headless_home_schema() as $group ) {
 		$content = ndm_headless_concern_expand( $group['fields'], $content );
 	}
+	unset( $content['results_picks'] );
 
 	// The panels' photos fill a tall panel at many widths: the site picks a size from WordPress's own.
 	foreach ( $content['start_panels'] as $i => $panel ) {
@@ -991,7 +983,8 @@ function ndm_headless_home_post_changed( $post_id ) {
 		return;
 	}
 
-	if ( ndm_headless_home_is_front( $post_id ) ) {
+	// A Before & After case may be a card of the home page.
+	if ( ndm_headless_home_is_front( $post_id ) || NDM_BA_POST_TYPE === get_post_type( $post_id ) ) {
 		ndm_headless_home_changed();
 	}
 }
@@ -1009,13 +1002,29 @@ add_action( 'before_delete_post', 'ndm_headless_home_post_changed' );
  * @param string       $meta_key Meta key.
  */
 function ndm_headless_home_meta_changed( $meta_id, $post_id, $meta_key ) {
-	if ( ( NDM_HOME_META === $meta_key && ndm_headless_home_is_front( $post_id ) ) || '_wp_attachment_image_alt' === $meta_key ) {
+	if ( ( NDM_HOME_META === $meta_key && ndm_headless_home_is_front( $post_id ) ) || '_wp_attachment_image_alt' === $meta_key || ( in_array( $meta_key, array( '_thumbnail_id', NDM_BA_CARD_META ), true ) && NDM_BA_POST_TYPE === get_post_type( $post_id ) ) ) {
 		ndm_headless_home_changed();
 	}
 }
 add_action( 'added_post_meta', 'ndm_headless_home_meta_changed', 10, 3 );
 add_action( 'updated_post_meta', 'ndm_headless_home_meta_changed', 10, 3 );
 add_action( 'deleted_post_meta', 'ndm_headless_home_meta_changed', 10, 3 );
+
+/**
+ * A case was moved to other categories: its card may show the first one.
+ *
+ * @param int    $object_id Post ID.
+ * @param array  $terms     Terms.
+ * @param array  $tt_ids    Term taxonomy IDs.
+ * @param string $taxonomy  Taxonomy.
+ */
+function ndm_headless_home_terms_set( $object_id, $terms, $tt_ids, $taxonomy ) {
+	if ( NDM_BA_TAXONOMY === $taxonomy ) {
+		ndm_headless_home_changed();
+	}
+}
+add_action( 'set_object_terms', 'ndm_headless_home_terms_set', 10, 4 );
+add_action( 'edited_' . NDM_BA_TAXONOMY, 'ndm_headless_home_changed', 10, 0 );
 
 // Another page was chosen as the homepage, or the latest posts instead.
 add_action( 'update_option_show_on_front', 'ndm_headless_home_changed' );

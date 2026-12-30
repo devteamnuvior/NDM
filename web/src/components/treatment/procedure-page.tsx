@@ -19,6 +19,8 @@ import { TxVisit } from "@/components/treatment/tx-visit";
 import { TxWhy } from "@/components/treatment/tx-why";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Faq } from "@/components/ui/faq";
+import { YouTubeVideo } from "@/components/ui/youtube-video";
+import { videoKey } from "@/config/videos";
 import type { ProcedureView } from "@/lib/procedure";
 
 /**
@@ -66,6 +68,15 @@ export function ProcedurePage({ view }: { view: ProcedureView }) {
           }
           strong={p.faq.strong}
           intro={p.faq.sub}
+          before={
+            view.faqVideos.length > 0 && (
+              <div className="grid gap-8">
+                {view.faqVideos.map((v) => (
+                  <YouTubeVideo key={videoKey(v)} video={v} big />
+                ))}
+              </div>
+            )
+          }
         />
       )}
     </main>

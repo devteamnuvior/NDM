@@ -4,6 +4,8 @@ import { useState } from "react";
 import { QtyControl } from "@/components/cart/qty-control";
 import { FromPrice, OfferTag } from "@/components/pricing/sale-tags";
 import { OptionRow } from "@/components/pricing/option-row";
+import { GiftTag } from "@/components/pricing/gift-tag";
+import { hasBoxingGift } from "@/lib/boxing-gift";
 import type { PriceSource } from "@/lib/price-book";
 
 /** One row of a price table, with its amounts already written out ("$2500"). */
@@ -65,6 +67,8 @@ interface PriceGroupProps {
 /** One folding group of a treatment page's price table, in the Pricing page's look; every row can go into the cart. */
 export function PriceGroup({ group: g, headId, bodyId, category, startOpen, singular }: PriceGroupProps) {
   const [open, setOpen] = useState(startOpen);
+  /* the Boxing Day gift, on the packages the Pricing page marks (user, 2026-12-27) */
+  const gift = (r: TxPriceRow) => hasBoxingGift(category, g.name, r.label);
   return (
     <li className={`pr-group ${open ? "is-open" : ""}`}>
       <h3 className="pr-ghead m-0">
@@ -84,6 +88,7 @@ export function PriceGroup({ group: g, headId, bodyId, category, startOpen, sing
           </span>
           <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
             <OfferTag offer={g.offer || (g.percent > 0 ? `Up to ${g.percent}% off` : "")} badge={g.badge ?? []} coded={!!g.coded} />
+            {g.rows.some(gift) && <GiftTag where={`selected ${g.title} packages`} still />}
             <FromPrice from={g.from} unit={g.fromUnit} source={g.rows.length > 1 ? g.fromSource : g.fromSource && { ...g.fromSource, label: "", count: 1 }} />
           </span>
           <span aria-hidden="true" className="pr-plus pr-gplus col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
@@ -108,6 +113,7 @@ export function PriceGroup({ group: g, headId, bodyId, category, startOpen, sing
                 mark={g.rows.length > 1 && !!g.fromSource && (r.label === g.fromSource.label || r.shown === g.fromSource.label)}
                 tag={r.tag}
                 unit={r.unit}
+                gift={gift(r) ? <GiftTag where={`${g.title}, ${r.label}`} /> : undefined}
                 action={<QtyControl line={{ key: `${g.name}|${r.label}`, cat: category, name: g.name, label: r.label, price: r.price, was: r.regular, unit: r.unit ?? "" }} label={`${g.name}, ${r.label}`} />}
               />
             ))}

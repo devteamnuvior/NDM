@@ -4,6 +4,7 @@ import { ConcernPage } from "@/components/concern/concern-page";
 import { BUILT_IN_CONCERNS } from "@/config/concern";
 import { getConcernPaths, getConcernView } from "@/lib/concern";
 import { concernPath } from "@/lib/post-paths";
+import { shareTags } from "@/lib/seo";
 
 /**
  * A concern page: a post of the WordPress post type "Concerns", at /concerns/<its slug> (for example
@@ -20,11 +21,11 @@ export async function generateStaticParams() {
   return Array.from(paths, (path) => ({ slug: path.split("/").slice(2) }));
 }
 
-/* SEO (structured data, canonical and social tags) is out of scope for now: only the title and description */
+/* SEO (structured data, canonical) is out of scope for now: only the title and description, and what a shared link shows */
 export async function generateMetadata({ params }: PageProps<"/concerns/[...slug]">): Promise<Metadata> {
   const { slug } = await params;
   const view = await getConcernView(slug[slug.length - 1]);
-  return view ? { title: view.title, description: view.description } : { title: "Page not found | NewDermaMed", robots: { index: false } }; /* no page: the 404's own title */
+  return view ? { title: view.title, description: view.description, ...shareTags({ title: view.title, description: view.description, path: view.path, photo: view.page.hero.desktop, alt: view.page.hero.alt }) } : { title: "Page not found | NewDermaMed", robots: { index: false } }; /* no page: the 404's own title */
 }
 
 export default async function Concern({ params }: PageProps<"/concerns/[...slug]">) {

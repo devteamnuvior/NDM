@@ -32,7 +32,7 @@ export function SaleNameProvider({ shown, children }: { shown: boolean; children
 /** A pill's words without the sale's name in front, when the list says so. */
 export function useSaleWords(): (text: string) => string {
   const shown = useContext(SaleNameContext);
-  return (text) => (shown ? text : text.replace(/^\s*BLACK\s+FRIDAY\s+/i, ""));
+  return (text) => (shown ? text : text.replace(/^\s*(?:BLACK\s+FRIDAY(?:\s+EXTENDED)?|CYBER\s+MONDAY|HOLIDAY\s+SALE|BOXING\s+DAY|VIP\s+SALE)\s+/i, ""));
 }
 
 /**

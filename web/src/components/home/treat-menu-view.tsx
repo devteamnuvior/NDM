@@ -151,7 +151,8 @@ export function TreatMenuView({ tabs, copy }: { tabs: TreatmentTab[]; copy: Home
           <IconArrow />
         </button>
       </div>
-      <div className="px-[var(--gx)]">
+      {/* above the rail: its empty bottom padding (room for the cards' shadow) reaches down over this row and took the clicks */}
+      <div className="pointer-events-none relative z-[3] px-[var(--gx)] [&>a]:pointer-events-auto">
         {tab.all && (
           <Button href={tab.all.href} v="line" sm>
             {tab.all.label}

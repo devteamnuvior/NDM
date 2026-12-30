@@ -53,7 +53,7 @@ export function ProcOverview({ overview: o, facts, number }: ProcOverviewProps) 
           <TxTag number={number} dark={dk}>
             {o.tag}
           </TxTag>
-          {o.videos && o.videos.length > 0 && <ProcVideos items={o.videos} />}
+          {o.videos && o.videos.length > 0 && <ProcVideos items={o.videos} dark={dk} />}
           <TwoTone
             id="overview-title"
             dark={dk}

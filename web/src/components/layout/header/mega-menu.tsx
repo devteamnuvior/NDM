@@ -14,6 +14,7 @@ import { IconArrow, IconCheckBadge } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
 import { ACTIONS, type PageId } from "@/config/routes";
 import { NAMICA_SPHERE_SRC } from "@/config/site";
+import { guidePath } from "@/lib/guide-links";
 import { contentLink, resolveLabel } from "@/lib/routes";
 import type { ResolvedLink } from "@/types/navigation";
 import type { MenuLink, SiteMenu } from "@/types/site-settings";
@@ -153,7 +154,9 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
   /* a procedure that has a page in WordPress (the post type "Procedures") links to it */
   const menuLink = useMenuLink();
   if (!cat) return null;
-  const catLink = cat.link ? contentLink(cat.link) : resolveLabel(cat.label);
+  /* the category's own link, else its guide ("/skin") */
+  const guide = guidePath(cat.id);
+  const catLink = cat.link ? contentLink(cat.link) : guide ? { href: guide, internal: true as const } : resolveLabel(cat.label);
   const isAptos = cat.aptos;
   /* the treatment named like its category: the category's title links to it, so the list leaves it out */
   const own = cat.groups
@@ -162,7 +165,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
   /* where the title goes: the category's own link, else that treatment's page (a WordPress post or a built-in page) */
   const ownLink = own ? menuEntryLink(own, menuLink) : undefined;
   const titleLink =
-    !cat.link && ownLink && !ownLink.href.startsWith("#") ? ownLink : catLink;
+    !cat.link && !guide && ownLink && !ownLink.href.startsWith("#") ? ownLink : catLink;
   const titleLinks = Boolean(cat.link || titleLink.page || titleLink.internal);
 
   return (

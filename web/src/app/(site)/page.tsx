@@ -17,12 +17,15 @@ import { TreatMenu } from "@/components/home/treat-menu";
 import { VisitUs } from "@/components/home/visit-us";
 import { Specials } from "@/components/specials/specials";
 import { Faq } from "@/components/ui/faq";
+import { HERO } from "@/config/home";
 import { getHomeCopy } from "@/lib/home";
+import { shareTags } from "@/lib/seo";
 import { Suspense } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { title, description } = await getHomeCopy();
-  return { title, ...(description && { description }) };
+  const { title, description, hero } = await getHomeCopy();
+  const photo = hero.photos?.[0] ?? HERO.photos[0]; /* the first header photo, as the page shows it */
+  return { title, ...(description && { description }), ...shareTags({ title, description, path: "/", photo: photo?.desktop, alt: photo?.alt }) };
 }
 
 /**

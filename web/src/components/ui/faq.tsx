@@ -18,13 +18,15 @@ interface FaqProps {
   intro?: string;
   /** The tag above the heading. */
   eyebrow?: string;
+  /** Shown above the questions, in their column (a video about them, for example). */
+  before?: ReactNode;
 }
 
 /**
  * Questions and answers: the heading and a "talk to our care team" card on the left (sticky on wide
  * screens), the questions on the right. One answer is open at a time; the first one starts open.
  */
-export function Faq({ items, lead = "Questions,", strong = "answered honestly", intro = "The things people ask us most before their first visit.", eyebrow = "Questions & answers" }: FaqProps) {
+export function Faq({ items, lead = "Questions,", strong = "answered honestly", intro = "The things people ask us most before their first visit.", eyebrow = "Questions & answers", before }: FaqProps) {
   const section = useRef<HTMLElement>(null);
   useReveal(section);
   const [open, setOpen] = useState(0);
@@ -58,35 +60,42 @@ export function Faq({ items, lead = "Questions,", strong = "answered honestly", 
             </div>
           </div>
         </div>
-        <ul className="rv border-t border-ndm-ink/10" role="list" style={{ transitionDelay: ".1s" }}>
-          {items.map(([q, a], i) => {
-            const on = open === i;
-            return (
-              <li key={q} onClick={() => setOpen(on ? -1 : i)} className="group cursor-pointer border-b border-ndm-ink/10">
-                <h3>
-                  <button
-                    type="button"
-                    aria-expanded={on}
-                    aria-controls={`faq-${i}`}
-                    className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-inter text-[18px] tracking-[-0.02em] text-ndm-ink transition-colors group-hover:text-ndm-deep md:text-[21px]"
-                  >
-                    {q}
-                    <span className={`grid size-7 shrink-0 place-items-center rounded-full border transition-all duration-300 ${on ? "rotate-45 border-ndm-ink bg-ndm-ink text-white" : "border-ndm-ink/20"}`}>
-                      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
-                        <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div id={`faq-${i}`} role="region" className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr", transitionTimingFunction: "var(--e-out)" }}>
-                  <div className="overflow-hidden">
-                    <p className="max-w-[60ch] pr-12 pb-6 font-inter text-[15px] leading-[1.6] text-ndm-muted">{a}</p>
+        <div className="min-w-0">
+          {before && (
+            <div className="rv mb-10" style={{ transitionDelay: ".08s" }}>
+              {before}
+            </div>
+          )}
+          <ul className="rv border-t border-ndm-ink/10" role="list" style={{ transitionDelay: ".1s" }}>
+            {items.map(([q, a], i) => {
+              const on = open === i;
+              return (
+                <li key={q} onClick={() => setOpen(on ? -1 : i)} className="group cursor-pointer border-b border-ndm-ink/10">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={on}
+                      aria-controls={`faq-${i}`}
+                      className="flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left font-inter text-[18px] tracking-[-0.02em] text-ndm-ink transition-colors group-hover:text-ndm-deep md:text-[21px]"
+                    >
+                      {q}
+                      <span className={`grid size-7 shrink-0 place-items-center rounded-full border transition-all duration-300 ${on ? "rotate-45 border-ndm-ink bg-ndm-ink text-white" : "border-ndm-ink/20"}`}>
+                        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+                          <path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div id={`faq-${i}`} role="region" className="grid transition-[grid-template-rows] duration-500" style={{ gridTemplateRows: on ? "1fr" : "0fr", transitionTimingFunction: "var(--e-out)" }}>
+                    <div className="overflow-hidden">
+                      <p className="max-w-[60ch] pr-12 pb-6 font-inter text-[15px] leading-[1.6] text-ndm-muted">{a}</p>
+                    </div>
                   </div>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
     </section>
   );

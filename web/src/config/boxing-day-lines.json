@@ -1,0 +1,1393 @@
+{
+"note": "The WooCommerce line of each Boxing Day row (group id | treatment id | option): [product ID, variation ID]. Written by matching names with the live price list on 2026-12-24. No price is kept here.",
+"rows": {
+"c-botox-dysport|t-botox-dysport-botox-cosmetic|regular": [
+21,
+29
+],
+"c-botox-dysport|t-botox-dysport-botox-cosmetic|60units": [
+21,
+28
+],
+"c-botox-dysport|t-botox-dysport-botox-cosmetic|120units": [
+21,
+26
+],
+"c-botox-dysport|t-botox-dysport-botox-cosmetic|180units": [
+21,
+24
+],
+"c-botox-dysport|t-botox-dysport-botox-cosmetic|220units": [
+21,
+22
+],
+"c-botox-dysport|t-botox-dysport-dysport|regular": [
+30,
+35
+],
+"c-botox-dysport|t-botox-dysport-dysport|60units": [
+30,
+38
+],
+"c-botox-dysport|t-botox-dysport-dysport|120units": [
+30,
+37
+],
+"c-botox-dysport|t-botox-dysport-dysport|180units": [
+30,
+36
+],
+"c-botox-dysport|t-botox-dysport-dysport|220units": [
+30,
+31
+],
+"c-botox-dysport|t-botox-dysport-hyperhidrosis|regular": [
+39,
+42
+],
+"c-botox-dysport|t-botox-dysport-hyperhidrosis|50units": [
+39,
+41
+],
+"c-botox-dysport|t-botox-dysport-hyperhidrosis|100units": [
+39,
+40
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-small-area|singlesession": [
+43,
+46
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-small-area|packageof3": [
+43,
+44
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-small-area|packageof6": [
+43,
+45
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-large-area|singlesession": [
+47,
+50
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-large-area|packageof3": [
+47,
+48
+],
+"c-laser-vein|t-laser-vein-laser-vein-removal-one-large-area|packageof6": [
+47,
+49
+],
+"c-dermal-fillers|t-dermal-fillers-lip-enhancement|1syringe": [
+51,
+53
+],
+"c-dermal-fillers|t-dermal-fillers-lip-enhancement|2syringes": [
+51,
+52
+],
+"c-dermal-fillers|t-dermal-fillers-standard-contour-areas|1syringe": [
+54,
+58
+],
+"c-dermal-fillers|t-dermal-fillers-standard-contour-areas|2syringes": [
+54,
+57
+],
+"c-dermal-fillers|t-dermal-fillers-standard-contour-areas|3syringes": [
+54,
+56
+],
+"c-dermal-fillers|t-dermal-fillers-standard-contour-areas|4syringes": [
+54,
+55
+],
+"c-dermal-fillers|t-dermal-fillers-precision-advanced-areas|1syringe": [
+59,
+63
+],
+"c-dermal-fillers|t-dermal-fillers-precision-advanced-areas|2syringes": [
+59,
+62
+],
+"c-dermal-fillers|t-dermal-fillers-precision-advanced-areas|3syringes": [
+59,
+61
+],
+"c-dermal-fillers|t-dermal-fillers-precision-advanced-areas|4syringes": [
+59,
+60
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-skin-booster-ha-hyaluronic-acid|1syringe": [
+78,
+80
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-skin-booster-ha-hyaluronic-acid|2syringes": [
+78,
+79
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-radiesse|1syringe": [
+81,
+83
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-radiesse|2syringes": [
+81,
+82
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-sculptra|1vial": [
+86,
+88
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-sculptra|2vials": [
+86,
+87
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-hand-rejuvenation-with-ra|1syringe": [
+91,
+92
+],
+"c-skin-booster-and-bio-stimulators|t-skin-booster-and-b-bio-stimulator-hand-rejuvenation-with-ra|2syringes": [
+91,
+1207
+],
+"c-non-surgical-butt-lift|t-non-surgical-butt--non-surgical-butt-lift|60ml": [
+97,
+98
+],
+"c-non-surgical-butt-lift|t-non-surgical-butt--hip-dip-contouring|standard": [
+99,
+100
+],
+"c-microneedling|t-microneedling-microneedling-face|singlesession": [
+101,
+104
+],
+"c-microneedling|t-microneedling-microneedling-face|packageof3": [
+101,
+103
+],
+"c-microneedling|t-microneedling-microneedling-face|packageof6": [
+101,
+102
+],
+"c-microneedling|t-microneedling-microneedling-with-prp-face|singlesession": [
+105,
+108
+],
+"c-microneedling|t-microneedling-microneedling-with-prp-face|packageof3": [
+105,
+107
+],
+"c-microneedling|t-microneedling-microneedling-with-prp-face|packageof6": [
+105,
+106
+],
+"c-microneedling|t-microneedling-microneedling-with-pdrn-salmon-dna-face|singlesession": [
+109,
+112
+],
+"c-microneedling|t-microneedling-microneedling-with-pdrn-salmon-dna-face|packageof3": [
+109,
+111
+],
+"c-microneedling|t-microneedling-microneedling-with-pdrn-salmon-dna-face|packageof6": [
+109,
+110
+],
+"c-microneedling|t-microneedling-microneedling-with-exosomes-face|singlesession": [
+113,
+116
+],
+"c-microneedling|t-microneedling-microneedling-with-exosomes-face|packageof3": [
+113,
+115
+],
+"c-microneedling|t-microneedling-microneedling-with-exosomes-face|packageof6": [
+113,
+114
+],
+"c-microneedling|t-microneedling-microneedling-neck|singlesession": [
+117,
+120
+],
+"c-microneedling|t-microneedling-microneedling-neck|packageof3": [
+117,
+119
+],
+"c-microneedling|t-microneedling-microneedling-neck|packageof6": [
+117,
+118
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-full-face|singlesession": [
+121,
+123
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-full-face|packageof3": [
+121,
+124
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-full-face|packageof6": [
+121,
+122
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-upper-back|singlesession": [
+125,
+127
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-upper-back|packageof3": [
+125,
+128
+],
+"c-laser-acne-treatment|t-laser-acne-treatme-laser-acne-upper-back|packageof6": [
+125,
+126
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face|singlesession": [
+129,
+131
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face|packageof3": [
+129,
+132
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face|packageof6": [
+129,
+130
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face-neck|singlesession": [
+133,
+135
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face-neck|packageof3": [
+133,
+136
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-laser-skin-resurfacing-face-neck|packageof6": [
+133,
+134
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face|singlesession": [
+153,
+155
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face|packageof3": [
+153,
+156
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face|packageof6": [
+153,
+154
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face-n|singlesession": [
+157,
+159
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face-n|packageof3": [
+157,
+160
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-fractional-laser-skin-resurfacing-face-n|packageof6": [
+157,
+158
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face|singlesession": [
+177,
+180
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face|packageof3": [
+177,
+179
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face|packageof6": [
+177,
+178
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face-neck|singlesession": [
+181,
+184
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face-neck|packageof3": [
+181,
+183
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-face-neck|packageof6": [
+181,
+182
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-extra-small|singlesession": [
+185,
+188
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-extra-small|packageof3": [
+185,
+187
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-extra-small|packageof6": [
+185,
+186
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-small|singlesession": [
+189,
+192
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-small|packageof3": [
+189,
+191
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-small|packageof6": [
+189,
+190
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-medium|singlesession": [
+193,
+196
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-medium|packageof3": [
+193,
+195
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-medium|packageof6": [
+193,
+194
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-large|singlesession": [
+197,
+200
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-large|packageof3": [
+197,
+199
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-micro-laser-peel-large|packageof6": [
+197,
+198
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-ultra-laser-peel-face|singlesession": [
+201,
+204
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-ultra-laser-peel-face|packageof3": [
+201,
+203
+],
+"c-laser-skin-resurfacing|t-laser-skin-resurfa-ultra-laser-peel-face|packageof6": [
+201,
+202
+],
+"c-photo-rejuvenation|t-photo-rejuvenation-photo-rejuvenation-face|singlesession": [
+205,
+208
+],
+"c-photo-rejuvenation|t-photo-rejuvenation-photo-rejuvenation-face|packageof3": [
+205,
+207
+],
+"c-photo-rejuvenation|t-photo-rejuvenation-photo-rejuvenation-face|packageof6": [
+205,
+206
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-face|singlesession": [
+225,
+228
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-face|packageof3": [
+225,
+227
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-face|packageof6": [
+225,
+226
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-large|singlesession": [
+229,
+232
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-large|packageof3": [
+229,
+231
+],
+"c-4d-rejuvalift|t-4d-rejuvalift-4d-rejuvalift-large|packageof6": [
+229,
+230
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-face|singlesession": [
+233,
+236
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-face|packageof3": [
+233,
+235
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-face|packageof6": [
+233,
+234
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-large-area|singlesession": [
+237,
+240
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-large-area|packageof3": [
+237,
+239
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-2d-skin-tightening-large-area|packageof6": [
+237,
+238
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-smooth-eye-tightening|singlesession": [
+241,
+244
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-smooth-eye-tightening|packageof3": [
+241,
+243
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-smooth-eye-tightening|packageof6": [
+241,
+242
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-face|singlesession": [
+245,
+248
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-face|packageof3": [
+245,
+247
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-face|packageof6": [
+245,
+246
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-large-area|singlesession": [
+249,
+252
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-large-area|packageof3": [
+249,
+251
+],
+"c-2d-3d-laser-skin-tightening|t-2d-3d-laser-skin-t-3d-skin-tightening-large-area|packageof6": [
+249,
+250
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-face|singlesession": [
+253,
+256
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-face|packageof3": [
+253,
+255
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-face|packageof6": [
+253,
+254
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-large-area|singlesession": [
+257,
+260
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-large-area|packageof3": [
+257,
+259
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-2d-skin-rejuvenation-large-area|packageof6": [
+257,
+258
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-face|singlesession": [
+261,
+264
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-face|packageof3": [
+261,
+263
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-face|packageof6": [
+261,
+262
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-large-area|singlesession": [
+265,
+268
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-large-area|packageof3": [
+265,
+267
+],
+"c-2d-3d-laser-rejuvenation|t-2d-3d-laser-rejuve-3d-skin-rejuvenation-large-area|packageof6": [
+265,
+266
+],
+"c-facial|t-facial-age-element-facial|singlesession": [
+269,
+272
+],
+"c-facial|t-facial-age-element-facial|packageof3": [
+269,
+271
+],
+"c-facial|t-facial-age-element-facial|packageof6": [
+269,
+270
+],
+"c-facial|t-facial-purifying-acne-relief-facial|singlesession": [
+273,
+276
+],
+"c-facial|t-facial-purifying-acne-relief-facial|packageof3": [
+273,
+275
+],
+"c-facial|t-facial-purifying-acne-relief-facial|packageof6": [
+273,
+274
+],
+"c-facial|t-facial-glass-glow-facial|singlesession": [
+277,
+280
+],
+"c-facial|t-facial-glass-glow-facial|packageof3": [
+277,
+279
+],
+"c-facial|t-facial-glass-glow-facial|packageof6": [
+277,
+278
+],
+"c-chemical-peel|t-chemical-peel-purifying-light-peel|singlesession": [
+281,
+282
+],
+"c-chemical-peel|t-chemical-peel-purifying-light-peel|packageof3": [
+281,
+284
+],
+"c-chemical-peel|t-chemical-peel-purifying-light-peel|packageof6": [
+281,
+283
+],
+"c-chemical-peel|t-chemical-peel-brightening-medium-peel|singlesession": [
+285,
+286
+],
+"c-chemical-peel|t-chemical-peel-brightening-medium-peel|packageof3": [
+285,
+288
+],
+"c-chemical-peel|t-chemical-peel-brightening-medium-peel|packageof6": [
+285,
+287
+],
+"c-chemical-peel|t-chemical-peel-pro-deep-peel|singlesession": [
+289,
+290
+],
+"c-chemical-peel|t-chemical-peel-pro-deep-peel|packageof3": [
+289,
+292
+],
+"c-chemical-peel|t-chemical-peel-pro-deep-peel|packageof6": [
+289,
+291
+],
+"c-chemical-peel|t-chemical-peel-acnelan|singlesession": [
+293,
+296
+],
+"c-chemical-peel|t-chemical-peel-acnelan|packageof3": [
+293,
+295
+],
+"c-chemical-peel|t-chemical-peel-acnelan|packageof6": [
+293,
+294
+],
+"c-depigmenting-treatment|t-depigmenting-treat-cosmelan|singlesession": [
+297,
+298
+],
+"c-depigmenting-treatment|t-depigmenting-treat-dermamelan|singlesession": [
+299,
+300
+],
+"c-hair-loss|t-hair-loss-prp-scalp|singlesession": [
+301,
+304
+],
+"c-hair-loss|t-hair-loss-prp-scalp|packageof3": [
+301,
+303
+],
+"c-hair-loss|t-hair-loss-prp-scalp|packageof6": [
+301,
+302
+],
+"c-hair-loss|t-hair-loss-laser-hair-rejuvenation|singlesession": [
+313,
+316
+],
+"c-hair-loss|t-hair-loss-laser-hair-rejuvenation|packageof3": [
+313,
+315
+],
+"c-hair-loss|t-hair-loss-laser-hair-rejuvenation|packageof6": [
+313,
+314
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-abdomen|singlesession": [
+317,
+321
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-abdomen|packageof3": [
+317,
+320
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-abdomen|packageof5": [
+317,
+319
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-abdomen|packageof8": [
+317,
+318
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-full|singlesession": [
+322,
+326
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-full|packageof3": [
+322,
+325
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-full|packageof5": [
+322,
+324
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-full|packageof8": [
+322,
+323
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-lower|singlesession": [
+327,
+331
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-lower|packageof3": [
+327,
+330
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-lower|packageof5": [
+327,
+329
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-lower|packageof8": [
+327,
+328
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-upper|singlesession": [
+332,
+336
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-upper|packageof3": [
+332,
+335
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-upper|packageof5": [
+332,
+334
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-arms-upper|packageof8": [
+332,
+333
+],
+"c-laser-hair-removal|t-laser-hair-removal-hands-fingers|singlesession": [
+337,
+338
+],
+"c-laser-hair-removal|t-laser-hair-removal-hands-fingers|packageof3": [
+337,
+341
+],
+"c-laser-hair-removal|t-laser-hair-removal-hands-fingers|packageof5": [
+337,
+340
+],
+"c-laser-hair-removal|t-laser-hair-removal-hands-fingers|packageof8": [
+337,
+339
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-full|singlesession": [
+342,
+346
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-full|packageof3": [
+342,
+345
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-full|packageof5": [
+342,
+344
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-full|packageof8": [
+342,
+343
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-lower|singlesession": [
+347,
+351
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-lower|packageof3": [
+347,
+350
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-lower|packageof5": [
+347,
+349
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-lower|packageof8": [
+347,
+348
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-upper|singlesession": [
+352,
+356
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-upper|packageof3": [
+352,
+355
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-upper|packageof5": [
+352,
+354
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-back-upper|packageof8": [
+352,
+353
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-back-shoulders|singlesession": [
+357,
+358
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-back-shoulders|packageof3": [
+357,
+361
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-back-shoulders|packageof5": [
+357,
+360
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-back-shoulders|packageof8": [
+357,
+359
+],
+"c-laser-hair-removal|t-laser-hair-removal-upper-back-shoulders|singlesession": [
+362,
+363
+],
+"c-laser-hair-removal|t-laser-hair-removal-upper-back-shoulders|packageof3": [
+362,
+366
+],
+"c-laser-hair-removal|t-laser-hair-removal-upper-back-shoulders|packageof5": [
+362,
+365
+],
+"c-laser-hair-removal|t-laser-hair-removal-upper-back-shoulders|packageof8": [
+362,
+364
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chest|singlesession": [
+367,
+369
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chest|packageof3": [
+367,
+371
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chest|packageof5": [
+367,
+370
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chest|packageof8": [
+367,
+368
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen|singlesession": [
+372,
+373
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen|packageof3": [
+372,
+376
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen|packageof5": [
+372,
+375
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen|packageof8": [
+372,
+374
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen-shoulders|singlesession": [
+377,
+378
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen-shoulders|packageof3": [
+377,
+381
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen-shoulders|packageof5": [
+377,
+380
+],
+"c-laser-hair-removal|t-laser-hair-removal-chest-abdomen-shoulders|packageof8": [
+377,
+379
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-full|singlesession": [
+382,
+384
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-full|packageof3": [
+382,
+386
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-full|packageof5": [
+382,
+385
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-full|packageof8": [
+382,
+383
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-upper|singlesession": [
+387,
+389
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-upper|packageof3": [
+387,
+391
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-upper|packageof5": [
+387,
+390
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-upper|packageof8": [
+387,
+388
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-lower|singlesession": [
+392,
+394
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-lower|packageof3": [
+392,
+396
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-lower|packageof5": [
+392,
+395
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-legs-lower|packageof8": [
+392,
+393
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-brazilian|singlesession": [
+397,
+398
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-brazilian|packageof3": [
+397,
+401
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-brazilian|packageof5": [
+397,
+400
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-brazilian|packageof8": [
+397,
+399
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-bikini|singlesession": [
+402,
+403
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-bikini|packageof3": [
+402,
+406
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-bikini|packageof5": [
+402,
+405
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-legs-bikini|packageof8": [
+402,
+404
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-brazilian|singlesession": [
+407,
+411
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-brazilian|packageof3": [
+407,
+410
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-brazilian|packageof5": [
+407,
+409
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-brazilian|packageof8": [
+407,
+408
+],
+"c-laser-hair-removal|t-laser-hair-removal-bikini|singlesession": [
+412,
+414
+],
+"c-laser-hair-removal|t-laser-hair-removal-bikini|packageof3": [
+412,
+416
+],
+"c-laser-hair-removal|t-laser-hair-removal-bikini|packageof5": [
+412,
+415
+],
+"c-laser-hair-removal|t-laser-hair-removal-bikini|packageof8": [
+412,
+413
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-buttocks|singlesession": [
+417,
+419
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-buttocks|packageof3": [
+417,
+421
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-buttocks|packageof5": [
+417,
+420
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-buttocks|packageof8": [
+417,
+418
+],
+"c-laser-hair-removal|t-laser-hair-removal-linea-alba|singlesession": [
+422,
+423
+],
+"c-laser-hair-removal|t-laser-hair-removal-linea-alba|packageof3": [
+422,
+426
+],
+"c-laser-hair-removal|t-laser-hair-removal-linea-alba|packageof5": [
+422,
+425
+],
+"c-laser-hair-removal|t-laser-hair-removal-linea-alba|packageof8": [
+422,
+424
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-face|singlesession": [
+427,
+431
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-face|packageof3": [
+427,
+430
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-face|packageof5": [
+427,
+429
+],
+"c-laser-hair-removal|t-laser-hair-removal-full-face|packageof8": [
+427,
+428
+],
+"c-laser-hair-removal|t-laser-hair-removal-half-face|singlesession": [
+432,
+433
+],
+"c-laser-hair-removal|t-laser-hair-removal-half-face|packageof3": [
+432,
+436
+],
+"c-laser-hair-removal|t-laser-hair-removal-half-face|packageof5": [
+432,
+435
+],
+"c-laser-hair-removal|t-laser-hair-removal-half-face|packageof8": [
+432,
+434
+],
+"c-laser-hair-removal|t-laser-hair-removal-chin|singlesession": [
+437,
+438
+],
+"c-laser-hair-removal|t-laser-hair-removal-chin|packageof3": [
+437,
+441
+],
+"c-laser-hair-removal|t-laser-hair-removal-chin|packageof5": [
+437,
+440
+],
+"c-laser-hair-removal|t-laser-hair-removal-chin|packageof8": [
+437,
+439
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chin-anterior-neck|singlesession": [
+442,
+444
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chin-anterior-neck|packageof3": [
+442,
+446
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chin-anterior-neck|packageof5": [
+442,
+445
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-chin-anterior-neck|packageof8": [
+442,
+443
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper-lower|singlesession": [
+447,
+449
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper-lower|packageof3": [
+447,
+451
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper-lower|packageof5": [
+447,
+450
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper-lower|packageof8": [
+447,
+448
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper|singlesession": [
+452,
+454
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper|packageof3": [
+452,
+456
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper|packageof5": [
+452,
+455
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-lip-upper|packageof8": [
+452,
+453
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-sideburns|singlesession": [
+457,
+459
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-sideburns|packageof3": [
+457,
+461
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-sideburns|packageof5": [
+457,
+460
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-sideburns|packageof8": [
+457,
+458
+],
+"c-laser-hair-removal|t-laser-hair-removal-eyebrows|singlesession": [
+462,
+463
+],
+"c-laser-hair-removal|t-laser-hair-removal-eyebrows|packageof3": [
+462,
+466
+],
+"c-laser-hair-removal|t-laser-hair-removal-eyebrows|packageof5": [
+462,
+465
+],
+"c-laser-hair-removal|t-laser-hair-removal-entire-neck|singlesession": [
+467,
+468
+],
+"c-laser-hair-removal|t-laser-hair-removal-entire-neck|packageof3": [
+467,
+471
+],
+"c-laser-hair-removal|t-laser-hair-removal-entire-neck|packageof5": [
+467,
+470
+],
+"c-laser-hair-removal|t-laser-hair-removal-entire-neck|packageof8": [
+467,
+469
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-front|singlesession": [
+472,
+474
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-front|packageof3": [
+472,
+476
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-front|packageof5": [
+472,
+475
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-front|packageof8": [
+472,
+473
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-back|singlesession": [
+477,
+479
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-back|packageof3": [
+477,
+481
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-back|packageof5": [
+477,
+480
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-neck-back|packageof8": [
+477,
+478
+],
+"c-laser-hair-removal|t-laser-hair-removal-areola|singlesession": [
+482,
+484
+],
+"c-laser-hair-removal|t-laser-hair-removal-areola|packageof3": [
+482,
+486
+],
+"c-laser-hair-removal|t-laser-hair-removal-areola|packageof5": [
+482,
+485
+],
+"c-laser-hair-removal|t-laser-hair-removal-areola|packageof8": [
+482,
+483
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-feet-toes|singlesession": [
+487,
+489
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-feet-toes|packageof3": [
+487,
+491
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-feet-toes|packageof5": [
+487,
+490
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-feet-toes|packageof8": [
+487,
+488
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-shoulders|singlesession": [
+492,
+494
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-shoulders|packageof3": [
+492,
+496
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-shoulders|packageof5": [
+492,
+495
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-shoulders|packageof8": [
+492,
+493
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-underarms|singlesession": [
+497,
+499
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-underarms|packageof3": [
+497,
+501
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-underarms|packageof5": [
+497,
+500
+],
+"c-laser-hair-removal|t-laser-hair-removal-lhr-underarms|packageof8": [
+497,
+498
+],
+"c-laser-vaginal-tightening||singlesession": [
+502,
+505
+],
+"c-laser-vaginal-tightening||packageof3": [
+502,
+504
+],
+"c-laser-vaginal-tightening||packageof6": [
+502,
+503
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-regular-treatment-zone|singlezone": [
+506,
+510
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-regular-treatment-zone|2zones": [
+506,
+509
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-regular-treatment-zone|4zones": [
+506,
+508
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-regular-treatment-zone|8zones": [
+506,
+507
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-mini|singlezone": [
+511,
+515
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-mini|2zones": [
+511,
+514
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-mini|4zones": [
+511,
+513
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-mini|8zones": [
+511,
+512
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-smooth|singlezone": [
+516,
+520
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-smooth|2zones": [
+516,
+519
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-smooth|4zones": [
+516,
+518
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-smooth|8zones": [
+516,
+517
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-double|singlezone": [
+521,
+525
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-double|2zones": [
+521,
+524
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-double|4zones": [
+521,
+523
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-coolsculpting-double|8zones": [
+521,
+522
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-small-area|singlesession": [
+526,
+530
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-small-area|packageof3": [
+526,
+529
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-small-area|packageof6": [
+526,
+528
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-small-area|packageof8": [
+526,
+527
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-medium-area|singlesession": [
+531,
+535
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-medium-area|packageof3": [
+531,
+534
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-medium-area|packageof6": [
+531,
+533
+],
+"c-coolsculpting-tight-sculpting|t-coolsculpting-tigh-tight-sculpting-medium-area|packageof8": [
+531,
+532
+],
+"c-snoring-treatment||singlesession": [
+536,
+539
+],
+"c-snoring-treatment||packageof3": [
+536,
+537
+],
+"c-snoring-treatment||packageof6": [
+536,
+538
+],
+"c-toenail-fungus-removal||singlesession": [
+540,
+543
+],
+"c-toenail-fungus-removal||packageof3": [
+540,
+542
+],
+"c-toenail-fungus-removal||packageof6": [
+540,
+541
+],
+"c-latisse||singlesession": [
+544,
+545
+],
+"c-aptos-thread-method||noseliftcorrection": [
+13,
+17
+],
+"c-aptos-thread-method||foxeyeeyebrowlift": [
+13,
+16
+],
+"c-aptos-thread-method||midface": [
+13,
+15
+],
+"c-aptos-thread-method||lowerfaceorunderthechin": [
+13,
+14
+],
+"c-aptos-thread-method||midlowerface": [
+13,
+19
+],
+"c-aptos-thread-method||neck": [
+13,
+18
+],
+"c-aptos-thread-method||faceneck": [
+13,
+20
+],
+"c-aptos-thread-method||aptosmodelcallassessment": [
+30379,
+0
+]
+}
+}

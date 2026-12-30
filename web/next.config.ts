@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 /**
+ * The same switch as FEATURES.categoryGuides in src/config/features.ts: change both together. It is written
+ * out here because this file must not import project files: the live server reads it without Next.js's own
+ * compiler (its glibc is too old), where such an import stops the site from starting (2026-12-29).
+ */
+const CATEGORY_GUIDES: boolean = false;
+
+/**
  * While the site is migrated section by section, pages that Next.js does not serve yet can be passed
  * through to the original static prototype. Set LEGACY_ORIGIN (for example http://localhost:5174, the
  * prototype served with `python3 -m http.server 5174` from the repository root) to turn this on.
@@ -198,19 +205,31 @@ const nextConfig: NextConfig = {
       { source: "/promotion.html", destination: "/promotion", permanent: false },
       { source: "/before-after.html", destination: "/before-after", permanent: false },
       { source: "/aptos-thread-lift.html", destination: "/aptos-thread-lift", permanent: false },
+      /* the category guides (src/config/guides.ts), under the prototype's names too; none while they are switched off */
+      ...(CATEGORY_GUIDES
+        ? [
+            ...["injectables", "skin", "body", "veins"].map((slug) => ({ source: `/${slug}.html`, destination: `/${slug}`, permanent: false })),
+            { source: "/hair-loss.html", destination: "/hair", permanent: false },
+            { source: "/hair-loss", destination: "/hair", permanent: true },
+          ]
+        : []),
       { source: "/botox.html", destination: "/injectables/botox", permanent: false },
       { source: "/about.html", destination: "/about", permanent: false },
       { source: "/blog.html", destination: "/blog", permanent: false },
-      { source: "/black-friday-sale.html", destination: "/holiday-sale", permanent: false },
-      { source: "/black-friday-sale", destination: "/holiday-sale", permanent: false },
+      { source: "/black-friday-sale.html", destination: "/boxing-day", permanent: false },
+      { source: "/black-friday-sale", destination: "/boxing-day", permanent: false },
       /* Black Friday hands over to the Holiday Sale (user, 2026-12-07): the same page, renamed and dressed for the holidays */
-      { source: "/black-friday", destination: "/holiday-sale", permanent: false },
+      { source: "/black-friday", destination: "/boxing-day", permanent: false },
+      /* the Holiday Sale ended on Dec 24 (user, 2026-12-24): its address opens Boxing Day */
+      { source: "/holiday-sale", destination: "/boxing-day", permanent: false },
       /* the VIP Sale hands over to Black Friday (user, 2026-11-19, before its last day ended) */
-      { source: "/vip-sale.html", destination: "/holiday-sale", permanent: false },
-      { source: "/vip-sale", destination: "/holiday-sale", permanent: false },
+      { source: "/vip-sale.html", destination: "/boxing-day", permanent: false },
+      { source: "/vip-sale", destination: "/boxing-day", permanent: false },
       /* the short address sent in text messages: it lands on the sale page tagged as coming from SMS,
          so an order placed after it is saved with that source */
-      { source: "/black-friday/sms", destination: "/holiday-sale?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
+      { source: "/black-friday/sms", destination: "/boxing-day?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
+      /* the short address of the Boxing Day page that opens with its video over the whole window (user, 2026-12-25) */
+      { source: "/bd", destination: "/boxing-day?video=1", permanent: false },
       { source: "/privacy.html", destination: "/privacy", permanent: false },
       { source: "/terms.html", destination: "/terms", permanent: false },
       { source: "/refunds.html", destination: "/refunds", permanent: false },

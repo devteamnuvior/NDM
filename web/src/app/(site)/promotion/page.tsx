@@ -11,15 +11,26 @@ import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Faq } from "@/components/ui/faq";
 import { PROMO_FAQS } from "@/config/promotion";
 import { PromoNotice } from "@/components/promotion/promo-notice";
+import { PromoVideo } from "@/components/promotion/promo-video";
+import { JsonLd } from "@/components/ui/json-ld";
+import { videosAt } from "@/config/videos";
+import { shareTags, videoObjects } from "@/lib/seo";
 import { getOffers } from "@/lib/offers";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
+const TITLE = "Promotions, NewDermaMed Toronto";
+const DESCRIPTION = "NewDermaMed is Toronto's award-winning cosmetic and laser clinic, with Uptown and Downtown locations. Book a free consultation and VISIA® skin analysis.";
+
 export const metadata: Metadata = {
-  title: "Promotions, NewDermaMed Toronto",
-  description: "NewDermaMed is Toronto's award-winning cosmetic and laser clinic, with Uptown and Downtown locations. Book a free consultation and VISIA® skin analysis.",
+  title: TITLE,
+  description: DESCRIPTION,
+  ...shareTags({ title: TITLE, description: DESCRIPTION, path: "/promotion" }),
 };
+
+/** The page's videos (config/videos.ts), shown right under the page header. */
+const VIDEOS = videosAt("/promotion");
 
 /**
  * The parts of the page that show the offers, read from WooCommerce (cached, refreshed the moment
@@ -34,12 +45,24 @@ async function OfferSections() {
     unstable_rethrow(error);
     console.error("[offers] the current offers could not be read from WooCommerce:", error instanceof Error ? error.message : error);
     await connection(); /* not kept: the next request asks again */
-    return <PromoNotice state="error" />;
+    return (
+      <>
+        <PromoNotice state="error" />
+        <PromoVideo videos={VIDEOS} />
+      </>
+    );
   }
-  if (!offers.length) return <PromoNotice state="empty" />;
+  if (!offers.length)
+    return (
+      <>
+        <PromoNotice state="empty" />
+        <PromoVideo videos={VIDEOS} />
+      </>
+    );
   return (
     <>
       <Specials level="h1" offersOnPage />
+      <PromoVideo videos={VIDEOS} />
       <PromoGrid offers={offers} />
     </>
   );
@@ -49,6 +72,7 @@ async function OfferSections() {
 export default function PromotionPage() {
   return (
     <main id="main" data-shell="inner" className="seamless">
+      {VIDEOS.length > 0 && <JsonLd graph={videoObjects(VIDEOS)} />}
       <Breadcrumb items={["Promotions"]} />
       <Suspense fallback={<PromoNotice state="loading" />}>
         <OfferSections />

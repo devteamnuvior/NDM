@@ -1240,6 +1240,7 @@ function ndm_headless_concern_case_card( $post_id ) {
 		'id'    => $post->ID,
 		'title' => html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ),
 		'label' => is_array( $terms ) && $terms ? html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) : '',
+		'view'  => ndm_headless_ba_card_values( $post->ID )['view'],
 		'image' => $image,
 	);
 }

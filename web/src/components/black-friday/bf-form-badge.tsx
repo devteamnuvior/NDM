@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { BF_SALE } from "@/config/black-friday";
 import { withBase } from "@/lib/base-path";
 import { pagePath } from "@/lib/routes";
+import { GiftGlyph } from "@/components/black-friday/gift-glyph";
 
 const noop = () => () => {};
 
@@ -21,9 +22,9 @@ export function BfFormBadge() {
   const now = useSyncExternalStore(noop, () => Date.now(), () => null);
   if (now === null || now > new Date(BF_SALE.end).getTime()) return null;
   return (
-    <a href={withBase(pagePath("holidaySale"))} className="bfb" aria-label={`${BF_SALE.name}, ${BADGE}. See the offers`}>
-      <span aria-hidden="true" className="bfb-mark font-aeonik">
-        %
+    <a href={withBase(pagePath(BF_SALE.page))} className="bfb" aria-label={`${BF_SALE.name}, ${BADGE}. See the offers`}>
+      <span aria-hidden="true" className="bfb-mark">
+        <GiftGlyph />
       </span>
       <span className="bfb-text" aria-hidden="true">
         <span className="bfb-label">{BF_SALE.name}</span>

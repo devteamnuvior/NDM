@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType, type MouseEvent } from "react";
 import { AboutMenu } from "@/components/layout/header/about-menu";
 import { ConcernsMenu } from "@/components/layout/header/concerns-menu";
@@ -12,6 +13,7 @@ import { useSiteSettings } from "@/components/layout/site-settings";
 import { itemExternal, itemLink, itemPanel, itemSection } from "@/components/layout/header/menu-items";
 import { PAGE_SECTION } from "@/config/navigation";
 import { ACTIONS, type PageId } from "@/config/routes";
+import { guidePath } from "@/lib/guide-links";
 import { pageLink } from "@/lib/routes";
 import type { NavMenuId } from "@/types/navigation";
 import { withBase } from "@/lib/base-path";
@@ -51,7 +53,9 @@ export function HeaderBar({ dark, current, top = 36, visible = true, cartCount =
   const settings = site.header;
   const postSection = usePostSection();
   const articleSection = useArticleSection();
-  const section = current ? PAGE_SECTION[current] : (postSection ?? articleSection);
+  const pathname = usePathname();
+  /* a category guide ("/skin") belongs to Procedures; its header starts light, so it is not a post section */
+  const section = current ? PAGE_SECTION[current] : (postSection ?? articleSection ?? (guidePath(pathname.replace(/^\/|\/$/g, "")) ? "procedures" : undefined));
 
   const enter = (id: NavMenuId) => {
     clearTimeout(timer.current);

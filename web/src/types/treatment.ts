@@ -1,4 +1,5 @@
 import type { BeforeAfterCase } from "@/config/before-after";
+import type { SiteVideo } from "@/config/videos";
 
 /** The header of a treatment page. */
 export interface TxHeroContent {
@@ -172,7 +173,7 @@ export interface ProcedurePage extends TxHeroContent {
   nav: [id: string, label: string][];
   intro: TxIntroContent;
   film: { src: string; poster: string; lead: string; strong: string; text: string; chips: string[] };
-  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; /** Video cards under the tag, above the heading: the first is the large one. */ videos?: ProcVideo[]; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
+  overview: { tag: string; lead: string; strong: string; /** One full-width dark band, the panel without its card. */ dark?: boolean; /** Video cards under the tag, above the heading: the first is the large one. */ videos?: SiteVideo[]; tabs: { label: string; stat: [figure: string, label: string]; text: string[]; link?: [href: string, label: string] }[] };
   choose: { img: string; alt: string; tag: string; lead: string; strong: string; text?: string; cards: [title: string, text: string][] };
   reel: { src: string; poster: string; tag: string; lead: string; strong: string; text: string };
   why: TxWhyContent;
@@ -200,10 +201,3 @@ export interface ProcedurePage extends TxHeroContent {
   faqs: [question: string, answer: string][];
 }
 
-/** One video card of a procedure's About section: its cover (a file under /assets), tag, title and length. */
-export interface ProcVideo {
-  img: string;
-  tag: string;
-  title: string;
-  time: string;
-}

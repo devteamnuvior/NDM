@@ -11,6 +11,9 @@ import { useReveal } from "@/hooks/use-reveal";
 import { scrollToY } from "@/lib/smooth-scroll";
 import { byId } from "@/lib/dom";
 import { DealPill } from "@/components/specials/deal-pill";
+import { GiftTag, useBoxingLive } from "@/components/pricing/gift-tag";
+import { BF_SALE } from "@/config/black-friday";
+import { pagePath } from "@/lib/routes";
 
 export interface WheelOffer {
   /** WooCommerce product ID. */
@@ -23,6 +26,8 @@ export interface WheelOffer {
   price: string;
   unit: string;
   deal: string;
+  /** A package of it includes the Boxing Day gift. */
+  gift?: boolean;
   href: string;
 }
 
@@ -63,6 +68,8 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
   useReveal(section);
+  /* Boxing Day (user, 2026-12-27): on the sale's days the wheel wears its green and gold (styles/sale-bf.css, `.is-boxing`), names the sale and marks the cards whose packages include the gift */
+  const boxing = useBoxingLive();
   const n = offers.length;
   /* the current card, and the one before the last turn (to spot a card that jumps across the wheel) */
   const [turn, setTurn] = useState({ act: 0, prev: 0 });
@@ -156,17 +163,17 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
   };
 
   return (
-    <section ref={section} aria-labelledby="specials" className="specials-wheel relative z-10">
+    <section ref={section} aria-labelledby="specials" className={`specials-wheel relative z-10 ${boxing ? "is-boxing" : ""}`}>
       <div className="sw-panel relative overflow-clip pb-[clamp(56px,6vw,104px)]">
         <div className="flex min-h-[100svh] flex-col justify-center pt-[clamp(140px,17vh,176px)] pb-[clamp(20px,4vh,44px)]">
           {Heading !== "h1" && (
             <div className="rv mb-4 text-center">
-              <Eyebrow>Monthly specials</Eyebrow>
+              <Eyebrow>{boxing ? `${BF_SALE.name} · ${BF_SALE.when}` : "Monthly specials"}</Eyebrow>
             </div>
           )}
           {/* as a page header (Promotion) the title keeps clear of the breadcrumb above it (user, 2026-11-20) */}
           <Heading id="specials" className={`rv sw-title mx-auto px-4 ${Heading === "h1" ? "mt-[clamp(36px,7vh,72px)]" : ""} text-center font-aeonik text-[clamp(23px,4.2vw,60px)] leading-[1.06] font-normal tracking-[-0.035em] whitespace-nowrap`}>
-            <span className="text-ndm-ink">Exclusive monthly</span> <span className="tt-strong text-ndm-deep">specials</span>
+            <span className="text-ndm-ink">{boxing ? `Exclusive ${BF_SALE.name}` : "Exclusive monthly"}</span> <span className="tt-strong text-ndm-deep">specials</span>
           </Heading>
 
           <div
@@ -224,7 +231,11 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
                       <span className="sw-photo block shrink-0 overflow-hidden rounded-full" style={{ width: 52 * k, height: 52 * k }}>
                         <OfferImg photo={s.photo} sizes="64px" className="h-full w-full object-cover" style={{ objectPosition: s.position }} />
                       </span>
-                      <span className={`sw-tag truncate rounded-full px-3 py-1.5 font-mont text-[10.5px] tracking-[.12em] uppercase ${i === 0 ? "is-feature" : ""}`}>{i === 0 ? "Featured" : s.tag}</span>
+                      {boxing && s.gift ? (
+                        <GiftTag where={`selected ${s.name} packages`} still />
+                      ) : (
+                        <span className={`sw-tag truncate rounded-full px-3 py-1.5 font-mont text-[10.5px] tracking-[.12em] uppercase ${i === 0 ? "is-feature" : ""}`}>{i === 0 ? "Featured" : s.tag}</span>
+                      )}
                     </span>
                     <h3 className="sw-title flex items-center justify-center text-center font-aeonik leading-[1.04] font-normal tracking-[-0.03em]" style={{ fontSize: 34 * k, minHeight: 34 * k * 2.15, marginTop: tight ? 8 : `max(12px, min(1.5vw, ${(20 * k).toFixed(1)}px))` }}>
                       {s.name}
@@ -265,7 +276,7 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
 
           <div className="relative flex flex-col items-center gap-5 px-5">
             <p className="sw-title flex flex-col items-center justify-center gap-3 text-center font-mont text-[12px] tracking-[.16em] uppercase md:text-[13px]">
-              <span>Save on cosmetic treatment</span>
+              <span>{boxing ? `$512 free gift with selected packages, until ${BF_SALE.ends.replace(/ at .*/, "")}` : "Save on cosmetic treatment"}</span>
               <span className="tracking-normal normal-case">
                 <Button href={FINANCING_URL} v="line" sm>
                   Apply for financing now
@@ -276,9 +287,15 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
               <button type="button" onClick={() => go(-1)} aria-label="Previous offer" className="sw-ctrl grid size-12 place-items-center rounded-full border transition">
                 <IconArrow className="rotate-180" />
               </button>
-              <Button href={offersHref} v="ink" onClick={viewAll}>
-                View all offers
-              </Button>
+              {boxing && offersHref !== "#offers" ? (
+                <Button href={pagePath(BF_SALE.page)} v="ink">
+                  See {BF_SALE.name} offers
+                </Button>
+              ) : (
+                <Button href={offersHref} v="ink" onClick={viewAll}>
+                  View all offers
+                </Button>
+              )}
               <button type="button" onClick={() => go(1)} aria-label="Next offer" className="sw-ctrl grid size-12 place-items-center rounded-full border transition">
                 <IconArrow />
               </button>

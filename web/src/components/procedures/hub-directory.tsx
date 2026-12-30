@@ -6,6 +6,7 @@ import { IconArrow } from "@/components/ui/icons";
 import { TwoTone } from "@/components/ui/two-tone";
 import { HUB_AREAS, type HubArea } from "@/config/procedures-hub";
 import { useReveal } from "@/hooks/use-reveal";
+import { guidePath } from "@/lib/guide-links";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import type { HubCard, HubView } from "@/lib/procedures-hub";
 
@@ -118,7 +119,17 @@ export function HubDirectory({ groups, count }: Pick<HubView, "groups" | "count"
               {g.title}
               <span className="ml-3 align-middle font-inter text-[14px] tracking-normal text-ndm-muted tabular-nums">{g.cards.length}</span>
             </h2>
-            <p className="max-w-[52ch] font-inter text-[14.5px] leading-[1.55] text-ndm-muted">{g.intro}</p>
+            <p className="max-w-[52ch] font-inter text-[14.5px] leading-[1.55] text-ndm-muted">
+              {g.intro}
+              {guidePath(g.id) && (
+                <>
+                  {" "}
+                  <Link href={guidePath(g.id)!} className="font-medium whitespace-nowrap text-ndm-deep underline-offset-4 hover:underline">
+                    Read the guide
+                  </Link>
+                </>
+              )}
+            </p>
           </div>
           <ul role="list" className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
             {g.cards.map((c) => (

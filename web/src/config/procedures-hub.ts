@@ -31,7 +31,7 @@ export interface HubTreatment {
   areas: HubArea[];
   /** Concerns it is often considered for: shown as small tags and matched by the search box. */
   concerns: string[];
-  /** A photo chosen for this treatment (the home page's "Browse the menu" set); else the page's own header photo. */
+  /** The photo when the home page has no card for this treatment; without one, the page's own header photo. */
   img?: string;
 }
 

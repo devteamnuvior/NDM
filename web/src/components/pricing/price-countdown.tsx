@@ -30,12 +30,14 @@ export function PriceCountdown() {
         <div className="pcd-copy">
           <p className="pcd-tag">
             <i aria-hidden="true" />
-            {BF_SALE.name} {BF_SALE.when}
+            {BF_SALE.name} · {BF_SALE.when}
           </p>
           <p className="pcd-title font-aeonik">
             {BF_SALE.name} <span className="tt-strong">{t.live ? "ends in" : "starts in"}</span>
           </p>
-          <p className="pcd-text">{t.live ? `Offers end ${BF_SALE.ends}, Toronto time.` : "Plan your treatments now and be ready when it starts."}</p>
+          <p className="pcd-text">
+            <b>A free $512 gift with selected packages</b>: an Exosome treatment in clinic and two home care gifts. {t.live ? `Offers end ${BF_SALE.ends}, Toronto time.` : `${BF_SALE.when}, at both clinics.`}
+          </p>
         </div>
         <div className="pcd-time" role="timer" aria-label={`${t.d} days, ${t.h} hours and ${t.m} minutes`}>
           {cells.map(([n, label], k) => (
@@ -52,7 +54,7 @@ export function PriceCountdown() {
             </Fragment>
           ))}
         </div>
-        <a href={withBase(pagePath("holidaySale"))} className="btn pcd-btn">
+        <a href={withBase(pagePath(BF_SALE.page))} className="btn pcd-btn">
           See {BF_SALE.name} offers
         </a>
       </div>
