@@ -110,6 +110,11 @@ async function inlineCss(css, cssUrl) {
     html = html.replace(/(<(?:img|video)\b[^>]*?\b(?:src|poster)=")([^"]+)"/g, (m, pre, src) => (inlined.has(src) ? `${pre}${inlined.get(src)}"` : m));
     /* links to other pages open the live site: the local one is not running when the copy is read */
     html = html.replace(/(<a\b[^>]*?\bhref=")([^"]+)"/g, (m, pre, u) => (u.startsWith(origin) ? `${pre}${LIVE}${u.slice(origin.length)}"` : m));
+    /* what is left (the styles' pictures, a film): from the project's own folder when the file is there, so it shows with no server */
+    html = html.replace(/<link\b[^>]*rel="(?:apple-touch-)?icon"[^>]*>/gi, '');
+    const own = (s) => s.split(origin).join('\u0000').replace(/\u0000(\/assets\/[^"')?&\s]+)/g, (m, u) => (fs.existsSync(path.join('web/public', u)) ? `web/public${u}` : m)).split('\u0000').join(origin);
+    html = own(html);
+    styles = own(styles);
     console.log(`${inlined.size} photos put inside the file`);
   }
   const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
