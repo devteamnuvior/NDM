@@ -18,8 +18,8 @@
 @media (min-width:640px) and (max-width:1023px){
   .pr-ghead>button{grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:10px}
   .pr-ghead .pr-gplus{grid-row:1;grid-column:2;align-self:center}
-  .pr-ghead .pr-gmeta{grid-column:1 / -1;grid-row:2;flex-wrap:nowrap;justify-content:space-between}
-  .pr-ghead .pr-gmeta>span:last-child{align-items:flex-end}
+  .pr-ghead .pr-gmeta{grid-column:1 / -1;grid-row:2;flex-wrap:nowrap;justify-content:flex-start}
+  .pr-ghead .pr-gmeta>span:last-child{margin-left:auto;align-items:flex-end}
 }
 /* --pcm-h: the height of the sticky "Jump to a treatment" bar above the list (jump-menu.tsx), so an open category's title
    sticks under the bar instead of behind it (user, 2026-11-25) */
@@ -94,12 +94,15 @@
   .pr-ghead .pr-gcount{font-size:11.5px;line-height:1.2}
   .pr-ghead .pr-gname{margin-top:2px;font-size:20px;line-height:1.15}
   .pr-ghead .pr-gplus{grid-row:1;grid-column:2;align-self:center;width:34px;height:34px}
-  .pr-ghead .pr-gmeta{grid-column:1 / -1;grid-row:2;flex-wrap:wrap;justify-content:space-between;column-gap:10px;row-gap:6px}
+  /* the tags keep to the left and the price to the right, on the tags' line when it fits and on the next line when it does
+     not. With space-between and three pieces (offer, gift tag, price) the line broke, the gift tag went right and the price
+     left (user, 2026-12-31). */
+  .pr-ghead .pr-gmeta{grid-column:1 / -1;grid-row:2;flex-wrap:wrap;justify-content:flex-start;column-gap:8px;row-gap:6px}
   .pr-ghead .pr-gmeta .sb{font-size:11px}
   .pr-ghead .pr-gmeta .sb>span{padding:6px 10px}
   .pr-ghead .pr-gmeta .pr-src{display:none}
   .pr-ghead .pr-gmeta .pr-from{font-size:17px}
-  .pr-ghead .pr-gmeta>span:last-child{align-items:flex-end}
+  .pr-ghead .pr-gmeta>span:last-child{margin-left:auto;align-items:flex-end}
 }
 .pr-from.is-sale{color:var(--now,#0F80C3)}
 .sb,.pr-from[data-look]{--now:#0F80C3}
