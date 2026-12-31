@@ -553,6 +553,65 @@ docker compose run --rm -T cli wp ndm about-migrate
 docker compose run --rm -T cli wp ndm about-migrate --delete-old
 ```
 
+## Procedures page (the treatments hub)
+
+`/procedures` is an ordinary WordPress **page** (Pages in the admin, marked "Procedures page of the
+site" in the list), built like the About page. It is recognised by its **template "Procedures page"**
+(`ndm-procedures-hub`, under Page Attributes > Template), so its title and slug can change without
+losing it; a top-level page with the slug `procedures` and no such template is recognised too, and
+gets the template the next time it is saved. The address on the site is always `/procedures`. No page
+ID is written anywhere.
+
+On that page only, the block editor and the text box are switched off and the boxes appear under the
+title. The fields work like those of a concern (same boxes, rows and photo field), stored as one post
+meta, `_ndm_procedures_hub`, and kept with every revision; the list of fields is
+`ndm_headless_hub_schema()` in `includes/procedures-hub.php`:
+
+| Box | Fields |
+|---|---|
+| Header | tag, heading in two lines, text (`{{count}}` is the number of treatments), words of the second button, the points under the buttons (words and an icon by name), the photo, the words under the three numbers |
+| Search Engines | page title and description |
+| Treatments | the search card's words, then the **groups**: title, short name in the address (`#injectables`), sentence, and the group's **treatments** (treatment page, card text, areas for the filter chips, small tags, an optional card photo); the title, sentence and card text of "More treatments"; the pages never shown |
+| By Concern | tag, heading, text, link words, and the **lists** (title, concern pages one per line) |
+| Compare | tag, heading, and the **comparisons**: tab name, sentence, two or three treatment pages, the rows (name and one text per treatment) |
+| Technology | tag, heading, text, the **cards** (name, text, treatment pages linked) |
+| Your Visit | tag, heading, photo, the **steps**, the three **link cards** (title, text, address, link words) |
+| Our Clinics | tag, heading |
+| FAQ | tag, heading, text, the questions. No question: no section |
+| Closing Card | tag, heading, text, photo |
+
+A treatment or a concern is always named by its **slug**, the last part of its page's address
+(`botox` for `/injectables/botox`; the "Treatment page" fields suggest the published ones while
+typing, and a pasted address is cut down to its last part by the site). Its name, its address and,
+unless a photo is chosen on the row, its photo come from its own page: a card's photo is the row's
+own, else the photo of the treatment's card on the home page, else the site's own, else the
+treatment page's header photo. A slug with no published page is left out of the site (the edit
+screen lists such slugs in a warning); a published treatment page no group names shows by itself
+under "More treatments", and a published concern no list names shows under "More". A treatment
+named in two groups shows in the first only. A comparison needs every one of its treatments.
+
+A single field left empty shows the site's built-in words; an emptied list leaves its part of the
+page out (no question: no FAQ, no comparison: no Compare section). Filled in by the site, not typed:
+the two clinics (addresses, phones, hours, maps), the booking and call buttons, the bar of sections,
+the three numbers on the header photo.
+
+The site reads it from `GET /wp-json/ndm/v1/procedures-page` (public; 404 `ndm_hub_missing` when no
+page has the template or the slug, `ndm_hub_unpublished` when the page is not published) and shows
+its built-in copy (`web/src/config/procedures-hub.json`) when there is no published page, when the
+page was never filled in, or when WordPress cannot be reached. A save tells the site to drop its
+cached copy (tag `procedures-hub`). A save that reaches PHP's `max_input_vars` (the form posts about
+550 fields as imported; the usual limit is 1000) keeps the words as they were and says so.
+
+The one-time import creates the page from the site's built-in copy (no photo is imported: the photo
+fields stay empty, which shows the site's own photos). It never overwrites an existing page;
+`--fill-empty` fills only the empty fields of one that exists, `--draft` creates it unpublished. The
+check after it reads the page back and compares it, word for word, with the built-in copy:
+
+```
+node ../web/scripts/export-procedures-hub.mjs | docker compose run --rm -T cli wp ndm procedures-hub-import
+node ../web/scripts/check-procedures-hub.mjs http://localhost:8080/wp-json
+```
+
 ## Sale campaign (the 2026 holiday sale)
 
 A campaign is a sale laid over the price list for a fixed window, in phases (VIP Sale, Black Friday,

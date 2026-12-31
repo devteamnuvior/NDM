@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { IconArrow } from "@/components/ui/icons";
 import { TwoTone } from "@/components/ui/two-tone";
-import { HUB_AREAS, type HubArea } from "@/config/procedures-hub";
+import { HUB_AREAS } from "@/config/procedures-hub";
 import { useReveal } from "@/hooks/use-reveal";
 import { guidePath } from "@/lib/guide-links";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import type { HubCard, HubView } from "@/lib/procedures-hub";
+import type { HubArea, HubCopy } from "@/types/procedures-hub";
 
 const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ®™]/g, "").toLowerCase();
 
@@ -17,7 +18,7 @@ const norm = (s: string) => s.normalize("NFKD").replace(/[̀-ͯ®™]/g, "").toL
  * treatment link is in the page for search engines and for people without scripts; the search box and the
  * area chips only hide the cards that do not match. Category chips are ordinary links to each group.
  */
-export function HubDirectory({ groups, count }: Pick<HubView, "groups" | "count">) {
+export function HubDirectory({ groups, find }: Pick<HubView, "groups"> & { find: HubCopy["find"] }) {
   const box = useRef<HTMLElement>(null);
   useReveal(box);
   const [q, setQ] = useState("");
@@ -37,18 +38,18 @@ export function HubDirectory({ groups, count }: Pick<HubView, "groups" | "count"
       <div className="ph-finder rv rounded-[28px] bg-white p-[clamp(20px,2.6vw,36px)] ring-1 ring-ndm-ink/[.06]">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:items-end">
           <div className="min-w-0">
-            <p className="font-mont text-[12px] tracking-[.16em] text-ndm-deep uppercase">Find your treatment</p>
+            <p className="font-mont text-[12px] tracking-[.16em] text-ndm-deep uppercase">{find.tag}</p>
             <TwoTone
               id="hub-find"
               className="mt-3"
               size="text-[clamp(28px,3vw,42px)]"
               lead={
                 <>
-                  Search {count} treatments,
+                  {find.lead}
                   <br />
                 </>
               }
-              strong="or narrow by area"
+              strong={find.strong}
             />
           </div>
           <div className="min-w-0">
@@ -65,7 +66,7 @@ export function HubDirectory({ groups, count }: Pick<HubView, "groups" | "count"
                 type="search"
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                placeholder="Try “acne scars”, “lips” or “laser”"
+                placeholder={find.placeholder}
                 autoComplete="off"
                 className="h-14 w-full min-w-0 bg-transparent font-inter text-[16px] text-ndm-ink outline-none placeholder:text-ndm-muted/80"
               />

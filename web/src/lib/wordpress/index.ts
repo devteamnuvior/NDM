@@ -8,6 +8,7 @@ import "server-only";
  * (REST path, fields, cached readers built on `content.ts`), and export it below.
  */
 export { getAboutPage } from "./about";
+export { getProceduresHubPage } from "./procedures-hub";
 export {
   accountRegister,
   accountSignIn,

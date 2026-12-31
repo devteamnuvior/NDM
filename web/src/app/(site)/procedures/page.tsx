@@ -3,23 +3,23 @@ import { HubPage } from "@/components/procedures/hub-page";
 import { JsonLd } from "@/components/ui/json-ld";
 import { ABOUT_CLINICS } from "@/config/about";
 import { CLINICS } from "@/config/site";
-import { getProceduresHub } from "@/lib/procedures-hub";
+import { getHubCopy, getProceduresHub } from "@/lib/procedures-hub";
 import { absolute, breadcrumbList, publisher, siteOrigin } from "@/lib/seo";
 
-const TITLE = "Cosmetic & Laser Treatments in Toronto | NewDermaMed";
-const DESCRIPTION =
-  "Explore around 50 non-surgical cosmetic and laser treatments at our North York and Downtown Toronto clinics, by treatment or concern. Free consultation.";
 const PATH = "/procedures";
 
-export function generateMetadata(): Metadata {
+/** The title, description and shared-link photo: the WordPress page's "Search Engines" box and header photo, else the built-in ones. */
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await getHubCopy();
   const url = absolute(PATH);
-  const image = absolute("/assets/home/hero/reception.jpg");
+  const { title, description } = copy;
+  const image = copy.header.photo ? { url: copy.header.photo.src, alt: copy.header.photo.alt } : { url: absolute("/assets/home/hero/reception.jpg"), alt: "The NewDermaMed clinic reception in Toronto" };
   return {
-    title: TITLE,
-    description: DESCRIPTION,
+    title,
+    description,
     alternates: { canonical: url },
-    openGraph: { type: "website", url, siteName: "NewDermaMed", locale: "en_CA", title: TITLE, description: DESCRIPTION, images: [{ url: image, alt: "The NewDermaMed clinic reception in Toronto" }] },
-    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [image] },
+    openGraph: { type: "website", url, siteName: "NewDermaMed", locale: "en_CA", title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }
 
@@ -64,8 +64,8 @@ export default async function ProceduresIndex() {
             "@type": "CollectionPage",
             "@id": `${url}#page`,
             url,
-            name: "Cosmetic & laser treatments in Toronto",
-            description: DESCRIPTION,
+            name: `${view.copy.header.lead} ${view.copy.header.strong}`,
+            description: view.copy.description,
             inLanguage: "en-CA",
             publisher: publisher(),
             about: CLINICS.map((c) => ({ "@id": `${siteOrigin() ?? ""}/#clinic-${c.id}` })),

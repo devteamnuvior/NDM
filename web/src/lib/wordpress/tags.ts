@@ -23,6 +23,8 @@ export const WP_TAGS = {
   aptos: "aptos",
   /** The About page (the WordPress page with the template "About page"). */
   about: "about",
+  /** The Procedures page, the treatments hub (the WordPress page with the template "Procedures page"). */
+  proceduresHub: "procedures-hub",
   /** The VIP Sale page (the WordPress page with the template "VIP Sale page"). */
   vipSale: "vip-sale",
   /** The home page (the page chosen as the homepage under Settings > Reading). */
