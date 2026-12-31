@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { revalidateTag } from "next/cache";
+import { warmPagesSoon } from "@/lib/warm-pages";
 import { WP_TAGS } from "@/lib/wordpress";
 
 /**
@@ -35,7 +36,13 @@ export async function POST(request: Request) {
     return Response.json({ revalidated: false }, { status: 400, headers });
   }
 
-  /* gone at once: the next visitor gets fresh prices, never an old one */
-  revalidateTag(tag, { expire: 0 });
+  /* A soft refresh (user, 2026-12-31): the stored copy is marked old, not dropped. The next visit to a page that
+     uses the tag still gets the old copy while a new one is made behind it; visits after that get the new one.
+     Dropping it at once ({ expire: 0 }) made Next.js 16.4.6 answer the first in-site navigation to a concern,
+     procedure or Aptos page with an empty frame, which failed in the browser ("This page couldn't load"). The cart
+     and the checkout never use a stored price: they ask WooCommerce every time. */
+  revalidateTag(tag, "max");
+  /* Home, Pricing and Promotion: the server makes that first visit itself, so visitors get the new copy */
+  warmPagesSoon();
   return Response.json({ revalidated: true }, { headers });
 }
