@@ -571,7 +571,7 @@ meta, `_ndm_procedures_hub`, and kept with every revision; the list of fields is
 |---|---|
 | Header | tag, heading in two lines, text (`{{count}}` is the number of treatments), words of the second button, the points under the buttons (words and an icon by name), the photo, the words under the three numbers |
 | Search Engines | page title and description |
-| Treatments | the search card's words, then the **groups**: title, short name in the address (`#injectables`), sentence, and the group's **treatments** (treatment page, card text, areas for the filter chips, small tags, an optional card photo); the title, sentence and card text of "More treatments"; the pages never shown |
+| Treatments | the search card's words, then the **groups**: title, short name in the address (`#injectables`), sentence, and the group's **treatments** (treatment page, card text, areas for the filter chips, small tags, an optional card photo); the title, sentence and card text of "More treatments", and optional rows that give one of its cards its own photo and text (treatment page, card photo, text); the pages never shown |
 | By Concern | tag, heading, text, link words, and the **lists** (title, concern pages one per line) |
 | Compare | tag, heading, and the **comparisons**: tab name, sentence, two or three treatment pages, the rows (name and one text per treatment) |
 | Technology | tag, heading, text, the **cards** (name, text, treatment pages linked) |

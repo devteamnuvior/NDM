@@ -652,7 +652,8 @@
   "more": {
     "title": "More treatments",
     "intro": "Other treatments offered at our clinics.",
-    "text": "Read what the treatment involves and whether it may suit you."
+    "text": "Read what the treatment involves and whether it may suit you.",
+    "items": []
   },
   "skip": [
     "aesthetic",

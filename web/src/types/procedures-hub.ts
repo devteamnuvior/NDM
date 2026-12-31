@@ -58,7 +58,7 @@ export interface HubCopy {
   find: { tag: string; lead: string; strong: string; placeholder: string };
   groups: HubGroup[];
   /** The group of published treatment pages no group names, and the text on its cards. */
-  more: { title: string; intro: string; text: string };
+  more: { title: string; intro: string; text: string; items: { slug: string; text: string; img?: string }[] };
   /** Treatment pages never shown (parent pages that hold no content of their own). */
   skip: string[];
   concerns: {
@@ -162,6 +162,8 @@ export interface WPProceduresHubPage {
     more_title: string;
     more_intro: string;
     more_text: string;
+    /** A photo and text for single cards of that group, by treatment page. Missing from a WordPress whose plugin is older. */
+    more_items?: { slug: string; image: WPConcernImage | null; text: string }[];
     skip: string[];
     concerns_tag: string;
     concerns_lead: string;

@@ -72,7 +72,12 @@ export function hubCopyFromWordPress(wp: WPProceduresHubPage, d: HubCopy): HubCo
           .map((i) => ({ slug: slugOf(i.slug), text: i.text, areas: AREAS.filter((a) => i[`area_${a}`]), concerns: i.concerns, ...(i.image?.src ? { img: i.image.src } : {}) }))
           .filter((i) => i.slug),
       })),
-    more: { title: c.more_title || d.more.title, intro: c.more_intro || d.more.intro, text: c.more_text || d.more.text },
+    more: {
+      title: c.more_title || d.more.title,
+      intro: c.more_intro || d.more.intro,
+      text: c.more_text || d.more.text,
+      items: (c.more_items ?? []).map((i) => ({ slug: slugOf(i.slug), text: i.text, ...(i.image?.src ? { img: i.image.src } : {}) })).filter((i) => i.slug),
+    },
     skip: c.skip.map(slugOf).filter(Boolean),
     concerns: {
       tag: c.concerns_tag || d.concerns.tag,

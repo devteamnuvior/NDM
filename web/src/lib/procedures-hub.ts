@@ -93,9 +93,11 @@ export async function getProceduresHub(): Promise<HubView> {
     intro: g.intro,
     cards: g.items.map((i) => card(i.slug, i.text, i.areas, i.concerns, i.img)).filter((c): c is HubCard => !!c),
   }));
+  /* a card of "More treatments" may have its own photo and text in WordPress */
+  const moreItems = new Map(copy.more.items.map((i) => [i.slug, i]));
   const extra = list
     .filter((p) => !known.has(p.slug) && !skip.has(p.slug))
-    .map((p) => card(p.slug, copy.more.text, [], []))
+    .map((p) => card(p.slug, moreItems.get(p.slug)?.text || copy.more.text, [], [], moreItems.get(p.slug)?.img))
     .filter((c): c is HubCard => !!c);
   if (extra.length) groups.push({ id: "more", title: copy.more.title, intro: copy.more.intro, cards: extra });
   const shown = groups.filter((g) => g.cards.length);

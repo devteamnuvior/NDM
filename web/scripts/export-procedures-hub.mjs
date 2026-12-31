@@ -46,6 +46,7 @@ const content = {
   more_title: p.more.title,
   more_intro: p.more.intro,
   more_text: p.more.text,
+  more_items: (p.more.items ?? []).map((i) => ({ slug: i.slug, text: i.text })),
   skip: p.skip,
   concerns_tag: p.concerns.tag,
   concerns_lead: p.concerns.lead,
