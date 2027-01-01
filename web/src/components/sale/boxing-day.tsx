@@ -17,6 +17,7 @@ import { CLINICS } from "@/config/site";
 import type { SaleWords } from "@/config/vip-sale-v2";
 import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
+import { OfferWords } from "@/components/black-friday/offer-words";
 import { CartPill } from "@/components/cart/cart-pill";
 import { InCart } from "@/components/cart/in-cart";
 import { QtyControl } from "@/components/cart/qty-control";
@@ -494,14 +495,14 @@ function PriceList({ groups, opened, flip, show, onGift, onView }: { /** Phones:
 /* ------------------------------------------------------------------ the gift: bar and sheet */
 
 /** The Exosome bar at the bottom of the screen: always there, and it opens the gift pop-up. */
-const GiftBar = ({ onClick }: { onClick: () => void }) => (
-  <button type="button" aria-haspopup="dialog" aria-label={GIFT_LABEL} onClick={onClick} className="bx-gx is-on">
+const GiftBar = ({ onClick, offer }: { onClick: () => void; /** The offer's words, as on the site's own handle, in place of the gift's. */ offer: boolean }) => (
+  <button type="button" aria-haspopup="dialog" aria-label={offer ? undefined : GIFT_LABEL} onClick={onClick} className="bx-gx is-on">
     <img src={withBase(VIALS)} alt="" width="50" height="50" decoding="async" />
-    <span className="t">
+    {offer ? <OfferWords /> : <><span className="t">
       <b>Free <i>Exosome</i> treatment<span className="bx-gx-more"> + 2 home care gifts</span></b>
       <small>+ 2 gifts with selected packages</small>
     </span>
-    <span className="gold">{BOXING_GIFT.value}</span>
+    <span className="gold">{BOXING_GIFT.value}</span></>}
     <span className="up"><IconChevron /></span>
   </button>
 );
@@ -640,7 +641,7 @@ export function BoxingDay({ groups, best, sale = BOXING, shop }: { groups: BoxGr
         <PriceList groups={groups} opened={opened} flip={flip} show={show} onGift={setGift} onView={shop && phone ? openView : undefined} />
       </main>
       <Footer />
-      <GiftBar onClick={() => setGift({ head: true, label: `selected ${sale.name} packages` })} />
+      <GiftBar offer={sale.lead === "bogo"} onClick={() => setGift({ head: true, label: `selected ${sale.name} packages` })} />
       {/* the site's floating cart bar and the cart panel it opens from the right, as on the Pricing page (user, 2026-12-24) */}
       {cartUsed && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell="boxing" />}
       <CartPill onOpen={openCart} hidden={!!gift || cartOpen || !!shown} />
