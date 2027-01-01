@@ -305,3 +305,7 @@ html.vbx:where(.vny) .bx-gx,html.vbx:where(.vny) .bx-gx.is-on,html.vbx:where(.vn
 :where(html.vny) .bx-first-x{background:#fff;color:#1B242B}
 :where(html.vny) .bx-first-sound{background:linear-gradient(180deg,#F3E2B0,#CFA854);color:#0A2134}
 :where(html.vny) .bx-first-sound::after{border-radius:999px;border:2px solid #F0DCA6}
+:where(html.vny) .bx-sec .pcm-chip:hover,:where(html.vny) .bx-sec .pcm-chip[aria-current]{background-color:#184468;border-color:#184468;color:#fff}
+:where(html.vny) .bx-sec .pcm-arrow:not(:disabled):is(:hover,:focus-visible){background-color:#184468;border-color:#184468;color:#fff}
+:where(html.vny) .bx-sec .pcm-find{background-color:#184468}
+:where(html.vny) .bx-sec .pcm-find:is(:hover,:focus-visible){background-color:#13334E}

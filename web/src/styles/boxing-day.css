@@ -581,3 +581,10 @@ html.vbx .bx-gx,html.vbx .bx-gx.is-on,html.vbx .bx-gx:hover{box-shadow:0 -4px 14
 @keyframes bxSound{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.18,1.5);opacity:0}}
 .bx-first-x:focus-visible,.bx-first-sound:focus-visible{outline:3px solid #F0DCA6;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.bx-first{animation:none}}
+/* the Pricing page's "Jump to a treatment" bar over the sale's own list (user, 2027-01-01): it sticks under this page's
+   lower header, and its chosen pill, arrows and phone search button take the sale's accent in place of black and blue */
+.bx-sec .pcm{top:var(--bx-head,64px)}
+.bx-sec .pcm-chip:hover,.bx-sec .pcm-chip[aria-current]{background-color:#19543E;border-color:#19543E;color:#fff}
+.bx-sec .pcm-arrow:not(:disabled):is(:hover,:focus-visible){background-color:#19543E;border-color:#19543E;color:#fff}
+.bx-sec .pcm-find{background-color:#19543E}
+.bx-sec .pcm-find:is(:hover,:focus-visible){background-color:#133F2F}

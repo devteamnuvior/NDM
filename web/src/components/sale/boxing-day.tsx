@@ -19,6 +19,9 @@ import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
 import { CartPill } from "@/components/cart/cart-pill";
 import { QtyControl } from "@/components/cart/qty-control";
+import { JumpMenu } from "@/components/pricing/jump-menu";
+import { IconSearch } from "@/components/ui/icons";
+import { priceJumpOffset } from "@/lib/price-jump";
 import { cartKey, checkCart } from "@/lib/cart";
 import { byId } from "@/lib/dom";
 import { lockScroll } from "@/lib/scroll-lock";
@@ -356,10 +359,38 @@ function Head({ level, d, count, low, open, toggle, onGift }: { level: "g" | "i"
   );
 }
 
-function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opened: Set<string>; flip: (id: string) => void; onGift: (from: GiftFrom) => void }) {
+function PriceList({ groups, opened, flip, show, onGift }: { groups: BoxGroup[]; opened: Set<string>; flip: (id: string) => void; show: (id: string) => void; onGift: (from: GiftFrom) => void }) {
   const sale = useSale();
   const w = sale.words.list;
   const all: GiftFrom = { head: true, label: `selected ${sale.name} packages` };
+  /* the Pricing page's search box and "Jump to a treatment" bar (user, 2027-01-01): the search narrows the list to the
+     treatments whose name, note or category holds the words; a category it found is open until it is closed by hand */
+  const [query, setQuery] = useState("");
+  const [shut, setShut] = useState<Set<string>>(() => new Set());
+  const q = query.trim().toLowerCase();
+  const search = (value: string) => {
+    setQuery(value);
+    setShut(new Set());
+  };
+  const found = q
+    ? groups
+        .map((g) => {
+          const items = g.items.filter((t) => `${g.name} ${t.name} ${t.sub ?? ""}`.toLowerCase().includes(q));
+          /* the heading counts what the search found, as on the Pricing page */
+          return { g: { ...g, items, count: g.items.length ? `${items.length} ${items.length === 1 ? "match" : "matches"}` : g.count }, hits: g.items.length ? items.length : g.name.toLowerCase().includes(q) ? 1 : 0 };
+        })
+        .filter((r) => r.hits)
+    : null;
+  const hitCount = found ? found.reduce((n, r) => n + r.hits, 0) : 0;
+  const total = groups.reduce((n, g) => n + (g.items.length || 1), 0);
+  const shown = found ? found.map((r) => r.g) : groups;
+  const jump = (id: string) => {
+    show(id);
+    requestAnimationFrame(() => {
+      const el = byId(id);
+      if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - priceJumpOffset());
+    });
+  };
   return (
     <section id="vip-list" aria-labelledby="bx-list-title" className="bx-sec scroll-mt-[64px] px-[var(--gx)] pb-[clamp(60px,8vw,110px)] pt-[clamp(44px,6vw,84px)] text-ndm-ink">
       <div className="mx-auto max-w-[1180px]">
@@ -368,12 +399,41 @@ function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opene
         <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">{sale.lead === "bogo" && <>Buy 1 get 1 free: pay the regular price of one package and receive a second package of the same treatment. </>}Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
         {/* a list read from WooCommerce that could not be read: no price is shown rather than one that cannot be vouched for */}
         {groups.length === 0 && <p role="status" className="mt-7 max-w-[56ch] rounded-2xl bg-white p-6 font-inter text-[16px] leading-[1.6] text-ndm-ink shadow-[0_0_0_1px_rgba(27,36,43,.08)]">The price list could not be loaded just now. Please try again in a moment, or call either clinic and we will help you.</p>}
-        <ul role="list" className="bx-wl mt-7">
-          {groups.map((g) => {
-            const on = opened.has(g.id);
+        {groups.length > 0 && (
+          <label className="relative mt-7 block max-w-[560px]">
+            <span className="sr-only">Search treatments</span>
+            <IconSearch size={20} className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-ndm-muted" />
+            <input
+              id="prices-search"
+              type="search"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+              placeholder={`Search ${total} treatments`}
+              className="h-14 w-full rounded-full border border-ndm-ink/10 bg-white pr-5 pl-12 font-inter text-[15px] text-ndm-ink outline-hidden transition placeholder:text-[#8A949B] focus:border-ndm-ink/40 focus:ring-4 focus:ring-ndm-ink/10"
+            />
+          </label>
+        )}
+        {/* the bar is sticky inside this box, so it lets go where the list ends */}
+        <div className="bx-jump mt-[clamp(32px,4vw,52px)]">
+        {found && (
+          <div className="flex flex-wrap items-baseline justify-between gap-3 pb-5">
+            <p className="font-aeonik text-[clamp(22px,2vw,28px)] leading-[1.15] tracking-[-0.02em] text-ndm-ink" aria-live="polite">
+              {hitCount ? `${hitCount} ${hitCount === 1 ? "treatment matches" : "treatments match"} “${query.trim()}”` : `No treatments match “${query.trim()}”`}
+            </p>
+            <button type="button" onClick={() => search("")} className="font-inter text-[14px] text-ndm-ink underline underline-offset-4">
+              Clear search
+            </button>
+          </div>
+        )}
+        {found && !hitCount && <p className="font-inter text-[15px] text-ndm-muted">Try another name, or ask our team at your free consultation.</p>}
+        {!found && groups.length > 0 && <JumpMenu categories={groups.map((g) => ({ id: g.id, name: g.name, from: g.now, fromUnit: g.unit ? ` ${g.unit.trim()}` : "" }))} onPick={jump} reveal={false} />}
+        <ul role="list" className="bx-wl">
+          {shown.map((g) => {
+            const on = q ? !shut.has(g.id) : opened.has(g.id);
+            const toggle = () => (q ? setShut((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; }) : flip(g.id));
             return (
               <li key={g.id} id={g.id} className={`bx-wg${on ? " is-open" : ""}`}>
-                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={() => flip(g.id)} onGift={() => onGift({ ...all, group: g.id })} />
+                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={toggle} onGift={() => onGift({ ...all, group: g.id })} />
                 {on && (
                   <div className="bx-wn">
                     {g.items.map((t) => {
@@ -392,6 +452,7 @@ function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opene
             );
           })}
         </ul>
+        </div>
         <p className="mt-6 max-w-[80ch] font-inter text-[12.5px] leading-[1.6] text-ndm-muted">{w.fine}</p>
       </div>
     </section>
@@ -500,6 +561,7 @@ export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[];
   }, [cartOpen]);
 
   const flip = (id: string) => setOpened((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const show = (id: string) => setOpened((s) => (s.has(id) ? s : new Set([...s, id])));
   /* "See the packages": opens the category or treatment the sheet was opened from, else goes to the list */
   const see = () => {
     const from = gift;
@@ -518,7 +580,7 @@ export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[];
         <Hero best={best} />
         <GiftSection />
         <Clinic />
-        <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
+        <PriceList groups={groups} opened={opened} flip={flip} show={show} onGift={setGift} />
       </main>
       <Footer />
       <GiftBar onClick={() => setGift({ head: true, label: `selected ${sale.name} packages` })} />

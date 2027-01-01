@@ -17,7 +17,13 @@ import type { PriceCategoryView } from "@/lib/pricing-view";
  * sticky inside the list's own container, so it lets go where the list ends; a tap from anywhere in the list scrolls to that
  * category with the bar's height kept clear above its heading. The label above it scrolls away.
  */
-export function JumpMenu({ categories }: { categories: PriceCategoryView[] }) {
+export type JumpItem = Pick<PriceCategoryView, "id" | "name" | "fromUnit"> & { /** A number is written as money; words are shown as they are. */ from: number | string };
+
+/**
+ * `onPick` (user, 2027-01-01: the New Year Sale page has the same bar over its own list) replaces the Pricing list's own
+ * jump: the page opens and scrolls to the category itself. `reveal` off where no scroll reveal runs.
+ */
+export function JumpMenu({ categories, onPick, reveal = true }: { categories: JumpItem[]; onPick?: (id: string) => void; reveal?: boolean }) {
   const row = useRef<HTMLUListElement>(null);
   const bar = useRef<HTMLElement>(null);
   const [stuck, setStuck] = useState(false);
@@ -87,7 +93,7 @@ export function JumpMenu({ categories }: { categories: PriceCategoryView[] }) {
 
   return (
     <>
-      <p className="pcm-label rv">Jump to a treatment</p>
+      <p className={`pcm-label${reveal ? " rv" : ""}`}>Jump to a treatment</p>
       <nav ref={bar} aria-label="Price list categories" className={`pcm ${stuck ? "is-stuck" : ""}`}>
         <button type="button" className="pcm-find" onClick={find} aria-label="Search treatments">
           <IconSearch size={18} />
@@ -96,17 +102,20 @@ export function JumpMenu({ categories }: { categories: PriceCategoryView[] }) {
           {categories.map((c) => (
             <li key={c.id}>
               <a
-                href={`#pg-${c.id}-h`}
+                href={onPick ? `#${c.id}` : `#pg-${c.id}-h`}
                 aria-current={picked === c.id || undefined}
                 onClick={(e) => {
                   setPicked(c.id);
-                  if (jumpToPriceGroup(`pg-${c.id}-h`, false, priceJumpOffset())) e.preventDefault();
+                  if (onPick) {
+                    e.preventDefault();
+                    onPick(c.id);
+                  } else if (jumpToPriceGroup(`pg-${c.id}-h`, false, priceJumpOffset())) e.preventDefault();
                 }}
                 className="pcm-chip"
               >
                 <span className="pcm-name">{c.name}</span>
                 <span className="pcm-from">
-                  From {money(c.from)}
+                  From {typeof c.from === "number" ? money(c.from) : c.from}
                   {c.fromUnit}
                 </span>
               </a>
