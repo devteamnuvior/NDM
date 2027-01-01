@@ -225,8 +225,9 @@ const nextConfig: NextConfig = {
       { source: "/black-friday/sms", destination: "/new-year-sale?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
       /* the short address of the Boxing Day page, which opened with its video over the whole window (user, 2026-12-25) */
       { source: "/bd", destination: "/new-year-sale", permanent: false },
-      /* the short address of the New Year Sale film itself, the file on the live server (user, 2027-01-01) */
-      { source: "/ny", destination: "/media/videos/new-year-sale.mp4", permanent: false },
+      /* the short address of the New Year Sale page that opens with its film over the whole window, as "/bd" did
+         for Boxing Day: closing the film shows the page (user, 2027-01-01) */
+      { source: "/ny", destination: "/new-year-sale?video=1", permanent: false },
       /* Boxing Day ended on Dec 31 (user, 2027-01-01): its address, and every older sale address above, opens the New Year Sale */
       { source: "/boxing-day", destination: "/new-year-sale", permanent: false },
       { source: "/privacy.html", destination: "/privacy", permanent: false },
