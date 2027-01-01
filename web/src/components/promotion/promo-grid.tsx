@@ -1,27 +1,76 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { OfferImg } from "@/components/specials/offer-photo";
-import type { Offer } from "@/components/specials/offers";
-import { SpecialIcon } from "@/components/specials/special-icon";
+import { IconHalfProvider, OfferTag, SaleNameProvider, useSaleTags } from "@/components/pricing/sale-tags";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { TwoTone } from "@/components/ui/two-tone";
 import { FINANCING_URL } from "@/config/specials";
 import { useReveal } from "@/hooks/use-reveal";
 import { scrollToY } from "@/lib/smooth-scroll";
-import { DealPill } from "@/components/specials/deal-pill";
+import { withBase } from "@/lib/base-path";
+import { money } from "@/lib/cart";
+import type { PromoCard, PromoSection } from "@/lib/promo-sections";
 import { GiftTag, useBoxingLive } from "@/components/pricing/gift-tag";
 
-const FILTERS = ["All", "Face", "Body"] as const;
-type Filter = (typeof FILTERS)[number];
+/** One treatment: its photo with the year's seal, its category, its offer beside the gift as on the Pricing page, and its price. */
+function PromoCardItem({ card: c }: { card: PromoCard }) {
+  const live = useBoxingLive();
+  const sale = useSaleTags();
+  /* the seal stands only on what is on offer */
+  const seal = live && (!!c.offer || c.gift || c.was > 0);
+  return (
+    <li className="min-w-0">
+      <article className="pmx promo-card group">
+        <div className="pmx-photo">
+          {/* eslint-disable-next-line @next/next/no-img-element -- the site's own photo, already sized */}
+          <img src={withBase(c.photo)} alt="" loading="lazy" decoding="async" />
+          {seal && (
+            <span className="pmx-seal" aria-label="2027 sale">
+              <b aria-hidden="true">2027</b>
+              <i aria-hidden="true">Sale</i>
+            </span>
+          )}
+        </div>
+        <div className="pmx-body">
+          <p className="pmx-cat">{c.category}</p>
+          <h4 className="pmx-name font-aeonik">{c.name}</h4>
+          {c.text && <p className="pmx-text">{c.text}</p>}
+          <p className="pmx-tags">
+            <OfferTag offer={c.offer} badge={c.badge} coded={c.coded} small />
+            {c.gift && <GiftTag where={`selected ${c.name} packages`} still />}
+          </p>
+          <div className="pmx-foot">
+            <p className="pmx-price">
+              <span>From</span>
+              {!!sale && c.was > 0 && (
+                <s>
+                  <span className="sr-only">Regular price </span>
+                  {money(c.was)}
+                </s>
+              )}
+              <b className="font-aeonik">{money(c.from)}</b>
+              {c.unit && <small>{c.unit}</small>}
+            </p>
+            <Button href={c.href} v="ink" sm className="btn-buy" aria-label={`Buy ${c.name}`}>
+              Buy now
+            </Button>
+          </div>
+        </div>
+      </article>
+    </li>
+  );
+}
 
-/** All current offers: every special as a card, filtered by Face or Body. */
-export function PromoGrid({ offers }: { offers: Offer[] }) {
+/**
+ * All current offers (user, 2027-01-01): every treatment of the price list in clear groups, four cards to a row, with a
+ * button for each group.
+ */
+export function PromoGrid({ sections }: { sections: PromoSection[] }) {
   const section = useRef<HTMLElement>(null);
   useReveal(section);
-  const [pick, setPick] = useState<Filter>("All");
-  /* Boxing Day (user, 2026-12-27): green and gold cards and the gift mark on the sale's days */
+  const [pick, setPick] = useState("all");
+  /* blue and gold cards on the sale's days (styles/sale-bf.css) */
   const boxing = useBoxingLive();
 
   /* A visit to "#offers" (the wheel's button from another page, a link in a message): the offers arrive
@@ -52,9 +101,11 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
       window.removeEventListener("keydown", stop);
     };
   }, []);
-  const list = pick === "All" ? offers : offers.filter((s) => s.area === pick);
+  const list = sections.filter((s) => pick === "all" || s.id === pick);
 
   return (
+    <SaleNameProvider shown={false}>
+    <IconHalfProvider shown>
     <section ref={section} aria-labelledby="offers" className={`relative z-10 bg-ndm-paper px-[var(--gx)] py-[clamp(72px,8vw,128px)] ${boxing ? "is-boxing" : ""}`}>
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
         <div>
@@ -77,65 +128,36 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
           <p className="rv max-w-[44ch] font-inter text-[16px] leading-[1.6] text-ndm-muted" style={{ transitionDelay: ".1s" }}>
             Professional service, exclusive pricing, and financing that fits your lifestyle.
           </p>
-          <div className="rv mt-4 flex gap-2" role="group" aria-label="Filter offers" style={{ transitionDelay: ".14s" }}>
-            {FILTERS.map((f) => (
+          <div className="rv mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter offers" style={{ transitionDelay: ".14s" }}>
+            {[{ id: "all", name: "All" }, ...sections].map((f) => (
               <button
-                key={f}
+                key={f.id}
                 type="button"
-                onClick={() => setPick(f)}
-                aria-pressed={pick === f}
-                className={`h-9 rounded-full border px-4 font-inter text-[13.5px] transition-colors ${pick === f ? "border-ndm-ink bg-ndm-ink text-white" : "border-ndm-ink/15 text-ndm-ink hover:border-ndm-ink"}`}
+                onClick={() => setPick(f.id)}
+                aria-pressed={pick === f.id}
+                className={`h-9 rounded-full border px-4 font-inter text-[13.5px] transition-colors ${pick === f.id ? "border-ndm-deep bg-ndm-deep text-white" : "border-ndm-ink/15 text-ndm-ink hover:border-ndm-ink"}`}
               >
-                {f}
+                {f.name}
               </button>
             ))}
           </div>
         </div>
       </div>
-      <ul key={pick} role="list" className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
-        {list.map((s, i) => (
-          <li key={s.id} className="promo-in min-w-0" style={{ animationDelay: `${0.05 * i}s` }}>
-            <article className="promo-card group relative flex h-full flex-col overflow-hidden rounded-[22px] p-3 pb-6">
-              <span aria-hidden="true" className="sw-ring pointer-events-none absolute -right-20 -bottom-20 size-48 rounded-full" />
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-ndm-mist">
-                <OfferImg
-                  photo={s.photo}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] group-hover:scale-[1.05]"
-                  style={{ transitionTimingFunction: "var(--e-out)", objectPosition: s.position }}
-                />
-                {s.deal && <DealPill deal={s.deal} className="absolute top-3 left-3" />}
-                {boxing && s.gift && (
-                  <span className="absolute top-3 right-3">
-                    <GiftTag where={`selected ${s.name} packages`} still />
-                  </span>
-                )}
-              </div>
-              <div className="relative mt-5 flex items-center justify-between gap-2 px-3">
-                <span className="promo-badge grid size-12 shrink-0 place-items-center rounded-full">
-                  <SpecialIcon name={s.icon} />
-                </span>
-                <span className="promo-tag truncate rounded-full px-3 py-1.5 font-mont text-[10.5px] tracking-[.12em] uppercase">{s.tag}</span>
-              </div>
-              <h3 className="relative mt-5 px-3 font-aeonik text-[clamp(24px,2vw,28px)] leading-[1.1] font-normal tracking-[-0.025em] text-ndm-ink">{s.name}</h3>
-              <p className="relative mt-2 px-3 font-inter text-[15px] leading-[1.55] text-ndm-muted">{s.text}</p>
-              <div className="relative mt-auto flex items-end justify-between gap-3 px-3 pt-7">
-                <span>
-                  <span className="block font-inter text-[11px] tracking-[.18em] text-ndm-muted uppercase">From</span>
-                  <span className="mt-1 block font-aeonik text-[28px] leading-none tracking-[-0.035em] whitespace-nowrap text-ndm-deep">
-                    <span className="sw-cur">$</span>
-                    {s.price}
-                  </span>
-                  <span className="mt-1.5 block font-inter text-[12.5px] text-ndm-muted">{s.unit}</span>
-                </span>
-                <Button href={s.href} v="ink" sm className="btn-buy">
-                  Buy now
-                </Button>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+      {list.map((group) => (
+        <section key={group.id} aria-labelledby={`promo-${group.id}`} className="pmx-group">
+          <h3 id={`promo-${group.id}`} className="pmx-title font-aeonik">
+            {group.name}
+            <span>
+              {group.cards.length} {group.cards.length === 1 ? "treatment" : "treatments"}
+            </span>
+          </h3>
+          <ul role="list" className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4">
+            {group.cards.map((c) => (
+              <PromoCardItem key={c.id} card={c} />
+            ))}
+          </ul>
+        </section>
+      ))}
       <p className="rv mt-10 flex flex-col items-center justify-center gap-3 text-center font-inter text-[13px] tracking-[.16em] text-ndm-muted uppercase">
         Save on cosmetic treatment{" "}
         <span className="tracking-normal normal-case">
@@ -145,5 +167,7 @@ export function PromoGrid({ offers }: { offers: Offer[] }) {
         </span>
       </p>
     </section>
+    </IconHalfProvider>
+    </SaleNameProvider>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import { OfferImg } from "@/components/specials/offer-photo";
 import type { OfferPhoto } from "@/components/specials/offers";
+import { BeginWithYou } from "@/components/ui/begin-with-you";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { IconArrow } from "@/components/ui/icons";
@@ -10,7 +11,7 @@ import { FINANCING_URL } from "@/config/specials";
 import { useReveal } from "@/hooks/use-reveal";
 import { scrollToY } from "@/lib/smooth-scroll";
 import { byId } from "@/lib/dom";
-import { DealPill } from "@/components/specials/deal-pill";
+import { IconHalfProvider, OfferTag, SaleNameProvider } from "@/components/pricing/sale-tags";
 import { GiftTag, useBoxingLive } from "@/components/pricing/gift-tag";
 import { BF_SALE } from "@/config/black-friday";
 import { pagePath } from "@/lib/routes";
@@ -26,6 +27,9 @@ export interface WheelOffer {
   price: string;
   unit: string;
   deal: string;
+  /** The price list's own pill for the same rows, and whether the checkout code sits beside it. */
+  badge: string[];
+  coded: boolean;
   /** A package of it includes the Boxing Day gift. */
   gift?: boolean;
   href: string;
@@ -63,7 +67,17 @@ interface SpecialsWheelProps {
  * keys or a click on a side card turn it. The cards wait off screen and sweep onto the arc the first
  * time the wheel scrolls into view.
  */
-export function SpecialsWheel({ offers, level: Heading, offersHref, children }: SpecialsWheelProps) {
+export function SpecialsWheel(props: SpecialsWheelProps) {
+  return (
+    <SaleNameProvider shown={false}>
+      <IconHalfProvider shown>
+        <Wheel {...props} />
+      </IconHalfProvider>
+    </SaleNameProvider>
+  );
+}
+
+function Wheel({ offers, level: Heading, offersHref, children }: SpecialsWheelProps) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
@@ -168,13 +182,19 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
         <div className="flex min-h-[100svh] flex-col justify-center pt-[clamp(140px,17vh,176px)] pb-[clamp(20px,4vh,44px)]">
           {Heading !== "h1" && (
             <div className="rv mb-4 text-center">
-              <Eyebrow>{boxing ? `${BF_SALE.name} · ${BF_SALE.when}` : "Monthly specials"}</Eyebrow>
+              <Eyebrow>{boxing ? BF_SALE.when : "Monthly specials"}</Eyebrow>
             </div>
           )}
           {/* as a page header (Promotion) the title keeps clear of the breadcrumb above it (user, 2026-11-20) */}
           <Heading id="specials" className={`rv sw-title mx-auto px-4 ${Heading === "h1" ? "mt-[clamp(36px,7vh,72px)]" : ""} text-center font-aeonik text-[clamp(23px,4.2vw,60px)] leading-[1.06] font-normal tracking-[-0.035em] whitespace-nowrap`}>
-            <span className="text-ndm-ink">{boxing ? `Exclusive ${BF_SALE.name}` : "Exclusive monthly"}</span> <span className="tt-strong text-ndm-deep">specials</span>
+            <span className="text-ndm-ink">{boxing ? "The January Edit" : "Exclusive monthly"}</span> <span className="tt-strong text-ndm-deep">specials</span>
           </Heading>
+          {/* the Promotion page's header only: inside the home page the line already stands in its own header */}
+          {boxing && Heading === "h1" && (
+            <p className="mt-3 text-center text-[clamp(16px,1.5vw,22px)]">
+              <BeginWithYou light />
+            </p>
+          )}
 
           <div
             ref={stage}
@@ -231,11 +251,8 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
                       <span className="sw-photo block shrink-0 overflow-hidden rounded-full" style={{ width: 52 * k, height: 52 * k }}>
                         <OfferImg photo={s.photo} sizes="64px" className="h-full w-full object-cover" style={{ objectPosition: s.position }} />
                       </span>
-                      {boxing && s.gift ? (
-                        <GiftTag where={`selected ${s.name} packages`} still />
-                      ) : (
-                        <span className={`sw-tag truncate rounded-full px-3 py-1.5 font-mont text-[10.5px] tracking-[.12em] uppercase ${i === 0 ? "is-feature" : ""}`}>{i === 0 ? "Featured" : s.tag}</span>
-                      )}
+                      {/* always the treatment's category (user, 2027-01-01) */}
+                      <span className="sw-tag sw-cat rounded-[14px] px-3 py-1.5 text-center font-mont text-[10px] leading-[1.25] tracking-[.08em] uppercase">{s.tag}</span>
                     </span>
                     <h3 className="sw-title flex items-center justify-center text-center font-aeonik leading-[1.04] font-normal tracking-[-0.03em]" style={{ fontSize: 34 * k, minHeight: 34 * k * 2.15, marginTop: tight ? 8 : `max(12px, min(1.5vw, ${(20 * k).toFixed(1)}px))` }}>
                       {s.name}
@@ -244,11 +261,15 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
                         the gaps shrink with it (`tight`), which leaves clear space between a two-line title and the tag, and
                         the button keeps its height (it used to be squeezed flat) */}
                     <span className="flex min-h-0 flex-1 flex-col items-center justify-center text-center">
-                      {s.deal && (
-                        <DealPill deal={s.deal} small={tight} className="shrink-0" style={{ marginTop: tight ? 10 : 0, marginBottom: tight ? 6 * k : 12 }} />
+                      {/* the offer and the gift side by side, in the Pricing page's own tags */}
+                      {(s.deal || (boxing && s.gift)) && (
+                        <span className={`sw-tags ${tight ? "is-tight" : ""}`} style={{ marginTop: tight ? 5 : 0, marginBottom: tight ? 4 * k : 12 }}>
+                          <OfferTag offer={s.deal} badge={s.badge} coded={s.coded} small />
+                          {s.gift && <GiftTag where={`selected ${s.name} packages`} still />}
+                        </span>
                       )}
                       <span className={`sw-muted font-inter text-[11px] tracking-[.18em] uppercase ${tight ? "leading-none" : ""}`}>From</span>
-                      <span className={`sw-price font-aeonik leading-none ${tight ? "" : "mt-1"} tracking-[-0.035em] whitespace-nowrap`} style={{ fontSize: 30 * k }}>
+                      <span className={`sw-price font-aeonik leading-none ${tight ? "mt-[3px]" : "mt-1"} tracking-[-0.035em] whitespace-nowrap`} style={{ fontSize: 30 * k }}>
                         <span className="sw-cur">$</span>
                         {s.price}
                       </span>
@@ -276,7 +297,7 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
 
           <div className="relative flex flex-col items-center gap-5 px-5">
             <p className="sw-title flex flex-col items-center justify-center gap-3 text-center font-mont text-[12px] tracking-[.16em] uppercase md:text-[13px]">
-              <span>{boxing ? (BF_SALE.ends ? `$512 free gift with selected packages, until ${BF_SALE.ends.replace(/ at .*/, "")}` : `${BF_SALE.off} on ${BF_SALE.offOn}, and a $512 free gift`) : "Save on cosmetic treatment"}</span>
+              <span>{boxing ? (BF_SALE.ends ? `$512 free gift with selected packages, until ${BF_SALE.ends.replace(/ at .*/, "")}` : "Buy 1 get 1 free, or a free $512 gift, with selected packages") : "Save on cosmetic treatment"}</span>
               <span className="tracking-normal normal-case">
                 <Button href={FINANCING_URL} v="line" sm>
                   Apply for financing now
@@ -289,7 +310,7 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
               </button>
               {boxing && offersHref !== "#offers" ? (
                 <Button href={pagePath(BF_SALE.page)} v="ink">
-                  See {BF_SALE.name} offers
+                  See the January deals
                 </Button>
               ) : (
                 <Button href={offersHref} v="ink" onClick={viewAll}>

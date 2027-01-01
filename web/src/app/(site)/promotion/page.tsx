@@ -15,7 +15,7 @@ import { PromoVideo } from "@/components/promotion/promo-video";
 import { JsonLd } from "@/components/ui/json-ld";
 import { videosAt } from "@/config/videos";
 import { shareTags, videoObjects } from "@/lib/seo";
-import { getOffers } from "@/lib/offers";
+import { getPromoSections } from "@/lib/promo-sections";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -38,9 +38,9 @@ const VIDEOS = videosAt("/promotion");
  * next visit, instead of showing offers it cannot vouch for.
  */
 async function OfferSections() {
-  let offers;
+  let sections;
   try {
-    offers = await getOffers();
+    sections = await getPromoSections();
   } catch (error) {
     unstable_rethrow(error);
     console.error("[offers] the current offers could not be read from WooCommerce:", error instanceof Error ? error.message : error);
@@ -52,7 +52,7 @@ async function OfferSections() {
       </>
     );
   }
-  if (!offers.length)
+  if (!sections.length)
     return (
       <>
         <PromoNotice state="empty" />
@@ -63,12 +63,12 @@ async function OfferSections() {
     <>
       <Specials level="h1" offersOnPage />
       <PromoVideo videos={VIDEOS} />
-      <PromoGrid offers={offers} />
+      <PromoGrid sections={sections} />
     </>
   );
 }
 
-/** Promotions: the offers wheel as the page header, every current offer as a card, then the shared closing sections. */
+/** Promotions: the offers wheel as the page header, every treatment of the price list as a card, in groups, then the shared closing sections. */
 export default function PromotionPage() {
   return (
     <main id="main" data-shell="inner" className="seamless">
