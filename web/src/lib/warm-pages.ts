@@ -1,6 +1,7 @@
 import "server-only";
 import { APTOS_SLUG } from "@/config/aptos";
 import { withBase } from "@/lib/base-path";
+import { NEW_YEAR_PATH } from "@/config/new-year";
 import { productPath, SHOP_PAGE } from "@/config/shop";
 import { GUIDE_SLUGS } from "@/lib/guide-links";
 import { articlePath, BLOG_FOLDER, CONCERN_FOLDER, concernPath, procedurePath } from "@/lib/post-paths";
@@ -17,14 +18,13 @@ import type { WPProcedureSummary } from "@/types/procedure";
  * open (user, 2027-01-01), so neither a visitor nor an editor checking a save meets an old copy once the round
  * is through. The order is the order of importance: a later save stops the round wherever it is.
  */
-const FIRST_PAGES = ["/", "/pricing", "/promotion", "/procedures", `/${CONCERN_FOLDER}`, `/${APTOS_SLUG}`];
+const FIRST_PAGES = ["/", "/pricing", "/promotion", NEW_YEAR_PATH /* the sale page of the day: its list is WooCommerce's */, "/procedures", `/${CONCERN_FOLDER}`, `/${APTOS_SLUG}`];
 /** The pages after the concerns and procedures. The category guides join by themselves once they are switched on. */
 const OTHER_PAGES = [
   "/about",
   "/before-after",
   `/${BLOG_FOLDER}`,
   ...GUIDE_SLUGS.map((slug) => `/${slug}`),
-  "/boxing-day",
   "/online-booking",
   "/privacy",
   "/terms",
