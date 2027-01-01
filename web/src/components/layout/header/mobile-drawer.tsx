@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
 import { categoryOf, itemExternal, itemLink, itemSection, MenuEntry, menuEntryLink } from "@/components/layout/header/menu-items";
 import { Button } from "@/components/ui/button";
@@ -73,7 +74,8 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
   /* the category that holds the open page starts open, and opens again when the page changes */
   const menuLink = useMenuLink();
   const isHere = useIsHere();
-  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink))) ?? null;
+  const pathname = usePathname();
+  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink)), pathname) ?? null;
   const [cat, setCat] = useState<string | null>(hereCat);
   const [seenCat, setSeenCat] = useState(hereCat);
   if (seenCat !== hereCat) {
@@ -82,7 +84,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
   }
   const postSection = usePostSection();
   const articleSection = useArticleSection();
-  const section: NavSectionId | undefined = current ? PAGE_SECTION[current] : (postSection ?? articleSection);
+  const section: NavSectionId | undefined = current ? PAGE_SECTION[current] : (postSection ?? articleSection ?? (guidePath(pathname.replace(/^\/|\/$/g, "")) ? "procedures" : undefined));
   const toggle = (s: Section) => setSec(sec === s ? null : s);
   const close = useEffectEvent(onClose);
 
@@ -131,7 +133,10 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                       {categories.map((c) => (
                         <li key={c.id} className="border-t border-ndm-line/70">
                           <button type="button" onClick={() => setCat(cat === c.id ? null : c.id)} aria-expanded={cat === c.id} className="flex w-full items-center justify-between py-3 font-mont text-[15px]">
-                            {c.label}
+                            <span className="flex items-center gap-2">
+                              {c.label}
+                              {c.id === hereCat && <i aria-hidden="true" className="ndm-beat size-1.5 rounded-full bg-ndm-blue shadow-[0_0_0_3px_rgb(var(--site-mid-rgb)/.18)]" />}
+                            </span>
                             <span className="text-[18px] leading-none text-ndm-muted">{cat === c.id ? "–" : "+"}</span>
                           </button>
                           {cat === c.id && guidePath(c.id) && (
@@ -156,10 +161,9 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
               );
             }
             if (item.kind === "concerns") {
-              /* as in the prototype, the Concerns row is never marked */
               return (
                 <div key={key}>
-                  <SectionRow onClick={() => toggle("concerns")} expanded={sec === "concerns"}>
+                  <SectionRow onClick={() => toggle("concerns")} expanded={sec === "concerns"} here={itemHere}>
                     {item.label}
                   </SectionRow>
                   {sec === "concerns" && (
