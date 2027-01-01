@@ -10,6 +10,8 @@ import { getPricingTree, getPromotions } from "@/lib/wordpress";
  * The Promotion page's cards (user, 2027-01-01): every treatment of the price list, in clear groups, four to a row.
  * Treatments that are the same one on another area ("Micro Laser Peel", face to large area) share one card that names the
  * areas. Names, prices, offers and the gift are the Pricing page's own; nothing is typed here but the groups and photos.
+ * A card's photo is the treatment's own product image in WooCommerce when it has one (user, 2027-01-01), so a photo is
+ * changed there; the photos below stand in for treatments without one. Prescription products keep the plain clinic photo.
  */
 
 export interface PromoCard {
@@ -20,6 +22,8 @@ export interface PromoCard {
   /** The areas a shared card covers, or the treatment's own short line. */
   text: string;
   photo: string;
+  /** The sizes WordPress holds of a photo that is the treatment's product image; empty for one of the site's own photos. */
+  photoSet: string;
   /** Lowest price, its unit and the regular price it is cut from (0 without one). */
   from: number;
   unit: string;
@@ -146,12 +150,15 @@ export async function getPromoSections(): Promise<PromoSection[]> {
       const lead = items.find((it) => it.badge.length === 2) ?? [...items].sort((a, b) => parseInt(b.badge[0] ?? "0") - parseInt(a.badge[0] ?? "0"))[0];
       const words = `${p.name} ${c.name}`.toLowerCase();
       const rx = /botox|dysport|hyperhidrosis|latisse/.test(words);
+      /* the treatment's own photo in WooCommerce; a card of several treatments takes the first that has one */
+      const own = rx ? undefined : items.map((it) => photos.items[it.id]).find(Boolean);
       section.cards.push({
         id: `${c.id}-${items[0].id}`,
         name: p.name.replace(/^Laser Hair Removal, /, ""),
         category: c.name,
         text: p.areas.length ? listed(p.areas) : rx ? "" : items[0].note || texts.get(items[0].id) || "",
-        photo: PHOTOS.find(([re]) => re.test(words))?.[1] ?? photos.heroes[c.id],
+        photo: own?.src ?? PHOTOS.find(([re]) => re.test(words))?.[1] ?? photos.heroes[c.id],
+        photoSet: own?.srcSet ?? "",
         from: low.from,
         unit: low.fromUnit,
         was: low.fromSource?.was ?? 0,

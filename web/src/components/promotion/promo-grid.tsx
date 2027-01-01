@@ -23,8 +23,8 @@ function PromoCardItem({ card: c }: { card: PromoCard }) {
     <li className="min-w-0">
       <article className="pmx promo-card group">
         <div className="pmx-photo">
-          {/* eslint-disable-next-line @next/next/no-img-element -- the site's own photo, already sized */}
-          <img src={withBase(c.photo)} alt="" loading="lazy" decoding="async" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- the treatment's product image from WooCommerce in WordPress's own sizes, else the site's own photo, already sized */}
+          <img src={withBase(c.photo)} srcSet={c.photoSet || undefined} sizes={c.photoSet ? "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" : undefined} alt="" loading="lazy" decoding="async" />
           {seal && (
             <span className="pmx-seal" aria-label="2027 sale">
               <b aria-hidden="true">2027</b>
