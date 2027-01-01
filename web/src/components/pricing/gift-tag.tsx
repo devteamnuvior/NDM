@@ -22,9 +22,9 @@ export function useBoxingLive() {
 
 /**
  * The Boxing Day gift on a package of the price list (user, 2026-12-24): "+ $512 FREE · See gift", a link to the
- * gift on the Boxing Day page. Shown only on the sale's days.
+ * gift on the Boxing Day page. Shown only on the sale's days. On the sale page itself `onClick` opens its gift pop-up.
  */
-export function GiftTag({ where, still }: { where: string; still?: boolean }) {
+export function GiftTag({ where, still, onClick }: { where: string; still?: boolean; onClick?: () => void }) {
   if (!useBoxingLive()) return null;
   /* on a heading the whole row is a button that opens the list, so the tag is words only, not a link */
   if (still)
@@ -35,12 +35,24 @@ export function GiftTag({ where, still }: { where: string; still?: boolean }) {
         </span>
       </span>
     );
-  return (
-    <a href={withBase(`${pagePath(BF_SALE.page)}#gift`)} className="bxg" aria-label={`$512 free gift with ${where}: an Exosome treatment in clinic and 2 home care gifts. See the gift`}>
+  const label = `$512 free gift with ${where}: an Exosome treatment in clinic and 2 home care gifts. See the gift`;
+  const words = (
+    <>
       <span className="bxg-a">
         <GiftGlyph size={13} />+ $512 FREE
       </span>
       <span className="bxg-b">See gift</span>
+    </>
+  );
+  if (onClick)
+    return (
+      <button type="button" aria-haspopup="dialog" onClick={onClick} className="bxg" aria-label={label}>
+        {words}
+      </button>
+    );
+  return (
+    <a href={withBase(`${pagePath(BF_SALE.page)}#gift`)} className="bxg" aria-label={label}>
+      {words}
     </a>
   );
 }

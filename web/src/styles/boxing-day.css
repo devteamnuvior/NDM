@@ -99,6 +99,9 @@ html.vbx .bx-num.v2-gold{background:linear-gradient(100deg,#fff 0%,#F1E4C6 22%,#
 .bx-wh.is-g .bx-wt{grid-row:1;align-self:start;margin-top:-3px}
 .bx-wt::before,.bx-wt::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.6px;background:var(--bx-ink);transform:translate(-50%,-50%)}
 .bx-wt::after{transform:translate(-50%,-50%) rotate(90deg)}
+/* phones, New Year Sale: a category opens as its own view */
+.bx-wt.is-view{display:grid;place-items:center;color:var(--bx-ink)}
+.bx-wt.is-view::before,.bx-wt.is-view::after{content:none}
 .bx-wt[aria-expanded="true"]{background:var(--bx-acc);border-color:var(--bx-acc)}
 .bx-wt[aria-expanded="true"]::before{background:#fff}
 .bx-wt[aria-expanded="true"]::after{display:none}

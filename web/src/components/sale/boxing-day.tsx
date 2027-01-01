@@ -21,14 +21,22 @@ import { CartPill } from "@/components/cart/cart-pill";
 import { QtyControl } from "@/components/cart/qty-control";
 import { BeginWithYou } from "@/components/ui/begin-with-you";
 import { JumpMenu } from "@/components/pricing/jump-menu";
-import { IconSearch } from "@/components/ui/icons";
+import { SaleTagsProvider, type SaleTagsValue } from "@/components/pricing/sale-tags";
+import { IconArrow, IconSearch } from "@/components/ui/icons";
+import { useMedia } from "@/hooks/use-media";
 import { priceJumpOffset } from "@/lib/price-jump";
 import { cartKey, checkCart } from "@/lib/cart";
 import { byId } from "@/lib/dom";
+import { groupId, treatmentId } from "@/lib/new-year";
+import type { ShopPhotos } from "@/lib/price-shop";
+import type { PriceCategoryView } from "@/lib/pricing-view";
 import { lockScroll } from "@/lib/scroll-lock";
+import { OPEN_CART_EVENT } from "@/lib/site-events";
 import { optimized, optimizedSrcSet } from "@/lib/optimized-image";
 import { scrollToY } from "@/lib/smooth-scroll";
 
+/** A category as its own view on phones, the Pricing page's own (user, 2027-01-01). */
+const CategoryView = dynamic(() => import("@/components/pricing/category-view").then((m) => m.CategoryView), { ssr: false });
 const CartDrawer = dynamic(() => import("@/components/cart/cart-drawer").then((m) => m.CartDrawer), { ssr: false });
 
 /** The clinic from the street, the Holiday Sale hero's photo. */
@@ -51,6 +59,12 @@ export interface BoxSale {
   lead: "percent" | "bogo";
   /** Two fireworks behind the header's words. */
   pictures?: { gold: string; blue: string };
+}
+/** What a category's own view on phones is drawn from; a list without it (Boxing Day's typed copy) folds open everywhere. */
+export interface BoxShop {
+  categories: PriceCategoryView[];
+  photos: ShopPhotos;
+  tags: SaleTagsValue;
 }
 const BOXING: BoxSale = { name: "Boxing Day", words: BOXING_DAY, dates: BOXING_DATES, hero: BOXING_HERO, film: BOXING_FILM, lead: "percent" };
 const SaleCtx = createContext<BoxSale>(BOXING);
@@ -354,7 +368,7 @@ function Package({ o, path, cat, line: found, onGift }: { o: BoxOpt; path: strin
   );
 }
 
-function Head({ level, d, count, low, open, toggle, onGift }: { level: "g" | "i"; d: BoxGroup | BoxItem; count?: string; low?: string; open: boolean; toggle: () => void; onGift: () => void }) {
+function Head({ level, d, count, low, open, toggle, onGift, view = false }: { /** A tap opens the category's own view: an arrow in place of the plus. */ view?: boolean; level: "g" | "i"; d: BoxGroup | BoxItem; count?: string; low?: string; open: boolean; toggle: () => void; onGift: () => void }) {
   const Name = level === "g" ? "h3" : "h4";
   return (
     <div className={`bx-wh is-${level}`} onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) toggle(); }}>
@@ -362,12 +376,16 @@ function Head({ level, d, count, low, open, toggle, onGift }: { level: "g" | "i"
       <Name className="bx-nm">{d.name}</Name>
       {"sub" in d && d.sub && <span className="bx-sb2">{d.sub}</span>}
       <div className="bx-mt">{d.gift ? <span className="g8-two"><Badge a={d.a} b={d.b} gift /><GiftTag where="selected packages" onClick={onGift} /></span> : <Badge a={d.a} b={d.b} />}<Price was={d.was} now={d.now} unit={d.unit} low={low} /></div>
-      <button type="button" aria-expanded={open} aria-label={`Show or hide ${d.name}`} onClick={toggle} className="bx-wt" />
+      {view ? (
+        <button type="button" aria-haspopup="dialog" aria-label={`Open ${d.name}`} onClick={toggle} className="bx-wt is-view"><IconArrow size={14} /></button>
+      ) : (
+        <button type="button" aria-expanded={open} aria-label={`Show or hide ${d.name}`} onClick={toggle} className="bx-wt" />
+      )}
     </div>
   );
 }
 
-function PriceList({ groups, opened, flip, show, onGift }: { groups: BoxGroup[]; opened: Set<string>; flip: (id: string) => void; show: (id: string) => void; onGift: (from: GiftFrom) => void }) {
+function PriceList({ groups, opened, flip, show, onGift, onView }: { /** Phones: a category opens as its own view, on the treatment a search found. */ onView?: (id: string, item?: string) => void; groups: BoxGroup[]; opened: Set<string>; flip: (id: string) => void; show: (id: string) => void; onGift: (from: GiftFrom) => void }) {
   const sale = useSale();
   const w = sale.words.list;
   const all: GiftFrom = { head: true, label: `selected ${sale.name} packages` };
@@ -393,7 +411,8 @@ function PriceList({ groups, opened, flip, show, onGift }: { groups: BoxGroup[];
   const total = groups.reduce((n, g) => n + (g.items.length || 1), 0);
   const shown = found ? found.map((r) => r.g) : groups;
   const jump = (id: string) => {
-    show(id);
+    if (onView) onView(id);
+    else show(id);
     requestAnimationFrame(() => {
       const el = byId(id);
       if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - priceJumpOffset());
@@ -437,11 +456,11 @@ function PriceList({ groups, opened, flip, show, onGift }: { groups: BoxGroup[];
         {!found && groups.length > 0 && <JumpMenu categories={groups.map((g) => ({ id: g.id, name: g.name, from: g.now, fromUnit: g.unit ? ` ${g.unit.trim()}` : "" }))} onPick={jump} reveal={false} />}
         <ul role="list" className="bx-wl">
           {shown.map((g) => {
-            const on = q ? !shut.has(g.id) : opened.has(g.id);
-            const toggle = () => (q ? setShut((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; }) : flip(g.id));
+            const on = !onView && (q ? !shut.has(g.id) : opened.has(g.id));
+            const toggle = () => onView ? onView(g.id, q ? (g.items.find((t) => t.name.toLowerCase().includes(q)) ?? g.items[0])?.id : undefined) : (q ? setShut((s) => { const n = new Set(s); if (n.has(g.id)) n.delete(g.id); else n.add(g.id); return n; }) : flip(g.id));
             return (
               <li key={g.id} id={g.id} className={`bx-wg${on ? " is-open" : ""}`}>
-                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={toggle} onGift={() => onGift({ ...all, group: g.id })} />
+                <Head level="g" d={g} count={g.count} low={g.low} view={!!onView} open={on} toggle={toggle} onGift={() => onGift({ ...all, group: g.id })} />
                 {on && (
                   <div className="bx-wn">
                     {g.items.map((t) => {
@@ -514,7 +533,8 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
   useEffect(() => { goRef.current = go; atRef.current = at; });
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      /* marked as handled, so a category's view under this pop-up stays open */
+      if (e.key === "Escape") { e.preventDefault(); close(); }
       if (e.key === "ArrowRight") { e.preventDefault(); goRef.current(atRef.current + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); goRef.current(atRef.current - 1); }
     };
@@ -558,7 +578,7 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
 
 /* ------------------------------------------------------------------ the page */
 
-export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[]; best: number; sale?: BoxSale }) {
+export function BoxingDay({ groups, best, sale = BOXING, shop }: { groups: BoxGroup[]; best: number; sale?: BoxSale; shop?: BoxShop }) {
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [gift, setGift] = useState<GiftFrom | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -568,11 +588,35 @@ export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[];
     return () => lockScroll(false);
   }, [cartOpen]);
 
+  /* phones: the category open as its own view, and the treatment it starts on */
+  const phone = useMedia("(max-width:767px)");
+  const [view, setView] = useState<{ id: string; first?: number } | null>(null);
+  const shown = view && shop?.categories.find((c) => groupId(c.id) === view.id);
+  const openView = (id: string, item?: string) => {
+    const c = shop?.categories.find((x) => groupId(x.id) === id);
+    const first = item && c ? c.items.findIndex((it) => treatmentId(c.id, it.id) === item) : -1;
+    setView({ id, first: first >= 0 ? first : undefined });
+  };
+  const openCart = () => {
+    setCartUsed(true);
+    setCartOpen(true);
+  };
+  /* "View cart" at the foot of a category's view */
+  useEffect(() => {
+    const on = () => {
+      setCartUsed(true);
+      setCartOpen(true);
+    };
+    window.addEventListener(OPEN_CART_EVENT, on);
+    return () => window.removeEventListener(OPEN_CART_EVENT, on);
+  }, []);
+
   const flip = (id: string) => setOpened((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   const show = (id: string) => setOpened((s) => (s.has(id) ? s : new Set([...s, id])));
   /* "See the packages": opens the category or treatment the sheet was opened from, else goes to the list */
   const see = () => {
     const from = gift;
+    if (from?.group && shop && phone) return openView(from.group, from.item);
     if (from?.group) setOpened((s) => new Set([...s, from.group!, ...(from.item ? [from.item] : [])]));
     const el = (from?.item && byId(from.item)) || (from?.group && byId(from.group)) || null;
     if (el) requestAnimationFrame(() => scrollToY(el.getBoundingClientRect().top + window.scrollY - 76));
@@ -588,13 +632,18 @@ export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[];
         <Hero best={best} />
         <GiftSection />
         <Clinic />
-        <PriceList groups={groups} opened={opened} flip={flip} show={show} onGift={setGift} />
+        <PriceList groups={groups} opened={opened} flip={flip} show={show} onGift={setGift} onView={shop && phone ? openView : undefined} />
       </main>
       <Footer />
       <GiftBar onClick={() => setGift({ head: true, label: `selected ${sale.name} packages` })} />
       {/* the site's floating cart bar and the cart panel it opens from the right, as on the Pricing page (user, 2026-12-24) */}
       {cartUsed && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell="boxing" />}
-      <CartPill onOpen={() => { setCartUsed(true); setCartOpen(true); }} hidden={!!gift || cartOpen} />
+      <CartPill onOpen={openCart} hidden={!!gift || cartOpen || !!shown} />
+      {shop && shown && (
+        <SaleTagsProvider value={shop.tags}>
+          <CategoryView key={shown.id} cat={shown} photos={shop.photos} sale={null} first={view?.first} onClose={() => setView(null)} onGift={(label, price) => setGift({ head: false, label, price })} />
+        </SaleTagsProvider>
+      )}
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
       <FilmFirst />
     </Words.Provider>

@@ -5,7 +5,9 @@ import { BF_SALE } from "@/config/black-friday";
 import { NEW_YEAR_DATES, NEW_YEAR_HERO, NEW_YEAR_PATH, NEW_YEAR_SALE } from "@/config/new-year";
 import { NEW_YEAR_PICTURES } from "@/config/new-year-pictures";
 import { PRICE_NAMES } from "@/config/price-names";
+import { getCampaign, saleTagsOf } from "@/lib/campaign";
 import { newYearGroups } from "@/lib/new-year";
+import { shopPhotos } from "@/lib/price-shop";
 import { buildPricingView } from "@/lib/pricing-view";
 import { withShownNames } from "@/lib/shown-names";
 import { absolute } from "@/lib/seo";
@@ -29,9 +31,10 @@ const SALE: BoxSale = { name: "January Edit", words: NEW_YEAR_SALE, dates: NEW_Y
 
 /** The page with its price list from WooCommerce; when WooCommerce cannot be reached the list says so and no price is shown. */
 async function Sale() {
-  const read = await settle(getPricingTree);
-  const groups = read.ok ? newYearGroups(withShownNames(buildPricingView(read.data, PRICE_NAMES)).categories) : [];
-  return <BoxingDay groups={groups} best={0} sale={SALE} />;
+  const [read, campaign] = await Promise.all([settle(getPricingTree), getCampaign()]);
+  if (!read.ok) return <BoxingDay groups={[]} best={0} sale={SALE} />;
+  const { categories } = withShownNames(buildPricingView(read.data, PRICE_NAMES));
+  return <BoxingDay groups={newYearGroups(categories)} best={0} sale={SALE} shop={{ categories, photos: shopPhotos(read.data), tags: saleTagsOf(campaign) }} />;
 }
 
 /** It has its own header and footer, so it sits outside the (site) layout. */

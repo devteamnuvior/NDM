@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { GiftTag } from "@/components/pricing/gift-tag";
 import { ExtraRow, OptionRow } from "@/components/pricing/option-row";
 import type { PriceListSale } from "@/components/pricing/price-list";
-import { OfferTag } from "@/components/pricing/sale-tags";
+import { IconHalfProvider, OfferTag, SaleNameProvider } from "@/components/pricing/sale-tags";
 import { IconArrow, IconBag, IconClose } from "@/components/ui/icons";
 import { useCart } from "@/hooks/use-cart";
 import { withBase, withBaseSrcSet } from "@/lib/base-path";
@@ -72,15 +72,17 @@ interface CategoryViewProps {
   /** The treatment shown first (a search result); else the first of the category. */
   first?: number;
   onClose: () => void;
+  /** The New Year Sale page: a package's gift tag opens that page's gift pop-up over this view, in place of a link to it. */
+  onGift?: (label: string, price: string) => void;
 }
 
 /**
- * One category of the price list as its own view (the Pricing page on phones): its photo with the name, offer and "from"
+ * One category of the price list as its own view (the Pricing and New Year Sale pages on phones): its photo with the name, offer and "from"
  * price, a few words about it, the way to choose one of its treatments (round photos where the treatments have
  * photos, text buttons where they do not), and that treatment's options, each with the add button.
  * A full screen on phones, a card over the page from 768px. Drawn at the end of <body>.
  */
-export function CategoryView({ cat, photos, sale, first, onClose }: CategoryViewProps) {
+export function CategoryView({ cat, photos, sale, first, onClose, onGift }: CategoryViewProps) {
   const cart = useCart();
   const title = useId();
   const plan = useMemo(() => shopPlan(cat, photos), [cat, photos]);
@@ -104,8 +106,8 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
     hold.observe(root, { attributes: true, attributeFilter: ["style"] });
     const t = setTimeout(() => back.current?.focus({ preventScroll: true }), 80);
     const onKey = (e: KeyboardEvent) => {
-      /* Escape closes the cart panel first when it is open over this view */
-      if (e.key === "Escape" && !byId("cart-title")?.closest('[aria-hidden="false"]')) close();
+      /* Escape closes the cart panel or the gift pop-up first when it is open over this view */
+      if (e.key === "Escape" && !byId("cart-title")?.closest('[aria-hidden="false"]') && !e.defaultPrevented) close();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -146,6 +148,9 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
   };
 
   return createPortal(
+    /* the offer pills read as the list's do: no sale name, a star half beside a one-part offer */
+    <SaleNameProvider shown={false}>
+    <IconHalfProvider shown>
     <div className="pcv" data-shell="inner" data-lenis-prevent="">
       <div className="pcv-veil" onClick={onClose} />
       <div role="dialog" aria-modal="true" aria-labelledby={title} className="pcv-sheet">
@@ -282,7 +287,7 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
                       codePercent={sale?.percent}
                       tag={o.tag}
                       unit={o.unit}
-                      gift={o.gift ? <GiftTag where={`${it.name}, ${o.label}`} /> : undefined}
+                      gift={o.gift ? <GiftTag where={`${it.name}, ${o.label}`} onClick={onGift && (() => onGift(`${it.name}, ${o.label}`, money(o.price)))} /> : undefined}
                       action={<PlusControl line={line} label={`${it.name}, ${o.label}`} />}
                     />
                   );
@@ -334,7 +339,9 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
           </div>
         )}
       </div>
-    </div>,
+    </div>
+    </IconHalfProvider>
+    </SaleNameProvider>,
     document.body,
   );
 }
