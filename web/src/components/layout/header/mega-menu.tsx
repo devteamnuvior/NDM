@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import clinicPhoto from "@/assets/images/clinic/clinic-2.jpg";
-import { useMenuLink } from "@/components/layout/concern-paths";
+import { useIsHere, useMenuLink } from "@/components/layout/concern-paths";
 import {
   categoryOf,
   MenuEntry,
@@ -23,7 +23,7 @@ import { withBase } from "@/lib/base-path";
 
 export interface MenuPanelProps {
   open: boolean;
-  /** The open page, to mark its link. */
+  /** The open page, when it is one of the route table's. The panels mark the open page's link themselves, by its address (`useIsHere`). */
   current?: PageId;
   /** Called when a link is followed, so the panel closes. */
   onLink: () => void;
@@ -45,14 +45,13 @@ function listItems(items: MenuLink[], own: string): MenuLink[] {
 function AptosLinks({
   items,
   own,
-  current,
   onLink,
 }: {
   items: MenuLink[];
   own: { label: string; to: ResolvedLink };
-  current?: PageId;
   onLink: () => void;
 }) {
+  const isHere = useIsHere();
   return (
     <div className="mt-4">
       <p className="mb-1 font-mont text-[11px] tracking-[.14em] text-ndm-muted uppercase">
@@ -63,7 +62,7 @@ function AptosLinks({
           <li key={`${ii}-${it.label}`}>
             <SiteLink
               to={menuEntryLink(it, resolveLabel)}
-              current={current}
+              here={isHere(menuEntryLink(it, resolveLabel))}
               onClick={onLink}
               className="menu-item group font-mont"
             >
@@ -75,7 +74,7 @@ function AptosLinks({
         <li>
           <SiteLink
             to={own.to}
-            current={current}
+            here={isHere(own.to)}
             onClick={onLink}
             className="menu-item group font-mont"
           >
@@ -146,14 +145,21 @@ function AptosCard({
 }
 
 /** Procedures: categories on the left, the open category's treatments, then the consultation photo card. */
-export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
+export function MegaMenu({ open, onLink, eager }: MenuPanelProps) {
   const { menu, header } = useSiteSettings();
   const categories = menu.procedures.categories;
-  const hereCat = categoryOf(categories, current);
-  const [act, setAct] = useState(hereCat ?? categories[0]?.id);
-  const cat = categories.find((c) => c.id === act) ?? categories[0];
   /* a procedure that has a page in WordPress (the post type "Procedures") links to it */
   const menuLink = useMenuLink();
+  const isHere = useIsHere();
+  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink)));
+  const [act, setAct] = useState(hereCat ?? categories[0]?.id);
+  /* the header stays through a move to another page: the panel then opens on that page's category */
+  const [seenCat, setSeenCat] = useState(hereCat);
+  if (seenCat !== hereCat) {
+    setSeenCat(hereCat);
+    if (hereCat) setAct(hereCat);
+  }
+  const cat = categories.find((c) => c.id === act) ?? categories[0];
   if (!cat) return null;
   /* the category's own link, else its guide ("/skin") */
   const guide = guidePath(cat.id);
@@ -260,7 +266,6 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                     ? contentLink(cat.link)
                     : resolveLabel(cat.label),
               }}
-              current={current}
               onLink={onLink}
             />
           ) : (
@@ -286,7 +291,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                         <MenuEntry
                           label={it.label}
                           to={menuEntryLink(it, menuLink)}
-                          current={current}
+                          here={isHere(menuEntryLink(it, menuLink))}
                           onClick={onLink}
                         />
                       </li>

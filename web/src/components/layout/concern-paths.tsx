@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, type ReactNode } from "react";
 import { realLink } from "@/lib/post-links";
 import { menuPost, type PostPath } from "@/lib/post-paths";
-import { resolveLabel, toSlug } from "@/lib/routes";
+import { pageFromPathname, resolveLabel, toSlug } from "@/lib/routes";
 import type { NavSectionId, ResolvedLink } from "@/types/navigation";
 
 export type { PostPath };
@@ -47,7 +47,25 @@ export function useMenuLink(prefer: "concerns" | "procedures" = "procedures"): (
     /* a label with no page of its own slug: the page the placeholder table names for it, else the list of procedures or concerns */
     if (!link.href.startsWith("#/")) return link;
     const href = realLink(link.href, { concerns, procedures }, prefer);
-    return { ...link, href, internal: href.startsWith("/") };
+    /* the page another name leads to ("Lip Fillers" -> lip augmentation) is a page; anything else is a list */
+    const list = !at(procedures, href) && !at(concerns, href);
+    return { ...link, href, internal: href.startsWith("/"), ...(list ? { list: true } : {}) };
+  };
+}
+
+/**
+ * Whether a menu link leads to the open page, for the menu's "you are here" dot: a page of the route
+ * table by its name (so every link into the About page counts there), any other page, such as a
+ * procedure or a concern from WordPress, by its address. A link to a part of a page ("/skin#cosmelan")
+ * and the list a label without a page falls back to are never the open page.
+ */
+export function useIsHere(): (to: ResolvedLink) => boolean {
+  const path = here(usePathname());
+  const page = pageFromPathname(path);
+  return (to) => {
+    if (to.list) return false;
+    if (to.page !== undefined && to.page === page) return true;
+    return to.href.startsWith("/") && !to.href.includes("#") && here(to.href) === path;
   };
 }
 

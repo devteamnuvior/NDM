@@ -5,7 +5,7 @@ import { categoryOf, itemExternal, itemLink, itemSection, MenuEntry, menuEntryLi
 import { Button } from "@/components/ui/button";
 import { IconArrow, IconChevron, IconClose, IconExternal } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
-import { useArticleSection, useMenuLink, usePostSection } from "@/components/layout/concern-paths";
+import { useArticleSection, useIsHere, useMenuLink, usePostSection } from "@/components/layout/concern-paths";
 import { useSiteSettings } from "@/components/layout/site-settings";
 import { PAGE_SECTION } from "@/config/navigation";
 import { ACTIONS, type PageId } from "@/config/routes";
@@ -50,11 +50,13 @@ function TopLink({ to, here, onClick, children }: { to: ResolvedLink; here: bool
   );
 }
 
-function SubLink({ entry, current, onClick, nowrap, prefer }: { entry: MenuLink; current?: PageId; onClick: () => void; nowrap?: boolean; prefer?: "concerns" }) {
+function SubLink({ entry, onClick, nowrap, prefer }: { entry: MenuLink; onClick: () => void; nowrap?: boolean; prefer?: "concerns" }) {
   const menuLink = useMenuLink(prefer);
-  if (!prefer && !nowrap) return <MenuEntry label={entry.label} to={menuEntryLink(entry, menuLink)} current={current} onClick={onClick} phone />;
+  const isHere = useIsHere();
+  const to = menuEntryLink(entry, menuLink);
+  if (!prefer && !nowrap) return <MenuEntry label={entry.label} to={to} here={isHere(to)} onClick={onClick} phone />;
   return (
-    <SiteLink to={menuEntryLink(entry, menuLink)} current={current} onClick={onClick} className="menu-item-m font-mont">
+    <SiteLink to={to} here={isHere(to)} onClick={onClick} className="menu-item-m font-mont">
       <span className={`min-w-0 ${nowrap ? "whitespace-nowrap" : ""}`}>{entry.label}</span>
       <IconArrow size={11} className="shrink-0 text-ndm-blue" />
     </SiteLink>
@@ -68,7 +70,16 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
   const site = useSiteSettings();
   const settings = site.header;
   const categories = site.menu.procedures.categories;
-  const [cat, setCat] = useState<string | null>(() => categoryOf(categories, current) ?? null);
+  /* the category that holds the open page starts open, and opens again when the page changes */
+  const menuLink = useMenuLink();
+  const isHere = useIsHere();
+  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink))) ?? null;
+  const [cat, setCat] = useState<string | null>(hereCat);
+  const [seenCat, setSeenCat] = useState(hereCat);
+  if (seenCat !== hereCat) {
+    setSeenCat(hereCat);
+    if (hereCat) setCat(hereCat);
+  }
   const postSection = usePostSection();
   const articleSection = useArticleSection();
   const section: NavSectionId | undefined = current ? PAGE_SECTION[current] : (postSection ?? articleSection);
@@ -125,7 +136,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                           </button>
                           {cat === c.id && guidePath(c.id) && (
                             <div className="pl-3">
-                              <SubLink entry={{ label: `${c.label}: the full guide`, link: guidePath(c.id)! }} current={current} onClick={onClose} />
+                              <SubLink entry={{ label: `${c.label}: the full guide`, link: guidePath(c.id)! }} onClick={onClose} />
                             </div>
                           )}
                           {cat === c.id &&
@@ -133,7 +144,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                               <div key={`${gi}-${g.title}`} className="pb-3 pl-3">
                                 {g.title && <p className="mt-1 mb-1 font-mont text-[11px] tracking-[.14em] text-ndm-muted uppercase">{g.title}</p>}
                                 {g.items.map((it) => (
-                                  <SubLink key={it.label} entry={it} current={current} onClick={onClose} />
+                                  <SubLink key={it.label} entry={it} onClick={onClose} />
                                 ))}
                               </div>
                             ))}
@@ -157,7 +168,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                         <div key={`${gi}-${g.title}`}>
                           {g.title && <p className="mb-1 font-mont text-[11px] tracking-[.14em] text-ndm-muted uppercase">{g.title}</p>}
                           {g.items.map((it) => (
-                            <SubLink key={it.label} entry={it} current={current} onClick={onClose} prefer="concerns" />
+                            <SubLink key={it.label} entry={it} onClick={onClose} prefer="concerns" />
                           ))}
                         </div>
                       ))}
@@ -183,7 +194,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                       ))}
                       {site.menu.about.links.map((l) => (
                         <li key={l.label}>
-                          <SubLink entry={l} current={current} onClick={onClose} nowrap />
+                          <SubLink entry={l} onClick={onClose} nowrap />
                         </li>
                       ))}
                     </ul>

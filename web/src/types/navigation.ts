@@ -17,4 +17,6 @@ export interface ResolvedLink {
   page?: PageId;
   /** A page of this site that is not in the route table (a concern page from WordPress). */
   internal?: boolean;
+  /** Not the label's own page: the list (or the part of a guide) a label with no page of its own opens. The menu never marks it as the open page. */
+  list?: boolean;
 }

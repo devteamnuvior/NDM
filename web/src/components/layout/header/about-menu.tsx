@@ -4,6 +4,7 @@ import type { StaticImageData } from "next/image";
 import uptownPhoto from "@/assets/images/clinic/clinic-4.jpg";
 import downtownPhoto from "@/assets/images/clinic/downtown-3.jpg";
 import { PANEL_CLASS, type MenuPanelProps } from "@/components/layout/header/mega-menu";
+import { useIsHere } from "@/components/layout/concern-paths";
 import { IconArrow } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
 import { MenuPhoto, menuEntryLink } from "@/components/layout/header/menu-items";
@@ -24,13 +25,16 @@ function aboutLink(label: string): ResolvedLink {
 /** About: the links on the left, then the two clinics as photo cards with address and opening hours. */
 export function AboutMenu({ open, onLink, eager }: MenuPanelProps) {
   const panel = useSiteSettings().menu.about;
+  const isHere = useIsHere();
+  /* a page of its own (Blog, Policies) is marked while it is open; the links into the About page are not, or all of them would be at once */
+  const ownPage = (to: ResolvedLink) => !to.href.includes("#") && isHere(to);
   return (
     <div className={PANEL_CLASS} data-open={open}>
       <div className="grid grid-cols-[300px_minmax(0,1fr)_minmax(0,1fr)] gap-4 p-4 2xl:p-5">
         <ul className="self-start rounded-[18px] bg-ndm-mist/60 px-3 py-2" role="list">
           {panel.links.map((l) => (
             <li key={l.label}>
-              <SiteLink to={menuEntryLink(l, aboutLink)} onClick={onLink} className="menu-item group py-3 font-mont last:border-0">
+              <SiteLink to={menuEntryLink(l, aboutLink)} here={ownPage(menuEntryLink(l, aboutLink))} onClick={onLink} className="menu-item group py-3 font-mont last:border-0">
                 <span className="min-w-0 whitespace-nowrap">{l.label}</span>
                 <IconArrow size={12} className="menu-arrow" />
               </SiteLink>

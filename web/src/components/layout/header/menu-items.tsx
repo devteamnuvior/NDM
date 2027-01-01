@@ -3,12 +3,11 @@ import { SiteLink } from "@/components/ui/site-link";
 import { PROCEDURES_INDEX } from "@/lib/post-links";
 import Image, { type StaticImageData } from "next/image";
 import { PAGE_SECTION } from "@/config/navigation";
-import type { PageId } from "@/config/routes";
 import { withBase } from "@/lib/base-path";
 import { isOffSite } from "@/config/shop";
 import { contentLink, pageLink, resolveLabel } from "@/lib/routes";
 import type { NavMenuId, NavSectionId, ResolvedLink } from "@/types/navigation";
-import type { MenuCategory, MenuItem } from "@/types/site-settings";
+import type { MenuCategory, MenuItem, MenuLink } from "@/types/site-settings";
 
 /** The panel a top-level item opens, if it opens one. */
 export function itemPanel(item: MenuItem): NavMenuId | undefined {
@@ -41,10 +40,9 @@ export function menuEntryLink(entry: { label: string; link: string }, byName: (l
   return entry.link ? contentLink(entry.link) : byName(entry.label);
 }
 
-/** The procedure category that holds the open page, if any. */
-export function categoryOf(categories: readonly MenuCategory[], current?: PageId): string | undefined {
-  if (!current) return undefined;
-  return categories.find((c) => c.groups.some((g) => g.items.some((it) => (it.link ? contentLink(it.link) : resolveLabel(it.label)).page === current)))?.id;
+/** The procedure category that holds the open page, if any; `here` says whether an entry's link is the open page. */
+export function categoryOf(categories: readonly MenuCategory[], here: (entry: MenuLink) => boolean): string | undefined {
+  return categories.find((c) => c.groups.some((g) => g.items.some(here)))?.id;
 }
 
 /**
@@ -61,7 +59,7 @@ export function MenuPhoto({ src, fallback, eager, sizes }: { src: string; fallba
 }
 
 /** A treatment of the menu. One with neither a page nor a section of a category guide is plain text (user, 2026-12-22), never a link to the list. */
-export function MenuEntry({ label, to, current, onClick, phone }: { label: string; to: ResolvedLink; current?: PageId; onClick: () => void; phone?: boolean }) {
+export function MenuEntry({ label, to, here, onClick, phone }: { label: string; to: ResolvedLink; here?: boolean; onClick: () => void; phone?: boolean }) {
   const cls = phone ? "menu-item-m" : "menu-item";
   if (to.href === PROCEDURES_INDEX || to.href.startsWith("#/"))
     return (
@@ -70,7 +68,7 @@ export function MenuEntry({ label, to, current, onClick, phone }: { label: strin
       </span>
     );
   return (
-    <SiteLink to={to} current={current} onClick={onClick} className={`${cls} group font-mont`}>
+    <SiteLink to={to} here={here} onClick={onClick} className={`${cls} group font-mont`}>
       <span className="min-w-0">{label}</span>
       <IconArrow size={11} className={phone ? "shrink-0 text-ndm-blue" : "menu-arrow"} />
     </SiteLink>

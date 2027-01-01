@@ -6,14 +6,15 @@ import { Button } from "@/components/ui/button";
 import { IconArrow } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
 import { ACTIONS } from "@/config/routes";
-import { useMenuLink } from "@/components/layout/concern-paths";
+import { useIsHere, useMenuLink } from "@/components/layout/concern-paths";
 import { MenuPhoto, menuEntryLink } from "@/components/layout/header/menu-items";
 import { useSiteSettings } from "@/components/layout/site-settings";
 import { withBase } from "@/lib/base-path";
 
 /** Concerns: four groups of concerns, then the skin-analysis photo card. */
-export function ConcernsMenu({ open, current, onLink, eager }: MenuPanelProps) {
+export function ConcernsMenu({ open, onLink, eager }: MenuPanelProps) {
   const menuLink = useMenuLink("concerns");
+  const isHere = useIsHere();
   const { menu, header } = useSiteSettings();
   const panel = menu.concerns;
   return (
@@ -33,7 +34,7 @@ export function ConcernsMenu({ open, current, onLink, eager }: MenuPanelProps) {
                 <ul role="list">
                   {g.items.map((it) => (
                     <li key={it.label}>
-                      <SiteLink to={menuEntryLink(it, menuLink)} current={current} onClick={onLink} className="menu-item group font-mont">
+                      <SiteLink to={menuEntryLink(it, menuLink)} here={isHere(menuEntryLink(it, menuLink))} onClick={onLink} className="menu-item group font-mont">
                         <span className="min-w-0">{it.label}</span>
                         <IconArrow size={11} className="menu-arrow" />
                       </SiteLink>
