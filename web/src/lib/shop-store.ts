@@ -232,6 +232,15 @@ export async function getShopSlugs(): Promise<string[]> {
   }
 }
 
+/**
+ * Every product's slug, asked from the shop now and not from the stored catalogue: for the warm-up after a
+ * WordPress save (lib/warm-pages.ts), which runs outside a request, where a stored read cannot be used. One small
+ * request (slugs only). Throws when the shop cannot be read.
+ */
+export async function listShopSlugs(): Promise<string[]> {
+  return (await allProducts({ _fields: "slug" })).map((p) => p.slug).filter(Boolean);
+}
+
 /** The catalogue for /shop; `ok` is false when the shop could not be read (the page then points to the shop itself). */
 export async function getShopCatalog(): Promise<ShopCatalog> {
   try {

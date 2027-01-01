@@ -42,7 +42,7 @@ export async function POST(request: Request) {
      procedure or Aptos page with an empty frame, which failed in the browser ("This page couldn't load"). The cart
      and the checkout never use a stored price: they ask WooCommerce every time. */
   revalidateTag(tag, "max");
-  /* the server makes that first visit itself, to the main pages and every concern and procedure page, one at a time */
+  /* the server makes that first visit itself, to every page a visitor can open, one at a time (lib/warm-pages.ts) */
   warmPagesSoon();
   return Response.json({ revalidated: true }, { headers });
 }

@@ -1,18 +1,40 @@
 import "server-only";
 import { APTOS_SLUG } from "@/config/aptos";
 import { withBase } from "@/lib/base-path";
-import { CONCERN_FOLDER, concernPath, procedurePath } from "@/lib/post-paths";
+import { productPath, SHOP_PAGE } from "@/config/shop";
+import { GUIDE_SLUGS } from "@/lib/guide-links";
+import { articlePath, BLOG_FOLDER, CONCERN_FOLDER, concernPath, procedurePath } from "@/lib/post-paths";
+import { listShopSlugs } from "@/lib/shop-store";
 import { wpFetch } from "@/lib/wordpress/client";
+import type { WPBlogList } from "@/types/blog";
 import type { WPConcernSummary } from "@/types/concern";
 import type { WPProcedureSummary } from "@/types/procedure";
 
 /**
  * After a WordPress save the stored pages are marked old, and each page shows its old copy to one more visit
  * while a new copy is made behind it (see /api/revalidate). The server makes that visit itself (user,
- * 2026-12-31): the main pages first, then every concern and procedure page, so neither a visitor nor an editor
- * checking a save meets an old copy once the round is through.
+ * 2026-12-31): the main pages first, then every concern and procedure page, then every other page a visitor can
+ * open (user, 2027-01-01), so neither a visitor nor an editor checking a save meets an old copy once the round
+ * is through. The order is the order of importance: a later save stops the round wherever it is.
  */
 const FIRST_PAGES = ["/", "/pricing", "/promotion", "/procedures", `/${CONCERN_FOLDER}`, `/${APTOS_SLUG}`];
+/** The pages after the concerns and procedures. The category guides join by themselves once they are switched on. */
+const OTHER_PAGES = [
+  "/about",
+  "/before-after",
+  `/${BLOG_FOLDER}`,
+  ...GUIDE_SLUGS.map((slug) => `/${slug}`),
+  "/boxing-day",
+  "/online-booking",
+  "/privacy",
+  "/terms",
+  "/refunds",
+  /* the frame of these pages (header, menu, footer) is stored too; what is the visitor's own is never stored */
+  "/cart",
+  "/checkout",
+  "/order-confirmed",
+  "/account",
+];
 
 /** Saves often come in a row (a product and its options): a round starts this long after the last one. */
 const WAIT_MS = 1000;
@@ -48,6 +70,18 @@ async function postPages(): Promise<string[]> {
   return [...concerns, ...procedures];
 }
 
+/** Every blog post that has a page on this site, asked from WordPress now. */
+async function articlePages(): Promise<string[]> {
+  return wpFetch<WPBlogList>("ndm/v1/blog")
+    .then((r) => r.data.posts.filter((p) => p.page).map((p) => articlePath(p.slug)))
+    .catch(() => []);
+}
+
+/** The shop and every product page; the shop alone when the online store cannot be asked for its products. */
+async function shopPages(): Promise<string[]> {
+  return [SHOP_PAGE, ...(await listShopSlugs().catch(() => [])).map(productPath)];
+}
+
 /**
  * Loads one page until the server answers with a copy that is not old. One page at a time on purpose: the old
  * copy comes back at once while the new one is made behind it, so without the wait every page of the site would
@@ -75,7 +109,9 @@ async function warmPage(page: string, round: number, until: number): Promise<"ma
 async function warm(round: number): Promise<void> {
   const started = Date.now();
   const until = started + ROUND_MS;
-  const pages = [...new Set([...FIRST_PAGES, ...(await postPages())])];
+  const [posts, articles, shop] = await Promise.all([postPages(), articlePages(), shopPages()]);
+  /* the shop's pages come last: there are many, and a WordPress save changes only their menu and footer */
+  const pages = [...new Set([...FIRST_PAGES, ...posts, ...OTHER_PAGES, ...articles, ...shop])];
   const count = { made: 0, fresh: 0, left: 0 };
   let stopped = false;
   for (const page of pages) {
