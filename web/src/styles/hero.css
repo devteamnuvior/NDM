@@ -111,7 +111,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #26b1e7;
+  background: var(--site-sky);
 }
 .hf-toggle {
   display: grid;

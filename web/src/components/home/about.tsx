@@ -78,7 +78,7 @@ export function About({ copy }: { copy: HomeCopy["about"] }) {
         {stats.map((s, i) => (
           <li key={i} className="rv px-2 text-center md:border-l md:border-ndm-ink/10 md:px-6 md:py-2 md:first:border-0" style={{ transitionDelay: `${0.08 * i}s` }}>
             <Figure figure={s.figure} />
-            <span aria-hidden="true" className="mx-auto mt-4 block h-[3px] w-8 rounded-full bg-linear-to-r/srgb from-ndm-deep to-ndm-sky" />
+            <span aria-hidden="true" className="mx-auto mt-4 block h-[3px] w-8 rounded-full bg-linear-to-r/srgb from-ndm-deep to-[var(--site-sky)]" />
             <span className="mx-auto mt-3 block max-w-[18ch] font-aeonik text-[clamp(18px,1.55vw,24px)] leading-[1.22] tracking-[-0.015em] text-ndm-ink">{s.label}</span>
           </li>
         ))}

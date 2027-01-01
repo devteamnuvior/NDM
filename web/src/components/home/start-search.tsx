@@ -14,7 +14,7 @@ export function StartSearch() {
     >
       <IconSearch className="shrink-0 text-ndm-muted" />
       <span className="flex-1 font-inter text-[16px] text-ndm-muted">Search treatments</span>
-      <span className="grid size-11 place-items-center rounded-full bg-ndm-deep text-white transition-[translate,background-color] group-hover:translate-x-0.5 group-hover:bg-[#0A4F7A]" aria-hidden="true">
+      <span className="grid size-11 place-items-center rounded-full bg-ndm-deep text-white transition-[translate,background-color] group-hover:translate-x-0.5 group-hover:bg-[var(--site-dark)]" aria-hidden="true">
         <IconArrow />
       </span>
     </button>

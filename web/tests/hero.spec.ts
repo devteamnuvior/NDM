@@ -26,7 +26,7 @@ test.describe("desktop", () => {
     await page.waitForTimeout(1500);
     expect(errors).toEqual([]);
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("h1")).toHaveText("Refined,not redone.");
+    await expect(page.locator("h1")).toHaveText("The JanuaryEdit");
     await expect(page.getByRole("list", { name: "Why clients choose NewDermaMed" }).getByRole("listitem")).toHaveCount(4);
   });
 
@@ -76,9 +76,7 @@ test.describe("desktop", () => {
     await page.goto(NEXT_URL);
     const hero = page.locator("#top");
     await expect(hero.getByRole("link", { name: "Book Free Consultation" })).toHaveAttribute("href", "#/book");
-    await hero.getByRole("link", { name: "Find your treatment" }).click();
-    await expect(page).toHaveURL(/#start$/);
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(600);
+    await expect(hero.getByRole("link", { name: "See the January deals" })).toHaveAttribute("href", "/new-year-sale");
     /* the band's second copy only exists to make the loop seamless: hidden from assistive tech */
     await expect(hero.locator(".hf-marq ul")).toHaveCount(2);
     await expect(hero.locator(".hf-marq ul").nth(1)).toHaveAttribute("aria-hidden", "true");

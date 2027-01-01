@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import { HeroFilm, HeroFilmToggle, HeroPhotos, HeroStage } from "@/components/home/hero-stage";
 import { Button } from "@/components/ui/button";
-import { HERO } from "@/config/home";
+import { BeginWithYou } from "@/components/ui/begin-with-you";
+import { HERO, HERO_SALE } from "@/config/home";
 import type { HomeCopy, ProofIcon } from "@/types/home";
 import { withBase } from "@/lib/base-path";
 import { HERO_PHONE_WIDTHS, HERO_WIDE_WIDTHS, optimized, optimizedSrcSet } from "@/lib/optimized-image";
@@ -31,8 +32,9 @@ const PROOF_ICONS: Record<ProofIcon, ReactNode> = {
 
 /** Home hero: one clinic film (or the WordPress header photos in its place), the headline, the proof points and the brand band. */
 export function Hero({ copy }: { copy: HomeCopy["hero"] }) {
-  const { film, primaryCta, secondaryHref } = HERO;
-  const { tagline, lead, strong, intro, button, proof, brands } = copy;
+  const { film, primaryCta } = HERO;
+  const { proof, brands } = copy;
+  const { tagline, lead, strong, intro, button, href: secondaryHref } = HERO_SALE ?? { ...copy, href: HERO.secondaryHref };
   /* the header is photo slides (user, 2026-11-17): WordPress's "Header photos", or the site's three when there are none */
   const photos = copy.photos?.length ? copy.photos : HERO.photos.map((p) => ({ ...p, desktop: withBase(p.desktop), mobile: withBase(p.mobile) }));
   if (!photos.length) preload(withBase(film.poster), { as: "image", fetchPriority: "high" });
@@ -60,6 +62,11 @@ export function Hero({ copy }: { copy: HomeCopy["hero"] }) {
             <br />
             <span className="tt-strong text-ndm-sky">{strong}</span>
           </h1>
+          {HERO_SALE && (
+            <p className="mt-4 text-[clamp(19px,1.9vw,28px)]">
+              <BeginWithYou />
+            </p>
+          )}
           <p className="mt-5 max-w-[46ch] font-inter text-[clamp(16px,1.1vw+3px,20px)] leading-[1.5] text-white/85">{intro}</p>
           <div className="hf-cta mt-7 flex flex-wrap items-center gap-3">
             <Button href={primaryCta.href} v="book" hot>
@@ -79,7 +86,7 @@ export function Hero({ copy }: { copy: HomeCopy["hero"] }) {
           {proof.map((p, i) => (
             /* phones: the first two only (user, 2026-11-17), each on one line: side by side when both fit, else one under the other (user, 2026-11-18) */
             <li key={i} className={`flex items-start gap-2 sm:items-center sm:gap-2.5 md:whitespace-nowrap ${i > 1 ? "max-sm:hidden" : ""}`}>
-              <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-px shrink-0 text-[#7FD3F5] sm:mt-0">
+              <svg viewBox="0 0 16 16" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-px shrink-0 text-ndm-sky sm:mt-0">
                 {PROOF_ICONS[p.icon]}
               </svg>
               {p.label}

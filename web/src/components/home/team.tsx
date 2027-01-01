@@ -111,9 +111,9 @@ export function Team({ inner = false, copy = HOME_COPY.team }: TeamProps) {
       <svg aria-hidden="true" className={`team-lines pointer-events-none absolute top-1/2 right-0 h-[130%] w-[min(70vw,1100px)] -translate-y-1/2 ${shown ? "in" : ""}`} viewBox="0 0 1100 900" fill="none" preserveAspectRatio="xMaxYMid slice">
         <path pathLength="1" d="M40 700C220 520 360 760 560 600S880 260 1100 330" stroke="#1B242B" strokeOpacity=".09" />
         <path pathLength="1" d="M120 880C260 640 420 820 620 640S900 420 1100 470" stroke="#1B242B" strokeOpacity=".07" />
-        <path pathLength="1" d="M0 420C200 360 300 160 520 200S820 520 1100 160" stroke="#0F80C3" strokeOpacity=".22" />
+        <path pathLength="1" d="M0 420C200 360 300 160 520 200S820 520 1100 160" stroke="var(--site-blue)" strokeOpacity=".22" />
         <circle pathLength="1" cx="760" cy="430" r="330" stroke="#1B242B" strokeOpacity=".06" />
-        <circle pathLength="1" cx="760" cy="430" r="230" stroke="#0F80C3" strokeOpacity=".12" strokeDasharray=".004 .012" />
+        <circle pathLength="1" cx="760" cy="430" r="230" stroke="var(--site-blue)" strokeOpacity=".12" strokeDasharray=".004 .012" />
       </svg>
       <div className="relative grid items-center gap-12 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-[clamp(40px,5vw,96px)]">
         <div>

@@ -47,6 +47,24 @@ export const HERO = {
   secondaryHref: "#start",
 };
 
+/**
+ * While the January Edit runs, the home header is the sale's (user, 2027-01-01): these words stand in place of the ones
+ * typed in WordPress ("Refined, not redone."), and the second button opens the sale page. `null` brings WordPress's back.
+ */
+export const HERO_SALE: { tagline: string; lead: string; strong: string; intro: string; button: string; href: string; ribbons: { blue: string[]; gold: string[] } } | null = {
+  tagline: "From January 1, for a limited time",
+  lead: "The January",
+  strong: "Edit",
+  intro: "Buy 1 get 1 free, or a free $512 gift, with selected packages at both Toronto clinics.",
+  button: "See the January deals",
+  href: "/new-year-sale",
+  /** The two crossed ribbons under the header (components/home/home-tape.tsx). */
+  ribbons: {
+    blue: ["The January Edit", "Buy 1 get 1 free on selected packages", "From January 1, limited time"],
+    gold: ["Free $512 gift with selected packages", "New clients welcome", "Uptown and Downtown Toronto"],
+  },
+};
+
 /** Where the Aptos section's second button leads, and what it says. */
 export const APTOS_EXPLORE = {
   label: "Explore Aptos Thread Lift",
