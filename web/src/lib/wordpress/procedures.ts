@@ -1,5 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
+import { BUILT_IN_PROCEDURES } from "@/config/procedure";
 import type { WPProcedure, WPProcedureSummary } from "@/types/procedure";
 import { wpFetch } from "./client";
 import { WordPressError } from "./errors";
@@ -10,13 +11,15 @@ import { WP_TAGS } from "./tags";
  * WordPress clears it the moment a procedure changes.
  */
 
-/** Every published procedure: its name and its address on the site. */
+/** Every published procedure, and the site's own pages WordPress has no post for (config/procedure.ts): its name and its address on the site. */
 export async function getProcedureList(): Promise<WPProcedureSummary[]> {
   "use cache";
   cacheLife("hours");
   cacheTag(WP_TAGS.all, WP_TAGS.procedures);
 
-  return (await wpFetch<WPProcedureSummary[]>("ndm/v1/procedures")).data;
+  const posts = (await wpFetch<WPProcedureSummary[]>("ndm/v1/procedures")).data;
+  const own = Object.entries(BUILT_IN_PROCEDURES).flatMap(([slug, p]) => (p.name && !posts.some((x) => x.slug === slug) ? [{ slug, title: p.name, type: p.type }] : []));
+  return [...posts, ...own];
 }
 
 /** The published procedure at this address, or null when there is none. */

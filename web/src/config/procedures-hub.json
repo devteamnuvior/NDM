@@ -55,6 +55,16 @@
           ]
         },
         {
+          "slug": "dysport",
+          "text": "Dysport®, a prescription treatment. Your provider explains whether it suits you at a consultation.",
+          "areas": [
+            "face"
+          ],
+          "concerns": [
+            "Consultation required"
+          ]
+        },
+        {
           "slug": "dermal-fillers",
           "text": "Hyaluronic acid fillers that can restore lost volume and soften folds, placed conservatively.",
           "areas": [

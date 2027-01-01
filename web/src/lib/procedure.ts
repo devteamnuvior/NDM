@@ -229,12 +229,13 @@ function builtIn(slug: string, prices: SitePrices | null): ProcedureView | null 
 
 /**
  * The procedure page at this address: the published WordPress post with this slug. Null when there
- * is none. When WordPress cannot be reached, a procedure with a built-in copy shows that copy.
+ * is none. When WordPress cannot be reached, a procedure with a built-in copy shows that copy; so does a page of the
+ * site's own that WordPress has no post for (Dysport).
  */
 export async function getProcedureView(slug: string): Promise<ProcedureView | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   const read = await settle(() => getProcedure(slug));
-  if (read.ok && !read.data) return null;
+  if (read.ok && !read.data && !BUILT_IN_PROCEDURES[slug]?.name) return null;
   const prices = await getSitePrices();
   const view = read.ok && read.data ? fromWordPress(read.data, prices) : builtIn(slug, prices);
   /* every "#/slug" link of the page opens its page (lib/post-links.ts) */
