@@ -5,7 +5,8 @@ import { Process } from "@/components/home/process";
 import { Saying } from "@/components/home/saying";
 import { Social } from "@/components/home/social";
 import { Team } from "@/components/home/team";
-import { PriceList, type PriceListSale } from "@/components/pricing/price-list";
+import type { PriceListSale } from "@/components/pricing/price-list";
+import { PriceShop } from "@/components/pricing/price-shop";
 import { PriceSpecials } from "@/components/pricing/price-specials";
 import { PricingHero } from "@/components/pricing/pricing-hero";
 import { PriceCountdown } from "@/components/pricing/price-countdown";
@@ -17,6 +18,7 @@ import { priceSpecials } from "@/lib/offer-prices";
 import type { WooCampaign } from "@/types/pricing";
 import type { WooPromotion } from "@/types/promotions";
 import { buildPricingView } from "@/lib/pricing-view";
+import { shopPhotos } from "@/lib/price-shop";
 import { shareTags } from "@/lib/seo";
 import { getPricingTree, getPromotions } from "@/lib/wordpress";
 import { PriceListNotice } from "@/components/pricing/price-list-notice";
@@ -96,7 +98,8 @@ async function PriceSections() {
       <PricingHero total={view.total} />
       <PriceCountdown />
       {specials.length > 0 && <PriceSpecials specials={specials} sub={PRICE_SPECIALS.sub} note={PRICE_SPECIALS.note} />}
-      <PriceList categories={view.categories} total={view.total} sale={sale} />
+      {/* on phones a category opens as its own view (user, 2027-01-01: the /pricing-2 draft became this page); from 768px it folds open as before */}
+      <PriceShop categories={view.categories} total={view.total} sale={sale} photos={shopPhotos(tree)} />
     </>
   );
 }

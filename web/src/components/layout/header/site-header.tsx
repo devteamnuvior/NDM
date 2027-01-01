@@ -14,7 +14,7 @@ import { useCart } from "@/hooks/use-cart";
 import { useNavTone } from "@/hooks/use-nav-tone";
 import { byId } from "@/lib/dom";
 import { lockScroll } from "@/lib/scroll-lock";
-import { OPEN_SEARCH_EVENT } from "@/lib/site-events";
+import { OPEN_CART_EVENT, OPEN_SEARCH_EVENT } from "@/lib/site-events";
 import { pageFromPathname } from "@/lib/routes";
 
 /* The overlays are only needed once someone opens them: their code is split out of the page's first load. */
@@ -70,6 +70,13 @@ export function SiteHeader() {
     setCartShell(byId("main")?.dataset.shell);
     setCartOpen(true);
   };
+  /* a panel drawn over the page can ask for the cart too (the Pricing page's category view on phones) */
+  const onOpenCart = useEffectEvent(openCart);
+  useEffect(() => {
+    const on = () => onOpenCart();
+    window.addEventListener(OPEN_CART_EVENT, on);
+    return () => window.removeEventListener(OPEN_CART_EVENT, on);
+  }, []);
   const openDrawer = () => {
     setUsed((u) => ({ ...u, drawer: true }));
     setDrawer(true);

@@ -202,6 +202,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/pricing.html", destination: "/pricing", permanent: false },
+      /* the draft with the phone category view became the Pricing page itself (user, 2027-01-01) */
+      { source: "/pricing-2", destination: "/pricing", permanent: false },
       { source: "/promotion.html", destination: "/promotion", permanent: false },
       { source: "/before-after.html", destination: "/before-after", permanent: false },
       { source: "/aptos-thread-lift.html", destination: "/aptos-thread-lift", permanent: false },

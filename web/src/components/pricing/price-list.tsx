@@ -1,11 +1,13 @@
 "use client";
 
+import { bogoNote } from "@/lib/price-book";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { QtyControl } from "@/components/cart/qty-control";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
-import { IconSearch } from "@/components/ui/icons";
+import { IconArrow, IconSearch } from "@/components/ui/icons";
 import { TwoTone } from "@/components/ui/two-tone";
+import { useMedia } from "@/hooks/use-media";
 import { useReveal } from "@/hooks/use-reveal";
 import { cartKey } from "@/lib/cart";
 import { type PriceCategoryView, type PriceItemView } from "@/lib/pricing-view";
@@ -46,7 +48,7 @@ function OptionList({ cat, it, mark, className = "grid gap-2 pb-5" }: { cat: Pri
   return (
     <ul className={className} role="list">
       {it.options.map((o) => {
-        const line = { key: cartKey(o.productId, o.variationId), cat: cat.name, name: it.name, label: o.label, price: o.price, was: o.was, unit: o.unit, productId: o.productId, variationId: o.variationId };
+        const line = { key: cartKey(o.productId, o.variationId), cat: cat.name, name: it.name, label: o.label, price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label) || undefined, productId: o.productId, variationId: o.variationId };
         return (
           <OptionRow
             key={o.variationId || o.label}
@@ -145,9 +147,14 @@ interface PriceGroupProps {
   openItem: (i: number) => boolean;
   toggleItem: (i: number) => void;
   setItems: (indexes: number[], open: boolean) => void;
+  /** The Pricing page (price-shop.tsx): its rows carry an arrow for phones beside the plus. */
+  draft?: boolean;
+  /** The Pricing page on a phone: a tap opens the category's own view and nothing folds open. */
+  onView?: () => void;
 }
 
-function PriceGroup({ c, on, onToggle, hits, openItem, toggleItem, setItems }: PriceGroupProps) {
+function PriceGroup({ c, on: wanted, onToggle, hits, openItem, toggleItem, setItems, draft, onView }: PriceGroupProps) {
+  const on = wanted && !onView;
   const shown: Hit[] = hits ?? c.items.map((it, i) => [it, i]);
   const allOpen = shown.every(([, i]) => openItem(i));
   const uid = `pg-${c.id}`;
@@ -155,14 +162,15 @@ function PriceGroup({ c, on, onToggle, hits, openItem, toggleItem, setItems }: P
   /* one treatment only (e.g. Aptos): no treatment row to open, its options straight under the category (user, 2026-11-25) */
   const single = c.items.length === 1;
   return (
-    <li className={`pr-group ${on ? "is-open" : ""}`}>
+    <li className={`pr-group ${on ? "is-open" : ""}${draft ? " pcv-row" : ""}`}>
       <h3 className="pr-ghead m-0">
         <button
           type="button"
           id={`${uid}-h`}
-          aria-expanded={on}
-          aria-controls={uid}
-          onClick={onToggle}
+          aria-expanded={onView ? undefined : on}
+          aria-haspopup={onView ? "dialog" : undefined}
+          aria-controls={onView ? undefined : uid}
+          onClick={onView ?? onToggle}
           className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 py-[22px] text-left sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-6"
         >
           <span className="pr-gtop min-w-0">
@@ -179,6 +187,7 @@ function PriceGroup({ c, on, onToggle, hits, openItem, toggleItem, setItems }: P
           <span aria-hidden="true" className="pr-plus pr-gplus col-start-2 row-span-2 row-start-1 sm:col-start-3 sm:row-span-1">
             <i />
             <i />
+            {draft && <IconArrow size={15} className="pcv-arrow" />}
           </span>
         </button>
       </h3>
@@ -235,9 +244,24 @@ function flipped(set: Set<string>, k: string): Set<string> {
  * The price list: every category folds, and every treatment inside it folds to show its sessions,
  * packages and offers, each with Add to cart. The search narrows it to matching treatments.
  */
-export function PriceList({ categories, total, sale = null }: { categories: PriceCategoryView[]; total: number; sale?: PriceListSale | null }) {
+export function PriceList({
+  categories,
+  total,
+  sale = null,
+  onView,
+}: {
+  categories: PriceCategoryView[];
+  total: number;
+  sale?: PriceListSale | null;
+  /**
+   * The Pricing page (see price-shop.tsx; not the price manager's preview): on phones (below 768px) a tap on a category calls this, with
+   * the first treatment a search found, and the category does not fold open. From 768px the list is the accordion.
+   */
+  onView?: (c: PriceCategoryView, first?: number) => void;
+}) {
   const section = useRef<HTMLElement>(null);
   useReveal(section);
+  const phone = useMedia("(max-width:767px)");
   const [query, setQuery] = useState("");
   const [cats, setCats] = useState<Set<string>>(() => new Set()); /* open categories */
   const [shut, setShut] = useState<Set<string>>(() => new Set()); /* categories closed by hand during a search */
@@ -350,6 +374,8 @@ export function PriceList({ categories, total, sale = null }: { categories: Pric
                 key={c.id}
                 c={c}
                 hits={hits}
+                draft={!!onView}
+                onView={onView && phone ? () => onView(c, hits?.[0]?.[1]) : undefined}
                 on={q ? !shut.has(c.id) : cats.has(c.id)}
                 /* a category opens with every treatment folded */
                 onToggle={() => (q ? setShut((s) => flipped(s, c.id)) : setCats((s) => flipped(s, c.id)))}
