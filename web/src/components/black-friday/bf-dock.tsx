@@ -8,6 +8,7 @@ import { NEW_YEAR_PICTURES } from "@/config/new-year-pictures";
 import { pageFromPathname, pagePath } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
 import { GiftGlyph } from "@/components/black-friday/gift-glyph";
+import { OfferWords } from "@/components/black-friday/offer-words";
 
 const IconPlay = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z" /></svg>;
 
@@ -86,18 +87,15 @@ export function BfDock() {
   return (
     <>
       <div className={`bfd-scrim ${open ? "is-on" : ""}`} onClick={close} aria-hidden="true" />
-      <button ref={tab} type="button" onClick={() => { setOpen(true); setSeen(true); }} aria-expanded={open} aria-controls="bfd-panel" className={`bfd-tab ${shown && !open ? "is-on" : ""}`}>
-        <span aria-hidden="true" className="bfd-mark">
-          <GiftGlyph />
-        </span>
-        <span className="bfd-label">
-          {sale.hello}
-        </span>
+      <button ref={tab} type="button" data-float-avoid="" onClick={() => { setOpen(true); setSeen(true); }} aria-expanded={open} aria-controls="bfd-panel" className={`bfd-tab ${shown && !open ? "is-on" : ""}`}>
         <span aria-hidden="true" className="bfd-spark">
           {/* eslint-disable-next-line @next/next/no-img-element -- a small drawn firework */}
           <img src={withBase(NEW_YEAR_PICTURES.gold)} width={820} height={820} alt="" decoding="async" />
         </span>
-        <span className="bfd-badge">{sale.badge}</span>
+        <span aria-hidden="true" className="bfd-mark">
+          <GiftGlyph />
+        </span>
+        <OfferWords />
         <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
           <path d="m6 15 6-6 6 6" />
         </svg>

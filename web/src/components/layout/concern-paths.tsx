@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useSyncExternalStore, type ReactNode } from "react";
 import { realLink } from "@/lib/post-links";
 import { menuPost, type PostPath } from "@/lib/post-paths";
 import { pageFromPathname, resolveLabel, toSlug } from "@/lib/routes";
@@ -47,25 +47,42 @@ export function useMenuLink(prefer: "concerns" | "procedures" = "procedures"): (
     /* a label with no page of its own slug: the page the placeholder table names for it, else the list of procedures or concerns */
     if (!link.href.startsWith("#/")) return link;
     const href = realLink(link.href, { concerns, procedures }, prefer);
-    /* the page another name leads to ("Lip Fillers" -> lip augmentation) is a page; anything else is a list */
-    const list = !at(procedures, href) && !at(concerns, href);
+    /* the page another name leads to ("Lip Fillers" -> lip augmentation) is a page, and a section of a category page counts as one; anything else is a list */
+    const list = !at(procedures, href) && !at(concerns, href) && !href.includes("#");
     return { ...link, href, internal: href.startsWith("/"), ...(list ? { list: true } : {}) };
   };
 }
 
+/** The part of the page in the address ("#cosmelan"). Read again each time the menu draws, as a link within the site changes it without an event. */
+const useHash = () =>
+  useSyncExternalStore(
+    (changed) => {
+      window.addEventListener("hashchange", changed);
+      window.addEventListener("popstate", changed);
+      return () => {
+        window.removeEventListener("hashchange", changed);
+        window.removeEventListener("popstate", changed);
+      };
+    },
+    () => window.location.hash,
+    () => "",
+  );
+
 /**
  * Whether a menu link leads to the open page, for the menu's "you are here" dot: a page of the route
  * table by its name (so every link into the About page counts there), any other page, such as a
- * procedure or a concern from WordPress, by its address. A link to a part of a page ("/skin#cosmelan")
- * and the list a label without a page falls back to are never the open page.
+ * procedure or a concern from WordPress, by its address. A link to a part of a page ("/skin#cosmelan") counts
+ * while the address names that part; the list a label without a page falls back to is never the open page.
  */
 export function useIsHere(): (to: ResolvedLink) => boolean {
   const path = here(usePathname());
   const page = pageFromPathname(path);
+  const hash = useHash();
   return (to) => {
     if (to.list) return false;
     if (to.page !== undefined && to.page === page) return true;
-    return to.href.startsWith("/") && !to.href.includes("#") && here(to.href) === path;
+    const [address, part] = to.href.split("#");
+    return address.startsWith("/") && here(address) === path && (part === undefined || hash === `#${part}`);
   };
 }
 

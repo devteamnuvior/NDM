@@ -218,3 +218,31 @@
 .bwy i{width:1.9em;height:1px;background:linear-gradient(90deg,var(--site-gold),rgb(var(--site-gold-rgb)/.35))}
 .bwy.is-light{color:var(--site-dark)}
 .bwy.is-light b{color:#8A6A1F}
+
+/* the offer on the handle (user, 2027-01-01): "Buy 1 get 1 free" large, the gift on gold, the condition in small print */
+.ofw{display:flex;flex-direction:column;gap:5px;min-width:0;text-align:left}
+.ofw-row{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ofw-deal{font:400 23px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;color:#fff}
+.ofw-deal em{font-style:italic;color:#F6DC9A}
+.ofw-gift{position:relative;overflow:hidden;padding:6px 12px 7px;border-radius:999px;background:linear-gradient(135deg,#F3E2B0,#CFA854);font:700 13px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#072B40}
+.ofw-small{font:500 11px/1.2 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:rgba(255,255,255,.82)}
+/* a soft light crosses the gold now and then */
+.ofw-gift::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-110%)}
+@media (prefers-reduced-motion:no-preference){.ofw-gift::after{animation:ofwLight 6s ease-in-out 2s infinite}}
+@keyframes ofwLight{0%{transform:translateX(-110%)}22%,to{transform:translateX(110%)}}
+.bfd-tab{gap:13px;padding:10px 18px 9px 12px}
+.bfd-tab .bfd-mark{width:38px;height:38px;border-radius:11px}
+.bfd-tab .bfd-mark svg{width:21px;height:21px}
+.bx-gx .ofw{flex:1}
+@media (max-width:639px){
+  .ofw{gap:4px}
+  .ofw-row{flex-direction:column;align-items:flex-start;gap:4px}
+  .ofw-deal{font-size:20px}
+  .ofw-gift{padding:4px 9px 5px;font-size:12px}
+  .ofw-small{font-size:9.5px}
+  .bfd-tab{gap:10px;padding:9px 16px calc(8px + env(safe-area-inset-bottom)) 10px;width:max-content;max-width:calc(100vw - 32px)}
+}
+/* the cart page has its own bar with the total there */
+@media (max-width:1023px){body:has(.co-bar) .bfd-tab{display:none}}
+/* tablets: the handle stands at the left, clear of the floating cart bar and the chat's note */
+@media (min-width:768px) and (max-width:1023px){.bfd-tab{left:246px}}

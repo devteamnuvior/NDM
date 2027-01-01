@@ -1,5 +1,6 @@
 import { IconArrow } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
+import { categoryFolder } from "@/lib/guide-links";
 import { PROCEDURES_INDEX } from "@/lib/post-links";
 import Image, { type StaticImageData } from "next/image";
 import { PAGE_SECTION } from "@/config/navigation";
@@ -40,9 +41,10 @@ export function menuEntryLink(entry: { label: string; link: string }, byName: (l
   return entry.link ? contentLink(entry.link) : byName(entry.label);
 }
 
-/** The procedure category that holds the open page, if any; `here` says whether an entry's link is the open page. */
-export function categoryOf(categories: readonly MenuCategory[], here: (entry: MenuLink) => boolean): string | undefined {
-  return categories.find((c) => c.groups.some((g) => g.items.some(here)))?.id;
+/** The procedure category that holds the open page: the one with a link to it, else the one whose folder it is in (the category's own page, "/injectables", too). */
+export function categoryOf(categories: readonly MenuCategory[], isHere: (entry: MenuLink) => boolean, path: string): string | undefined {
+  const folder = path.split("/")[1];
+  return (categories.find((c) => c.groups.some((g) => g.items.some(isHere))) ?? categories.find((c) => categoryFolder(c.id) === folder))?.id;
 }
 
 /**

@@ -93,12 +93,16 @@ html.vbx .bx-num.v2-gold{background:linear-gradient(100deg,#fff 0%,#F1E4C6 22%,#
 .bx-nm{grid-column:1;grid-row:2;margin:0;font-family:Fraunces,Georgia,serif;font-weight:400;color:var(--bx-ink)}
 .bx-wh.is-g .bx-nm{grid-column:1/-1;margin-top:7px;font-size:clamp(18.5px,5.7vw,22px);line-height:25px;letter-spacing:-.55px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bx-sb2{grid-column:1;grid-row:3;margin-top:4px;font-size:13px;line-height:1.4;color:var(--bx-muted)}
+.bx-in{grid-column:1/-1;grid-row:5;margin-top:8px}
 .bx-mt{grid-column:1/-1;grid-row:4;margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;min-height:26px}
 .bx-wh.is-g .bx-wp{margin-left:auto}
 .bx-wt{grid-column:2;grid-row:1/4;align-self:center;position:relative;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(27,36,43,.22);background:transparent;cursor:pointer}
 .bx-wh.is-g .bx-wt{grid-row:1;align-self:start;margin-top:-3px}
 .bx-wt::before,.bx-wt::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.6px;background:var(--bx-ink);transform:translate(-50%,-50%)}
 .bx-wt::after{transform:translate(-50%,-50%) rotate(90deg)}
+/* phones, New Year Sale: a category opens as its own view */
+.bx-wt.is-view{display:grid;place-items:center;color:var(--bx-ink)}
+.bx-wt.is-view::before,.bx-wt.is-view::after{content:none}
 .bx-wt[aria-expanded="true"]{background:var(--bx-acc);border-color:var(--bx-acc)}
 .bx-wt[aria-expanded="true"]::before{background:#fff}
 .bx-wt[aria-expanded="true"]::after{display:none}
@@ -147,6 +151,7 @@ html.vbx .bx-num.v2-gold{background:linear-gradient(100deg,#fff 0%,#F1E4C6 22%,#
 @media (min-width:900px){
   .bx-wh.is-g{grid-template-columns:minmax(0,1fr) auto 36px;column-gap:24px;align-items:center;padding:22px 28px;min-height:110px}
   .bx-wh.is-g .bx-wtop{align-self:end;height:auto}
+  .bx-in{grid-column:1}
   .bx-ct{font-size:13px;line-height:19.5px}
   .bx-wh.is-g .bx-nm{grid-column:1;margin-top:6px;font-size:29px;line-height:32px;letter-spacing:-.73px;align-self:start;white-space:normal}
   .bx-wh.is-g .bx-mt{grid-column:2;grid-row:1/4;margin:0;flex-wrap:nowrap;gap:14px;justify-content:flex-end}
@@ -555,6 +560,14 @@ html.vbx .bx-cq .pr-qty output{font:600 15px/1.5 Manrope,"Helvetica Neue",Arial,
   .g9-lead{flex-basis:100%}
   .g9-num.g5-big{font-size:60px}.g9-word{font-size:30px}.g9-up{font-size:20px}.g9-plus{font-size:32px}
 }
+/* the January Edit (user, 2027-01-01): both offers in one size, close to the title's */
+.g9-row.is-even{gap:clamp(4px,.5vw,8px) clamp(12px,1.2vw,17px)}
+.g9-row.is-even .g9-lead{flex-basis:100%}
+.g9-row.is-even :is(.g9-num.g5-big,.g9-word,.g9-plus){font-size:clamp(38px,4.3vw,58px);line-height:1.08}
+/* the gold is painted on the box, so the box reaches below the line: the tails of y and g stay whole */
+.g9-row.is-even .g9-num.g5-big{letter-spacing:-.02em;padding-bottom:.24em;margin-bottom:-.24em}
+.g9-row.is-even .g9-part{gap:clamp(9px,.9vw,13px)}
+@media (max-width:359px){.g9-row.is-even :is(.g9-num.g5-big,.g9-word,.g9-plus){font-size:34px}}
 .g9-row+.g5-with,.bx-hero h1+.g5-with{margin-top:clamp(12px,1.2vw,16px)}
 /* the offer video's play button (user, 2026-12-24): a large round button in the middle of the picture, no length */
 .g5-play.g5-play-mid{align-items:center;justify-content:center;padding:0;background:radial-gradient(closest-side,rgba(11,41,30,.26),rgba(11,41,30,0) 62%)}

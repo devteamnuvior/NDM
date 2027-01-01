@@ -25,8 +25,8 @@ const FILM = { src: "https://newdermamedlaserclinic.com/media/videos/new-year-sa
 
 export const BF_SALE = {
   name: "The January Edit",
-  /** The words on the bottom tab. */
-  hello: "New Year 2027",
+  /** The words on the handle at the foot of every page (components/black-friday/offer-words.tsx). */
+  handle: { deal: "Buy 1 get 1", free: "free", gift: "+ additional $512 free gift", small: "included with selected January Edit packages" },
   /** The second line under the sale's title, in two parts (components/ui/begin-with-you.tsx). */
   line: ["2027", "Begin With You"],
   /** The sale's own page (a key of config/routes.ts). */
@@ -37,7 +37,7 @@ export const BF_SALE = {
   when: END ? `${day(START)} to ${LAST_DAY.replace(/^\D+/, "")}` : `From ${day(START)}, limited time`,
   /** "Jan 31 at 11:59 pm"; "" while there is no last day. */
   ends: END ? `${LAST_DAY} at 11:59 pm` : "",
-  /** What the tab and the form badge lead with: the gift (user, 2026-12-24). */
+  /** What the form badge leads with: the gift (user, 2026-12-24). */
   badge: "$512 free gift",
   /** The sale's other line, and what it is on. */
   off: "Buy 1 get 1 free",

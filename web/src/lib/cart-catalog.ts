@@ -31,14 +31,14 @@ export interface CatalogEntry {
 
 /**
  * How a cart line names two kinds of treatment (the price list keeps its own titles): a CoolSculpting line
- * says which CoolSculpting it is ("CoolSculpting Regular, 2 zones"), and Botox sits under its own name
- * rather than under the category it shares with another product.
+ * says which CoolSculpting it is ("CoolSculpting Regular, 2 zones"), and Botox goes by its short name. The
+ * category is always the price list's own, so a line can be found again in the list (user, 2027-01-01).
  */
-function cartNames(category: string, name: string): { cat: string; name: string } {
-  if (/^botox(\s+cosmetic)?$/i.test(name.trim())) return { cat: "Botox", name: "Botox" };
-  if (/^regular treatment zone$/i.test(name.trim())) return { cat: category, name: "CoolSculpting Regular" };
+function cartName(name: string): string {
+  if (/^botox(\s+cosmetic)?$/i.test(name.trim())) return "Botox";
+  if (/^regular treatment zone$/i.test(name.trim())) return "CoolSculpting Regular";
   const cool = /^coolsculpting\s+(.+)$/i.exec(name.trim());
-  return cool ? { cat: category, name: `CoolSculpting ${cool[1]}` } : { cat: category, name };
+  return cool ? `CoolSculpting ${cool[1]}` : name;
 }
 
 const norm = (s: string): string => s.trim().toLowerCase().replace(/\s+/g, " ");
@@ -66,8 +66,8 @@ export async function getCartCatalog(): Promise<CartCatalog> {
     /* the special lines (Aptos model call assessment) go in the cart like any option */
     for (const it of [...c.items, ...c.extras]) {
       for (const o of it.options) {
-        const own = cartNames(shownCategory(c.id, c.name), it.name);
-        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, cat: own.cat, name: shownTreatment(it.id, own.name), label: shownOption(o.productId, o.variationId, o.label), price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label), code: o.code ?? 0 };
+        const own = cartName(it.name);
+        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, cat: shownCategory(c.id, c.name), name: shownTreatment(it.id, own), label: shownOption(o.productId, o.variationId, o.label), price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label), code: o.code ?? 0 };
         const id = o.variationId || o.productId;
         if (!byId.has(id)) byId.set(id, entry); /* a product in two categories: the first one names it */
         if (!byName.has(nameKey(it.name, o.label))) byName.set(nameKey(it.name, o.label), entry);

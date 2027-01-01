@@ -1,4 +1,5 @@
 import { BOTOX } from "@/config/botox";
+import { DYSPORT } from "@/config/dysport";
 import type { ProcedurePage } from "@/types/treatment";
 
 /**
@@ -28,8 +29,12 @@ export const PROCEDURE_SHARED = {
   faq: { lead: BOTOX.faq.lead, sub: BOTOX.faq.sub },
 } satisfies Record<string, unknown>;
 
-/** Procedures with a built-in copy, shown when WordPress cannot be reached. Its price list names WooCommerce products (`page.prices`). */
-export const BUILT_IN_PROCEDURES: Record<string, { page: ProcedurePage; title: string; description: string; type: string }> = {
+/**
+ * Procedures with a built-in copy, shown when WordPress cannot be reached. Its price list names WooCommerce products (`page.prices`).
+ * One with a `name` is a page of its own while WordPress has no post with its slug: it is then listed with WordPress's
+ * procedures (the menu, the list of procedures, the sitemap) under that name.
+ */
+export const BUILT_IN_PROCEDURES: Record<string, { page: ProcedurePage; title: string; description: string; type: string; name?: string }> = {
   botox: {
     page: BOTOX,
     /* its post type in WordPress, which gives its address: /injectables/botox */
@@ -37,5 +42,12 @@ export const BUILT_IN_PROCEDURES: Record<string, { page: ProcedurePage; title: s
     title: "Botox Toronto from {{price}}/Unit, Free Consultation | NewDermaMed",
     description:
       "Botox® Cosmetic in Toronto from {{price}} per unit, packages up to {{maxoff}} off. Free consultation and VISIA® skin analysis at our Uptown (Yonge & Sheppard) and Downtown (Bay & College) clinics.",
+  },
+  dysport: {
+    page: DYSPORT,
+    type: "Injectables",
+    name: "Dysport®",
+    title: "Dysport Toronto: {{price}}/Unit, Free Consultation | NewDermaMed",
+    description: "Dysport® in Toronto: what it is, how a visit goes, safety information and the price per unit. A prescription product, given after an in-person assessment at our Uptown and Downtown clinics.",
   },
 };

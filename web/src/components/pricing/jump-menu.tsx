@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { InCart } from "@/components/cart/in-cart";
 import { IconArrow, IconSearch } from "@/components/ui/icons";
 import { byId } from "@/lib/dom";
 import { scrollToY } from "@/lib/smooth-scroll";
@@ -17,7 +18,7 @@ import type { PriceCategoryView } from "@/lib/pricing-view";
  * sticky inside the list's own container, so it lets go where the list ends; a tap from anywhere in the list scrolls to that
  * category with the bar's height kept clear above its heading. The label above it scrolls away.
  */
-export type JumpItem = Pick<PriceCategoryView, "id" | "name" | "fromUnit"> & { /** A number is written as money; words are shown as they are. */ from: number | string };
+export type JumpItem = Pick<PriceCategoryView, "id" | "name" | "fromUnit"> & { /** A number is written as money; words are shown as they are. */ from: number | string; /** Its WooCommerce products: the chip then counts what the cart holds of them. */ products?: number[] };
 
 /**
  * `onPick` (user, 2027-01-01: the New Year Sale page has the same bar over its own list) replaces the Pricing list's own
@@ -118,6 +119,7 @@ export function JumpMenu({ categories, onPick, reveal = true }: { categories: Ju
                   From {typeof c.from === "number" ? money(c.from) : c.from}
                   {c.fromUnit}
                 </span>
+                {c.products && <InCart products={c.products} brief />}
               </a>
             </li>
           ))}

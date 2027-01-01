@@ -6,6 +6,7 @@ import { IconBag, IconCheckBadge } from "@/components/ui/icons";
 import { ACTIONS } from "@/config/routes";
 import { useCart } from "@/hooks/use-cart";
 import { money, type CartLine } from "@/lib/cart";
+import { cartGroups } from "@/lib/cart-groups";
 import { pagePath } from "@/lib/routes";
 import { CO_CARD, CO_WRAP, CartPairs, CoAlert, CoHead, CodeField, IconLock, RemovedNotice, SumRows, money2, totalsOf, useCartTax, useInBrowser, useSaleCode } from "./shared";
 
@@ -16,8 +17,7 @@ function Line({ l }: { l: CartLine }) {
   return (
     <li className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto_minmax(110px,auto)] sm:items-center sm:gap-x-8">
       <div className="min-w-0">
-        <p className="font-inter text-[12px] tracking-[.12em] text-ndm-muted uppercase">{l.cat}</p>
-        <p className="mt-1 font-aeonik text-[20px] leading-[1.25] tracking-[-0.01em] text-ndm-ink">{l.name}</p>
+        <p className="font-aeonik text-[20px] leading-[1.25] tracking-[-0.01em] text-ndm-ink">{l.name}</p>
         <p className="mt-0.5 font-inter text-[14px] text-ndm-muted">
           {l.label} · {money(l.price)}
           {l.unit} each
@@ -85,11 +85,24 @@ export function CartPage({ pairs }: { pairs: Omit<CartLine, "qty">[] }) {
                   {cart.count} {cart.count === 1 ? "item" : "items"}
                 </span>
               </div>
-              <ul className="divide-y divide-ndm-ink/10" role="list">
-                {cart.lines.map((l) => (
-                  <Line key={l.key} l={l} />
+              {/* under the price-list category each line was added from (user, 2027-01-01) */}
+              <div className="-mx-[clamp(18px,2.4vw,32px)] pb-1">
+                {cartGroups(cart.lines).map((g) => (
+                  <section key={g.cat} aria-label={g.cat}>
+                    <h3 className="inc-cat px-[clamp(18px,2.4vw,32px)]">
+                      {g.cat}
+                      <span>
+                        {g.count} {g.count === 1 ? "item" : "items"}
+                      </span>
+                    </h3>
+                    <ul className="divide-y divide-ndm-ink/10 px-[clamp(18px,2.4vw,32px)]" role="list">
+                      {g.lines.map((l) => (
+                        <Line key={l.key} l={l} />
+                      ))}
+                    </ul>
+                  </section>
                 ))}
-              </ul>
+              </div>
             </div>
             <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
               <CoAlert tone="ok" title="Free consultation included">

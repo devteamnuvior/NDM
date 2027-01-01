@@ -6,11 +6,15 @@ import { FromPrice, OfferTag } from "@/components/pricing/sale-tags";
 import { OptionRow } from "@/components/pricing/option-row";
 import { GiftTag } from "@/components/pricing/gift-tag";
 import { hasBoxingGift } from "@/lib/boxing-gift";
+import { cartKey } from "@/lib/cart";
 import type { PriceSource } from "@/lib/price-book";
 
 /** One row of a price table, with its amounts already written out ("$2500"). */
 export interface TxPriceRow {
   label: string;
+  /** WooCommerce's product and variation (0 for none), so the cart and the price lists know the line at once. */
+  productId?: number;
+  variationId?: number;
   /** What the row shows as its name ("Per unit" for the unit price). */
   shown?: string;
   price: number;
@@ -34,6 +38,8 @@ export interface TxPriceGroup {
   name: string;
   /** Price-list category name of this group (cart lines), when the groups of one table come from several categories. */
   category?: string;
+  /** The category's name as the price lists show it, where it differs from WooCommerce's (cart lines). */
+  cartCategory?: string;
   title: string;
   blurb: string;
   rows: TxPriceRow[];
@@ -114,7 +120,7 @@ export function PriceGroup({ group: g, headId, bodyId, category, startOpen, sing
                 tag={r.tag}
                 unit={r.unit}
                 gift={gift(r) ? <GiftTag where={`${g.title}, ${r.label}`} /> : undefined}
-                action={<QtyControl line={{ key: `${g.name}|${r.label}`, cat: category, name: g.name, label: r.label, price: r.price, was: r.regular, unit: r.unit ?? "" }} label={`${g.name}, ${r.label}`} />}
+                action={<QtyControl line={{ key: r.productId ? cartKey(r.productId, r.variationId ?? 0) : `${g.name}|${r.label}`, productId: r.productId, variationId: r.variationId, cat: g.cartCategory ?? category, name: g.name, label: r.label, price: r.price, was: r.regular, unit: r.unit ?? "" }} label={`${g.name}, ${r.label}`} />}
               />
             ))}
           </ul>

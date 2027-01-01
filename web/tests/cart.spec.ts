@@ -53,7 +53,7 @@ test("the header bag opens the drawer with the saved lines, totals and savings",
 test("the stepper changes quantities, removes a line, and everything is saved for the other pages", async ({ page }) => {
   const { lip, needling } = await seeded(page);
   await page.locator("header").getByRole("button", { name: "Cart, 3 items" }).click();
-  await drawer(page).getByRole("button", { name: "One more, Microneedling-Face, Single session" }).click();
+  await drawer(page).getByRole("button", { name: "One more, Microneedling (Face), Single session" }).click();
   await expect(drawer(page).locator("#cart-title")).toHaveText("Your cart 4 items");
   await expect(drawer(page)).toContainText(`Subtotal${money(lip.price + 3 * needling.price)}`);
   await expect(page.locator("header").getByRole("button", { name: "Cart, 4 items" })).toBeVisible();

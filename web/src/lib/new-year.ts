@@ -64,20 +64,24 @@ function head(d: PriceCategoryView | PriceItemView, items: PriceItemView[], with
   };
 }
 
+/** The ids of a category and of a treatment on the sale page. */
+export const groupId = (categoryId: string) => `c-${slug(categoryId)}`;
+export const treatmentId = (categoryId: string, productId: number) => `t-${categoryId}-${productId}`;
+
 export function newYearGroups(categories: PriceCategoryView[]): BoxGroup[] {
   return categories.map((c): BoxGroup => {
     const items = c.items.map((it): BoxItem => {
       const opts = it.options.map((o) => row(o));
       const { low: _low, ...h } = head(it, [it], false);
       void _low;
-      return { id: `t-${c.id}-${it.id}`, name: it.name, sub: it.note || undefined, ...h, gift: opts.some((o) => o.gift), opts };
+      return { id: treatmentId(c.id, it.id), name: it.name, sub: it.note || undefined, ...h, gift: opts.some((o) => o.gift), opts };
     });
     /* a category with one treatment shows that treatment's packages at once, as on the Pricing page */
     const single = items.length === 1;
     /* the category's special lines (the Aptos model call assessment), after its packages */
     const extras = c.extras.flatMap((x) => x.options.map((o): BoxOpt => ({ name: x.options.length > 1 ? `${x.name}, ${o.label}` : x.name, now: money(o.price), line: { productId: o.productId, variationId: o.variationId, label: o.label, price: o.price, was: 0 } })));
     return {
-      id: `c-${slug(c.id)}`,
+      id: groupId(c.id),
       count: `${c.items.length} treatment${c.items.length === 1 ? "" : "s"}`,
       name: c.name,
       ...head(c, c.items, !single),

@@ -4,6 +4,7 @@ import { comboDir, isDesignedPhoto } from "@/config/before-after";
 import { APTOS, APTOS_PRICE, APTOS_SLUG, BUILT_IN_APTOS } from "@/config/aptos";
 import { picked, priceValues } from "@/lib/procedure";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
+import { shownCategory } from "@/lib/shown-names";
 import { priceGroup } from "@/lib/treatment-prices";
 import { getAptosPage, settle } from "@/lib/wordpress";
 import type { WPAptosPage } from "@/types/aptos";
@@ -134,6 +135,7 @@ function priceGroups(wp: WPAptosPage, prices: SitePrices | null): TxPriceGroup[]
             unit,
           ),
           category: category.name,
+          cartCategory: shownCategory(category.id, category.name),
         },
       ];
     });

@@ -37,6 +37,7 @@ const M = "/assets/home/menu/";
  * WordPress and the home page has no card for the treatment. Without one, the page's own header photo.
  */
 export const HUB_PHOTOS: Readonly<Record<string, string>> = {
+  dysport: "/assets/hero/treatment-room.jpg",
   "dermal-fillers": `${M}dermal-fillers.jpg`,
   "lip-augmentation": `${M}lip-fillers.jpg`,
   "tear-trough-correction": `${M}under-eye-filler.jpg`,

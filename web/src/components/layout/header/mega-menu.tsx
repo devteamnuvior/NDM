@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import clinicPhoto from "@/assets/images/clinic/clinic-2.jpg";
 import { useIsHere, useMenuLink } from "@/components/layout/concern-paths";
@@ -151,7 +152,7 @@ export function MegaMenu({ open, onLink, eager }: MenuPanelProps) {
   /* a procedure that has a page in WordPress (the post type "Procedures") links to it */
   const menuLink = useMenuLink();
   const isHere = useIsHere();
-  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink)));
+  const hereCat = categoryOf(categories, (it) => isHere(menuEntryLink(it, menuLink)), usePathname());
   const [act, setAct] = useState(hereCat ?? categories[0]?.id);
   /* the header stays through a move to another page: the panel then opens on that page's category */
   const [seenCat, setSeenCat] = useState(hereCat);

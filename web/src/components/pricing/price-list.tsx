@@ -2,6 +2,7 @@
 
 import { bogoNote } from "@/lib/price-book";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { InCart, productsOf } from "@/components/cart/in-cart";
 import { QtyControl } from "@/components/cart/qty-control";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -115,6 +116,8 @@ function TreatmentRow({ cat, it, uid, open, onToggle }: { cat: PriceCategoryView
               {it.name}
             </span>
             {it.note && <span className="mt-1 block font-inter text-[13.5px] leading-[1.45] text-ndm-muted">{it.note}</span>}
+            {/* a category with its treatments folded out: which of them the cart holds */}
+            <InCart products={[it.id]} className="mt-1.5" />
           </span>
           <span className="col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
             <OfferTag offer={it.offer} badge={it.badge} coded={it.coded} small />
@@ -177,6 +180,7 @@ function PriceGroup({ c, on: wanted, onToggle, hits, openItem, toggleItem, setIt
               {count} {hits ? (count === 1 ? "match" : "matches") : count === 1 ? "treatment" : "treatments"}
             </span>
             <span className="pr-gname mt-1.5 block font-aeonik text-[clamp(24px,2.2vw,32px)] leading-[1.1] tracking-[-0.025em] text-ndm-ink transition-colors group-hover:text-ndm-deep">{c.name}</span>
+            <InCart products={productsOf(c)} className="mt-2" />
           </span>
           <span className="pr-gmeta col-start-1 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:col-start-2 sm:row-start-1 sm:justify-end">
             <OfferTag offer={c.offer} badge={c.badge} coded={c.coded} />
@@ -365,7 +369,7 @@ export function PriceList({
           {results && !hitCount && <p className="font-inter text-[15px] text-ndm-muted">Try another name, or ask our team at your free consultation.</p>}
           {/* the categories as a menu above the list (user, 2026-11-18): a tap opens that category and scrolls to it */}
           {!results && (
-            <JumpMenu categories={categories} />
+            <JumpMenu categories={categories.map((c) => ({ ...c, products: productsOf(c) }))} />
           )}
           <ul className="pr-groups" role="list">
             {groups.map(({ c, hits }) => (

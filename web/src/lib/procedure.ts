@@ -8,7 +8,7 @@ import { parentCrumbs, postPath, procedurePath, type PostCrumb, type PostPath } 
 import { toSlug } from "@/lib/routes";
 import { formatPrice } from "@/lib/price-book";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
-import { shownTreatment } from "@/lib/shown-names";
+import { shownCategory, shownTreatment } from "@/lib/shown-names";
 import { priceGroup } from "@/lib/treatment-prices";
 import { getProcedure, getProcedureList, settle } from "@/lib/wordpress";
 import type { WPProcedure } from "@/types/procedure";
@@ -64,7 +64,7 @@ export function picked(prices: SitePrices, source: string): { category: Category
 /** A product as a group of the price table. In a category priced per unit, the "Regular" option is the price of one unit. */
 function toGroup({ category, item, title, blurb }: Source): TxPriceGroup {
   const unit = category.perUnit ? item.options.find((o) => /regular/i.test(o.label))?.label : undefined;
-  return { ...priceGroup({ name: item.name, title: same(title, item.name) ? shownTreatment(item.id, title) : title, blurb }, item.options, unit), category: category.name };
+  return { ...priceGroup({ name: item.name, title: same(title, item.name) ? shownTreatment(item.id, title) : title, blurb }, item.options, unit), category: category.name, cartCategory: shownCategory(category.id, category.name) };
 }
 
 /** The price of one unit of a group (products priced per unit), else its lowest price. */
@@ -229,12 +229,13 @@ function builtIn(slug: string, prices: SitePrices | null): ProcedureView | null 
 
 /**
  * The procedure page at this address: the published WordPress post with this slug. Null when there
- * is none. When WordPress cannot be reached, a procedure with a built-in copy shows that copy.
+ * is none. When WordPress cannot be reached, a procedure with a built-in copy shows that copy; so does a page of the
+ * site's own that WordPress has no post for (Dysport).
  */
 export async function getProcedureView(slug: string): Promise<ProcedureView | null> {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null;
   const read = await settle(() => getProcedure(slug));
-  if (read.ok && !read.data) return null;
+  if (read.ok && !read.data && !BUILT_IN_PROCEDURES[slug]?.name) return null;
   const prices = await getSitePrices();
   const view = read.ok && read.data ? fromWordPress(read.data, prices) : builtIn(slug, prices);
   /* every "#/slug" link of the page opens its page (lib/post-links.ts) */

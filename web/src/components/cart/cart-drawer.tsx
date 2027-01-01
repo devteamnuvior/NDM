@@ -9,6 +9,7 @@ import { SiteLink } from "@/components/ui/site-link";
 import { useCart } from "@/hooks/use-cart";
 import { useDeferredOpen } from "@/hooks/use-deferred-open";
 import { money } from "@/lib/cart";
+import { cartGroups } from "@/lib/cart-groups";
 import { pageLink, pagePath } from "@/lib/routes";
 
 interface CartDrawerProps {
@@ -87,36 +88,48 @@ export function CartDrawer({ open, onClose, shell }: CartDrawerProps) {
           </div>
         ) : (
           <>
-            <ul data-lenis-prevent="" className="flex-1 divide-y divide-ndm-ink/10 overflow-y-auto overscroll-contain px-6" role="list">
-              {cart.lines.map((l) => (
-                <li key={l.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 py-4">
-                  <div className="min-w-0">
-                    <p className="font-inter text-[12px] tracking-[.12em] text-ndm-muted uppercase">{l.cat}</p>
-                    <p className="mt-1 font-aeonik text-[18px] leading-[1.25] tracking-[-0.01em]">{l.name}</p>
-                    <p className="mt-0.5 font-inter text-[14px] text-ndm-muted">
-                      {l.label} · {money(l.price)}
-                      {l.unit}
-                    </p>
-                    {l.free ? <p className="mt-1 font-inter text-[13px] font-medium text-[#8F6B28]">+ {l.free}</p> : null}
-                  </div>
-                  <p className="text-right">
-                    {l.was ? (
-                      <s className="pr-was block">
-                        <span className="sr-only">Regular price </span>
-                        {money(l.was * l.qty)}
-                      </s>
-                    ) : null}
-                    <span className={`block font-aeonik text-[20px] leading-tight ${l.was ? "text-ndm-deep" : ""}`}>{money(l.price * l.qty)}</span>
-                  </p>
-                  <div className="col-span-2 flex items-center justify-between">
-                    <QtyControl line={l} label={`${l.name}, ${l.label}`} />
-                    <button type="button" onClick={() => cart.setQty(l, 0)} className="font-inter text-[13.5px] text-ndm-muted underline-offset-4 hover:text-ndm-ink hover:underline">
-                      Remove
-                    </button>
-                  </div>
-                </li>
+            {/* under the price-list category each line was added from (user, 2027-01-01) */}
+            <div data-lenis-prevent="" className="flex-1 overflow-y-auto overscroll-contain pb-2">
+              {cartGroups(cart.lines).map((g) => (
+                <section key={g.cat} aria-label={g.cat}>
+                  <h3 className="inc-cat px-6">
+                    {g.cat}
+                    <span>
+                      {g.count} {g.count === 1 ? "item" : "items"}
+                    </span>
+                  </h3>
+                  <ul className="divide-y divide-ndm-ink/10 px-6" role="list">
+                    {g.lines.map((l) => (
+                      <li key={l.key} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-3 py-4">
+                        <div className="min-w-0">
+                          <p className="font-aeonik text-[18px] leading-[1.25] tracking-[-0.01em]">{l.name}</p>
+                          <p className="mt-0.5 font-inter text-[14px] text-ndm-muted">
+                            {l.label} · {money(l.price)}
+                            {l.unit}
+                          </p>
+                          {l.free ? <p className="mt-1 font-inter text-[13px] font-medium text-[#8F6B28]">+ {l.free}</p> : null}
+                        </div>
+                        <p className="text-right">
+                          {l.was ? (
+                            <s className="pr-was block">
+                              <span className="sr-only">Regular price </span>
+                              {money(l.was * l.qty)}
+                            </s>
+                          ) : null}
+                          <span className={`block font-aeonik text-[20px] leading-tight ${l.was ? "text-ndm-deep" : ""}`}>{money(l.price * l.qty)}</span>
+                        </p>
+                        <div className="col-span-2 flex items-center justify-between">
+                          <QtyControl line={l} label={`${l.name}, ${l.label}`} />
+                          <button type="button" onClick={() => cart.setQty(l, 0)} className="font-inter text-[13.5px] text-ndm-muted underline-offset-4 hover:text-ndm-ink hover:underline">
+                            Remove
+                          </button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               ))}
-            </ul>
+            </div>
             <div className="shrink-0 border-t border-ndm-ink/10 bg-white px-6 pt-4 pb-[max(16px,env(safe-area-inset-bottom))]">
               {cart.saved > 0 && (
                 <p className="flex items-baseline justify-between font-inter text-[13.5px] text-ndm-deep">
