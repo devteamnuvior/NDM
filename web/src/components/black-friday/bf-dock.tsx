@@ -8,6 +8,38 @@ import { pageFromPathname, pagePath } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
 import { GiftGlyph } from "@/components/black-friday/gift-glyph";
 
+const IconPlay = () => <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2z" /></svg>;
+
+/**
+ * The sale's film in the panel's card (user, 2027-01-01): its cover with a play button; the film is asked for on the
+ * click only, plays in place with sound and goes back to its cover at the end. It is paused when the panel closes.
+ * Nothing of it is in the page until the panel has been opened once (`seen`), so a page never loads the cover for a
+ * panel nobody opened.
+ */
+function DockFilm({ film, name, open, seen }: { film: { src: string; poster: string }; name: string; open: boolean; seen: boolean }) {
+  const [on, setOn] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    if (!open) video.current?.pause();
+  }, [open]);
+  const ended = () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    setOn(false);
+  };
+  return (
+    <div className="bfd-pic bfd-film">
+      {seen && !on && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element -- the film's cover, a plain file beside the film on our server */}
+          <img src={film.poster} width={1280} height={720} alt="" decoding="async" />
+          <button type="button" onClick={() => setOn(true)} className="bfd-play" aria-label={`Play the ${name} video`}><span><IconPlay /></span></button>
+        </>
+      )}
+      {on && <video ref={video} src={film.src} poster={film.poster} controls autoPlay playsInline preload="auto" onEnded={ended} aria-label={`The ${name} offer explained`} />}
+    </div>
+  );
+}
+
 /**
  * The sale tab (the New Year Sale since 2027-01-01; Boxing Day, told around its free $512 gift, the Holiday Sale and Black Friday before) at the bottom centre of every page; it opens a full-width panel with the countdown
  * and the link to the sale. It always shows Black Friday (user, 2026-11-19: also during the VIP Sale, which
@@ -25,6 +57,8 @@ export function BfDock() {
   const name = BF_SALE.name;
   const sale = BF_SALE;
   const [shown, setShown] = useState(false);
+  /* the panel has been opened at least once: only then is the film's cover asked for */
+  const [seen, setSeen] = useState(false);
   const tab = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -51,7 +85,7 @@ export function BfDock() {
   return (
     <>
       <div className={`bfd-scrim ${open ? "is-on" : ""}`} onClick={close} aria-hidden="true" />
-      <button ref={tab} type="button" onClick={() => setOpen(true)} aria-expanded={open} aria-controls="bfd-panel" className={`bfd-tab ${shown && !open ? "is-on" : ""}`}>
+      <button ref={tab} type="button" onClick={() => { setOpen(true); setSeen(true); }} aria-expanded={open} aria-controls="bfd-panel" className={`bfd-tab ${shown && !open ? "is-on" : ""}`}>
         <span aria-hidden="true" className="bfd-mark">
           <GiftGlyph />
         </span>
@@ -93,16 +127,17 @@ export function BfDock() {
               </a>
             </div>
           </div>
-          {/* the sale's second offer in large type on a card; under it the countdown, or, while the sale has no last day,
-              one line that says so (user, 2027-01-01: the New Year Sale, "from January 1, limited time") */}
+          {/* the sale's film on a card (user, 2027-01-01), or, for a sale without one, its second offer in large type;
+              under it the countdown, or, while the sale has no last day, one line that says so ("from January 1,
+              limited time") */}
           <div className="bfd-card">
-            <a href={withBase(pagePath(sale.page))} className="bfd-deal" aria-label={`${name}: ${sale.off} on ${sale.offOn}. See the offer`} tabIndex={-1}>
+            {sale.film ? <DockFilm film={sale.film} name={name} open={open} seen={seen} /> : <a href={withBase(pagePath(sale.page))} className="bfd-deal" aria-label={`${name}: ${sale.off} on ${sale.offOn}. See the offer`} tabIndex={-1}>
               <span className="bfd-deal-tag">{name}</span>
               <span className="bfd-deal-big font-aeonik">
                 Buy 1 <span className="tt-strong">get 1 free</span>
               </span>
               <span className="bfd-deal-sub">on {sale.offOn}, plus the free $512 gift</span>
-            </a>
+            </a>}
             <p className="mt-4 mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold tracking-[.16em] text-white/65 uppercase">
               <span>{t.open && t.live ? "Limited time" : t.live ? "Offers end in" : `${name} starts in`}</span>
               <span className={t.open && t.live ? "text-white/45" : "hidden text-white/45 sm:inline"}>{t.open && t.live ? sale.when.replace(/, limited time$/, "") : t.live ? BF_SALE.ends : sale.when}</span>

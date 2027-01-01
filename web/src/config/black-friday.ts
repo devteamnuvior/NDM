@@ -14,6 +14,14 @@ const END = null as string | null;
 const day = (iso: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "America/Toronto" }).format(new Date(iso));
 /** "Jan 31": the sale's last day in Toronto time; "" while there is none. */
 const LAST_DAY = END ? day(END) : "";
+/**
+ * The sale's film (user, 2027-01-01): the team's "January Edit" explainer, 1:42, a light copy (1920 x 1080) kept with
+ * its cover on our own server beside the procedure videos (`public_html/media/videos`, see config/videos.ts), so it
+ * is not part of a build. It plays in the sale page's header and in the bottom tab's panel, and is asked for only
+ * when it is played. A sale without a film: null (the header then shows the clinic photo alone, the panel its offer
+ * card).
+ */
+const FILM = { src: "https://newdermamedlaserclinic.com/media/videos/new-year-sale.mp4", poster: "https://newdermamedlaserclinic.com/media/videos/new-year-sale.jpg" } as { src: string; poster: string } | null;
 
 export const BF_SALE = {
   name: "New Year Sale",
@@ -32,6 +40,7 @@ export const BF_SALE = {
   offOn: "selected packages",
   /** The colours of the offer tags in every price table while the sale is on (components/pricing/sale-tags.tsx). */
   look: "newyear" as const,
+  film: FILM,
 };
 
 /** The VIP Sale, the campaign's first phase (over since Nov 19; kept for the pieces that still read it). */

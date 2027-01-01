@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BoxingDay, type BoxSale } from "@/components/sale/boxing-day";
 import { VipClass } from "@/components/vip-sale/vip-class";
+import { BF_SALE } from "@/config/black-friday";
 import { NEW_YEAR_DATES, NEW_YEAR_HERO, NEW_YEAR_PATH, NEW_YEAR_SALE } from "@/config/new-year";
 import { PRICE_NAMES } from "@/config/price-names";
 import { newYearGroups } from "@/lib/new-year";
@@ -19,8 +20,9 @@ const title = NEW_YEAR_SALE.title;
 const description = NEW_YEAR_SALE.description;
 export const metadata: Metadata = { title, description, alternates: { canonical: absolute(NEW_YEAR_PATH) }, openGraph: { title, description, url: absolute(NEW_YEAR_PATH) } };
 
-/** What this sale changes on the shared page: its words, "buy 1 get 1 free" as the hero's figure, and no explainer film. */
-const SALE: BoxSale = { name: "New Year Sale", words: NEW_YEAR_SALE, dates: NEW_YEAR_DATES, hero: NEW_YEAR_HERO, film: null, lead: "bogo" };
+/** What this sale changes on the shared page: its words, "buy 1 get 1 free" as the hero's figure, and its own explainer
+ *  film in the header (user, 2027-01-01; the same film as the bottom tab's panel). */
+const SALE: BoxSale = { name: "New Year Sale", words: NEW_YEAR_SALE, dates: NEW_YEAR_DATES, hero: NEW_YEAR_HERO, film: BF_SALE.film, lead: "bogo" };
 
 /** The page with its price list from WooCommerce; when WooCommerce cannot be reached the list says so and no price is shown. */
 async function Sale() {
