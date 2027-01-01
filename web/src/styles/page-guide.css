@@ -1,0 +1,23 @@
+/* The category guides (/injectables, /skin, /body, /veins, /hair), from the prototype's GUIDE_CSS (src/build_guides.py) and
+   PE_CSS (src/page-end-ui.jsx), tied to <main data-page="guide">. Written by hand: scripts/port_page_css.py does not make this file. */
+main:where([data-page="guide"]){--tx:max(var(--gx),calc((100% - 1180px) / 2))}
+:where(main[data-page="guide"]) .g-glass{background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 50px -30px rgba(27,36,43,.45),inset 0 0 0 1px rgba(255,255,255,.6)}
+:where(main[data-page="guide"]) .g-answer{background:linear-gradient(135deg,rgb(var(--site-sky-rgb)/.10),rgb(var(--site-blue-rgb)/.05));box-shadow:inset 3px 0 0 var(--site-blue)}
+:where(main[data-page="guide"]) .g-item:first-child{border-top:0}
+:where(main[data-page="guide"]) .g-table thead th:first-child{z-index:1}
+:where(main[data-page="guide"]) .g-table tbody tr:hover th,:where(main[data-page="guide"]) .g-table tbody tr:hover td{background:#F7FAFC}
+
+/* the ending every treatment page shares */
+main:where([data-page="guide"])>section#why,main:where([data-page="guide"])>section[aria-labelledby="team"],main:where([data-page="guide"])>section[aria-labelledby="testimonials"],main:where([data-page="guide"])>section#visit{padding-top:clamp(64px,7vw,104px)!important;padding-bottom:clamp(64px,7vw,104px)!important}
+main:where([data-page="guide"])>section#visit{padding-bottom:clamp(16px,2vw,28px)!important}
+main:where([data-page="guide"])>section[aria-labelledby="team"],main:where([data-page="guide"])>section[aria-labelledby="faq"]{padding-left:var(--tx)!important;padding-right:var(--tx)!important}
+main:where([data-page="guide"])>section[aria-labelledby="testimonials"]{padding-left:0!important;padding-right:0!important}
+main:where([data-page="guide"])>section[aria-labelledby="testimonials"]>div:not(.promo-rev-rows),main:where([data-page="guide"])>section[aria-labelledby="testimonials"]>p{padding-left:var(--tx)!important;padding-right:var(--tx)!important}
+main:where([data-page="guide"])>section[aria-labelledby="faq"]{padding-top:clamp(48px,5vw,72px)!important;padding-bottom:clamp(64px,7vw,104px)!important}
+main:where([data-page="guide"])>section[aria-labelledby="faq"] .lg\:sticky{top:200px}
+:where(main[data-page="guide"]) .tx-visit-pic{transition:transform 1.1s var(--e-out)}
+:where(main[data-page="guide"]) .tx-visit:hover .tx-visit-pic{transform:scale(1.05)}
+:where(main[data-page="guide"]) .tx-pill{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(27,36,43,.55)}
+:where(main[data-page="guide"]) .pe-book{background:radial-gradient(120% 90% at 100% 0%,rgb(var(--site-sky-rgb)/.35) 0%,rgb(var(--site-sky-rgb)/0) 55%),linear-gradient(155deg,#0f5e92 0%,#0a3d60 55%,#0b2234 100%)}
+:where(main[data-page="guide"]) .pe-book-img{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%);opacity:.85}
+@media (prefers-reduced-motion:reduce){:where(main[data-page="guide"]) .tx-visit-pic{transition:none}}

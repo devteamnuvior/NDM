@@ -1,0 +1,36 @@
+/* The January Edit (/new-year-sale; user, 2027-01-01): what its blue and gold add to the Boxing Day page's layout. The
+   colours themselves are in page-new-year-look.css (generated); everything here hangs on html.vny, so no other page
+   changes. Deep blue #0B4F75, brand blue #116798, gold #EBD28F to #CFA854, warm creams. */
+html.vbx.vny .vip-hero{background:radial-gradient(ellipse 80% 70% at 100% 0,rgba(235,210,143,.3),transparent 62%),linear-gradient(160deg,#116798,#0B4F75 75%)}
+
+/* two drawn fireworks open once behind the header's words and cover, then stay still */
+.ny-sky{position:absolute;inset:0;z-index:-5;overflow:hidden;pointer-events:none}
+.ny-sky img{position:absolute;max-width:none;height:auto}
+.ny-sky .is-gold{width:clamp(400px,37vw,600px);left:59%;top:-13%;translate:-50% 0;opacity:.85;-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 34%);mask-image:linear-gradient(90deg,transparent 4%,#000 34%)}
+.ny-sky .is-blue{width:clamp(230px,23vw,360px);right:-4%;top:-7%;opacity:.7}
+/* phones and tablets: one, in the corner of the sky, clear of the clinic's sign and of the words */
+@media (max-width:1023px){.ny-sky .is-gold{width:270px;left:-78px;top:-64px;translate:none;-webkit-mask-image:none;mask-image:none}.ny-sky .is-blue{display:none}}
+@media (min-width:740px) and (max-width:1023px){.ny-sky .is-gold{width:330px;left:auto;right:-70px;top:-80px}}
+@media (prefers-reduced-motion:no-preference){
+  .ny-sky img{animation:nyBloom 1.9s cubic-bezier(.12,.75,.2,1) .25s both}
+  .ny-sky .is-blue{animation-delay:.85s}
+}
+@keyframes nyBloom{from{transform:scale(.12);opacity:0}35%{opacity:1}to{transform:none}}
+
+html.vbx.vny .bx-hero .bfd-cta{background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#072B40}
+html.vbx.vny .bx-hero .bfd-cta:is(:hover,:focus-visible){background:linear-gradient(180deg,#FBF0CD,#DDB968);border-color:#DDB968}
+html.vny .g5-video{box-shadow:0 0 0 1px rgba(226,194,122,.55),0 40px 80px -40px rgba(0,0,0,.85)}
+html.vny .g6{background:#F8F5EE}
+html.vny :is(.g6,.g7) h2 span{color:#0B4F75}
+html.vny .v2-phone{box-shadow:0 0 0 4px rgba(17,103,152,.14),0 8px 18px -8px rgba(8,43,72,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+/* the gold of the tags runs corner to corner */
+html.vbx.vny :is(.bx-wb .b,.bx-wb .gf,.g6-tag .b,.bx-gx .gold,.bx-gx .t small svg,.g5-video .pl,.bx-first-sound){background:linear-gradient(135deg,#EBD28F,#CFA854)}
+html.vbx.vny .g6-tag:is(:hover,:focus-visible) .b{background:linear-gradient(180deg,#F6E6BB,#DDB968)}
+html.vbx.vny .bx-cz b.is-sale,html.vbx.vny .bx-wp b.is-sale,html.vbx.vny .bx-cz small{color:#0F5F91}
+html.vbx.vny .g7-s .ph{background:linear-gradient(155deg,#116798,#0B4F75)}
+/* phones: the name on one line down to 360px, and the photo gone by the time the words begin */
+@media (max-width:639px){
+  html.vbx.vny .bx-hero.bx-hero{--bf-pic:clamp(160px,28svh,270px)}
+  html.vbx.vny .bx-hero h1>.block{font-size:min(46px,11.9vw)}
+  html.vbx.vny .bx-hero .vip-hero-pic{-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 80%);mask-image:linear-gradient(180deg,#000 38%,transparent 80%)}
+}

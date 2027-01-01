@@ -1,0 +1,19 @@
+/* The two crossed ribbons under the home hero, in metallic blue and gold (user, 2027-01-01); the Black Friday pair's place,
+   angles and pace. The metal is a light band across the height and soft glints along the length. */
+.home-tape{position:relative;z-index:2;display:block;overflow:hidden;background:#FAFAF8}
+.htp-two{position:relative;height:122px;margin-top:8px}
+.htp{position:absolute;left:-5%;width:110%;overflow:hidden;white-space:nowrap;padding:13px 0;font:600 12.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.htp-blue{top:22px;z-index:1;transform:rotate(-2.2deg);color:#fff;
+  background:repeating-linear-gradient(100deg,rgba(255,255,255,0) 0 90px,rgba(190,228,250,.26) 190px,rgba(255,255,255,0) 290px 420px),linear-gradient(180deg,#0B4F75 0%,#3E9FD3 9%,#1A74AB 26%,#116798 52%,#0B4F75 82%,#2F8DC2 95%,#0B4F75 100%);
+  box-shadow:inset 0 1px 0 var(--site-gold),inset 0 -1px 0 var(--site-gold),0 14px 26px -14px rgb(var(--site-dark-rgb)/.7)}
+.htp-gold{top:54px;transform:rotate(1.6deg);color:#072B40;
+  background:repeating-linear-gradient(80deg,rgba(255,255,255,0) 0 110px,rgba(255,250,232,.6) 210px,rgba(255,255,255,0) 310px 460px),linear-gradient(180deg,#B88F3E 0%,#F7E8BE 10%,#E3C67E 34%,#CFA854 64%,#BE9544 84%,#EBD28F 95%,#B88F3E 100%);
+  box-shadow:0 12px 24px -14px rgba(120,88,24,.7)}
+.htp-in{display:inline-flex;animation:homeTapeTick 46s linear infinite}
+.htp-in.is-rev{animation-direction:reverse}
+.htp-in span{display:inline-flex;align-items:center;gap:24px;padding-right:24px}
+.htp-in i{width:5px;height:5px;border-radius:9px;background:var(--site-light)}
+.htp-gold .htp-in i{background:var(--site-blue)}
+@keyframes homeTapeTick{to{transform:translateX(-50%)}}
+@media (max-width:767px){.htp-two{height:120px}.htp{padding:11px 0;font-size:11.5px}.htp-gold{top:64px}}
+@media (prefers-reduced-motion:reduce){.htp-in{animation:none}}
