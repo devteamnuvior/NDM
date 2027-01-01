@@ -1,3 +1,6 @@
+import { IconArrow } from "@/components/ui/icons";
+import { SiteLink } from "@/components/ui/site-link";
+import { PROCEDURES_INDEX } from "@/lib/post-links";
 import Image, { type StaticImageData } from "next/image";
 import { PAGE_SECTION } from "@/config/navigation";
 import type { PageId } from "@/config/routes";
@@ -55,4 +58,21 @@ export function MenuPhoto({ src, fallback, eager, sizes }: { src: string; fallba
     return <img src={src} alt="" loading={eager ? "eager" : "lazy"} decoding="async" className={`absolute inset-0 h-full w-full ${cls}`} />;
   }
   return <Image src={withBase(fallback)} alt="" fill loading={eager ? "eager" : "lazy"} sizes={sizes} className={cls} />;
+}
+
+/** A treatment of the menu. One with neither a page nor a section of a category guide is plain text (user, 2026-12-22), never a link to the list. */
+export function MenuEntry({ label, to, current, onClick, phone }: { label: string; to: ResolvedLink; current?: PageId; onClick: () => void; phone?: boolean }) {
+  const cls = phone ? "menu-item-m" : "menu-item";
+  if (to.href === PROCEDURES_INDEX || to.href.startsWith("#/"))
+    return (
+      <span className={`${cls} is-plain font-mont`}>
+        <span className="min-w-0">{label}</span>
+      </span>
+    );
+  return (
+    <SiteLink to={to} current={current} onClick={onClick} className={`${cls} group font-mont`}>
+      <span className="min-w-0">{label}</span>
+      <IconArrow size={11} className={phone ? "shrink-0 text-ndm-blue" : "menu-arrow"} />
+    </SiteLink>
+  );
 }

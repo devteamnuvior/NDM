@@ -5,6 +5,7 @@ import clinicPhoto from "@/assets/images/clinic/clinic-2.jpg";
 import { useMenuLink } from "@/components/layout/concern-paths";
 import {
   categoryOf,
+  MenuEntry,
   MenuPhoto,
   menuEntryLink,
 } from "@/components/layout/header/menu-items";
@@ -166,6 +167,8 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
   const ownLink = own ? menuEntryLink(own, menuLink) : undefined;
   const titleLink =
     !cat.link && !guide && ownLink && !ownLink.href.startsWith("#") ? ownLink : catLink;
+  /* a long category takes the photo card's room: its groups side by side, nothing to scroll (user, 2026-12-22) */
+  const wide = cat.groups.length > 2;
   const titleLinks = Boolean(cat.link || titleLink.page || titleLink.internal);
 
   return (
@@ -174,7 +177,9 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
         className={`grid gap-4 p-4 2xl:p-5 ${
           isAptos
             ? "grid-cols-[210px_minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)]"
-            : "grid-cols-[210px_1fr_340px] 2xl:grid-cols-[260px_1fr_340px]"
+            : wide
+              ? "grid-cols-[210px_1fr] 2xl:grid-cols-[260px_1fr]"
+              : "grid-cols-[210px_1fr_340px] 2xl:grid-cols-[260px_1fr_340px]"
         }`}
       >
         <ul className="rounded-[16px] bg-ndm-mist/70 p-2" role="list">
@@ -195,7 +200,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                     {c.id === hereCat && (
                       <i
                         aria-hidden="true"
-                        className="ndm-beat size-1.5 rounded-full bg-ndm-blue shadow-[0_0_0_3px_rgba(32,158,217,.18)]"
+                        className="ndm-beat size-1.5 rounded-full bg-ndm-blue shadow-[0_0_0_3px_rgb(var(--site-mid-rgb)/.18)]"
                       />
                     )}
                   </span>
@@ -207,7 +212,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
             );
           })}
         </ul>
-        <div className="h-[516px] px-5 py-4 2xl:h-[456px]">
+        <div className="h-[448px] px-5 py-4">
           <div className="flex items-baseline justify-between gap-4 border-b border-ndm-line pb-4">
             <div>
               {titleLinks && !isAptos ? (
@@ -231,6 +236,16 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                 {cat.blurb}
               </p>
             </div>
+            {wide && (
+              <a
+                href={withBase(ACTIONS.book)}
+                onClick={onLink}
+                className="group inline-flex shrink-0 items-center gap-2 self-end font-mont text-[14px] font-medium text-ndm-deep"
+              >
+                Free consultation &amp; VISIA® analysis
+                <IconArrow size={12} className="transition-transform group-hover:translate-x-0.5" />
+              </a>
+            )}
           </div>
           {isAptos ? (
             <AptosLinks
@@ -250,7 +265,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
             />
           ) : (
             <div
-              className={`mt-4 grid gap-6 ${cat.groups.length > 1 ? "grid-cols-[1.9fr_1fr]" : ""}`}
+              className={`mt-4 grid gap-x-8 gap-y-5 ${wide ? "grid-cols-4" : cat.groups.length > 1 ? "grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)]" : ""}`}
             >
               {cat.groups.map((g, gi) => (
                 <div key={`${gi}-${g.title}`}>
@@ -260,7 +275,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                     </p>
                   )}
                   <ul
-                    className={g.items.length > 7 ? "columns-2 gap-6" : ""}
+                    className={!wide && (g.items.length > 7 || (gi > 0 && g.items.length > 4)) ? "columns-2 gap-6" : ""}
                     role="list"
                   >
                     {listItems(g.items, cat.label).map((it, ii) => (
@@ -268,15 +283,12 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
                         key={`${ii}-${it.label}`}
                         className="break-inside-avoid"
                       >
-                        <SiteLink
+                        <MenuEntry
+                          label={it.label}
                           to={menuEntryLink(it, menuLink)}
                           current={current}
                           onClick={onLink}
-                          className="menu-item group font-mont"
-                        >
-                          <span className="min-w-0">{it.label}</span>
-                          <IconArrow size={11} className="menu-arrow" />
-                        </SiteLink>
+                        />
                       </li>
                     ))}
                   </ul>
@@ -288,6 +300,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
         {isAptos && (
           <AptosCard card={menu.aptos} onLink={onLink} eager={eager} />
         )}
+        {!wide && (
         <a
           href={withBase(ACTIONS.book)}
           onClick={onLink}
@@ -312,6 +325,7 @@ export function MegaMenu({ open, current, onLink, eager }: MenuPanelProps) {
             </Button>
           </span>
         </a>
+        )}
       </div>
     </div>
   );

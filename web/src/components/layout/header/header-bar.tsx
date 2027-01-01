@@ -232,7 +232,7 @@ export function HeaderBar({ dark, current, top = 36, visible = true, cartCount =
             </Button>
             <a
               href={withBase(ACTIONS.book)}
-              className="ml-1 inline-flex h-9 items-center rounded-full bg-ndm-amber px-4 font-inter text-[14px] font-medium text-white shadow-[0_10px_22px_-12px_rgba(255,166,23,.9)] transition-colors hover:bg-[#F29A0A] sm:hidden"
+              className="ml-1 inline-flex h-9 items-center rounded-full bg-ndm-amber px-4 font-inter text-[14px] font-medium text-white shadow-[0_10px_22px_-12px_rgb(var(--site-gold-rgb)/.9)] transition-colors hover:bg-[#F29A0A] sm:hidden"
             >
               {settings.bookShort}
               {settings.bookShort === "Book" && <span className="sr-only"> a free consultation</span>}

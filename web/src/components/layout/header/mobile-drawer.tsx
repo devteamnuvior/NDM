@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState, type ReactNode } from "react";
-import { categoryOf, itemExternal, itemLink, itemSection, menuEntryLink } from "@/components/layout/header/menu-items";
+import { categoryOf, itemExternal, itemLink, itemSection, MenuEntry, menuEntryLink } from "@/components/layout/header/menu-items";
 import { Button } from "@/components/ui/button";
 import { IconArrow, IconChevron, IconClose, IconExternal } from "@/components/ui/icons";
 import { SiteLink } from "@/components/ui/site-link";
@@ -52,6 +52,7 @@ function TopLink({ to, here, onClick, children }: { to: ResolvedLink; here: bool
 
 function SubLink({ entry, current, onClick, nowrap, prefer }: { entry: MenuLink; current?: PageId; onClick: () => void; nowrap?: boolean; prefer?: "concerns" }) {
   const menuLink = useMenuLink(prefer);
+  if (!prefer && !nowrap) return <MenuEntry label={entry.label} to={menuEntryLink(entry, menuLink)} current={current} onClick={onClick} phone />;
   return (
     <SiteLink to={menuEntryLink(entry, menuLink)} current={current} onClick={onClick} className="menu-item-m font-mont">
       <span className={`min-w-0 ${nowrap ? "whitespace-nowrap" : ""}`}>{entry.label}</span>
@@ -124,7 +125,7 @@ export function MobileDrawer({ open, current, onClose }: MobileDrawerProps) {
                           </button>
                           {cat === c.id && guidePath(c.id) && (
                             <div className="pl-3">
-                              <SubLink entry={{ label: `All ${c.label}`, link: guidePath(c.id)! }} current={current} onClick={onClose} />
+                              <SubLink entry={{ label: `${c.label}: the full guide`, link: guidePath(c.id)! }} current={current} onClick={onClose} />
                             </div>
                           )}
                           {cat === c.id &&

@@ -42,12 +42,17 @@
 }
 .menu-item:hover,
 .menu-item:focus-visible {
-  color: #0f80c3;
+  color: var(--site-blue);
 }
 .menu-arrow {
   flex-shrink: 0;
-  color: #209ed9;
+  color: var(--site-mid);
   transition: transform 0.25s ease;
+}
+.menu-item.is-plain,
+.menu-item.is-plain:hover {
+  color: rgba(27, 36, 43, 0.9);
+  cursor: default;
 }
 .menu-item:hover .menu-arrow,
 .menu-item:focus-visible .menu-arrow {
@@ -64,7 +69,7 @@
   border-bottom: 1px solid rgba(27, 36, 43, 0.08);
 }
 .menu-item-m:active {
-  color: #0f80c3;
+  color: var(--site-blue);
 }
 /* a thin line between submenu items */
 .panel .menu-item {
@@ -73,7 +78,7 @@
 
 /* you are here: a short blue line under the top item, a blue dot on the dropdown link */
 .nav-is-here {
-  color: #0f80c3;
+  color: var(--site-blue);
 }
 .nav-is-here.is-dark {
   color: #fff;
@@ -86,15 +91,15 @@
   height: 3px;
   margin-left: -11px;
   border-radius: 3px;
-  background: linear-gradient(90deg, #0f80c3, #26b1e7);
-  box-shadow: 0 3px 10px -1px rgba(32, 158, 217, 0.75);
+  background: linear-gradient(90deg, var(--site-blue), var(--site-sky));
+  box-shadow: 0 3px 10px -1px rgb(var(--site-mid-rgb)/0.75);
   transform-origin: left center;
   animation: navHere 0.9s var(--e-out) 0.35s both;
   pointer-events: none;
 }
 .nav-here.is-dark {
-  background: linear-gradient(90deg, #fff, #7fd3f5);
-  box-shadow: 0 3px 12px -1px rgba(38, 177, 231, 0.9);
+  background: linear-gradient(90deg, #fff, var(--site-light));
+  box-shadow: 0 3px 12px -1px rgb(var(--site-sky-rgb)/0.9);
 }
 .nav-here.is-left {
   left: 0;
@@ -103,7 +108,7 @@
 }
 .menu-item[aria-current="page"],
 .menu-item-m[aria-current="page"] {
-  color: #0f80c3;
+  color: var(--site-blue);
   font-weight: 600;
 }
 .menu-item[aria-current="page"]::before,
@@ -113,8 +118,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #209ed9;
-  box-shadow: 0 0 0 3px rgba(32, 158, 217, 0.18);
+  background: var(--site-mid);
+  box-shadow: 0 0 0 3px rgb(var(--site-mid-rgb)/0.18);
   animation: ndmBeat 1.6s ease-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -139,7 +144,7 @@
 
 /* announcement bar */
 .promo-attn {
-  background: linear-gradient(90deg, #0f80c3, #209ed9 30%, #26b1e7 50%, #209ed9 70%, #0f80c3);
+  background: linear-gradient(90deg, var(--site-dark), var(--site-blue) 30%, var(--site-mid) 50%, var(--site-blue) 70%, var(--site-dark));
   background-size: 200% 100%;
   animation: promoFlow 9s linear infinite;
 }
@@ -156,7 +161,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: #ffa617;
+  background: var(--site-gold);
   animation: promoPing 1.6s ease-out infinite;
 }
 .promo-new {

@@ -17,11 +17,11 @@ export const PAGE_SECTION: Partial<Record<PageId, NavSectionId>> = {
 };
 
 /**
- * Everything the search overlay can find: the built-in menu's treatments and concerns (Site Settings'
+ * Everything the search overlay can find: the built-in menu's treatments and concerns, without a treatment's price areas (Site Settings'
  * Menu tab changes the menu, not this list).
  */
 export const SEARCH_ENTRIES: SearchEntry[] = [
-  ...SITE_SETTINGS.menu.procedures.categories.flatMap((c) => c.groups.flatMap((g) => g.items.map((it) => ({ name: it.label, category: g.title || c.label })))),
+  ...SITE_SETTINGS.menu.procedures.categories.flatMap((c) => c.groups.flatMap((g) => g.items.filter((it) => !it.link.includes("#")).map((it) => ({ name: it.label, category: g.title || c.label })))),
   ...SITE_SETTINGS.menu.concerns.groups.flatMap((g) => g.items.map((it) => ({ name: it.label, category: "Concern" }))),
 ];
 

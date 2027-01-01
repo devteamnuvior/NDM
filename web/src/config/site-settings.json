@@ -237,6 +237,10 @@
                   "link": ""
                 },
                 {
+                  "label": "Dysport®",
+                  "link": ""
+                },
+                {
                   "label": "Juvederm®",
                   "link": ""
                 },
@@ -265,6 +269,10 @@
                   "link": ""
                 },
                 {
+                  "label": "Hand Rejuvenation",
+                  "link": ""
+                },
+                {
                   "label": "Sculptra®",
                   "link": ""
                 },
@@ -284,7 +292,7 @@
           "aptos": false,
           "groups": [
             {
-              "title": "Aesthetic",
+              "title": "Skin health",
               "items": [
                 {
                   "label": "VISIA® Skin Analysis",
@@ -295,15 +303,11 @@
                   "link": ""
                 },
                 {
-                  "label": "Age Element® Facial",
+                  "label": "Microneedling with PRP",
                   "link": ""
                 },
                 {
-                  "label": "Acnelan®",
-                  "link": ""
-                },
-                {
-                  "label": "Dermamelan®",
+                  "label": "Microneedling with PDRN",
                   "link": ""
                 },
                 {
@@ -311,33 +315,55 @@
                   "link": ""
                 },
                 {
-                  "label": "Wrinkle Treatments",
+                  "label": "Mole Removal",
                   "link": ""
                 },
                 {
-                  "label": "Dark Circles",
+                  "label": "Latisse®",
+                  "link": ""
+                }
+              ]
+            },
+            {
+              "title": "Facials & peels",
+              "items": [
+                {
+                  "label": "Age Element® Facial",
                   "link": ""
                 },
                 {
-                  "label": "Scar Removal",
+                  "label": "Purifying Acne Relief Facial",
                   "link": ""
                 },
                 {
-                  "label": "Acne Scar",
-                  "link": ""
-                },
-                {
-                  "label": "Photo Rejuvenation",
-                  "link": ""
-                },
-                {
-                  "label": "Microdermabrasion",
+                  "label": "Glass Glow Facial",
                   "link": ""
                 },
                 {
                   "label": "Chemical Peels",
                   "link": ""
                 },
+                {
+                  "label": "Acnelan®",
+                  "link": ""
+                },
+                {
+                  "label": "Cosmelan®",
+                  "link": ""
+                },
+                {
+                  "label": "Dermamelan®",
+                  "link": ""
+                },
+                {
+                  "label": "Microdermabrasion",
+                  "link": ""
+                }
+              ]
+            },
+            {
+              "title": "Laser & light",
+              "items": [
                 {
                   "label": "Micro Laser Peel",
                   "link": ""
@@ -347,16 +373,48 @@
                   "link": ""
                 },
                 {
+                  "label": "Laser Rejuvenation",
+                  "link": ""
+                },
+                {
+                  "label": "4D Rejuvalift",
+                  "link": ""
+                },
+                {
+                  "label": "Photo Rejuvenation",
+                  "link": ""
+                },
+                {
                   "label": "Skin Tightening",
+                  "link": ""
+                },
+                {
+                  "label": "Laser Acne Treatment",
                   "link": ""
                 }
               ]
             },
             {
-              "title": "Medical Dermatology",
+              "title": "By concern",
               "items": [
                 {
-                  "label": "Mole Removal",
+                  "label": "Wrinkle Treatments",
+                  "link": ""
+                },
+                {
+                  "label": "Dark Circles",
+                  "link": ""
+                },
+                {
+                  "label": "Acne Treatments",
+                  "link": ""
+                },
+                {
+                  "label": "Acne Scar",
+                  "link": ""
+                },
+                {
+                  "label": "Scar Removal",
                   "link": ""
                 },
                 {
@@ -369,10 +427,6 @@
                 },
                 {
                   "label": "Hyperpigmentation",
-                  "link": ""
-                },
-                {
-                  "label": "Acne Treatments",
                   "link": ""
                 }
               ]
@@ -387,11 +441,40 @@
           "aptos": false,
           "groups": [
             {
-              "title": "",
+              "title": "Treatment",
               "items": [
                 {
                   "label": "Laser Hair Removal",
                   "link": ""
+                }
+              ]
+            },
+            {
+              "title": "Prices by area",
+              "items": [
+                {
+                  "label": "Face & neck",
+                  "link": "/laser/laser-hair-removal#area-face"
+                },
+                {
+                  "label": "Arms & underarms",
+                  "link": "/laser/laser-hair-removal#area-arms"
+                },
+                {
+                  "label": "Chest & abdomen",
+                  "link": "/laser/laser-hair-removal#area-chest"
+                },
+                {
+                  "label": "Back & shoulders",
+                  "link": "/laser/laser-hair-removal#area-back"
+                },
+                {
+                  "label": "Bikini & Brazilian",
+                  "link": "/laser/laser-hair-removal#area-bikini"
+                },
+                {
+                  "label": "Legs & feet",
+                  "link": "/laser/laser-hair-removal#area-legs"
                 }
               ]
             }
@@ -413,6 +496,10 @@
                 },
                 {
                   "label": "Non-Surgical BBL",
+                  "link": ""
+                },
+                {
+                  "label": "Hip Dip Contouring",
                   "link": ""
                 },
                 {
@@ -497,6 +584,10 @@
               "items": [
                 {
                   "label": "Hair Loss Treatments",
+                  "link": ""
+                },
+                {
+                  "label": "PRP Hair Restoration",
                   "link": ""
                 },
                 {

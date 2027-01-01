@@ -1,5 +1,4 @@
 import "server-only";
-import { SALE_HEADLINE } from "@/config/sale";
 import { withRealLinks } from "@/lib/site-links";
 import { SITE_SETTINGS } from "@/config/site-settings";
 import { SHOP_PAGE, toShopPage } from "@/config/shop";
@@ -7,7 +6,7 @@ import { getCampaign } from "@/lib/campaign";
 import { getSiteSettingsRaw, settle } from "@/lib/wordpress";
 import { BF_SALE } from "@/config/black-friday";
 import { pagePath, toSlug } from "@/lib/routes";
-import type { Announcement, MenuGroup, MenuItem, SiteMenu, SiteSettings, SocialNetwork, WPSiteSettings } from "@/types/site-settings";
+import type { Announcement, MenuCategory, MenuGroup, MenuItem, SiteMenu, SiteSettings, SocialNetwork, WPSiteSettings } from "@/types/site-settings";
 
 const NETWORKS: SocialNetwork[] = ["instagram", "facebook", "youtube", "x", "linkedin"];
 
@@ -33,6 +32,27 @@ function groups(list: WPSiteSettings["content"]["concerns_groups"]): MenuGroup[]
   return list.map((g) => ({ title: g.title, items: g.items.filter((it) => it.label) })).filter((g) => g.items.length);
 }
 
+/**
+ * The Procedures menu as it was arranged on 2026-12-22 (user): every treatment of the price list has an entry, Skin is four
+ * even groups, Laser Hair Removal lists its areas. WordPress's menu was saved before that, so until one of the new entries
+ * is typed there, a category it shares with the built-in menu takes the built-in groups; an entry only WordPress has stays, at the end,
+ * and a link typed there is kept. From then on the menu reads as WordPress has it.
+ */
+const ADDED = ["dysport", "microneedling-with-prp", "hip-dip-contouring", "prp-hair-restoration"];
+function arranged(categories: MenuCategory[]): MenuCategory[] {
+  const typed = categories.flatMap((c) => c.groups.flatMap((g) => g.items));
+  if (typed.some((it) => ADDED.includes(toSlug(it.label)))) return categories;
+  return categories.map((c) => {
+    const built = SITE_SETTINGS.menu.procedures.categories.find((b) => toSlug(b.label) === toSlug(c.label));
+    if (!built) return c;
+    const own = c.groups.flatMap((g) => g.items);
+    const next = built.groups.map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, link: own.find((o) => toSlug(o.label) === toSlug(it.label))?.link || it.link })) }));
+    const listed = new Set(next.flatMap((g) => g.items.map((it) => toSlug(it.label))));
+    const extra = own.filter((it) => !listed.has(toSlug(it.label)));
+    return { ...c, groups: next.map((g, i) => (i === next.length - 1 ? { ...g, items: [...g.items, ...extra] } : g)) };
+  });
+}
+
 /** The menu of the WordPress settings. An empty list falls back to the built-in one, an empty label to the built-in words. */
 function menuFromWordPress(c: WPSiteSettings["content"]): SiteMenu {
   const d = SITE_SETTINGS.menu;
@@ -52,7 +72,7 @@ function menuFromWordPress(c: WPSiteSettings["content"]): SiteMenu {
   return {
     items: items.length ? items : d.items,
     procedures: {
-      categories: categories.length ? categories : d.procedures.categories,
+      categories: categories.length ? arranged(categories) : d.procedures.categories,
       card: { tag: c.proc_card_tag || d.procedures.card.tag, title: c.proc_card_title || d.procedures.card.title, photo: c.proc_card_photo?.src ?? "" },
     },
     aptos: {
@@ -165,7 +185,7 @@ const isPromotion = (href: string) => /(^|\/)promotion\/?(#.*)?$/.test(href.trim
 function withSaleLinks(settings: SiteSettings): SiteSettings {
   const sale = pagePath(BF_SALE.page);
   const message = (wide: boolean) => (m: Announcement): Announcement =>
-    m.kind === "message" && isPromotion(m.href) ? { ...m, text: wide ? `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off selected packages ` : `${BF_SALE.name}: up to ${SALE_HEADLINE}%\u00a0off `, cta: "\u2192", href: sale } : m;
+    m.kind === "message" && isPromotion(m.href) ? { ...m, text: wide ? `${BF_SALE.name}: buy 1 get 1 free on selected packages ` : `${BF_SALE.name}: buy 1 get 1 free `, cta: "\u2192", href: sale } : m;
   const a = settings.header.announcement;
   return {
     ...settings,
