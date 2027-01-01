@@ -24,6 +24,8 @@ export interface CartLine {
   unit?: string;
   /** Regular price before the offer, when there is one. */
   was?: number;
+  /** Buy 1 get 1 free: what comes free with the line, as the last cart check said ("Second package free"). */
+  free?: string;
   /** While a sale runs: the price with the checkout code, when the code applies to this line. */
   code?: number;
   /** WooCommerce product ID of the treatment, when the line comes from the price list. */
@@ -85,7 +87,7 @@ function write(next: CartLine[]): void {
   emit();
 }
 
-type Checked = Pick<CartLine, "cat" | "name" | "label" | "price" | "unit" | "was" | "code"> & { productId: number; variationId: number };
+type Checked = Pick<CartLine, "cat" | "name" | "label" | "price" | "unit" | "was" | "free" | "code"> & { productId: number; variationId: number };
 
 /* ---- the checkout code of a sale (see components/sale/code.ts) ---- */
 
@@ -204,7 +206,7 @@ export async function checkCart(): Promise<void> {
     const key = cartKey(fresh.productId, fresh.variationId);
     const twin = next.find((l) => l.key === key);
     if (twin) twin.qty = Math.min(CART_MAX, twin.qty + current.qty);
-    else next.push({ key, cat: fresh.cat, name: fresh.name, label: fresh.label, price: fresh.price, unit: fresh.unit, was: fresh.was || undefined, code: fresh.code || undefined, productId: fresh.productId, variationId: fresh.variationId, qty: current.qty });
+    else next.push({ key, cat: fresh.cat, name: fresh.name, label: fresh.label, price: fresh.price, unit: fresh.unit, was: fresh.was || undefined, free: fresh.free || undefined, code: fresh.code || undefined, productId: fresh.productId, variationId: fresh.variationId, qty: current.qty });
   });
   for (const l of now) if (!asked.some((a) => a.key === l.key)) next.push(l); /* added meanwhile */
 

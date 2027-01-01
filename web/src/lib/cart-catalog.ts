@@ -1,4 +1,5 @@
 import "server-only";
+import { bogoNote } from "@/lib/price-book";
 import { buildPricingView } from "@/lib/pricing-view";
 import { getPricingTree } from "@/lib/wordpress";
 
@@ -21,6 +22,8 @@ export interface CatalogEntry {
   was: number;
   /** " / unit" for a per-unit price, else "". */
   unit: string;
+  /** Buy 1 get 1 free: what comes free with the line ("Second package free"); else "". Given at the clinic, never a cart line. */
+  free: string;
   /** While a sale runs: the price with the checkout code, when the code applies; else 0. */
   code: number;
 }
@@ -62,7 +65,7 @@ export async function getCartCatalog(): Promise<CartCatalog> {
     /* the special lines (Aptos model call assessment) go in the cart like any option */
     for (const it of [...c.items, ...c.extras]) {
       for (const o of it.options) {
-        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, ...cartNames(c.name, it.name), label: o.label, price: o.price, was: o.was, unit: o.unit, code: o.code ?? 0 };
+        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, ...cartNames(c.name, it.name), label: o.label, price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label), code: o.code ?? 0 };
         const id = o.variationId || o.productId;
         if (!byId.has(id)) byId.set(id, entry); /* a product in two categories: the first one names it */
         if (!byName.has(nameKey(it.name, o.label))) byName.set(nameKey(it.name, o.label), entry);

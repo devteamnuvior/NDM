@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { GiftPlus } from "@/components/pricing/gift-tag";
 import { money } from "@/lib/cart";
+import { isBogo, isBundle } from "@/lib/price-book";
 import { PillPart, useSaleTags, useSaleWords, useWithIconHalf } from "@/components/pricing/sale-tags";
 
 /** How many units, syringes, zones or sessions an option's label covers, and what one is called ("Package of 3" -> 3 sessions). */
@@ -57,8 +58,13 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
   const coded = !!(sale && code && code < price);
   const final = coded ? (code as number) : price;
   const cnt = countOf(label);
-  const struck = [was > final ? was : 0, coded ? price : 0].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
-  const save = Math.round(((was || price) - final) * 100) / 100;
+  /* buy 1 get 1 free (user, 2027-01-01): the package is paid once and given twice, so the row says how many come free,
+     counts the price of one over both, strikes what the two would cost and gives the second one as the saving */
+  const bogo = isBogo(tag);
+  const plain = bogo && cnt && !isBundle(label) && !/\bmore\b/i.test(label) ? cnt : null;
+  const twice = bogo && cnt && !isBundle(label) ? cnt : null;
+  const struck = bogo ? [final * 2] : [was > final ? was : 0, coded ? price : 0].filter((v, i, a) => v > 0 && a.indexOf(v) === i);
+  const save = bogo ? final : Math.round(((was || price) - final) * 100) / 100;
   const pct = codePercent ?? sale?.percent;
   const found = tag && sale ? pillWords(tag, sale.look) : [];
   if (found.length === 1 && coded && pct) found.push(`+ EXTRA ${pct}%`);
@@ -66,15 +72,34 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
   return (
     <li {...data} className={`pr-opt pr-opt2 ${struck.length || tag || gift ? "is-featured" : ""}`}>
       <span className="pr-opt2-info">
-        <span className="pr-opt2-name">{label}</span>
-        {cnt && cnt.n > 1 && (
+        <span className="pr-opt2-name">
+          {label}
+          {plain && <span className="pr-opt2-free"> + {plain.n} free</span>}
+        </span>
+        {bogo ? (
           <span className="pr-opt2-meta">
-            {cnt.n} {cnt.many} ·{" "}
-            {/* the price of one stands out in bold (user, 2026-11-25) */}
-            <b className="pr-opt2-per">
-              {money(Math.round((final / cnt.n) * 100) / 100)} per {cnt.one}
-            </b>
+            {twice ? (
+              <>
+                {plain ? `${plain.n * 2} ${plain.many}` : `The same number of ${twice.many} again, free`} ·{" "}
+                <b className="pr-opt2-per">
+                  {money(Math.round((final / (twice.n * 2)) * 100) / 100)} per {twice.one}
+                </b>
+              </>
+            ) : (
+              "Second package free"
+            )}
           </span>
+        ) : (
+          cnt &&
+          cnt.n > 1 && (
+            <span className="pr-opt2-meta">
+              {cnt.n} {cnt.many} ·{" "}
+              {/* the price of one stands out in bold (user, 2026-11-25) */}
+              <b className="pr-opt2-per">
+                {money(Math.round((final / cnt.n) * 100) / 100)} per {cnt.one}
+              </b>
+            </span>
+          )
         )}
         {tag &&
           (sale ? (
@@ -93,7 +118,7 @@ export function OptionRow({ label, price, was, code, codePercent, tag, unit, act
           <span className="pr-opt2-was">
             {struck.map((v, i) => (
               <s key={i}>
-                <span className="sr-only">{i ? "Sale price " : "Regular price "}</span>
+                <span className="sr-only">{bogo ? "Price of both " : i ? "Sale price " : "Regular price "}</span>
                 {money(v)}
               </s>
             ))}

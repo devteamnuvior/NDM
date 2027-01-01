@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { BuyNow } from "@/components/checkout/buy-now";
-import { BOXING_DAY_PATH } from "@/config/boxing-day";
+import { NEW_YEAR_PATH } from "@/config/new-year";
 import { findEntry, getCartCatalog, type CatalogEntry } from "@/lib/cart-catalog";
 import { WordPressError } from "@/lib/wordpress";
 
@@ -10,7 +10,7 @@ import { WordPressError } from "@/lib/wordpress";
  * A direct checkout link for emails (user, 2026-12-23): /buy?item=<product ID>-<variation ID>, for example /buy?item=54-57,
  * puts one of that package in the visitor's cart and opens the checkout. The address holds WooCommerce IDs only:
  * never a price (the cart always takes WooCommerce's own) and nothing about the person the email went to.
- * A package that is no longer on the price list, or an address that is not one, opens the Boxing Day page.
+ * A package that is no longer on the price list, or an address that is not one, opens the sale page (the New Year Sale since 2027-01-01).
  */
 export const metadata: Metadata = { title: "Opening your checkout, NewDermaMed Toronto", robots: { index: false, follow: false } };
 
@@ -28,7 +28,7 @@ async function lookUp(item: string | string[] | undefined): Promise<CatalogEntry
 async function Content({ searchParams }: { searchParams: Promise<{ item?: string | string[] }> }) {
   const { item } = await searchParams;
   const entry = await lookUp(item);
-  if (!entry) redirect(BOXING_DAY_PATH);
+  if (!entry) redirect(NEW_YEAR_PATH);
   return <BuyNow entry={entry} />;
 }
 

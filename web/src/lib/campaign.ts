@@ -1,4 +1,5 @@
 import "server-only";
+import { BF_SALE } from "@/config/black-friday";
 import { getPricingTree, settle } from "@/lib/wordpress";
 import type { WooCampaign } from "@/types/pricing";
 
@@ -63,10 +64,14 @@ export async function getCampaign(): Promise<Campaign | null> {
 }
 
 /**
- * The look of the offer tags while the campaign runs: Black Friday's black and gold in every phase (user,
- * 2026-11-19: the VIP Sale's days had the site's red and blue and read "VIP 30% OFF"). Null outside the sale.
+ * The look of the offer tags in every price table. While a WooCommerce campaign runs: Black Friday's black and red in
+ * every phase (user, 2026-11-19: the VIP Sale's days had the site's red and blue and read "VIP 30% OFF"), with the
+ * checkout code's percentage. Otherwise the site's own sale (config/black-friday.ts; the New Year Sale since 2027-01-01,
+ * user): its offers are WooCommerce's own prices and labels, so there is no code, and the tags are pills in its look
+ * with the regular price struck beside a "from" price. The server never reads the clock, so this does not switch
+ * itself off: it changes when that config does.
  */
-export function saleTagsOf(c: Campaign | null): { look: "vip" | "bf"; percent: number } | null {
-  if (!c || c.over || !c.phase) return null;
+export function saleTagsOf(c: Campaign | null): { look: "vip" | "bf" | typeof BF_SALE.look; percent: number } {
+  if (!c || c.over || !c.phase) return { look: BF_SALE.look, percent: 0 };
   return { look: "bf", percent: c.percent };
 }

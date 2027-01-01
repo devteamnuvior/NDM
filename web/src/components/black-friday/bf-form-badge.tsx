@@ -20,7 +20,7 @@ const BADGE = BF_SALE.badge;
 export function BfFormBadge() {
   /* the time of the first browser render; null on the server */
   const now = useSyncExternalStore(noop, () => Date.now(), () => null);
-  if (now === null || now > new Date(BF_SALE.end).getTime()) return null;
+  if (now === null || now < new Date(BF_SALE.start).getTime() || (BF_SALE.end !== null && now > new Date(BF_SALE.end).getTime())) return null;
   return (
     <a href={withBase(pagePath(BF_SALE.page))} className="bfb" aria-label={`${BF_SALE.name}, ${BADGE}. See the offers`}>
       <span aria-hidden="true" className="bfb-mark">

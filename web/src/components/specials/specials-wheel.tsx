@@ -68,7 +68,7 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
   const stage = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; moved: boolean } | null>(null);
   useReveal(section);
-  /* Boxing Day (user, 2026-12-27): on the sale's days the wheel wears its green and gold (styles/sale-bf.css, `.is-boxing`), names the sale and marks the cards whose packages include the gift */
+  /* The site's sale (config/black-friday.ts; the New Year Sale in navy and gold since 2027-01-01, first Boxing Day, user, 2026-12-27): on the sale's days the wheel wears its colours (styles/sale-bf.css, `.is-boxing`), names the sale and marks the cards whose packages include the gift */
   const boxing = useBoxingLive();
   const n = offers.length;
   /* the current card, and the one before the last turn (to spot a card that jumps across the wheel) */
@@ -276,7 +276,7 @@ export function SpecialsWheel({ offers, level: Heading, offersHref, children }: 
 
           <div className="relative flex flex-col items-center gap-5 px-5">
             <p className="sw-title flex flex-col items-center justify-center gap-3 text-center font-mont text-[12px] tracking-[.16em] uppercase md:text-[13px]">
-              <span>{boxing ? `$512 free gift with selected packages, until ${BF_SALE.ends.replace(/ at .*/, "")}` : "Save on cosmetic treatment"}</span>
+              <span>{boxing ? (BF_SALE.ends ? `$512 free gift with selected packages, until ${BF_SALE.ends.replace(/ at .*/, "")}` : `${BF_SALE.off} on ${BF_SALE.offOn}, and a $512 free gift`) : "Save on cosmetic treatment"}</span>
               <span className="tracking-normal normal-case">
                 <Button href={FINANCING_URL} v="line" sm>
                   Apply for financing now

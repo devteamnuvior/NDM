@@ -22,6 +22,7 @@ function Line({ l }: { l: CartLine }) {
           {l.label} · {money(l.price)}
           {l.unit} each
         </p>
+        {l.free ? <p className="mt-1 font-inter text-[13.5px] font-medium text-[#8F6B28]">+ {l.free}</p> : null}
       </div>
       <p className="text-right sm:order-3">
         {l.was ? (

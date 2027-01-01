@@ -1,5 +1,5 @@
 import type { PriceCategory, PriceOption } from "@/config/prices";
-import { createPriceBook, fromValue, type PriceNames, type PriceSource } from "@/lib/price-book";
+import { createPriceBook, fromValue, isBogo, type PriceNames, type PriceSource } from "@/lib/price-book";
 import type { WooPricingTree, WooPriceFields, WooProduct } from "@/types/pricing";
 
 /**
@@ -131,7 +131,9 @@ export function saleBadge(options: PriceOption[]): string[] {
   const tags = options.map((o) => (o.tag ? tagWords(o.tag) : "")).filter(Boolean);
   if (!tags.length) return [];
   const pct = (t: string) => Number(/^(\d+)%\s*OFF$/i.exec(t)?.[1] ?? 0);
-  const tag = [...tags].sort((a, b) => pct(b) - pct(a))[0];
+  /* "buy 1 get 1 free" leads a heading whenever one of its packages has it (user, 2027-01-01, as the team's New Year
+     list heads its categories); otherwise the highest percentage, else the first tag */
+  const tag = tags.find((t) => isBogo(t)) ?? [...tags].sort((a, b) => pct(b) - pct(a))[0];
   const buy = /^(BUY \d+)\s+(GET .+)$/.exec(tag);
   return buy ? [buy[1], buy[2]] : [tag];
 }

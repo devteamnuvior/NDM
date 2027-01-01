@@ -97,6 +97,7 @@ export function CartDrawer({ open, onClose, shell }: CartDrawerProps) {
                       {l.label} · {money(l.price)}
                       {l.unit}
                     </p>
+                    {l.free ? <p className="mt-1 font-inter text-[13px] font-medium text-[#8F6B28]">+ {l.free}</p> : null}
                   </div>
                   <p className="text-right">
                     {l.was ? (

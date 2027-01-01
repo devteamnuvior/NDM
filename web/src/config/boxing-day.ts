@@ -19,7 +19,7 @@ import lines from "@/config/boxing-day-lines.json";
  * Before publishing: Raymond's written approval of the prices, the gift wording, the $512 value and every claim.
  */
 
-export type BoxOpt = { name: string; now: string; per?: string; a?: string; b?: string; was?: string; save?: string; feat?: boolean; gift?: boolean };
+export type BoxOpt = { name: string; now: string; per?: string; a?: string; b?: string; was?: string; save?: string; feat?: boolean; gift?: boolean; /** Only in a list read from WooCommerce (lib/new-year.ts): the cart line, with WooCommerce's own option name and prices. */ line?: { productId: number; variationId: number; label: string; price: number; was: number; free?: string } };
 export type BoxItem = { id: string; name: string; now: string; sub?: string; a?: string; b?: string; was?: string; unit?: string; gift?: boolean; opts: BoxOpt[] };
 export type BoxGroup = { id: string; count: string; name: string; now: string; a?: string; b?: string; was?: string; unit?: string; low?: string; gift?: boolean; items: BoxItem[]; opts: BoxOpt[] };
 

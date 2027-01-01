@@ -216,20 +216,22 @@ const nextConfig: NextConfig = {
       { source: "/botox.html", destination: "/injectables/botox", permanent: false },
       { source: "/about.html", destination: "/about", permanent: false },
       { source: "/blog.html", destination: "/blog", permanent: false },
-      { source: "/black-friday-sale.html", destination: "/boxing-day", permanent: false },
-      { source: "/black-friday-sale", destination: "/boxing-day", permanent: false },
+      { source: "/black-friday-sale.html", destination: "/new-year-sale", permanent: false },
+      { source: "/black-friday-sale", destination: "/new-year-sale", permanent: false },
       /* Black Friday hands over to the Holiday Sale (user, 2026-12-07): the same page, renamed and dressed for the holidays */
-      { source: "/black-friday", destination: "/boxing-day", permanent: false },
+      { source: "/black-friday", destination: "/new-year-sale", permanent: false },
       /* the Holiday Sale ended on Dec 24 (user, 2026-12-24): its address opens Boxing Day */
-      { source: "/holiday-sale", destination: "/boxing-day", permanent: false },
+      { source: "/holiday-sale", destination: "/new-year-sale", permanent: false },
       /* the VIP Sale hands over to Black Friday (user, 2026-11-19, before its last day ended) */
-      { source: "/vip-sale.html", destination: "/boxing-day", permanent: false },
-      { source: "/vip-sale", destination: "/boxing-day", permanent: false },
+      { source: "/vip-sale.html", destination: "/new-year-sale", permanent: false },
+      { source: "/vip-sale", destination: "/new-year-sale", permanent: false },
       /* the short address sent in text messages: it lands on the sale page tagged as coming from SMS,
          so an order placed after it is saved with that source */
-      { source: "/black-friday/sms", destination: "/boxing-day?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
-      /* the short address of the Boxing Day page that opens with its video over the whole window (user, 2026-12-25) */
-      { source: "/bd", destination: "/boxing-day?video=1", permanent: false },
+      { source: "/black-friday/sms", destination: "/new-year-sale?utm_source=sms&utm_medium=sms&utm_campaign=black-friday-2026", permanent: false },
+      /* the short address of the Boxing Day page, which opened with its video over the whole window (user, 2026-12-25) */
+      { source: "/bd", destination: "/new-year-sale", permanent: false },
+      /* Boxing Day ended on Dec 31 (user, 2027-01-01): its address, and every older sale address above, opens the New Year Sale */
+      { source: "/boxing-day", destination: "/new-year-sale", permanent: false },
       { source: "/privacy.html", destination: "/privacy", permanent: false },
       { source: "/terms.html", destination: "/terms", permanent: false },
       { source: "/refunds.html", destination: "/refunds", permanent: false },

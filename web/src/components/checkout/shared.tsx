@@ -268,6 +268,7 @@ export function OrderSummary({ t, lines, scroll }: { t: Totals; lines: CartLine[
               <span className="mt-0.5 block font-inter text-[13px] text-ndm-muted">
                 {l.label} · Qty {l.qty}
               </span>
+              {l.free ? <span className="mt-0.5 block font-inter text-[12.5px] font-medium text-[#8F6B28]">+ {l.free}</span> : null}
             </span>
             <span className="shrink-0 text-right font-inter text-[14.5px] text-ndm-ink tabular-nums">{money(l.price * l.qty)}</span>
           </li>

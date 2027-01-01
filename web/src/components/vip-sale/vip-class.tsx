@@ -8,7 +8,8 @@ import { useEffect } from "react";
  */
 export function VipClass({ extra }: { extra?: string }) {
   useEffect(() => {
-    const names = ["vip", ...(extra ? [extra] : [])];
+    /* `extra` may name several classes ("vbx vny") */
+    const names = ["vip", ...(extra ? extra.split(/\s+/).filter(Boolean) : [])];
     document.documentElement.classList.add(...names);
     return () => document.documentElement.classList.remove(...names);
   }, [extra]);

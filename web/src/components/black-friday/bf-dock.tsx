@@ -9,7 +9,7 @@ import { withBase } from "@/lib/base-path";
 import { GiftGlyph } from "@/components/black-friday/gift-glyph";
 
 /**
- * The sale tab (Boxing Day since 2026-12-24, told around its free $512 gift; the Holiday Sale and Black Friday before) at the bottom centre of every page; it opens a full-width panel with the countdown
+ * The sale tab (the New Year Sale since 2027-01-01; Boxing Day, told around its free $512 gift, the Holiday Sale and Black Friday before) at the bottom centre of every page; it opens a full-width panel with the countdown
  * and the link to the sale. It always shows Black Friday (user, 2026-11-19: also during the VIP Sale, which
  * showed the VIP Sale here until then). Not shown on the sale page itself, or once the sale has ended. Browser only.
  */
@@ -47,7 +47,7 @@ export function BfDock() {
 
   /* not on the checkout: there it would sit over the form's fields on a phone */
   const page = pageFromPathname(pathname);
-  if (page === "blackFridaySale" || page === "holidaySale" || page === "boxingDay" || page === "checkout" || bf.over) return null;
+  if (page === "blackFridaySale" || page === "holidaySale" || page === "boxingDay" || page === "newYearSale" || page === "checkout" || bf.over) return null;
   return (
     <>
       <div className={`bfd-scrim ${open ? "is-on" : ""}`} onClick={close} aria-hidden="true" />
@@ -86,23 +86,28 @@ export function BfDock() {
               <li><b>1 ×</b><span>Crystal Fiber Mask</span><s>$65</s></li>
               <li><b>2 ×</b><span>Oxybiome makeup removers</span><s>$48</s></li>
             </ul>
-            <p className="bfd-off font-aeonik">+ {sale.off.toLowerCase()} <span>selected treatments</span></p>
+            <p className="bfd-off font-aeonik">+ {sale.off} <span>on {sale.offOn}</span></p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <a href={withBase(pagePath(sale.page))} className="btn bfd-cta max-sm:w-full">
                 See the {name} deals
               </a>
             </div>
           </div>
-          {/* the Boxing Day picture with the countdown under it, on one card */}
+          {/* the sale's second offer in large type on a card; under it the countdown, or, while the sale has no last day,
+              one line that says so (user, 2027-01-01: the New Year Sale, "from January 1, limited time") */}
           <div className="bfd-card">
-            <a href={withBase(pagePath(sale.page))} className="bfd-pic" aria-label={`${name}: see the offer`} tabIndex={-1}>
-              <img src={withBase("/assets/boxing-day/boxing-day-explainer.webp")} width={1280} height={720} alt="" loading="lazy" decoding="async" />
+            <a href={withBase(pagePath(sale.page))} className="bfd-deal" aria-label={`${name}: ${sale.off} on ${sale.offOn}. See the offer`} tabIndex={-1}>
+              <span className="bfd-deal-tag">{name}</span>
+              <span className="bfd-deal-big font-aeonik">
+                Buy 1 <span className="tt-strong">get 1 free</span>
+              </span>
+              <span className="bfd-deal-sub">on {sale.offOn}, plus the free $512 gift</span>
             </a>
             <p className="mt-4 mb-3 flex items-center justify-between gap-3 font-inter text-[12px] font-semibold tracking-[.16em] text-white/65 uppercase">
-              <span>{t.live ? "Offers end in" : `${name} starts in`}</span>
-              <span className="hidden text-white/45 sm:inline">{t.live ? BF_SALE.ends : sale.when}</span>
+              <span>{t.open && t.live ? "Limited time" : t.live ? "Offers end in" : `${name} starts in`}</span>
+              <span className={t.open && t.live ? "text-white/45" : "hidden text-white/45 sm:inline"}>{t.open && t.live ? sale.when.replace(/, limited time$/, "") : t.live ? BF_SALE.ends : sale.when}</span>
             </p>
-            <BfTimer t={t} size="md" />
+            {!(t.open && t.live) && <BfTimer t={t} size="md" />}
           </div>
         </div>
       </section>

@@ -10,10 +10,11 @@
  * The prices shown are a copy of the team's sheet; Add to cart puts the package's WooCommerce line in the site's cart
  * (user, 2026-12-24), where the name and the price are WooCommerce's own.
  */
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type MouseEvent } from "react";
 import { Clinic, Footer, Header, Tag, Title, Words } from "@/components/sale/vip-sale-v2";
 import { boxingLine, BOXING_DATES, BOXING_DAY, BOXING_FILM, BOXING_GIFT, BOXING_HERO, type BoxGroup, type BoxItem, type BoxOpt } from "@/config/boxing-day";
 import { CLINICS } from "@/config/site";
+import type { SaleWords } from "@/config/vip-sale-v2";
 import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
 import { CartPill } from "@/components/cart/cart-pill";
@@ -31,9 +32,26 @@ const PHOTO = { src: "/assets/hero/clinic-exterior.jpg", width: 1536, height: 10
 const VIALS = "/assets/boxing-day/vials.jpg";
 const GIFT_LABEL = `${BOXING_GIFT.label}, ${BOXING_GIFT.value}. See what you get`;
 
+/**
+ * What differs between the sales that use this page (Boxing Day, and since 2027-01-01 the New Year Sale, user): the
+ * words, the line above the price list, the hero's buttons and figure, the explainer film (none: the hero shows the
+ * clinic photo alone) and the sale's name.
+ */
+export interface BoxSale {
+  name: string;
+  words: SaleWords;
+  dates: string;
+  hero: { button: string; gift: string };
+  film: { src: string; poster: string } | null;
+  /** The hero's first figure: "up to N% off" or "buy 1 get 1 free". */
+  lead: "percent" | "bogo";
+}
+const BOXING: BoxSale = { name: "Boxing Day", words: BOXING_DAY, dates: BOXING_DATES, hero: BOXING_HERO, film: BOXING_FILM, lead: "percent" };
+const SaleCtx = createContext<BoxSale>(BOXING);
+const useSale = () => useContext(SaleCtx);
+
 /** What the gift sheet was opened from: the whole sale, a category or treatment (`head`), or one package. */
 type GiftFrom = { head: boolean; label: string; price?: string; group?: string; item?: string };
-const ALL: GiftFrom = { head: true, label: "selected Boxing Day packages" };
 
 const toId = (id: string) => (e?: MouseEvent) => {
   const el = byId(id);
@@ -69,14 +87,16 @@ const IconCross = () => <svg {...svg} strokeWidth="2.6"><path d="M6 6l12 12M18 6
 /** The explainer film: its cover is one large button; the film is asked for on the click only, plays with sound and
  *  goes back to its cover at the end. */
 function Film() {
+  const { film: f, name } = useSale();
   const [on, setOn] = useState(false);
   const film = useRef<HTMLVideoElement>(null);
   const play = () => { setOn(true); const v = film.current; if (v) { v.focus(); v.play().catch(() => {}); } };
   const ended = () => { if (document.fullscreenElement) void document.exitFullscreen(); film.current?.load(); setOn(false); };
+  if (!f) return null;
   return (
     <div className="g5-video">
-      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label="The Boxing Day offer explained" />
-      {!on && <button type="button" onClick={play} className="g5-play g5-play-mid" aria-label="Play the Boxing Day offer video"><span><IconPlay /></span></button>}
+      <video ref={film} src={withBase(f.src)} poster={withBase(f.poster)} controls={on} playsInline preload="none" onEnded={ended} aria-label={`The ${name} offer explained`} />
+      {!on && <button type="button" onClick={play} className="g5-play g5-play-mid" aria-label={`Play the ${name} offer video`}><span><IconPlay /></span></button>}
     </div>
   );
 }
@@ -85,6 +105,7 @@ function Film() {
  *  playing. Close, Escape or the film's end stops it and shows the page. A browser that refuses sound before the
  *  visitor's first tap gets the film muted with a "Tap for sound" button. */
 function FilmFirst() {
+  const { film: f, name } = useSale();
   const [on, setOn] = useState(false);
   const [quiet, setQuiet] = useState(false);
   const film = useRef<HTMLVideoElement>(null);
@@ -92,8 +113,8 @@ function FilmFirst() {
   useEffect(() => {
     /* the address is the browser's, so it is read after the page is in place */
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (new URLSearchParams(window.location.search).has("video")) setOn(true);
-  }, []);
+    if (f && new URLSearchParams(window.location.search).has("video")) setOn(true);
+  }, [f]);
   const close = () => {
     film.current?.pause();
     setOn(false);
@@ -114,37 +135,49 @@ function FilmFirst() {
     document.addEventListener("keydown", key);
     return () => { document.removeEventListener("keydown", key); lockScroll(false); };
   }, [on]);
-  if (!on) return null;
+  if (!on || !f) return null;
   const sound = () => { const v = film.current; if (v) { v.muted = false; void v.play().catch(() => {}); } setQuiet(false); };
   return (
-    <div role="dialog" aria-modal="true" aria-label="The Boxing Day offer explained" data-lenis-prevent className="bx-first">
+    <div role="dialog" aria-modal="true" aria-label={`The ${name} offer explained`} data-lenis-prevent className="bx-first">
       {/* the two buttons have a bar of their own above the film (user, 2026-12-26): over the film they covered the
           phone player's own sound and full-screen buttons */}
       <div className="bx-first-bar">
         {quiet ? <button type="button" onClick={sound} className="bx-first-sound"><IconMuted /><span>Tap for sound</span></button> : <span />}
         <button ref={x} type="button" onClick={close} className="bx-first-x" aria-label="Close the video"><IconCross /><span>Close</span></button>
       </div>
-      <video ref={film} src={withBase(BOXING_FILM.src)} poster={withBase(BOXING_FILM.poster)} controls playsInline preload="auto" onEnded={close} onVolumeChange={(e) => { if (!e.currentTarget.muted) setQuiet(false); }} />
+      <video ref={film} src={withBase(f.src)} poster={withBase(f.poster)} controls playsInline preload="auto" onEnded={close} onVolumeChange={(e) => { if (!e.currentTarget.muted) setQuiet(false); }} />
     </div>
   );
 }
 
 function Hero({ best }: { best: number }) {
-  const h = BOXING_HERO;
+  const sale = useSale();
+  const h = sale.hero;
   return (
-    <section aria-labelledby="v2-title" className="vip-hero bx-hero relative isolate overflow-hidden text-white">
+    <section aria-labelledby="v2-title" className={`vip-hero bx-hero relative isolate overflow-hidden text-white${sale.film ? "" : " is-nofilm"}`}>
       <img src={optimized(PHOTO.src, 1080)} srcSet={optimizedSrcSet(PHOTO.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={PHOTO.width} height={PHOTO.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
           <h1 id="v2-title" className="font-aeonik font-normal text-white">
-            <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{BOXING_DAY.page.heading[0]} <span className="tt-strong v2-shine">{BOXING_DAY.page.heading[1]}</span></span>
+            <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{sale.words.page.heading[0]} <span className="tt-strong v2-shine">{sale.words.page.heading[1]}</span></span>
             {/* the two offers side by side (user, 2026-12-24): "up to 70% off" and "+ $512 free"; on phones one under the other */}
             <span className="g9-row">
-              <span className="g9-part g9-lead">
-                <small className="g9-up">up to</small>
-                <b className="v2-gold g5-big g9-num">{best}%</b>
-                <span className="tt-strong g5-free g9-word text-white">off</span>
-              </span>
+              {sale.lead === "bogo" ? (
+                /* the New Year Sale (user, 2027-01-01): "buy 1 get 1 free" in the figure's place */
+                <span className="g9-part g9-lead g9-bogo">
+                  <small className="g9-up">buy</small>
+                  <b className="v2-gold g5-big g9-num">1</b>
+                  <small className="g9-up">get</small>
+                  <b className="v2-gold g5-big g9-num">1</b>
+                  <span className="tt-strong g5-free g9-word text-white">free</span>
+                </span>
+              ) : (
+                <span className="g9-part g9-lead">
+                  <small className="g9-up">up to</small>
+                  <b className="v2-gold g5-big g9-num">{best}%</b>
+                  <span className="tt-strong g5-free g9-word text-white">off</span>
+                </span>
+              )}
               <span className="g9-part">
                 <span className="g9-plus" aria-hidden="true">+</span>
                 <span className="sr-only">plus </span>
@@ -241,7 +274,7 @@ const MarkPins = () => (
 
 /** The row at the foot of the hero, over the photo: the Holiday Sale page's four facts in one slim row, each with its own mark. */
 function Facts() {
-  const s = BOXING_DAY.strip;
+  const s = useSale().words.strip;
   const [visit, extra] = s.visit.split(" and ");
   const rows = [
     { mark: <MarkAward />, a: s.award, b: s.awardYears },
@@ -288,9 +321,11 @@ const GiftTag = ({ where, onClick }: { where: string; onClick: () => void }) => 
 /** "$1018.50" -> 1018.5: only the first figure the cart shows until WooCommerce answers with its own. */
 const amount = (text: string): number => Number((text.replace(/,/g, "").match(/[\d.]+/) ?? ["0"])[0]);
 
-function Package({ o, path, cat, line, onGift }: { o: BoxOpt; path: string; cat: string; line: { productId: number; variationId: number } | null; onGift: (from: GiftFrom) => void }) {
-  /* the line goes in with its WooCommerce IDs; after a change the cart asks WooCommerce for its name and price (lib/cart.ts) */
-  const cartLine = line && { key: cartKey(line.productId, line.variationId), cat, name: path, label: o.name, price: amount(o.now), was: o.was ? amount(o.was) : undefined, productId: line.productId, variationId: line.variationId };
+function Package({ o, path, cat, line: found, onGift }: { o: BoxOpt; path: string; cat: string; line: { productId: number; variationId: number } | null; onGift: (from: GiftFrom) => void }) {
+  /* the line goes in with its WooCommerce IDs; after a change the cart asks WooCommerce for its name and price (lib/cart.ts).
+     A list read from WooCommerce (the New Year Sale) carries the line itself, with WooCommerce's own option name and prices. */
+  const line = o.line ?? found;
+  const cartLine = line && { key: cartKey(line.productId, line.variationId), cat, name: path, label: o.line?.label ?? o.name, price: o.line?.price ?? amount(o.now), was: o.line ? o.line.was || undefined : o.was ? amount(o.was) : undefined, free: o.line?.free, productId: line.productId, variationId: line.variationId };
   const open = () => onGift({ head: false, label: `${path}, ${o.name}`, price: o.now });
   /* a package with no offer of its own needs no tag: the gift badge beside it says it */
   const tag = (o.a || o.b) && <Badge a={o.a} b={o.b} gift={o.gift} />;
@@ -322,26 +357,30 @@ function Head({ level, d, count, low, open, toggle, onGift }: { level: "g" | "i"
 }
 
 function PriceList({ groups, opened, flip, onGift }: { groups: BoxGroup[]; opened: Set<string>; flip: (id: string) => void; onGift: (from: GiftFrom) => void }) {
-  const w = BOXING_DAY.list;
+  const sale = useSale();
+  const w = sale.words.list;
+  const all: GiftFrom = { head: true, label: `selected ${sale.name} packages` };
   return (
     <section id="vip-list" aria-labelledby="bx-list-title" className="bx-sec scroll-mt-[64px] px-[var(--gx)] pb-[clamp(60px,8vw,110px)] pt-[clamp(44px,6vw,84px)] text-ndm-ink">
       <div className="mx-auto max-w-[1180px]">
-        <Tag>{BOXING_DATES}</Tag>
+        <Tag>{sale.dates}</Tag>
         <Title id="bx-list-title" lead={w.lead} strong={w.strong} />
-        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
+        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">{sale.lead === "bogo" && <>Buy 1 get 1 free: pay the regular price of one package and receive a second package of the same treatment. </>}Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
+        {/* a list read from WooCommerce that could not be read: no price is shown rather than one that cannot be vouched for */}
+        {groups.length === 0 && <p role="status" className="mt-7 max-w-[56ch] rounded-2xl bg-white p-6 font-inter text-[16px] leading-[1.6] text-ndm-ink shadow-[0_0_0_1px_rgba(27,36,43,.08)]">The price list could not be loaded just now. Please try again in a moment, or call either clinic and we will help you.</p>}
         <ul role="list" className="bx-wl mt-7">
           {groups.map((g) => {
             const on = opened.has(g.id);
             return (
               <li key={g.id} id={g.id} className={`bx-wg${on ? " is-open" : ""}`}>
-                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={() => flip(g.id)} onGift={() => onGift({ ...ALL, group: g.id })} />
+                <Head level="g" d={g} count={g.count} low={g.low} open={on} toggle={() => flip(g.id)} onGift={() => onGift({ ...all, group: g.id })} />
                 {on && (
                   <div className="bx-wn">
                     {g.items.map((t) => {
                       const up = opened.has(t.id);
                       return (
                         <div key={t.id} id={t.id} className="bx-wi">
-                          <Head level="i" d={t} open={up} toggle={() => flip(t.id)} onGift={() => onGift({ ...ALL, group: g.id, item: t.id })} />
+                          <Head level="i" d={t} open={up} toggle={() => flip(t.id)} onGift={() => onGift({ ...all, group: g.id, item: t.id })} />
                           {up && <ul role="list" className="bx-wo">{t.opts.map((o) => <Package key={o.name} o={o} path={t.name} cat={g.name} line={boxingLine(g.id, t.id, o.name)} onGift={onGift} />)}</ul>}
                         </div>
                       );
@@ -450,7 +489,7 @@ function GiftSheet({ from, close, see }: { from: GiftFrom; close: () => void; se
 
 /* ------------------------------------------------------------------ the page */
 
-export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }) {
+export function BoxingDay({ groups, best, sale = BOXING }: { groups: BoxGroup[]; best: number; sale?: BoxSale }) {
   const [opened, setOpened] = useState<Set<string>>(() => new Set());
   const [gift, setGift] = useState<GiftFrom | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
@@ -471,7 +510,8 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
   };
 
   return (
-    <Words.Provider value={BOXING_DAY}>
+    <SaleCtx value={sale}>
+    <Words.Provider value={sale.words}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[90] focus:rounded-full focus:bg-ndm-deep focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
       <Header count={0} day="" />
       <main id="main" data-page="vip2-sale">
@@ -481,12 +521,13 @@ export function BoxingDay({ groups, best }: { groups: BoxGroup[]; best: number }
         <PriceList groups={groups} opened={opened} flip={flip} onGift={setGift} />
       </main>
       <Footer />
-      <GiftBar onClick={() => setGift(ALL)} />
+      <GiftBar onClick={() => setGift({ head: true, label: `selected ${sale.name} packages` })} />
       {/* the site's floating cart bar and the cart panel it opens from the right, as on the Pricing page (user, 2026-12-24) */}
       {cartUsed && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} shell="boxing" />}
       <CartPill onOpen={() => { setCartUsed(true); setCartOpen(true); }} hidden={!!gift || cartOpen} />
       {gift && <GiftSheet from={gift} close={() => setGift(null)} see={see} />}
       <FilmFirst />
     </Words.Provider>
+    </SaleCtx>
   );
 }

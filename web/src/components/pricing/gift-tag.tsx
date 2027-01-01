@@ -8,13 +8,13 @@ import { pagePath } from "@/lib/routes";
 
 const noop = () => () => {};
 
-/** Whether Boxing Day is running now, by the browser's clock; false on the server. `?boxing` in the address previews it. */
+/** Whether the site's sale (config/black-friday.ts: the New Year Sale since 2027-01-01, Boxing Day before) is running now, by the browser's clock; false on the server. `?boxing` in the address previews it. */
 export function useBoxingLive() {
   return useSyncExternalStore(
     noop,
     () => {
       const now = Date.now();
-      return (now >= Date.parse(BF_SALE.start) && now <= Date.parse(BF_SALE.end)) || window.location.search.includes("boxing");
+      return (now >= Date.parse(BF_SALE.start) && (BF_SALE.end === null || now <= Date.parse(BF_SALE.end))) || window.location.search.includes("boxing");
     },
     () => false,
   );

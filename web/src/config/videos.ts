@@ -306,17 +306,7 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       place: "faq",
     },
   ],
-  "/promotion": [
-    {
-      id: "E-wZd2DIAVo",
-      title: "Boxing Day Sale 2026: Up to 70% Off Selected Packages",
-      tag: "Boxing Day Sale",
-      /* the first sentence only: the description's second sentence names a dollar amount, and no amount is typed on this site */
-      description: "NewDermaMed's Boxing Day sale is on until December 31 at both Toronto clinics.",
-      uploaded: "2026-12-25T15:10:23-08:00",
-      length: "PT1M43S",
-    },
-  ],
+  /* the Promotion page has no video since 2027-01-01: its one row was the Boxing Day film, whose sale ended on Dec 31 */
 };
 
 /** The videos of the page at this address, in order; none for a page without a list. */

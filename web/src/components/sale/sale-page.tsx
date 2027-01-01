@@ -75,7 +75,7 @@ interface SaleClock extends BfClock {
   ready: boolean;
 }
 
-const IDLE: BfClock = { live: false, over: false, pct: 0, d: 0, h: 0, m: 0, s: 0 };
+const IDLE: BfClock = { live: false, over: false, open: false, pct: 0, d: 0, h: 0, m: 0, s: 0 };
 
 /** Counts down to the sale's start, then to the end of the phase that is running. */
 function useSaleClock(step = 1000): SaleClock {
@@ -96,6 +96,7 @@ function useSaleClock(step = 1000): SaleClock {
   const ms = Math.max(0, target - now);
   return {
     ready: true,
+    open: false,
     phase,
     live,
     over: now > end,
