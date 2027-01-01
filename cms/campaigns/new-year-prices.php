@@ -292,7 +292,8 @@ $find = static function ( $wanted ) use ( $term ) {
 $single = static function ( $product ) {
 	foreach ( $product->get_children() as $child ) {
 		$v = wc_get_product( $child );
-		if ( $v && 'publish' === $v->get_status() && 'single session' === mb_strtolower( implode( ', ', array_filter( array_map( 'ndm_pricing_plain', $v->get_attributes() ) ) ) ) ) {
+		// The option's name as the price list shows it: a shared attribute keeps a slug ("single-session") on the variation.
+		if ( $v && 'publish' === $v->get_status() && 'single session' === mb_strtolower( implode( ', ', wp_list_pluck( ndm_pricing_variation_attributes( $v, $product ), 'value' ) ) ) ) {
 			return (float) $v->get_regular_price( 'edit' );
 		}
 	}
@@ -309,9 +310,20 @@ if ( abs( $sum - $sheet ) > 0.001 ) {
 }
 $price   = (string) ( floor( $sum ) === $sum ? (int) $sum : $sum );
 $product = $find( $name );
-$attr    = ndm_pricing_option_attribute( $prp );
-if ( ! $attr ) {
-	WP_CLI::error( 'The PRP treatment has no simple option attribute to copy. Nothing was changed.' );
+// The new treatment's one option hangs on an attribute of its own, written on the product. It takes the name of the PRP
+// treatment's option attribute, which on the live site is a shared one ("pa_..."): its terms are not touched.
+$attr      = ndm_pricing_option_attribute( $prp );
+$attr_name = $attr ? $attr->get_name() : '';
+if ( '' === $attr_name ) {
+	foreach ( $prp->get_attributes( 'edit' ) as $key => $a ) {
+		if ( $a instanceof WC_Product_Attribute && $a->get_variation() ) {
+			$attr_name = ndm_pricing_plain( wc_attribute_label( $key, $prp ) );
+			break;
+		}
+	}
+}
+if ( '' === $attr_name ) {
+	$attr_name = 'Package';
 }
 $ready = false;
 if ( $product ) {
@@ -358,7 +370,7 @@ if ( ! $ready ) {
 		$product_id = $product->get_id();
 	} else {
 		$attribute = new WC_Product_Attribute();
-		$attribute->set_name( $attr->get_name() );
+		$attribute->set_name( $attr_name );
 		$attribute->set_options( array( $option ) );
 		$attribute->set_visible( true );
 		$attribute->set_variation( true );
@@ -373,7 +385,7 @@ if ( ! $ready ) {
 
 		$variation = new WC_Product_Variation();
 		$variation->set_parent_id( $product_id );
-		$variation->set_attributes( array( sanitize_title( $attr->get_name() ) => $option ) );
+		$variation->set_attributes( array( sanitize_title( $attr_name ) => $option ) );
 		$variation->set_status( 'publish' );
 		$variation->set_menu_order( 0 );
 		$variation->set_regular_price( $price );
