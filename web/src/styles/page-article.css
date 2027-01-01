@@ -24,7 +24,7 @@
   :where(main[data-page="article"]) .article-prose p{margin-top:14px;font-size:16.5px;line-height:1.75;color:rgba(27,36,43,.8)}
   :where(main[data-page="article"]) .article-prose ul{margin-top:16px;display:grid;gap:10px}
   :where(main[data-page="article"]) .article-prose ul li{position:relative;padding-left:22px;font-size:16.5px;line-height:1.6;color:rgba(27,36,43,.8)}
-  :where(main[data-page="article"]) .article-prose ul li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:99px;background:#209ED9}
+  :where(main[data-page="article"]) .article-prose ul li::before{content:"";position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:99px;background:var(--site-mid)}
   :where(main[data-page="article"]) .article-prose figure{margin-top:clamp(28px,3vw,40px)}
   @media (prefers-reduced-motion:reduce){:where(main[data-page="article"]) .bw,:where(main[data-page="article"]) .story-img{transition:none;opacity:1;filter:none;transform:none}}
 /* the pricing page blurs what passes under its open category title; here that title is not sticky */

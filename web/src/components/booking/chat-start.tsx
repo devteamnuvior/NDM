@@ -56,7 +56,7 @@ export function ChatStart({ thanksId, onBook }: { thanksId?: string; onBook: () 
       <p className="mt-2 text-[14.5px] leading-[1.5] text-ndm-muted">Tell us your first name and ask us anything.</p>
       <label className="mt-5 block text-[13px] font-semibold text-ndm-ink">
         First name
-        <input name="first" value={first} onChange={(e) => setFirst(e.target.value)} maxLength={40} autoComplete="given-name" required className="mt-1.5 h-12 w-full rounded-[14px] border border-ndm-ink/15 bg-white px-3.5 text-[16px] text-ndm-ink outline-hidden transition-shadow focus:border-ndm-deep focus:shadow-[0_0_0_4px_rgba(32,158,217,.18)]" />
+        <input name="first" value={first} onChange={(e) => setFirst(e.target.value)} maxLength={40} autoComplete="given-name" required className="mt-1.5 h-12 w-full rounded-[14px] border border-ndm-ink/15 bg-white px-3.5 text-[16px] text-ndm-ink outline-hidden transition-shadow focus:border-ndm-deep focus:shadow-[0_0_0_4px_rgb(var(--site-mid-rgb)/.18)]" />
       </label>
       {/* left empty by people, filled in by form-filling robots */}
       <input type="text" name="ndm_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] size-px opacity-0" />

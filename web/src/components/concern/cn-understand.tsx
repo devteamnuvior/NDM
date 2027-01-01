@@ -26,7 +26,7 @@ export function CnUnderstand({ notice, cause, number }: { notice: string[]; caus
         </div>
         <div className="rv rounded-[24px] bg-white p-6 ring-1 ring-ndm-ink/[.06] md:p-8" style={{ transitionDelay: ".08s" }}>
           <p className="flex items-center gap-2.5 font-aeonik text-[22px] leading-[1.2] tracking-[-0.01em] text-ndm-ink">
-            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[#FFA617]" />
+            <span aria-hidden="true" className="h-5 w-1 rounded-full bg-[var(--site-gold)]" />
             Why it happens
           </p>
           {cause.map((x) => (

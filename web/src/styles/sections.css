@@ -60,4 +60,4 @@ section[aria-labelledby="approach"],section[aria-labelledby="team"],section[aria
 /* seamless pages (<main class="seamless">: promotion, pricing): one paper colour, edge-faded glows, no seams */
 html:not([data-campaign]) main.seamless>section:not([data-nav="dark"]){background-color:#FAFAF8!important;background-image:none!important;isolation:isolate}
 html:not([data-campaign]) main.seamless>section:not([data-nav="dark"])::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);background:radial-gradient(40% 50% at 96% 45%,rgba(255,190,160,.16),transparent 70%)}
-html:not([data-campaign]) main.seamless>section:not([data-nav="dark"]):nth-of-type(even)::before{background:radial-gradient(40% 50% at 4% 55%,rgba(38,177,231,.10),transparent 70%)}
+html:not([data-campaign]) main.seamless>section:not([data-nav="dark"]):nth-of-type(even)::before{background:radial-gradient(40% 50% at 4% 55%,rgb(var(--site-sky-rgb)/.10),transparent 70%)}

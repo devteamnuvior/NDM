@@ -290,7 +290,7 @@ export function ChatBot({ hidden }: { hidden: boolean }) {
           <div className="flex items-center gap-3">
             <span className="relative size-11 shrink-0">
               <img src={withBase(CHAT_AGENT.img)} alt="" className="size-11 rounded-full object-cover ring-2 ring-white/40" />
-              <i className="absolute right-0 bottom-0 size-3 rounded-full bg-[#3DDC84] ring-2 ring-[#0F80C3]" />
+              <i className="absolute right-0 bottom-0 size-3 rounded-full bg-[#3DDC84] ring-2 ring-[var(--site-blue)]" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-inter text-[15px] font-semibold">

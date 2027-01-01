@@ -18,7 +18,7 @@
 
 /* carousel arrows on both sides, and the fade at each edge of the rail */
 .side-arrow{position:absolute;top:42%;z-index:3;display:grid;place-items:center;width:48px;height:48px;border-radius:999px;background:#fff;color:#1B242B;box-shadow:0 14px 30px -14px rgba(27,36,43,.45),0 0 0 1px rgba(27,36,43,.08);transform:translateY(-50%);transition:background-color .25s ease,color .25s ease,opacity .25s ease}
-.side-arrow:hover{background:#0F80C3;color:#fff}
+.side-arrow:hover{background:var(--site-blue);color:#fff}
 .side-arrow:disabled{opacity:0;pointer-events:none}
 .side-arrow.is-l{left:max(8px,calc(var(--gx) - 24px))}
 .side-arrow.is-r{right:max(8px,calc(var(--gx) - 24px))}

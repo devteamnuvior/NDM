@@ -692,7 +692,7 @@ export function BookForm({ thanksId, summary = false, compact = false, dock = fa
             {!f.clinic && <span className="font-normal text-ndm-muted"> Choose a clinic first.</span>}
           </BookNum>
           <div className={`book-ways mt-2.5 grid gap-3 ${f.clinic ? "" : "is-waiting"} ${compact ? "" : "sm:grid-cols-2"}`}>
-            <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => choose("book")} className={`${tile} min-h-[88px] sm:min-h-[96px] border-ndm-deep bg-ndm-deep text-white hover:border-[#0A4F7A] hover:bg-[#0A4F7A]`}>
+            <button type="button" disabled={busy} aria-busy={busy || undefined} onClick={() => choose("book")} className={`${tile} min-h-[88px] sm:min-h-[96px] border-ndm-deep bg-ndm-deep text-white hover:border-[var(--site-dark)] hover:bg-[var(--site-dark)]`}>
               <span aria-hidden="true" className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-full bg-white/15 text-white">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="3.5" y="5" width="17" height="15" rx="2.5" />

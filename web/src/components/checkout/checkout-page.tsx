@@ -229,7 +229,7 @@ export function CheckoutPage({ pairs, card }: { pairs: Omit<CartLine, "qty">[]; 
                 <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
                   {CLINICS.map((c) => (
                     <label key={c.name} className={`co-opt ${clinic === c.name ? "is-on" : ""}`}>
-                      <input type="radio" name="clinic" value={c.name} checked={clinic === c.name} onChange={() => setClinic(c.name)} className="mt-1 size-4 shrink-0 accent-[#0F80C3]" />
+                      <input type="radio" name="clinic" value={c.name} checked={clinic === c.name} onChange={() => setClinic(c.name)} className="mt-1 size-4 shrink-0 accent-[var(--site-blue)]" />
                       <span>
                         <span className="block font-inter text-[14.5px] font-semibold text-ndm-ink">NewDermaMed {c.name}</span>
                         <span className="mt-0.5 block font-inter text-[12.5px] leading-[1.45] text-ndm-muted">{c.address}</span>
@@ -248,7 +248,7 @@ export function CheckoutPage({ pairs, card }: { pairs: Omit<CartLine, "qty">[]; 
                   <>
                     <div className="mt-4 grid gap-3 sm:grid-cols-2">
                       <label className="co-opt is-on p-4!">
-                        <input type="radio" name="pay" value="card" checked readOnly className="mt-0.5 size-[18px] shrink-0 accent-[#0F80C3]" />
+                        <input type="radio" name="pay" value="card" checked readOnly className="mt-0.5 size-[18px] shrink-0 accent-[var(--site-blue)]" />
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
                             <span className="font-inter text-[15px] font-semibold text-ndm-ink">Card payment online</span>
@@ -281,7 +281,7 @@ export function CheckoutPage({ pairs, card }: { pairs: Omit<CartLine, "qty">[]; 
               </fieldset>
 
               <label className="flex cursor-pointer items-start gap-3 rounded-[14px] border border-ndm-ink/12 bg-ndm-paper px-4 py-3.5 font-inter text-[13.5px] leading-[1.5] text-ndm-ink">
-                <input type="checkbox" required name="agree" className="mt-0.5 size-[18px] shrink-0 accent-[#0F80C3]" />
+                <input type="checkbox" required name="agree" className="mt-0.5 size-[18px] shrink-0 accent-[var(--site-blue)]" />
                 <span>
                   I accept the{" "}
                   <a href={withBase(pagePath("terms"))} className="font-medium text-ndm-deep underline-offset-4 hover:underline">

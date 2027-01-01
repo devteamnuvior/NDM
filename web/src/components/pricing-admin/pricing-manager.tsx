@@ -106,7 +106,7 @@ function useReorder() {
       const r = e.currentTarget.getBoundingClientRect();
       return e.clientY > r.top + r.height / 2;
     };
-    const style: CSSProperties | undefined = mine && over?.index === index && drag.from !== index ? { boxShadow: over.after ? "0 3px 0 0 #0F80C3" : "0 -3px 0 0 #0F80C3" } : undefined;
+    const style: CSSProperties | undefined = mine && over?.index === index && drag.from !== index ? { boxShadow: over.after ? "0 3px 0 0 var(--site-blue)" : "0 -3px 0 0 var(--site-blue)" } : undefined;
     return {
       "data-row": "",
       style,

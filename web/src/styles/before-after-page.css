@@ -7,22 +7,22 @@
 .bag-card-img{transition:transform 1.2s var(--e-out)}
 .bag-card-shade{background:linear-gradient(180deg,rgba(11,15,19,0) 55%,rgba(11,15,19,.28));opacity:0;transition:opacity .45s ease}
 .bag-zoom{opacity:0;transform:translateY(6px);transition:opacity .35s ease,transform .35s var(--e-out)}
-@media (hover:hover){.bag-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(15,128,195,.25),0 34px 64px -38px rgba(15,60,95,.5)}.bag-card:hover .bag-card-img{transform:scale(1.04)}.bag-card:hover .bag-card-shade,.bag-card:hover .bag-zoom{opacity:1;transform:none}}
+@media (hover:hover){.bag-card:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgb(var(--site-blue-rgb)/.25),0 34px 64px -38px rgba(15,60,95,.5)}.bag-card:hover .bag-card-img{transform:scale(1.04)}.bag-card:hover .bag-card-shade,.bag-card:hover .bag-zoom{opacity:1;transform:none}}
 @media (hover:none){.bag-zoom{opacity:1;transform:none}}
-.bag-note-n{position:absolute;right:18px;top:6px;font-size:84px;line-height:1;letter-spacing:-.04em;color:rgba(15,128,195,.08)}
+.bag-note-n{position:absolute;right:18px;top:6px;font-size:84px;line-height:1;letter-spacing:-.04em;color:rgb(var(--site-blue-rgb)/.08)}
 .bag-fig{animation:bagIn .45s var(--e-out) both}
 @keyframes bagIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
 @media (prefers-reduced-motion:reduce){.bag-card,.bag-card-img,.bag-zoom,.bag-card-shade{transition:none}.bag-fig{animation:none}}
 .bag-chip{background:#fff;color:rgba(27,36,43,.82);box-shadow:inset 0 0 0 1px rgba(27,36,43,.09)}
-.bag-chip:hover{color:#1B242B;box-shadow:inset 0 0 0 1px rgba(15,128,195,.35)}
+.bag-chip:hover{color:#1B242B;box-shadow:inset 0 0 0 1px rgb(var(--site-blue-rgb)/.35)}
 .bag-chip-n{background:rgba(27,36,43,.06);color:#5A646C}
-.bag-chip.is-on{background:#0F80C3;color:#fff;box-shadow:none}
+.bag-chip.is-on{background:var(--site-blue);color:#fff;box-shadow:none}
 .bag-chip.is-on .bag-chip-n{background:rgba(255,255,255,.22);color:#fff}
 .bag-viewer{background:rgba(6,9,12,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .bag-v-btn{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .bag-v-btn:hover{background:#fff;color:#0B0F13}
 .bag-v-about{background:#fff;color:#0B0F13}
-.bag-v-about:hover{background:#26B1E7;color:#0B0F13}
+.bag-v-about:hover{background:var(--site-sky);color:#0B0F13}
 /* testimonials as on the procedure pages: the words on the 1180px column, the card row edge to edge */
 main:where([data-page="before-after"]){--tx:max(var(--gx),calc((100% - 1180px) / 2))}
 main:where([data-page="before-after"])>section[aria-labelledby="testimonials"]{padding:clamp(64px,7vw,104px) 0!important}

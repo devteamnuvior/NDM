@@ -192,11 +192,11 @@ export function PromoEditor({ product: p, count, csrf, onChange, onSignedOut }: 
                 <span className="grid gap-3 sm:grid-cols-2">
                   <label>
                     <span className={caption}>Focus, left to right ({fx}%)</span>
-                    <input type="range" min={0} max={100} value={fx} onChange={(e) => set({ focus: `${e.target.value}% ${fy}%` })} className="mt-1.5 w-full accent-[#0F80C3]" />
+                    <input type="range" min={0} max={100} value={fx} onChange={(e) => set({ focus: `${e.target.value}% ${fy}%` })} className="mt-1.5 w-full accent-[var(--site-blue)]" />
                   </label>
                   <label>
                     <span className={caption}>Focus, top to bottom ({fy}%)</span>
-                    <input type="range" min={0} max={100} value={fy} onChange={(e) => set({ focus: `${fx}% ${e.target.value}%` })} className="mt-1.5 w-full accent-[#0F80C3]" />
+                    <input type="range" min={0} max={100} value={fy} onChange={(e) => set({ focus: `${fx}% ${e.target.value}%` })} className="mt-1.5 w-full accent-[var(--site-blue)]" />
                   </label>
                 </span>
               </span>

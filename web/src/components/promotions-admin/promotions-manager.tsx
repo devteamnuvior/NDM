@@ -350,7 +350,7 @@ export function PromotionsManager({ offers, prices, user, csrf }: PromotionsMana
                 data-card=""
                 data-product={o.productId}
                 className={`min-w-0 ${on ? "sm:col-span-2 lg:col-span-3" : ""}`}
-                style={drag !== null && over === i && drag !== i ? { boxShadow: drag < i ? "3px 0 0 0 #0F80C3" : "-3px 0 0 0 #0F80C3", borderRadius: 22 } : undefined}
+                style={drag !== null && over === i && drag !== i ? { boxShadow: drag < i ? "3px 0 0 0 var(--site-blue)" : "-3px 0 0 0 var(--site-blue)", borderRadius: 22 } : undefined}
                 onDragOver={
                   drag !== null
                     ? (e) => {
@@ -495,7 +495,7 @@ export function PromotionsManager({ offers, prices, user, csrf }: PromotionsMana
                             ] as const
                           ).map(([scope, label, value]) => (
                             <label key={scope} className={`flex cursor-pointer items-start gap-2.5 rounded-[12px] border bg-white px-3.5 py-2.5 ${o.scope === scope ? "border-ndm-deep" : "border-ndm-ink/15"}`}>
-                              <input type="radio" name={`scope-${o.productId}`} checked={o.scope === scope} onChange={() => change(o.productId, { scope })} className="mt-1 accent-[#0F80C3]" />
+                              <input type="radio" name={`scope-${o.productId}`} checked={o.scope === scope} onChange={() => change(o.productId, { scope })} className="mt-1 accent-[var(--site-blue)]" />
                               <span className="min-w-0 font-inter text-[14px] text-ndm-ink">
                                 {label}
                                 <span className="block text-[12.5px] text-ndm-muted">{value ? `From $${value.price}${value.unit ? ` ${value.unit}` : ""}${value.deal ? `, ${value.deal}` : ""}` : "No price on the public list"}</span>
@@ -523,11 +523,11 @@ export function PromotionsManager({ offers, prices, user, csrf }: PromotionsMana
                         <div className="mt-3 grid gap-3 sm:grid-cols-2">
                           <label>
                             <span className={caption}>Focus, left to right ({fx}%)</span>
-                            <input type="range" min={0} max={100} value={fx} onChange={(e) => change(o.productId, { focus: `${e.target.value}% ${fy}%` })} className="mt-2 w-full accent-[#0F80C3]" />
+                            <input type="range" min={0} max={100} value={fx} onChange={(e) => change(o.productId, { focus: `${e.target.value}% ${fy}%` })} className="mt-2 w-full accent-[var(--site-blue)]" />
                           </label>
                           <label>
                             <span className={caption}>Focus, top to bottom ({fy}%)</span>
-                            <input type="range" min={0} max={100} value={fy} onChange={(e) => change(o.productId, { focus: `${fx}% ${e.target.value}%` })} className="mt-2 w-full accent-[#0F80C3]" />
+                            <input type="range" min={0} max={100} value={fy} onChange={(e) => change(o.productId, { focus: `${fx}% ${e.target.value}%` })} className="mt-2 w-full accent-[var(--site-blue)]" />
                           </label>
                         </div>
                       </fieldset>

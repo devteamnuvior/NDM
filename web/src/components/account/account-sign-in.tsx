@@ -132,7 +132,7 @@ export function AccountSignIn({ ready }: { ready: boolean }) {
                 {/* left empty by people; filled in by form-filling robots */}
                 <input name="ndm_hp" tabIndex={-1} autoComplete="off" data-1p-ignore="" data-lpignore="true" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
                 <label className="mt-1 flex items-start gap-2.5 font-inter text-[13.5px] leading-[1.5] text-ndm-muted">
-                  <input name="agree" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[#0F80C3]" />
+                  <input name="agree" type="checkbox" required className="mt-0.5 size-4 shrink-0 accent-[var(--site-blue)]" />
                   <span>
                     I agree to the{" "}
                     <SiteLink to={pageLink("terms")} className={LINK}>

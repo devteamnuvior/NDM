@@ -8,10 +8,10 @@
   --font-inter: Manrope, "Helvetica Neue", Arial, sans-serif;
   --font-mont: "Helvetica Neue", Inter, Arial, sans-serif;
 
-  --color-ndm-blue: #209ed9;
-  --color-ndm-sky: #26b1e7;
-  --color-ndm-deep: #0f80c3;
-  --color-ndm-amber: #ffa617;
+  --color-ndm-blue: var(--site-mid);
+  --color-ndm-sky: var(--site-light);
+  --color-ndm-deep: var(--site-blue);
+  --color-ndm-amber: var(--site-gold);
   --color-ndm-red: #ea364b;
   --color-ndm-ink: #1b242b;
   --color-ndm-slate: #24303a;
@@ -24,6 +24,21 @@
 }
 
 :root {
+  /* The site's colours: the blue and gold of the New Year page (user, 2027-01-01). Every button, tag and link reads them
+     from here. Before: #0f80c3, #0a4f7a, #209ed9, #26b1e7, #ffa617. Change a colour and its -rgb line together. */
+  --site-blue: #116798;
+  --site-blue-rgb: 17 103 152;
+  --site-dark: #0b4f75;
+  --site-dark-rgb: 11 79 117;
+  --site-mid: #1c7fb8;
+  --site-mid-rgb: 28 127 184;
+  --site-sky: #2f95cc;
+  --site-sky-rgb: 47 149 204;
+  --site-gold: #cfa854;
+  --site-gold-rgb: 207 168 84;
+  /* words that stand out on a dark ground */
+  --site-light: #ebd28f;
+  --site-gold-grad: linear-gradient(135deg, #ebd28f, #cfa854);
   --e-inout: cubic-bezier(0.87, 0, 0.13, 1);
   --e-out: cubic-bezier(0.16, 1, 0.3, 1);
   --e-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -78,7 +93,7 @@ body {
   background: #fafaf8;
 }
 :focus-visible {
-  outline: 2px solid #26b1e7;
+  outline: 2px solid var(--site-sky);
   outline-offset: 3px;
   border-radius: 6px;
 }

@@ -8,7 +8,7 @@ import { withBase } from "@/lib/base-path";
 const AWARD_LOOK: Record<AwardLook, string> = {
   ink: "bg-ndm-ink text-white",
   blue: "bg-[linear-gradient(150deg,#0F80C3_0%,#209ED9_55%,#26B1E7_100%)] text-white",
-  amber: "bg-[#FFF4E0] text-ndm-ink border border-[#FFA617]/30",
+  amber: "bg-[#FFF4E0] text-ndm-ink border border-[var(--site-gold)]/30",
 };
 
 /** An awards and recognition card, the same size as a review card. */

@@ -16,7 +16,7 @@
 .team-ports.in .team-port-cap{opacity:1;transform:none}
 .team-port-shade,.team-port-more{opacity:0;transition:opacity .45s ease,transform .5s var(--e-out)}
 .team-port-more{transform:translateY(6px)}
-.team-port button:focus-visible{outline:2px solid #26B1E7;outline-offset:6px;border-radius:24px}
+.team-port button:focus-visible{outline:2px solid var(--site-sky);outline-offset:6px;border-radius:24px}
 @media (hover:hover){
   .team-port:hover{transform:translateY(calc(var(--ty,0px) - 10px))}
   .team-ports.in .team-port:hover .team-port-img{transform:scale(1.12);transition-delay:0s}

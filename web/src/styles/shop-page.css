@@ -29,7 +29,7 @@
   height: 48px;
   border-radius: 999px;
   overflow: hidden;
-  background: #0f80c3;
+  background: var(--site-blue);
   color: #fff;
   font: 500 15.5px/1 "Helvetica Neue", Inter, Arial, sans-serif;
   transition: background-color 0.3s ease;
@@ -49,7 +49,7 @@
 }
 [data-page="shop"] .sp-split:hover,
 [data-page="shop"] .sp-split:focus-visible {
-  background: #0a4f7a;
+  background: var(--site-dark);
 }
 [data-page="shop"] .sp-hero-meta {
   align-self: end;
@@ -333,7 +333,7 @@
   outline: none;
 }
 [data-page="shop"] .sp-card:has(.sp-link:focus-visible) .sp-media {
-  box-shadow: 0 0 0 2px #0f80c3;
+  box-shadow: 0 0 0 2px var(--site-blue);
 }
 [data-page="shop"] .sp-name {
   overflow-wrap: anywhere;
@@ -403,8 +403,8 @@
 }
 [data-page="shop"] .sp-tag.is-new {
   background: #fff;
-  color: #0f80c3;
-  box-shadow: inset 0 0 0 1px rgba(15, 128, 195, 0.35);
+  color: var(--site-blue);
+  box-shadow: inset 0 0 0 1px rgb(var(--site-blue-rgb)/0.35);
 }
 [data-page="shop"] .sp-tag.is-out {
   background: rgba(255, 255, 255, 0.92);
@@ -457,11 +457,11 @@
     box-shadow 0.2s ease;
 }
 [data-page="shop"] .sp-check:checked {
-  background: #0f80c3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 12px no-repeat;
+  background: var(--site-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 6.2 2.3 2.3 4.7-5'/%3E%3C/svg%3E") center / 12px no-repeat;
   box-shadow: none;
 }
 [data-page="shop"] .sp-check:focus-visible {
-  outline: 2px solid #0f80c3;
+  outline: 2px solid var(--site-blue);
   outline-offset: 2px;
 }
 [data-page="shop"] .sp-check:disabled {
@@ -496,7 +496,7 @@
   background: #f2f2ef;
 }
 [data-page="shop"] .sp-page[aria-current="page"] {
-  background: #0f80c3;
+  background: var(--site-blue);
   color: #fff;
   box-shadow: none;
 }
@@ -531,7 +531,7 @@
   }
 }
 [data-page="shop"] .spp-thumb.is-on {
-  box-shadow: inset 0 0 0 2px #0f80c3;
+  box-shadow: inset 0 0 0 2px var(--site-blue);
 }
 [data-page="shop"] .spp-size {
   align-items: center;
@@ -560,7 +560,7 @@
     color 0.2s ease;
 }
 [data-page="shop"] .spp-chip:hover {
-  background: #0f80c3;
+  background: var(--site-blue);
   color: #fff;
 }
 [data-page="shop"] .spp-bar {
@@ -609,7 +609,7 @@
 /* ---------- closing card ---------- */
 [data-page="shop"] .sp-book {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(38, 177, 231, 0.35) 0%, rgba(38, 177, 231, 0) 55%),
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--site-sky-rgb)/0.35) 0%, rgb(var(--site-sky-rgb)/0) 55%),
     linear-gradient(155deg, #0f5e92 0%, #0a3d60 55%, #0b2234 100%);
 }
 [data-page="shop"] .sp-book-img {

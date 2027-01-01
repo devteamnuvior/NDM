@@ -1,7 +1,7 @@
 /* "Fly to cart" (lib/fly-to.ts): the ticket that flies from an Add button into the cart or list count, and the count's bump when it lands */
 .fly{position:fixed;left:0;top:0;z-index:120;width:0;height:0;pointer-events:none;will-change:transform}
-.fly-card{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:230px;padding:8px 16px 8px 8px;border-radius:999px;background:#0F80C3;color:#fff;box-shadow:0 18px 40px -10px rgba(11,15,19,.5),0 0 0 1px rgba(255,255,255,.35);font-family:Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.6);will-change:transform,opacity}
-.fly-card i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:#0F80C3;font:700 18px/1 Inter,sans-serif;font-style:normal}
+.fly-card{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;width:max-content;max-width:230px;padding:8px 16px 8px 8px;border-radius:999px;background:var(--site-blue);color:#fff;box-shadow:0 18px 40px -10px rgba(11,15,19,.5),0 0 0 1px rgba(255,255,255,.35);font-family:Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,-50%) scale(.6);will-change:transform,opacity}
+.fly-card i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--site-blue);font:700 18px/1 Inter,sans-serif;font-style:normal}
 .fly-card span{display:grid;min-width:0}
 .fly-card b{overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:600;line-height:1.2}
 .fly-card small{font-size:12.5px;line-height:1.25;color:rgba(255,255,255,.82);font-variant-numeric:tabular-nums}

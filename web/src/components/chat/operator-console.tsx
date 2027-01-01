@@ -164,7 +164,7 @@ function SignIn({ onDone }: { onDone: (name: string) => void }) {
     }
   };
   const field =
-    "mt-1.5 h-12 w-full rounded-[14px] border border-ndm-ink/15 bg-white px-3.5 text-[16px] text-ndm-ink outline-hidden transition-shadow focus:border-ndm-deep focus:shadow-[0_0_0_4px_rgba(32,158,217,.18)]";
+    "mt-1.5 h-12 w-full rounded-[14px] border border-ndm-ink/15 bg-white px-3.5 text-[16px] text-ndm-ink outline-hidden transition-shadow focus:border-ndm-deep focus:shadow-[0_0_0_4px_rgb(var(--site-mid-rgb)/.18)]";
   return (
     <form
       onSubmit={submit}

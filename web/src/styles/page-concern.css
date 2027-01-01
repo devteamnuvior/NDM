@@ -5,12 +5,12 @@
   :where(main[data-page="concern"]) .offer-glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 50px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
   :where(main[data-page="concern"]) .offer-pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
   :where(main[data-page="concern"]) .offer-dot{animation:offerPing 1.8s ease-in-out infinite}
-  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgba(255,166,23,.6)}50%{box-shadow:0 0 0 5px rgba(255,166,23,0)}}
+  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgb(var(--site-gold-rgb)/.6)}50%{box-shadow:0 0 0 5px rgb(var(--site-gold-rgb)/0)}}
   /* the offer card: a soft light sweeps across it every few seconds */
   :where(main[data-page="concern"]) .offer-shine{position:relative;isolation:isolate;box-shadow:0 30px 60px -34px rgba(0,0,0,.7);transition:transform .5s var(--e-out),box-shadow .5s var(--e-out)}
   :where(main[data-page="concern"]) .offer-shine:hover{transform:translateY(-3px);box-shadow:0 36px 70px -34px rgba(0,0,0,.75)}
   :where(main[data-page="concern"]) .offer-shine::after{content:"";position:absolute;inset:-20% -40%;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.08) 56%,transparent 62%);transform:translateX(-75%);animation:offerSweep 5.5s ease-in-out infinite}
-  :where(main[data-page="concern"]) .offer-shine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(70% 90% at 100% 50%,rgba(255,166,23,.22),transparent 70%)}
+  :where(main[data-page="concern"]) .offer-shine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(70% 90% at 100% 50%,rgb(var(--site-gold-rgb)/.22),transparent 70%)}
   @keyframes offerSweep{0%,52%{transform:translateX(-75%)}82%,100%{transform:translateX(75%)}}
   :where(main[data-page="concern"]) .offer-big{padding-left:clamp(16px,2vw,28px);border-left:1px solid rgba(255,255,255,.22)}
   /* your treatment tabs: the panel fades in; the key number sits on a deep blue card */
@@ -21,8 +21,8 @@
   /* compare the options */
   :where(main[data-page="concern"]) .cmp-t th,:where(main[data-page="concern"]) .cmp-t td{border-bottom:1px solid rgba(27,36,43,.08)}
   :where(main[data-page="concern"]) .cmp-t tbody tr:last-child>*{border-bottom:0}
-  :where(main[data-page="concern"]) .cmp-t .cmp-me{background:rgba(32,158,217,.06)}
-  :where(main[data-page="concern"]) .cmp-t thead .cmp-me{box-shadow:inset 0 3px 0 #0F80C3}
+  :where(main[data-page="concern"]) .cmp-t .cmp-me{background:rgb(var(--site-mid-rgb)/.06)}
+  :where(main[data-page="concern"]) .cmp-t thead .cmp-me{box-shadow:inset 0 3px 0 var(--site-blue)}
   /* warm peach light (photos and the price list band) */
   :where(main[data-page="concern"]) .peach{position:relative}
   :where(main[data-page="concern"]) .peach::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 18% 8%,rgba(255,186,148,.55),rgba(255,186,148,0) 62%),linear-gradient(180deg,rgba(255,206,176,.14),rgba(255,170,130,.08));mix-blend-mode:soft-light}
@@ -40,7 +40,7 @@
   /* what is this treatment: the statement's words darken as it scrolls into place */
   :where(main[data-page="concern"]) .say-w{color:rgba(27,36,43,.2);transition:color .45s ease}
   :where(main[data-page="concern"]) .say-w.is-on{color:#1B242B}
-  :where(main[data-page="concern"]) .say-w.say-accent.is-on{color:#0F80C3}
+  :where(main[data-page="concern"]) .say-w.say-accent.is-on{color:var(--site-blue)}
   :where(main[data-page="concern"]) .ov-card{box-shadow:0 0 0 1px rgba(27,36,43,.06),0 22px 44px -36px rgba(27,36,43,.28)}
   :where(main[data-page="concern"]) .ba-grid .ba-box{aspect-ratio:1/1}
   /* treatment sections */
@@ -77,7 +77,7 @@
   @media (min-width:1280px){:where(main[data-page="concern"]) .pr-group.is-open>.pr-ghead{top:120px}}
   :where(main[data-page="concern"]) .pr-gplus{width:44px;height:44px}
   :where(main[data-page="concern"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="concern"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="concern"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="concern"]) .pr-group.is-open>.pr-ghead .pr-gplus i+i{transform:rotate(0deg)}
   :where(main[data-page="concern"]) .pr-group.is-open>.pr-body{grid-template-rows:1fr}
   :where(main[data-page="concern"]) .pr-group.is-open>.pr-body>div{visibility:visible;transition-delay:0s}
@@ -87,7 +87,7 @@
   :where(main[data-page="concern"]) .pr-plus i{position:absolute;left:50%;top:50%;width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--e-out)}
   :where(main[data-page="concern"]) .pr-plus i+i{transform:rotate(90deg)}
   :where(main[data-page="concern"]) .pr-head:hover .pr-plus,:where(main[data-page="concern"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="concern"]) .pr-item.is-open>h4 .pr-plus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="concern"]) .pr-item.is-open>h4 .pr-plus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="concern"]) .pr-item.is-open>h4 .pr-plus i+i{transform:rotate(0deg)}
   :where(main[data-page="concern"]) .pr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e-out)}
   :where(main[data-page="concern"]) .pr-body>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s linear .5s}
@@ -117,30 +117,30 @@
   main:where([data-page="concern"])>section[aria-labelledby="faq"]{padding-top:clamp(48px,5vw,72px)!important}
   /* round 18: the FAQ's sticky heading stops below the section bar; Good to know: number badges, doctor card */
   main:where([data-page="concern"])>section[aria-labelledby="faq"] .lg\:sticky{top:200px}
-  :where(main[data-page="concern"]) .guide-num{background:linear-gradient(135deg,#26B1E7,#0F80C3);box-shadow:0 10px 20px -12px rgba(15,128,195,.9)}
+  :where(main[data-page="concern"]) .guide-num{background:linear-gradient(135deg,var(--site-sky),var(--site-blue));box-shadow:0 10px 20px -12px rgb(var(--site-blue-rgb)/.9)}
   :where(main[data-page="concern"]) .guide-q{box-shadow:0 22px 44px -38px rgba(27,36,43,.35);transition:box-shadow .5s var(--e-out),transform .5s var(--e-out)}
-  :where(main[data-page="concern"]) .guide-q:hover{transform:translateY(-2px);box-shadow:0 30px 56px -38px rgba(15,128,195,.4)}
+  :where(main[data-page="concern"]) .guide-q:hover{transform:translateY(-2px);box-shadow:0 30px 56px -38px rgb(var(--site-blue-rgb)/.4)}
   /* round 29: About (ProcOverview) has its own theme: deep navy, drifting light orbs, a turning dotted ring, glass panel */
-  main:where([data-page="concern"])>section#overview.ov2{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,166,23,.08),transparent 65%),linear-gradient(160deg,#F5F9FC 0%,#ECF3F8 100%)}
+  main:where([data-page="concern"])>section#overview.ov2{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgb(var(--site-gold-rgb)/.08),transparent 65%),linear-gradient(160deg,#F5F9FC 0%,#ECF3F8 100%)}
   :where(main[data-page="concern"]) .ov2-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;pointer-events:none;animation:ov2Drift 16s ease-in-out infinite alternate}
-  :where(main[data-page="concern"]) .ov2-orb-a{width:340px;height:340px;left:-80px;top:10%;background:radial-gradient(circle,rgba(38,177,231,.55),transparent 70%)}
-  :where(main[data-page="concern"]) .ov2-orb-b{width:260px;height:260px;right:6%;bottom:-60px;background:radial-gradient(circle,rgba(255,166,23,.35),transparent 70%);animation-duration:19s;animation-delay:-6s}
-  :where(main[data-page="concern"]) .ov2-orb-c{width:200px;height:200px;right:30%;top:-60px;background:radial-gradient(circle,rgba(15,128,195,.6),transparent 70%);animation-duration:22s;animation-delay:-11s}
+  :where(main[data-page="concern"]) .ov2-orb-a{width:340px;height:340px;left:-80px;top:10%;background:radial-gradient(circle,rgb(var(--site-sky-rgb)/.55),transparent 70%)}
+  :where(main[data-page="concern"]) .ov2-orb-b{width:260px;height:260px;right:6%;bottom:-60px;background:radial-gradient(circle,rgb(var(--site-gold-rgb)/.35),transparent 70%);animation-duration:19s;animation-delay:-6s}
+  :where(main[data-page="concern"]) .ov2-orb-c{width:200px;height:200px;right:30%;top:-60px;background:radial-gradient(circle,rgb(var(--site-blue-rgb)/.6),transparent 70%);animation-duration:22s;animation-delay:-11s}
   :where(main[data-page="concern"]) .ov2-ring{position:absolute;right:-120px;top:50%;width:560px;height:560px;transform:translateY(-50%);pointer-events:none;animation:ov2Spin 90s linear infinite}
-  :where(main[data-page="concern"]) .ov2-ring circle{fill:none;stroke:rgba(15,128,195,.16);stroke-width:1;stroke-dasharray:2 7}
+  :where(main[data-page="concern"]) .ov2-ring circle{fill:none;stroke:rgb(var(--site-blue-rgb)/.16);stroke-width:1;stroke-dasharray:2 7}
   /* round 31: compact, so the whole About section fits one view under the header and the section bar */
   main:where([data-page="concern"])>section#overview.ov2{padding-top:clamp(56px,8.5vh,104px)!important;padding-bottom:clamp(56px,8.5vh,104px)!important;scroll-margin-top:170px}
   :where(main[data-page="concern"]) .ov2-tabs{border-bottom:1px solid rgba(27,36,43,.08)}
   :where(main[data-page="concern"]) .ov2-tab{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:11px 16px;white-space:nowrap;font:500 14.5px/1.2 Inter,"Helvetica Neue",Arial,sans-serif;color:#5A646C;transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
-  :where(main[data-page="concern"]) .ov2-tab:hover{color:#1B242B;background:rgba(15,128,195,.06)}
-  :where(main[data-page="concern"]) .ov2-tab.is-on{color:#0F80C3;background:linear-gradient(120deg,rgba(38,177,231,.14),rgba(15,128,195,.06));box-shadow:inset 0 0 0 1px rgba(15,128,195,.3),0 18px 40px -26px rgba(15,128,195,.45)}
+  :where(main[data-page="concern"]) .ov2-tab:hover{color:#1B242B;background:rgb(var(--site-blue-rgb)/.06)}
+  :where(main[data-page="concern"]) .ov2-tab.is-on{color:var(--site-blue);background:linear-gradient(120deg,rgb(var(--site-sky-rgb)/.14),rgb(var(--site-blue-rgb)/.06));box-shadow:inset 0 0 0 1px rgb(var(--site-blue-rgb)/.3),0 18px 40px -26px rgb(var(--site-blue-rgb)/.45)}
   :where(main[data-page="concern"]) .ov2-num{font-size:17px;line-height:1;color:rgba(27,36,43,.3);transition:color .3s ease}
-  :where(main[data-page="concern"]) .ov2-tab.is-on .ov2-num{color:#0F80C3}
+  :where(main[data-page="concern"]) .ov2-tab.is-on .ov2-num{color:var(--site-blue)}
   :where(main[data-page="concern"]) .ov2-go{place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
-  :where(main[data-page="concern"]) .ov2-tab.is-on .ov2-go{opacity:1;transform:none;background:#26B1E7;color:#0B0F13}
+  :where(main[data-page="concern"]) .ov2-tab.is-on .ov2-go{opacity:1;transform:none;background:var(--site-sky);color:#0B0F13}
   :where(main[data-page="concern"]) .ov2-panel{background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px rgba(27,36,43,.06),0 50px 90px -60px rgba(11,15,19,.35)}
   :where(main[data-page="concern"]) .ov2-stat-ring{animation:ov2Spin 30s linear infinite}
-  :where(main[data-page="concern"]) .ov2-stat-ring circle{fill:rgba(15,128,195,.04);stroke:rgba(15,128,195,.5);stroke-width:1.2;stroke-dasharray:3 5}
+  :where(main[data-page="concern"]) .ov2-stat-ring circle{fill:rgb(var(--site-blue-rgb)/.04);stroke:rgb(var(--site-blue-rgb)/.5);stroke-width:1.2;stroke-dasharray:3 5}
   @keyframes ov2Drift{to{transform:translate3d(60px,-40px,0) scale(1.15)}}
   @keyframes ov2Spin{to{transform:translateY(-50%) rotate(360deg)}}
   :where(main[data-page="concern"]) .ov2-stat-ring{transform-origin:50% 50%}
@@ -148,29 +148,29 @@
   :where(main[data-page="concern"]) .ov2-stat-ring{animation-name:ov2SpinS}
   @media (prefers-reduced-motion:reduce){:where(main[data-page="concern"]) .ov2-orb,:where(main[data-page="concern"]) .ov2-ring,:where(main[data-page="concern"]) .ov2-stat-ring{animation:none}}
   /* About on a dark band (p.overview.dark, Botox): one full-width piece, the panel loses its card, edge and shadow */
-  main:where([data-page="concern"])>section#overview.ov2.ov2-dark{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(28,127,192,.28),transparent 65%),linear-gradient(160deg,#0F3F63 0%,#0A2A44 55%,#0B1824 100%)}
+  main:where([data-page="concern"])>section#overview.ov2.ov2-dark{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(28,127,192,.28),transparent 65%),linear-gradient(160deg,#0F3F63 0%,#0A2A44 55%,#0B1824 100%)}
   :where(main[data-page="concern"]) .ov2-dark .ov2-orb{opacity:.28}
   :where(main[data-page="concern"]) .ov2-dark .ov2-ring circle{stroke:rgba(255,255,255,.12)}
   :where(main[data-page="concern"]) .ov2-dark .ov2-panel{background:none;box-shadow:none;border-radius:0;overflow:visible}
   :where(main[data-page="concern"]) .ov2-dark .ov2-tabs{border-bottom-color:rgba(255,255,255,.14);padding-left:0;padding-right:0}
   :where(main[data-page="concern"]) .ov2-dark .ov2-tab{color:rgba(255,255,255,.66)}
   :where(main[data-page="concern"]) .ov2-dark .ov2-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-  :where(main[data-page="concern"]) .ov2-dark .ov2-tab.is-on{color:#fff;background:rgba(38,177,231,.16);box-shadow:inset 0 0 0 1px rgba(38,177,231,.45)}
+  :where(main[data-page="concern"]) .ov2-dark .ov2-tab.is-on{color:#fff;background:rgb(var(--site-sky-rgb)/.16);box-shadow:inset 0 0 0 1px rgb(var(--site-sky-rgb)/.45)}
   :where(main[data-page="concern"]) .ov2-dark .ov2-num{color:rgba(255,255,255,.35)}
-  :where(main[data-page="concern"]) .ov2-dark .ov2-tab.is-on .ov2-num{color:#26B1E7}
+  :where(main[data-page="concern"]) .ov2-dark .ov2-tab.is-on .ov2-num{color:var(--site-light)}
   :where(main[data-page="concern"]) .ov2-dark [role=tabpanel]{padding-left:0;padding-right:0}
   :where(main[data-page="concern"]) .ov2-dark .text-ndm-ink{color:#fff}
   :where(main[data-page="concern"]) .ov2-dark .text-ndm-muted{color:rgba(255,255,255,.72)}
-  :where(main[data-page="concern"]) .ov2-dark .text-ndm-deep{color:#26B1E7}
+  :where(main[data-page="concern"]) .ov2-dark .text-ndm-deep{color:var(--site-light)}
   :where(main[data-page="concern"]) .ov2-dark .border-ndm-ink\/10{border-color:rgba(255,255,255,.14)}
-  :where(main[data-page="concern"]) .ov2-dark .ov2-stat-ring circle{fill:rgba(38,177,231,.08);stroke:rgba(38,177,231,.7)}
+  :where(main[data-page="concern"]) .ov2-dark .ov2-stat-ring circle{fill:rgb(var(--site-sky-rgb)/.08);stroke:rgb(var(--site-sky-rgb)/.7)}
   /* round 24: the book card in Good to know */
   :where(main[data-page="concern"]) .guide-book{background:radial-gradient(120% 90% at 100% 0%,#1C7FC0 0%,rgba(28,127,192,0) 55%),linear-gradient(155deg,#0F5E92 0%,#0A3D60 55%,#0B2234 100%);box-shadow:0 40px 70px -40px rgba(10,61,96,.75)}
-  :where(main[data-page="concern"]) .guide-book-glow{position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,166,23,.35),transparent 65%);pointer-events:none}
-  :where(main[data-page="concern"]) .guide-doc{background:radial-gradient(90% 80% at 100% 0%,rgba(38,177,231,.14),transparent 60%),linear-gradient(160deg,#fff,#F6F4EF);box-shadow:0 0 0 1px rgba(27,36,43,.06),0 26px 50px -40px rgba(27,36,43,.4)}
+  :where(main[data-page="concern"]) .guide-book-glow{position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgb(var(--site-gold-rgb)/.35),transparent 65%);pointer-events:none}
+  :where(main[data-page="concern"]) .guide-doc{background:radial-gradient(90% 80% at 100% 0%,rgb(var(--site-sky-rgb)/.14),transparent 60%),linear-gradient(160deg,#fff,#F6F4EF);box-shadow:0 0 0 1px rgba(27,36,43,.06),0 26px 50px -40px rgba(27,36,43,.4)}
 :where(main[data-page="concern"]) .cn-role{font:600 11px/1 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(11,15,19,.5)}
-:where(main[data-page="concern"]) .cn-role-primary{background:#0F80C3;color:#fff}
-:where(main[data-page="concern"]) .cn-role-supporting{background:rgba(15,128,195,.1);color:#0A4F7A}
+:where(main[data-page="concern"]) .cn-role-primary{background:var(--site-blue);color:#fff}
+:where(main[data-page="concern"]) .cn-role-supporting{background:rgb(var(--site-blue-rgb)/.1);color:var(--site-dark)}
 :where(main[data-page="concern"]) .cn-role-combination{background:#FFF1DB;color:#8A5A12}
 /* round 24: home care cards */
 :where(main[data-page="concern"]) .cn-hc{background:linear-gradient(180deg,#FAFAF8 0%,#F1F6F9 45%,#FAFAF8 100%)}
@@ -184,33 +184,33 @@
 :where(main[data-page="concern"]) .cn-hc-card{transition:box-shadow .5s ease}
 :where(main[data-page="concern"]) .cn-hc-card:hover{box-shadow:0 34px 60px -40px rgba(15,60,95,.45)}
 @media (prefers-reduced-motion:reduce){:where(main[data-page="concern"]) .cn-hc-img,:where(main[data-page="concern"]) .cn-hc-card{transition:none}}
-:where(main[data-page="concern"]) .cn-role-bio,:where(main[data-page="concern"]) .cn-role-bio-stimulator{background:#0A4F7A;color:#fff}
+:where(main[data-page="concern"]) .cn-role-bio,:where(main[data-page="concern"]) .cn-role-bio-stimulator{background:var(--site-dark);color:#fff}
 /* round 22: tags on photos are the site's white glass pill with a colour dot for the role */
 :where(main[data-page="concern"]) .cn-ptag{display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:rgba(255,255,255,.88);padding:6px 12px 6px 10px;font:500 12px/1.2 Inter,"Helvetica Neue",Arial,sans-serif;color:#1B242B;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-:where(main[data-page="concern"]) .cn-ptag i{width:7px;height:7px;border-radius:99px;background:#0F80C3}
-:where(main[data-page="concern"]) .cn-ptag-supporting i{background:#26B1E7}:where(main[data-page="concern"]) .cn-ptag-combination i{background:#FFA617}:where(main[data-page="concern"]) .cn-ptag-bio-stimulator i{background:#0A4F7A}
+:where(main[data-page="concern"]) .cn-ptag i{width:7px;height:7px;border-radius:99px;background:var(--site-blue)}
+:where(main[data-page="concern"]) .cn-ptag-supporting i{background:var(--site-sky)}:where(main[data-page="concern"]) .cn-ptag-combination i{background:var(--site-gold)}:where(main[data-page="concern"]) .cn-ptag-bio-stimulator i{background:var(--site-dark)}
 :where(main[data-page="concern"]) .cn-card{transition:transform .5s var(--e-out),box-shadow .5s var(--e-out)}
 :where(main[data-page="concern"]) .cn-card:hover{transform:translateY(-3px);box-shadow:0 30px 50px -34px rgba(15,60,95,.4)}
-:where(main[data-page="concern"]) .cn-bio{isolation:isolate;background:linear-gradient(135deg,#EAF5FB 0%,#F4F9FC 55%,#FBF3EC 100%);box-shadow:0 0 0 1px rgba(15,128,195,.14)} /* NDM blue to warm paper, no purple (round 21) */
-:where(main[data-page="concern"]) .cn-bio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 70% at 100% 0%,rgba(38,177,231,.16),transparent 60%),radial-gradient(45% 60% at 0% 100%,rgba(255,190,160,.18),transparent 60%)}
+:where(main[data-page="concern"]) .cn-bio{isolation:isolate;background:linear-gradient(135deg,#EAF5FB 0%,#F4F9FC 55%,#FBF3EC 100%);box-shadow:0 0 0 1px rgb(var(--site-blue-rgb)/.14)} /* NDM blue to warm paper, no purple (round 21) */
+:where(main[data-page="concern"]) .cn-bio::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 70% at 100% 0%,rgb(var(--site-sky-rgb)/.16),transparent 60%),radial-gradient(45% 60% at 0% 100%,rgba(255,190,160,.18),transparent 60%)}
 :where(main[data-page="concern"]) .cn-table{width:100%;border-collapse:separate;border-spacing:0;min-width:720px}
 :where(main[data-page="concern"]) .cn-table th,:where(main[data-page="concern"]) .cn-table td{padding:13px 16px;vertical-align:top;text-align:left;border-bottom:1px solid rgba(27,36,43,.07);font-size:13.5px;line-height:1.5;color:rgba(27,36,43,.82)}
 :where(main[data-page="concern"]) .cn-table th{font:600 11px/1.3 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#5A646C;background:#F6F6F3;position:sticky;top:0;z-index:2;white-space:nowrap}
 :where(main[data-page="concern"]) .cn-table th .cn-th{display:inline-flex;align-items:center;gap:6px}
-:where(main[data-page="concern"]) .cn-table th .cn-th svg{color:#0F80C3}
+:where(main[data-page="concern"]) .cn-table th .cn-th svg{color:var(--site-blue)}
 :where(main[data-page="concern"]) .cn-table th:first-child,:where(main[data-page="concern"]) .cn-table td:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:214px}
 :where(main[data-page="concern"]) .cn-table th:first-child{background:#F6F6F3;z-index:3}
 :where(main[data-page="concern"]) .cn-table tr:last-child td{border-bottom:0}
 :where(main[data-page="concern"]) .cn-table tbody tr{transition:background-color .15s ease}
-:where(main[data-page="concern"]) .cn-table tbody tr:hover td{background:rgba(32,158,217,.05)}
+:where(main[data-page="concern"]) .cn-table tbody tr:hover td{background:rgb(var(--site-mid-rgb)/.05)}
 :where(main[data-page="concern"]) .cn-table tbody tr:hover td:first-child{background:#fbfcfd}
 :where(main[data-page="concern"]) .cn-name{display:flex;align-items:center;gap:11px;color:#1B242B}
-:where(main[data-page="concern"]) .cn-name:hover{color:#0F80C3}
+:where(main[data-page="concern"]) .cn-name:hover{color:var(--site-blue)}
 :where(main[data-page="concern"]) .cn-name .cn-nm{font-family:Fraunces,Georgia,serif;font-size:16.5px;line-height:1.18;letter-spacing:-.01em}
 :where(main[data-page="concern"]) .cn-thumb{width:42px;height:42px;border-radius:11px;object-fit:cover;flex:none;box-shadow:inset 0 0 0 1px rgba(27,36,43,.06)}
 :where(main[data-page="concern"]) .cn-sub{display:block;margin-top:3px;font:400 11.5px/1.35 Inter,sans-serif;letter-spacing:0;text-transform:none;color:#5A646C}
-:where(main[data-page="concern"]) .cn-from{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;border-radius:999px;background:rgba(32,158,217,.1);color:#0F80C3;font:600 13.5px/1 Inter,sans-serif;padding:7px 12px;transition:background-color .15s ease}
-:where(main[data-page="concern"]) .cn-from:hover{background:rgba(32,158,217,.16)}
+:where(main[data-page="concern"]) .cn-from{display:inline-flex;align-items:baseline;gap:4px;white-space:nowrap;border-radius:999px;background:rgb(var(--site-mid-rgb)/.1);color:var(--site-blue);font:600 13.5px/1 Inter,sans-serif;padding:7px 12px;transition:background-color .15s ease}
+:where(main[data-page="concern"]) .cn-from:hover{background:rgb(var(--site-mid-rgb)/.16)}
 :where(main[data-page="concern"]) .cn-from .cn-fl{font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.72}
 :where(main[data-page="concern"]) .cn-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 :where(main[data-page="concern"]) .cn-hint{align-items:center;gap:6px;justify-content:center;margin-top:10px;font:500 12px/1 Inter,sans-serif;color:#5A646C}
@@ -218,7 +218,7 @@
 :where(main[data-page="concern"]) .cn-m summary::-webkit-details-marker{display:none}
 :where(main[data-page="concern"]) .cn-m[open] .cn-chev{transform:rotate(180deg)}
 :where(main[data-page="concern"]) .cn-m[open]{box-shadow:0 22px 44px -36px rgba(27,36,43,.45)}
-:where(main[data-page="concern"]) .cn-rx{background:#FFF6EA;border:1px solid rgba(255,166,23,.3)}
+:where(main[data-page="concern"]) .cn-rx{background:#FFF6EA;border:1px solid rgb(var(--site-gold-rgb)/.3)}
   /* concern page (round 20): sections that came with their own grey band share the paper colour of the Botox page */
   main:where([data-page="concern"])>section#assess{background-color:#FAFAF8!important}
   /* round 24: home care keeps its soft blue wash between paper edges */
@@ -228,10 +228,10 @@
 /* the pricing page blurs what passes under its open category title; here that title is not sticky */
 :where(main[data-page="concern"]) .pr-group.is-open>.pr-ghead{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* results on the dark band */
-:where(main[data-page="concern"]) .rs-dark{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.26),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,166,23,.1),transparent 65%),linear-gradient(160deg,#0E2A40 0%,#0A1B2A 55%,#081521 100%)}
+:where(main[data-page="concern"]) .rs-dark{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.26),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgb(var(--site-gold-rgb)/.1),transparent 65%),linear-gradient(160deg,#0E2A40 0%,#0A1B2A 55%,#081521 100%)}
 :where(main[data-page="concern"]) .rs-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;pointer-events:none;animation:rsDrift 18s ease-in-out infinite alternate}
-:where(main[data-page="concern"]) .rs-orb-a{width:360px;height:360px;left:-90px;top:12%;background:radial-gradient(circle,rgba(38,177,231,.5),transparent 70%)}
-:where(main[data-page="concern"]) .rs-orb-b{width:280px;height:280px;right:4%;bottom:-70px;background:radial-gradient(circle,rgba(15,128,195,.55),transparent 70%);animation-duration:22s;animation-delay:-8s}
+:where(main[data-page="concern"]) .rs-orb-a{width:360px;height:360px;left:-90px;top:12%;background:radial-gradient(circle,rgb(var(--site-sky-rgb)/.5),transparent 70%)}
+:where(main[data-page="concern"]) .rs-orb-b{width:280px;height:280px;right:4%;bottom:-70px;background:radial-gradient(circle,rgb(var(--site-blue-rgb)/.55),transparent 70%);animation-duration:22s;animation-delay:-8s}
 :where(main[data-page="concern"]) .rs-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 70px -46px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @keyframes rsDrift{to{transform:translate3d(60px,-40px,0) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){:where(main[data-page="concern"]) .rs-orb{animation:none}}
