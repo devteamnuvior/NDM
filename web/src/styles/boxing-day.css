@@ -560,6 +560,14 @@ html.vbx .bx-cq .pr-qty output{font:600 15px/1.5 Manrope,"Helvetica Neue",Arial,
   .g9-lead{flex-basis:100%}
   .g9-num.g5-big{font-size:60px}.g9-word{font-size:30px}.g9-up{font-size:20px}.g9-plus{font-size:32px}
 }
+/* the January Edit (user, 2027-01-01): both offers in one size, close to the title's */
+.g9-row.is-even{gap:clamp(4px,.5vw,8px) clamp(12px,1.2vw,17px)}
+.g9-row.is-even .g9-lead{flex-basis:100%}
+.g9-row.is-even :is(.g9-num.g5-big,.g9-word,.g9-plus){font-size:clamp(38px,4.3vw,58px);line-height:1.08}
+/* the gold is painted on the box, so the box reaches below the line: the tails of y and g stay whole */
+.g9-row.is-even .g9-num.g5-big{letter-spacing:-.02em;padding-bottom:.24em;margin-bottom:-.24em}
+.g9-row.is-even .g9-part{gap:clamp(9px,.9vw,13px)}
+@media (max-width:359px){.g9-row.is-even :is(.g9-num.g5-big,.g9-word,.g9-plus){font-size:34px}}
 .g9-row+.g5-with,.bx-hero h1+.g5-with{margin-top:clamp(12px,1.2vw,16px)}
 /* the offer video's play button (user, 2026-12-24): a large round button in the middle of the picture, no length */
 .g5-play.g5-play-mid{align-items:center;justify-content:center;padding:0;background:radial-gradient(closest-side,rgba(11,41,30,.26),rgba(11,41,30,0) 62%)}

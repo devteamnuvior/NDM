@@ -190,12 +190,11 @@ function Hero({ best }: { best: number }) {
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{sale.words.page.heading[0]} <span className="tt-strong v2-shine">{sale.words.page.heading[1]}</span></span>
             {sale.lead === "bogo" && <BeginWithYou className="mt-3 text-[clamp(18px,1.7vw,24px)]" />}
             {/* the two offers side by side (user, 2026-12-24): "up to 70% off" and "+ $512 free"; on phones one under the other */}
-            <span className="g9-row">
+            <span className={`g9-row${sale.lead === "bogo" ? " is-even" : ""}`}>
               {sale.lead === "bogo" ? (
-                /* the January Edit (user, 2027-01-01): "Buy 1 get 1 free" in the figure's place */
+                /* the January Edit (user, 2027-01-01): "Buy 1 get 1 free" in the figure's place, every word of both offers in one size */
                 <span className="g9-part g9-lead">
-                  <small className="g9-up">Buy 1 get</small>
-                  <b className="v2-gold g5-big g9-num">1</b>
+                  <b className="v2-gold g5-big g9-num">Buy 1 get 1</b>
                   <span className="tt-strong g5-free g9-word text-white">free</span>
                 </span>
               ) : (
