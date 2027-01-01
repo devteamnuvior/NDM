@@ -27,14 +27,14 @@ main[data-page="procedures"] .ph-card-img {
   }
 }
 main[data-page="procedures"] .ph-card:focus-visible {
-  outline: 2px solid #0f80c3;
+  outline: 2px solid var(--site-blue);
   outline-offset: 3px;
 }
 /* a treatment without a photo: the brand's paper and mist, with the logo mark */
 main[data-page="procedures"] .ph-card-blank {
   background:
     url("/assets/icons/logo-mark.svg") center / 44px no-repeat,
-    radial-gradient(80% 90% at 20% 0%, rgba(38, 177, 231, 0.12), transparent 60%),
+    radial-gradient(80% 90% at 20% 0%, rgb(var(--site-sky-rgb)/0.12), transparent 60%),
     linear-gradient(160deg, #f5f9fc, #eceff1);
   opacity: 0.9;
 }
@@ -47,14 +47,14 @@ main[data-page="procedures"] .ph-trust {
 @media (hover: hover) {
   main[data-page="procedures"] .ph-trust:hover {
     box-shadow:
-      inset 0 0 0 1px rgba(15, 128, 195, 0.35),
+      inset 0 0 0 1px rgb(var(--site-blue-rgb)/0.35),
       0 26px 50px -36px rgba(15, 80, 130, 0.45);
   }
 }
 
 main[data-page="procedures"] .ph-book {
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(38, 177, 231, 0.35) 0%, rgba(38, 177, 231, 0) 55%),
+    radial-gradient(120% 90% at 100% 0%, rgb(var(--site-sky-rgb)/0.35) 0%, rgb(var(--site-sky-rgb)/0) 55%),
     linear-gradient(155deg, #0f5e92 0%, #0a3d60 55%, #0b2234 100%);
 }
 

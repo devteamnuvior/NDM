@@ -1,18 +1,11 @@
 import type { NextConfig } from "next";
 
 /**
- * The same switch as FEATURES.categoryGuides in src/config/features.ts: change both together. It is written
+ * The same switch as FEATURES.categoryGuides in src/config/features.ts: both read the same setting. It is written
  * out here because this file must not import project files: the live server reads it without Next.js's own
  * compiler (its glibc is too old), where such an import stops the site from starting (2026-12-29).
  */
-const CATEGORY_GUIDES: boolean = false;
-
-/**
- * While the site is migrated section by section, pages that Next.js does not serve yet can be passed
- * through to the original static prototype. Set LEGACY_ORIGIN (for example http://localhost:5174, the
- * prototype served with `python3 -m http.server 5174` from the repository root) to turn this on.
- */
-const legacyOrigin = process.env.LEGACY_ORIGIN?.replace(/\/+$/, "");
+const CATEGORY_GUIDES: boolean = process.env.NEXT_PUBLIC_CATEGORY_GUIDES === "on" || process.env.NODE_ENV === "development";
 
 /**
  * The folder the site is served from, at build time: empty at a domain's root (the default),
@@ -251,15 +244,6 @@ const nextConfig: NextConfig = {
       /* addresses of the earlier WordPress site that had no page here (OLD_PAGES above) */
       ...OLD_REDIRECTS,
     ];
-  },
-  async rewrites() {
-    return {
-      beforeFiles: [],
-      /* a file of the prototype ("/account.html", "/black-friday.html") is asked for before the
-         route "/[slug]" (the Aptos page and the old addresses of post pages) gets to answer for every one-part address */
-      afterFiles: legacyOrigin ? [{ source: "/:file([^/]+\\.[^/]+)", destination: `${legacyOrigin}/:file` }] : [],
-      fallback: legacyOrigin ? [{ source: "/:path*", destination: `${legacyOrigin}/:path*` }] : [],
-    };
   },
 };
 
