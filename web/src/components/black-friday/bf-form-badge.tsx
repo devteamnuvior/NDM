@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { BF_SALE } from "@/config/black-friday";
+import { NEW_YEAR_PICTURES } from "@/config/new-year-pictures";
 import { withBase } from "@/lib/base-path";
 import { pagePath } from "@/lib/routes";
 import { GiftGlyph } from "@/components/black-friday/gift-glyph";
@@ -23,6 +24,10 @@ export function BfFormBadge() {
   if (now === null || now < new Date(BF_SALE.start).getTime() || (BF_SALE.end !== null && now > new Date(BF_SALE.end).getTime())) return null;
   return (
     <a href={withBase(pagePath(BF_SALE.page))} className="bfb" aria-label={`${BF_SALE.name}, ${BADGE}. See the offers`}>
+      <span aria-hidden="true" className="bfb-spark">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small drawn firework */}
+        <img src={withBase(NEW_YEAR_PICTURES.gold)} width={820} height={820} alt="" loading="lazy" decoding="async" />
+      </span>
       <span aria-hidden="true" className="bfb-mark">
         <GiftGlyph />
       </span>

@@ -1,4 +1,5 @@
 import type { PriceCategory, PriceOption } from "@/config/prices";
+import { hasBoxingGift } from "@/lib/boxing-gift";
 import { createPriceBook, fromValue, isBogo, type PriceNames, type PriceSource } from "@/lib/price-book";
 import type { WooPricingTree, WooPriceFields, WooProduct } from "@/types/pricing";
 
@@ -22,12 +23,16 @@ export interface PriceOptionView {
   variationId: number;
   /** While a sale runs: the price with the checkout code, when the code applies to this option. */
   code?: number;
+  /** The package includes the free $512 gift (lib/boxing-gift.ts). */
+  gift?: boolean;
 }
 
 export interface PriceItemView {
   /** WooCommerce product ID. */
   id: number;
   name: string;
+  /** WooCommerce's own name, where the list shows another one (lib/shown-names.ts). */
+  source?: string;
   note: string;
   /** One offer line for the closed row, built only from the clinic's own labels. */
   offer: string;
@@ -242,7 +247,7 @@ export function buildPricingView(tree: WooPricingTree, names: PriceNames = {}): 
           fromSource: itemLow?.source ?? null,
           badge: saleBadge(it.options),
           coded: badgeCoded(it.options),
-          options: it.options.map((o) => ({ label: o.label, price: o.price, was: o.regular || 0, tag: o.tag, unit: perUnit(o.label), productId: o.productId, variationId: o.variationId, ...(o.code ? { code: o.code } : {}) })),
+          options: it.options.map((o) => ({ label: o.label, price: o.price, was: o.regular || 0, tag: o.tag, unit: perUnit(o.label), productId: o.productId, variationId: o.variationId, ...(hasBoxingGift(c.name, it.name, o.label) ? { gift: true } : {}), ...(o.code ? { code: o.code } : {}) })),
         };
       }),
       extras: extras.get(c.id) ?? [],

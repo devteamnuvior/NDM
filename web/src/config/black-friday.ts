@@ -1,7 +1,7 @@
 /**
  * The sale the site names outside the sale page itself: the tab at the bottom of every page, the badge on the
  * treatment pages' form, the Pricing page's sale card, the offers wheel's words and the look of the offer tags.
- * Since 2027-01-01 (user) it is the New Year Sale (/new-year-sale): buy 1 get 1 free on selected packages and the
+ * Since 2027-01-01 (user) it is the New Year sale, The January Edit (/new-year-sale): buy 1 get 1 free on selected packages and the
  * free $512 gift, from January 1. Before it: Boxing Day (Dec 24 to 31), the Holiday Sale (Dec 8 to 24), Black Friday.
  * It is not a campaign in WooCommerce: its prices and labels are WooCommerce's own (cms/campaigns/new-year-prices.php),
  * and the dates here are the team plan's.
@@ -24,7 +24,11 @@ const LAST_DAY = END ? day(END) : "";
 const FILM = { src: "https://newdermamedlaserclinic.com/media/videos/new-year-sale.mp4", poster: "https://newdermamedlaserclinic.com/media/videos/new-year-sale.jpg" } as { src: string; poster: string } | null;
 
 export const BF_SALE = {
-  name: "New Year Sale",
+  name: "The January Edit",
+  /** The words on the bottom tab. */
+  hello: "New Year 2027",
+  /** The second line under the sale's title, in two parts (components/ui/begin-with-you.tsx). */
+  line: ["2027", "Begin With You"],
   /** The sale's own page (a key of config/routes.ts). */
   page: "newYearSale" as const,
   start: START,

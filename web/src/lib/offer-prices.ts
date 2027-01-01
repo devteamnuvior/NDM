@@ -1,6 +1,7 @@
 import { hasBoxingGift } from "@/lib/boxing-gift";
 import { createPriceBook } from "@/lib/price-book";
 import { badgeCoded, saleBadge, toCategories, type PriceSpecialView } from "@/lib/pricing-view";
+import { shownCategory } from "@/lib/shown-names";
 import type { WooPricingTree, WooSpecial } from "@/types/pricing";
 import type { PromoScope } from "@/types/promotions";
 
@@ -52,7 +53,7 @@ export function offerPriceChoices(tree: WooPricingTree): Map<number, OfferPriceC
       if (choices.has(item.id)) continue;
       /* a price list of this one treatment, so nothing with a similar name is counted in */
       const own = show(createPriceBook([{ ...category, items: [item] }]).lowestPrice(category.id), item.options);
-      choices.set(item.id, { slug: category.id, tag: category.name, product: own, category: all, gift: { product: gifted(item), category: anyGift } });
+      choices.set(item.id, { slug: category.id, tag: shownCategory(category.id, category.name), product: own, category: all, gift: { product: gifted(item), category: anyGift } });
     }
   }
   return choices;

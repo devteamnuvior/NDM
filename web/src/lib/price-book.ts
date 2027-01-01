@@ -36,8 +36,9 @@ function percentOff(tag: string | undefined): number {
 }
 
 /**
- * "BUY 1 GET 1 FREE" (user, 2027-01-01, the New Year Sale): the package is paid once, at the price WooCommerce holds,
- * and the clinic gives a second one free. So the price of one session, zone or unit is counted over both packages.
+ * "BUY 1 GET 1 FREE" (user, 2027-01-01, the January Edit): the package is paid once, at the regular price WooCommerce
+ * holds, and the clinic gives a second one free. Everywhere on the site that regular price stands alone: never struck
+ * through, and never halved by counting the free package in.
  */
 export const isBogo = (tag: string | undefined): boolean => /^\s*buy\s*(?:1|one)\s*,?\s*get\s*(?:1|one)\s*free\s*$/i.test((tag ?? "").replace(/\u00a0/g, " "));
 
@@ -115,14 +116,12 @@ export function createPriceBook(categories: PriceCategory[], names: PriceNames =
     const c = BY_ID.get(categoryId);
     const options = optionsOf(categoryId, item);
     if (!c || !options.length) return null;
-    let best: { value: number; option: Option; count: number; paid: number; twice: boolean } | null = null;
+    let best: { value: number; option: Option; count: number; paid: number } | null = null;
     for (const o of options) {
       const count = /regular/i.test(o.label) ? 1 : countIn(o.label);
       const paid = withCode && o.code && o.code < o.price ? o.code : o.price;
-      /* buy 1 get 1 free: the same price buys twice as many */
-      const twice = isBogo(o.tag) && !isBundle(o.label);
-      const value = paid / (twice ? count * 2 : count);
-      if (!best || value < best.value - 0.001 || (Math.abs(value - best.value) <= 0.001 && count > best.count)) best = { value, option: o, count, paid, twice };
+      const value = paid / count;
+      if (!best || value < best.value - 0.001 || (Math.abs(value - best.value) <= 0.001 && count > best.count)) best = { value, option: o, count, paid };
     }
     if (!best) return null;
     const percent = Math.max(0, ...options.map((o) => percentOff(o.tag)));
@@ -142,9 +141,9 @@ export function createPriceBook(categories: PriceCategory[], names: PriceNames =
             .replace(/\bFREE\b/, "free")
             .replace(/^Save \$(\d+)\sOff$/i, "Save $$$1")
         : "";
-    const per = c.perUnit ? "per unit" : /syringe/i.test(best.option.label) ? "per syringe" : /zone/i.test(best.option.label) ? "per zone" : isBundle(best.option.label) ? "" : best.count > 1 || best.twice || /session/i.test(best.option.label) ? "per session" : "";
-    /* the struck price beside it: the regular price on the same count; with buy 1 get 1 free, what one of the two packages costs */
-    const full = best.option.regular && best.option.regular > best.paid ? best.option.regular : best.paid < best.option.price ? best.option.price : best.twice ? best.paid : 0;
+    const per = c.perUnit ? "per unit" : /syringe/i.test(best.option.label) ? "per syringe" : /zone/i.test(best.option.label) ? "per zone" : isBundle(best.option.label) ? "" : best.count > 1 || /session/i.test(best.option.label) ? "per session" : "";
+    /* the struck price beside it: the regular price on the same count; none with buy 1 get 1 free */
+    const full = best.option.regular && best.option.regular > best.paid ? best.option.regular : best.paid < best.option.price ? best.option.price : 0;
     const was = full ? (c.perUnit ? Math.round((full / best.count) * 100) / 100 : Math.round(full / best.count)) : 0;
     return { value: fromValue(best.value, c.perUnit), unit: c.perUnit ? " / unit" : "", per, percent, offer, source: { item: best.option.item, label: best.option.label, was, price: best.paid, count: best.count } };
   }

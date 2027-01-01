@@ -1,6 +1,7 @@
 import "server-only";
 import { bogoNote } from "@/lib/price-book";
 import { buildPricingView } from "@/lib/pricing-view";
+import { shownCategory, shownOption, shownTreatment } from "@/lib/shown-names";
 import { getPricingTree } from "@/lib/wordpress";
 
 /**
@@ -65,7 +66,8 @@ export async function getCartCatalog(): Promise<CartCatalog> {
     /* the special lines (Aptos model call assessment) go in the cart like any option */
     for (const it of [...c.items, ...c.extras]) {
       for (const o of it.options) {
-        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, ...cartNames(c.name, it.name), label: o.label, price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label), code: o.code ?? 0 };
+        const own = cartNames(shownCategory(c.id, c.name), it.name);
+        const entry: CatalogEntry = { productId: o.productId, variationId: o.variationId, cat: own.cat, name: shownTreatment(it.id, own.name), label: shownOption(o.productId, o.variationId, o.label), price: o.price, was: o.was, unit: o.unit, free: bogoNote(o.tag, o.label), code: o.code ?? 0 };
         const id = o.variationId || o.productId;
         if (!byId.has(id)) byId.set(id, entry); /* a product in two categories: the first one names it */
         if (!byName.has(nameKey(it.name, o.label))) byName.set(nameKey(it.name, o.label), entry);

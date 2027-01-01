@@ -2,6 +2,7 @@
 
 import { Fragment, useSyncExternalStore } from "react";
 import { useBfClock } from "@/components/black-friday/bf-timer";
+import { BeginWithYou } from "@/components/ui/begin-with-you";
 import { BF_SALE } from "@/config/black-friday";
 import { withBase } from "@/lib/base-path";
 import { pagePath } from "@/lib/routes";
@@ -33,20 +34,30 @@ export function PriceCountdown() {
         <div className="pcd-copy">
           <p className="pcd-tag">
             <i aria-hidden="true" />
-            {BF_SALE.name} · {BF_SALE.when}
+            {BF_SALE.when}
           </p>
           <p className="pcd-title font-aeonik">
-            {BF_SALE.name} <span className="tt-strong">{still ? "is on" : t.live ? "ends in" : "starts in"}</span>
+            The January <span className="tt-strong">{still ? "Edit" : t.live ? "Edit ends in" : "Edit starts in"}</span>
+          </p>
+          <p className="mt-2 text-[17px]">
+            <BeginWithYou />
           </p>
           <p className="pcd-text">
-            <b>{BF_SALE.off} on {BF_SALE.offOn}</b>, and <b>a free $512 gift with selected packages</b>: an Exosome treatment in clinic and two home care gifts. {still ? "For a limited time, at both clinics." : t.live ? `Offers end ${BF_SALE.ends}, Toronto time.` : `${BF_SALE.when}, at both clinics.`}
+            The $512 gift is an Exosome treatment in clinic and two home care gifts.
           </p>
         </div>
         {/* a sale with no last day has nothing to count down to: the offer stands in the timer's place */}
         {still && (
-          <p className="pcd-deal font-aeonik" aria-hidden="true">
-            Buy 1 <span className="tt-strong">get 1 free</span>
-          </p>
+          <div className="pcd-two">
+            <span>
+              <b>Buy 1 get 1 free</b>
+              <small>on selected packages</small>
+            </span>
+            <span>
+              <b>$512 free gift</b>
+              <small>with selected packages</small>
+            </span>
+          </div>
         )}
         {!still && <div className="pcd-time" role="timer" aria-label={`${t.d} days, ${t.h} hours and ${t.m} minutes`}>
           {cells.map(([n, label], k) => (
@@ -64,7 +75,7 @@ export function PriceCountdown() {
           ))}
         </div>}
         <a href={withBase(pagePath(BF_SALE.page))} className="btn pcd-btn">
-          See {BF_SALE.name} offers
+          See the January deals
         </a>
       </div>
     </section>

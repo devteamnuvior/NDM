@@ -10,7 +10,6 @@ import { OfferTag } from "@/components/pricing/sale-tags";
 import { IconArrow, IconBag, IconClose } from "@/components/ui/icons";
 import { useCart } from "@/hooks/use-cart";
 import { withBase, withBaseSrcSet } from "@/lib/base-path";
-import { hasBoxingGift } from "@/lib/boxing-gift";
 import { CART_MAX, cartKey, money, type CartLine } from "@/lib/cart";
 import { byId } from "@/lib/dom";
 import { firstShown, flyTo } from "@/lib/fly-to";
@@ -122,7 +121,7 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
   const shown = plan.groups ? (plan.groups[group]?.items ?? []) : cat.items.map((_, i) => i);
   const many = cat.items.length > 1;
   const hero = photos.heroes[cat.id] ?? NEUTRAL_PHOTO;
-  const gift = cat.items.some((x) => x.options.some((o) => hasBoxingGift(cat.name, x.name, o.label)));
+  const gift = cat.items.some((x) => x.options.some((o) => o.gift));
   /* how many of a group's treatments are in the cart: the small count on its photo */
   const inCart = (items: number[]) => cart.lines.reduce((n, l) => n + (items.some((i) => cat.items[i].id === l.productId) ? l.qty : 0), 0);
 
@@ -283,7 +282,7 @@ export function CategoryView({ cat, photos, sale, first, onClose }: CategoryView
                       codePercent={sale?.percent}
                       tag={o.tag}
                       unit={o.unit}
-                      gift={hasBoxingGift(cat.name, it.name, o.label) ? <GiftTag where={`${it.name}, ${o.label}`} /> : undefined}
+                      gift={o.gift ? <GiftTag where={`${it.name}, ${o.label}`} /> : undefined}
                       action={<PlusControl line={line} label={`${it.name}, ${o.label}`} />}
                     />
                   );

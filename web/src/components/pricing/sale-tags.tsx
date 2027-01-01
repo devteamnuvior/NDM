@@ -36,7 +36,7 @@ export function useSaleWords(): (text: string) => string {
 }
 
 /**
- * A red half of the flame icon alone beside an offer of one part ("30% OFF" | flame, "SAVE $1,000" | flame): the Pricing
+ * A gold half with a small star alone beside an offer of one part ("30% OFF" | flame, "SAVE $1,000" | flame): the Pricing
  * page's list and its Monthly specials cards (user, 2026-11-26; it replaced the words "BEST DEAL").
  */
 const IconHalfContext = createContext(false);
@@ -48,17 +48,17 @@ export function useWithIconHalf(): (parts: string[]) => string[] {
   const shown = useContext(IconHalfContext);
   return (parts) => (shown && parts.length === 1 ? [parts[0], ""] : parts);
 }
-/** The small flame icon of a red half. */
-export function FireIcon() {
+/** The small star of a gold half. */
+export function StarIcon() {
   return (
-    <svg aria-hidden="true" className="sb-fire-ico" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+    <svg aria-hidden="true" className="sb-fire-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10z" /></svg>
   );
 }
 
-/** One half of a pill. The red half is plain red everywhere (user, 2026-11-26: no fire), with the flame icon alone when it has no words. */
+/** One half of a pill. The second half holds a small star when it has no words. */
 export function PillPart({ text, second, words }: { text: string; second: boolean; words: (t: string) => string }) {
   if (!second) return <span className="sb-a">{words(text)}</span>;
-  return <span className={`sb-b${text ? "" : " sb-only"}`}>{text ? words(text) : <FireIcon />}</span>;
+  return <span className={`sb-b${text ? "" : " sb-only"}`}>{text ? words(text) : <StarIcon />}</span>;
 }
 
 /**

@@ -19,6 +19,7 @@ import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
 import { CartPill } from "@/components/cart/cart-pill";
 import { QtyControl } from "@/components/cart/qty-control";
+import { BeginWithYou } from "@/components/ui/begin-with-you";
 import { JumpMenu } from "@/components/pricing/jump-menu";
 import { IconSearch } from "@/components/ui/icons";
 import { priceJumpOffset } from "@/lib/price-jump";
@@ -48,6 +49,8 @@ export interface BoxSale {
   film: { src: string; poster: string } | null;
   /** The hero's first figure: "up to N% off" or "buy 1 get 1 free". */
   lead: "percent" | "bogo";
+  /** Two fireworks behind the header's words. */
+  pictures?: { gold: string; blue: string };
 }
 const BOXING: BoxSale = { name: "Boxing Day", words: BOXING_DAY, dates: BOXING_DATES, hero: BOXING_HERO, film: BOXING_FILM, lead: "percent" };
 const SaleCtx = createContext<BoxSale>(BOXING);
@@ -159,18 +162,23 @@ function Hero({ best }: { best: number }) {
   return (
     <section aria-labelledby="v2-title" className={`vip-hero bx-hero relative isolate overflow-hidden text-white${sale.film ? "" : " is-nofilm"}`}>
       <img src={optimized(PHOTO.src, 1080)} srcSet={optimizedSrcSet(PHOTO.src, [640, 828, 1080, 1920]) || undefined} sizes="(min-width: 1024px) 60vw, 100vw" width={PHOTO.width} height={PHOTO.height} alt="" fetchPriority="high" className="vip-hero-pic absolute right-0 top-0 -z-10 h-[46%] w-full object-cover object-[58%_50%] lg:h-full lg:w-[60%]" />
+      {sale.pictures && (
+        <span className="ny-sky" aria-hidden="true">
+          <img src={withBase(sale.pictures.gold)} width={820} height={820} alt="" decoding="async" className="is-gold" />
+          <img src={withBase(sale.pictures.blue)} width={560} height={560} alt="" decoding="async" className="is-blue" />
+        </span>
+      )}
       <div className="vip-hero-in mx-auto grid max-w-[1280px] gap-8 px-[var(--gx)] pb-[clamp(34px,4.4vw,60px)] pt-[clamp(26px,4.4vw,60px)] lg:grid-cols-[minmax(0,1.06fr)_minmax(0,.94fr)] lg:items-center lg:gap-12">
         <div>
           <h1 id="v2-title" className="font-aeonik font-normal text-white">
             <span className="block text-[clamp(46px,5.6vw,76px)] leading-none tracking-[-0.02em]">{sale.words.page.heading[0]} <span className="tt-strong v2-shine">{sale.words.page.heading[1]}</span></span>
+            {sale.lead === "bogo" && <BeginWithYou className="mt-3 text-[clamp(18px,1.7vw,24px)]" />}
             {/* the two offers side by side (user, 2026-12-24): "up to 70% off" and "+ $512 free"; on phones one under the other */}
             <span className="g9-row">
               {sale.lead === "bogo" ? (
-                /* the New Year Sale (user, 2027-01-01): "buy 1 get 1 free" in the figure's place */
-                <span className="g9-part g9-lead g9-bogo">
-                  <small className="g9-up">buy</small>
-                  <b className="v2-gold g5-big g9-num">1</b>
-                  <small className="g9-up">get</small>
+                /* the January Edit (user, 2027-01-01): "Buy 1 get 1 free" in the figure's place */
+                <span className="g9-part g9-lead">
+                  <small className="g9-up">Buy 1 get</small>
                   <b className="v2-gold g5-big g9-num">1</b>
                   <span className="tt-strong g5-free g9-word text-white">free</span>
                 </span>
@@ -396,7 +404,7 @@ function PriceList({ groups, opened, flip, show, onGift }: { groups: BoxGroup[];
       <div className="mx-auto max-w-[1180px]">
         <Tag>{sale.dates}</Tag>
         <Title id="bx-list-title" lead={w.lead} strong={w.strong} />
-        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">{sale.lead === "bogo" && <>Buy 1 get 1 free: pay the regular price of one package and receive a second package of the same treatment. </>}Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
+        <p className="mt-3 max-w-[56ch] font-inter text-[16px] leading-[1.6] text-ndm-muted">Packages marked “+ {BOXING_GIFT.total} free” include a free gift: an Exosome treatment in clinic and two home care gifts.</p>
         {/* a list read from WooCommerce that could not be read: no price is shown rather than one that cannot be vouched for */}
         {groups.length === 0 && <p role="status" className="mt-7 max-w-[56ch] rounded-2xl bg-white p-6 font-inter text-[16px] leading-[1.6] text-ndm-ink shadow-[0_0_0_1px_rgba(27,36,43,.08)]">The price list could not be loaded just now. Please try again in a moment, or call either clinic and we will help you.</p>}
         {groups.length > 0 && (

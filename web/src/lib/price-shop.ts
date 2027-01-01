@@ -50,6 +50,9 @@ const HERO_RULES: [RegExp, string][] = [
   [/coolsculpting|sculpting/, `${MENU}coolsculpting.jpg`],
 ];
 
+/** WooCommerce's own name of a treatment: the rules below are written for it, whatever name the list shows. */
+const nameOf = (it: PriceItemView) => it.source ?? it.name;
+
 const isRx = (words: string) => /botox|dysport|latisse/i.test(words);
 
 /** The photos the category views need, read once on the server from the price list. */
@@ -100,7 +103,7 @@ const ITEM_RULES: [RegExp, string][] = [
 export function itemPhoto(it: PriceItemView, cat: PriceCategoryView, photos: ShopPhotos): ShopThumb {
   const own = photos.items[it.id];
   if (own) return own;
-  const name = it.name.toLowerCase();
+  const name = nameOf(it).toLowerCase();
   const found = ITEM_RULES.find(([re]) => re.test(name))?.[1];
   return { src: found ? `${ITEM}${found}.jpg` : (photos.heroes[cat.id] ?? NEUTRAL_PHOTO), srcSet: "" };
 }
@@ -152,7 +155,7 @@ export function shopPlan(cat: PriceCategoryView, photos: ShopPhotos): ShopPlan {
   if (/hair-removal|hair removal/.test(words) && cat.items.length > 8) {
     const left = new Set(all);
     const groups = HAIR_ZONES.map(([name, photo, rule]) => {
-      const items = [...left].filter((i) => rule.test(cat.items[i].name.replace(/^LHR\s*-\s*/i, "")));
+      const items = [...left].filter((i) => rule.test(nameOf(cat.items[i]).replace(/^LHR\s*-\s*/i, "")));
       items.forEach((i) => left.delete(i));
       return { name, photo, items };
     }).filter((g) => g.items.length);
@@ -164,7 +167,7 @@ export function shopPlan(cat: PriceCategoryView, photos: ShopPhotos): ShopPlan {
     const left = new Set(all);
     const groups = two[3]
       .map(([name, rule]) => {
-        const items = [...left].filter((i) => rule.test(cat.items[i].name));
+        const items = [...left].filter((i) => rule.test(nameOf(cat.items[i])));
         items.forEach((i) => left.delete(i));
         return { name, items };
       })
@@ -181,7 +184,7 @@ export function shopPlan(cat: PriceCategoryView, photos: ShopPhotos): ShopPlan {
 
 /** A treatment's name on a button, without the words its category or group already says. */
 export function shortName(it: PriceItemView, cat: PriceCategoryView): string {
-  let n = it.name
+  let n = (it.source ?? it.name)
     .replace(/^LHR\s*-\s*/i, "")
     .replace(/^(Fractional\s+)?Laser Skin Resurfacing\s+/i, "")
     .replace(/^(Micro|Ultra) Laser Peel\s+/i, "")

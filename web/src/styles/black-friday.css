@@ -44,7 +44,7 @@
    Holiday Sale's red velvet with the champagne gold mark and offer line, like the tab and its panel */
 .bfb{display:inline-flex;align-items:center;gap:9px;padding:6px 12px 6px 6px;border-radius:14px;background:radial-gradient(70% 130% at 85% 0%,rgba(214,34,46,.45),transparent 70%),linear-gradient(172deg,#8A0F1B,#5A0A12);color:#fff;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.18),0 10px 24px -16px rgba(30,4,8,.6);transition:box-shadow .2s}
 .bfb:hover{box-shadow:inset 0 1px 0 rgba(255,226,170,.22),0 0 0 1px rgba(243,221,166,.55),0 10px 24px -16px rgba(30,4,8,.6)}
-.bfb:focus-visible{outline:3px solid rgba(32,158,217,.45);outline-offset:2px}
+.bfb:focus-visible{outline:3px solid rgb(var(--site-mid-rgb)/.45);outline-offset:2px}
 .bfb-mark{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:9px;background:linear-gradient(150deg,#F3DDA6,#C9A24E);font-size:17px;line-height:1;color:#5A0A12}
 .bfb-text{display:flex;flex-direction:column;gap:4px}
 .bfb-label{font:500 13px/1 Inter,"Helvetica Neue",Arial,sans-serif;white-space:nowrap}
@@ -100,15 +100,15 @@
 /* Boxing Day (user, 2026-12-24): the tab, its panel and the form badge in the Boxing Day page's velvet green and gold,
    the panel told around the free $512 gift with the Boxing Day picture above the countdown. No snow or bow.
    Same names as the rules above, later in the file. */
-.bfd-tab{background:linear-gradient(172deg,#16446A,#092942);box-shadow:inset 0 1px 0 rgba(255,236,190,.2),0 0 0 1px rgba(235,210,143,.22),0 -12px 30px -16px rgba(3,15,25,.6)}
-.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#0A2B46 18px)}
-.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#0A2B46 18px)}
-@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#0A2B46 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#0A2B46 14px)}}
-.bfd-mark,.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:#0D3352}
-.bfd-badge{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#092339}
+.bfd-tab{background:linear-gradient(172deg,var(--site-blue),var(--site-dark));box-shadow:inset 0 1px 0 rgba(255,236,190,.2),0 0 0 1px rgba(235,210,143,.22),0 -12px 30px -16px rgba(3,15,25,.6)}
+.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,var(--site-dark) 18px)}
+.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--site-dark) 18px)}
+@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,var(--site-dark) 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--site-dark) 14px)}}
+.bfd-mark,.bfb-mark{background:linear-gradient(150deg,#EBD28F,#CFA854);color:var(--site-dark)}
+.bfd-badge{background:linear-gradient(135deg,#EBD28F,#CFA854);color:#072B40}
 @media (max-width:639px){.bfd-mark svg{width:14px;height:14px}}
 .bfd-scrim{background:rgba(11,18,24,.38)}
-.bfd-panel{background:radial-gradient(60% 80% at 78% 0%,rgba(38,94,139,.6),transparent 68%),radial-gradient(44% 70% at 0% 100%,rgba(201,162,78,.2),transparent 70%),linear-gradient(158deg,#0D3352,#092339 52%,#051828);box-shadow:0 -24px 60px -34px rgba(3,15,25,.55)}
+.bfd-panel{background:radial-gradient(60% 80% at 78% 0%,rgba(18,131,207,.6),transparent 68%),radial-gradient(44% 70% at 0% 100%,rgba(201,162,78,.2),transparent 70%),linear-gradient(158deg,var(--site-dark),#072B40 52%,#041828);box-shadow:0 -24px 60px -34px rgba(3,15,25,.55)}
 .bfd-tape{display:block;height:3px;background:linear-gradient(90deg,transparent,#CFA854 25%,#F0DCA6 50%,#CFA854 75%,transparent)}
 .bfd-close{top:18px;border-color:rgba(235,210,143,.32);color:#F0DCA6}
 .bfd-dot{background:#EBD28F;box-shadow:0 0 0 0 rgba(235,210,143,.7)}
@@ -120,12 +120,12 @@
 .bfd-with{margin-top:8px;font-size:clamp(19px,1.9vw,25px);line-height:1.2;letter-spacing:-.01em;color:#F0DCA6}
 .bfd-gifts{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
 .bfd-gifts li{display:inline-flex;align-items:center;gap:7px;border-radius:999px;border:1px solid rgba(235,210,143,.26);background:rgba(255,255,255,.06);padding:7px 13px 7px 8px;font:500 13.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#fff}
-.bfd-gifts b{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:linear-gradient(135deg,#EBD28F,#CFA854);font:700 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#092339}
+.bfd-gifts b{display:grid;place-items:center;width:20px;height:20px;border-radius:99px;background:linear-gradient(135deg,#EBD28F,#CFA854);font:700 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;color:#072B40}
 .bfd-gifts s{color:rgba(240,220,166,.7);font-weight:400}
 .bfd-off{margin-top:14px;font-size:clamp(19px,1.9vw,24px);line-height:1.2;color:#fff}
 .bfd-off span{font-size:.72em;color:rgba(255,255,255,.72)}
-.bfd-panel .bfd-cta{position:static;isolation:auto;height:50px;padding:0 26px;font-weight:600;background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#092339;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
-.bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F5E4B4,#D9B866);border-color:#D9B866;color:#092339}
+.bfd-panel .bfd-cta{position:static;isolation:auto;height:50px;padding:0 26px;font-weight:600;background:linear-gradient(135deg,#EBD28F,#CFA854);border-color:#CFA854;color:#072B40;box-shadow:0 14px 30px -14px rgba(201,162,78,.9)}
+.bfd-panel .bfd-cta:hover,.bfd-panel .bfd-cta:focus-visible{background:linear-gradient(135deg,#F5E4B4,#D9B866);border-color:#D9B866;color:#072B40}
 .bfd-ghost{display:inline-flex;height:50px;align-items:center;justify-content:center;border-radius:999px;border:1px solid rgba(255,255,255,.3);padding:0 22px;font:600 14.5px/1 Inter,"Helvetica Neue",Arial,sans-serif;color:#fff;text-decoration:none;transition:background-color .2s,border-color .2s}
 .bfd-ghost:hover,.bfd-ghost:focus-visible{background:rgba(255,255,255,.1);border-color:rgba(235,210,143,.6)}
 .bfd-panel .border-white\/15{border-color:rgba(235,210,143,.24)}
@@ -134,7 +134,7 @@
 .bfd-pic{display:block;overflow:hidden;border-radius:14px;aspect-ratio:16/9;box-shadow:0 0 0 1px rgba(235,210,143,.3)}
 .bfd-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .bfd-pic:hover img{transform:scale(1.03)}
-.bfd-panel .bft-tile{border-radius:12px;background:linear-gradient(180deg,rgba(22,68,106,.9) 0%,rgba(13,51,82,.9) 49.5%,rgba(8,34,55,.92) 50.5%,rgba(10,43,70,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.14),0 0 0 1px rgba(235,210,143,.18),0 18px 30px -22px rgba(1,10,18,.8)}
+.bfd-panel .bft-tile{border-radius:12px;background:linear-gradient(180deg,rgba(17,103,152,.9) 0%,rgba(9,51,85,.9) 49.5%,rgba(8,34,55,.92) 50.5%,rgba(10,43,70,.92) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.14),0 0 0 1px rgba(235,210,143,.18),0 18px 30px -22px rgba(1,10,18,.8)}
 .bfd-panel .bft-tile::before{background:radial-gradient(90% 70% at 50% 0%,rgba(235,210,143,.16),transparent 70%)}
 .bfd-panel .bft-tile::after{background:rgba(1,10,18,.55);box-shadow:0 1px 0 rgba(255,236,190,.08)}
 .bfd-panel .bft-sep{color:#EBD28F}
@@ -142,7 +142,7 @@
 @media (max-width:1023px){.bfd-card{max-width:520px}}
 @media (max-width:639px){.bfd-card{padding:10px 10px 14px}.bfd-pic{aspect-ratio:2/1}.bfd-gifts li{font-size:12.5px;padding:6px 11px 6px 7px}}
 @media (prefers-reduced-motion:reduce){.bfd-512{animation:none}.bfd-pic img{transition:none}}
-.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(38,94,139,.6),transparent 70%),linear-gradient(172deg,#16446A,#092942);box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(3,15,25,.6)}
+.bfb{background:radial-gradient(70% 130% at 85% 0%,rgba(18,131,207,.6),transparent 70%),linear-gradient(172deg,var(--site-blue),var(--site-dark));box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.2),0 10px 24px -16px rgba(3,15,25,.6)}
 .bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.22),0 0 0 1px rgba(235,210,143,.6),0 10px 24px -16px rgba(3,15,25,.6)}
 .bfb-badge{color:#F0DCA6}
 /* the gift's three parts as a plain list (user, 2026-12-24: the pills were untidy): one row each, the count in gold, the
@@ -157,7 +157,7 @@
 /* The New Year Sale (user, 2027-01-01): the same tab and panel in navy and gold (the greens above were mapped to navy by
    scripts/make_new_year_look.py --in-place). There is no picture and, while the sale has no last day, no countdown: the
    card carries the sale's second offer in large type. On phones the card is hidden (the words beside it say the same). */
-.bfd-deal{display:grid;gap:8px;align-content:center;min-height:clamp(150px,15vw,200px);border-radius:14px;padding:22px 22px 24px;text-decoration:none;background:radial-gradient(80% 120% at 100% 0%,rgba(235,210,143,.2),transparent 62%),linear-gradient(160deg,rgba(22,68,106,.9),rgba(8,34,55,.92));box-shadow:0 0 0 1px rgba(235,210,143,.3)}
+.bfd-deal{display:grid;gap:8px;align-content:center;min-height:clamp(150px,15vw,200px);border-radius:14px;padding:22px 22px 24px;text-decoration:none;background:radial-gradient(80% 120% at 100% 0%,rgba(235,210,143,.2),transparent 62%),linear-gradient(160deg,rgba(17,103,152,.9),rgba(8,34,55,.92));box-shadow:0 0 0 1px rgba(235,210,143,.3)}
 .bfd-deal-tag{font:600 11.5px/1 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,220,166,.86)}
 .bfd-deal-big{font-size:clamp(34px,3.6vw,52px);line-height:1;letter-spacing:-.035em;color:#fff}
 .bfd-deal-big .tt-strong{background:linear-gradient(176deg,#FFF3CF 8%,#EBD28F 46%,#C9A24E 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -165,13 +165,56 @@
 @media (max-width:639px){.bfd-card:has(.bfd-deal){display:none}}
 /* The sale's film in the card (user, 2027-01-01): the cover with a round gold play button; the film plays in place.
    The frame keeps 16:9 on phones too, so a playing film is never cropped. */
-.bfd-film{position:relative;background:#0A2133}
-.bfd-film video{display:block;width:100%;height:100%;object-fit:contain;background:#0A2133}
-.bfd-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;background:radial-gradient(closest-side,rgba(10,33,51,.3),rgba(10,33,51,0) 62%);cursor:pointer}
-.bfd-play>span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#F3E2B0,#CFA854);color:#092339;box-shadow:0 0 0 5px rgba(255,255,255,.88),0 18px 36px -12px rgba(1,10,18,.75);transition:transform .25s cubic-bezier(.22,.7,.3,1)}
+.bfd-film{position:relative;background:#072B40}
+.bfd-film video{display:block;width:100%;height:100%;object-fit:contain;background:#072B40}
+.bfd-play{position:absolute;inset:0;display:grid;place-items:center;width:100%;border:0;padding:0;background:radial-gradient(closest-side,rgba(7,43,64,.3),rgba(7,43,64,0) 62%);cursor:pointer}
+.bfd-play>span{display:grid;place-items:center;width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,#F3E2B0,#CFA854);color:#072B40;box-shadow:0 0 0 5px rgba(255,255,255,.88),0 18px 36px -12px rgba(1,10,18,.75);transition:transform .25s cubic-bezier(.22,.7,.3,1)}
 .bfd-play svg{width:44%;height:44%;margin-left:3px}
 .bfd-play:hover>span{transform:scale(1.06)}
 .bfd-play:focus-visible{outline:3px solid #F0DCA6;outline-offset:-5px;border-radius:14px}
 .bfd-pic.bfd-film:hover img{transform:none}
 @media (max-width:639px){.bfd-pic.bfd-film{aspect-ratio:16/9}.bfd-play>span{width:58px;height:58px}}
 @media (prefers-reduced-motion:reduce){.bfd-play>span{transition:none}}
+
+/* New Year (user, 2026-12-30): the tab, its panel and the form badge in NewDermaMed blue and gold, a night sky with one
+   gold and one blue firework that open once with the panel; the tab and the badge carry a corner of the gold one. */
+.bfd-tab{background:linear-gradient(172deg,#0F80C3,#0B4F7C);box-shadow:inset 0 1px 0 rgba(255,236,190,.35),0 0 0 1px rgba(235,210,143,.3),0 -12px 30px -16px rgba(4,30,56,.6)}
+.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 17.5px,#0B4F7C 18px)}
+.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 17.5px,#0B4F7C 18px)}
+@media (max-width:639px){.bfd-tab::before{background:radial-gradient(circle at 0 0,transparent 13.5px,#0B4F7C 14px)}.bfd-tab::after{background:radial-gradient(circle at 100% 0,transparent 13.5px,#0B4F7C 14px)}}
+.bfd-tab>*:not(.bfd-spark),.bfb>*:not(.bfb-spark){position:relative}
+.bfd-spark,.bfb-spark{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.bfd-spark img{position:absolute;right:-46px;top:-62px;width:140px;height:auto;max-width:none;opacity:.75}
+@media (max-width:639px){.bfd-spark img{width:84px;right:-40px;top:-38px}.bfd-tab{padding-right:22px}}
+.bfb{position:relative}
+.bfb-spark img{position:absolute;right:-42px;top:-46px;width:96px;height:auto;max-width:none;opacity:.8}
+.bfd-scrim{background:rgba(7,43,64,.42)}
+.bfd-panel{background:radial-gradient(ellipse 80% 70% at 100% 0,rgba(235,210,143,.3),transparent 62%),linear-gradient(160deg,#116798,#0B4F75 75%);box-shadow:0 -24px 60px -34px rgba(4,30,56,.6)}
+.bfd-sky{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.bfd-sky img{position:absolute;height:auto;max-width:none}
+.bfd-sky .is-gold{width:500px;left:62%;top:-150px;translate:-50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 6%,#000 36%);mask-image:linear-gradient(90deg,transparent 6%,#000 36%)}
+.bfd-sky .is-blue{width:300px;right:-60px;top:-60px}
+.bfd-sky img{opacity:.72}
+@media (max-width:1023px){.bfd-sky .is-gold{width:270px;left:auto;right:-104px;top:-96px;translate:none;-webkit-mask-image:none;mask-image:none}.bfd-sky .is-blue{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .bfd-sky img{transform:scale(.12);opacity:0}
+  .bfd-panel.is-open .bfd-sky img{animation:nyOpen 1.8s cubic-bezier(.12,.75,.2,1) .35s both}
+  .bfd-panel.is-open .bfd-sky .is-blue{animation-delay:.9s}
+}
+@keyframes nyOpen{from{transform:scale(.12);opacity:0}to{transform:none;opacity:.72}}
+.bfd-card{background:rgba(7,43,64,.5)}
+.bfd-panel .bft-tile{background:linear-gradient(180deg,rgba(17,103,152,.95) 0%,rgba(10,74,126,.95) 49.5%,rgba(7,52,92,.96) 50.5%,rgba(9,62,107,.96) 100%)}
+.bfb{background:linear-gradient(150deg,#0F80C3,#0B4F7C);box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.35),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfb:hover{box-shadow:inset 0 1px 0 rgba(255,236,190,.3),0 0 0 1px rgba(235,210,143,.8),0 10px 24px -16px rgba(4,30,56,.7)}
+.bfd-close{background:rgba(7,43,64,.55)}
+.bfd-close:hover{background:rgba(15,128,195,.6)}
+.bfb{padding-right:20px}
+.bfb-spark{-webkit-mask-image:linear-gradient(90deg,transparent 52%,#000 88%);mask-image:linear-gradient(90deg,transparent 52%,#000 88%)}
+.bfd-film,.bfd-film video{background:#072B40}
+
+/* "2027 Begin With You", the quiet line under The January Edit's title (user, 2027-01-01) */
+.bwy{display:inline-flex;align-items:center;gap:.6em;line-height:1.2;letter-spacing:-.01em;color:rgba(255,255,255,.92);white-space:nowrap}
+.bwy b{font:600 .78em/1 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:.16em;color:var(--site-light);font-variant-numeric:lining-nums}
+.bwy i{width:1.9em;height:1px;background:linear-gradient(90deg,var(--site-gold),rgb(var(--site-gold-rgb)/.35))}
+.bwy.is-light{color:var(--site-dark)}
+.bwy.is-light b{color:#8A6A1F}

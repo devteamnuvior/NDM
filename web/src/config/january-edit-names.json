@@ -1,0 +1,187 @@
+{
+  "note": "The January Edit's own names (user, 2027-01-01) where WooCommerce words them another way: categories by their slug, treatments by product ID, options by \"product ID:variation ID\". Only names: no price is kept here. What is missing keeps WooCommerce's name.",
+  "categories": {
+    "skin-booster-and-bio-stimulators": "Skin Boosters & Bio-stimulators",
+    "facial": "Facials",
+    "chemical-peel": "Chemical Peels",
+    "depigmenting-treatment": "Depigmenting Treatments",
+    "coolsculpting-tight-sculpting": "CoolSculpting & Tight Sculpting",
+    "toenail-fungus-removal": "Toenail Fungus Treatment"
+  },
+  "treatments": {
+    "43": {
+      "name": "Laser Vein Removal (One Small Area)"
+    },
+    "47": {
+      "name": "Laser Vein Removal (One Large Area)"
+    },
+    "51": {
+      "note": "Definition, volume and hydration"
+    },
+    "54": {
+      "note": "Cheeks (midface), smile lines (nasolabial folds), marionette lines, pre-jowl sulcus, temples"
+    },
+    "59": {
+      "note": "Under-eye (tear trough), chin, jawline"
+    },
+    "78": {
+      "name": "Hyaluronic Acid (HA) Skin Booster"
+    },
+    "81": {
+      "name": "Radiesse Bio-stimulator"
+    },
+    "86": {
+      "name": "Sculptra Bio-stimulator"
+    },
+    "91": {
+      "name": "Hand Rejuvenation with Radiesse"
+    },
+    "101": {
+      "name": "Microneedling (Face)"
+    },
+    "105": {
+      "name": "Microneedling with PRP (Face)"
+    },
+    "109": {
+      "name": "Microneedling with PDRN, Salmon DNA (Face)"
+    },
+    "113": {
+      "name": "Microneedling with Exosomes (Face)"
+    },
+    "117": {
+      "name": "Microneedling (Neck)"
+    },
+    "121": {
+      "name": "Laser Acne Treatment (Full Face)"
+    },
+    "125": {
+      "name": "Laser Acne Treatment (Upper Back)"
+    },
+    "181": {
+      "name": "Micro Laser Peel Face & Neck"
+    },
+    "185": {
+      "name": "Micro Laser Peel Extra Small Area"
+    },
+    "189": {
+      "name": "Micro Laser Peel Small Area"
+    },
+    "193": {
+      "name": "Micro Laser Peel Medium Area"
+    },
+    "197": {
+      "name": "Micro Laser Peel Large Area"
+    },
+    "229": {
+      "name": "4D Rejuvalift Large Area"
+    },
+    "281": {
+      "name": "Purifying Light Peel"
+    },
+    "285": {
+      "name": "Brightening Medium Peel"
+    },
+    "289": {
+      "name": "Pro Deep Peel"
+    },
+    "301": {
+      "name": "PRP Scalp Treatment"
+    },
+    "317": {
+      "name": "Abdomen"
+    },
+    "322": {
+      "name": "Arms (Full)"
+    },
+    "327": {
+      "name": "Arms (Lower)"
+    },
+    "332": {
+      "name": "Arms (Upper)"
+    },
+    "342": {
+      "name": "Back (Full)"
+    },
+    "347": {
+      "name": "Back (Lower)"
+    },
+    "352": {
+      "name": "Back (Upper)"
+    },
+    "367": {
+      "name": "Chest"
+    },
+    "382": {
+      "name": "Legs (Full)"
+    },
+    "387": {
+      "name": "Legs (Upper)"
+    },
+    "392": {
+      "name": "Legs (Lower)"
+    },
+    "407": {
+      "name": "Brazilian"
+    },
+    "417": {
+      "name": "Buttocks"
+    },
+    "427": {
+      "name": "Full Face"
+    },
+    "442": {
+      "name": "Chin & Anterior Neck"
+    },
+    "447": {
+      "name": "Lip (Upper & Lower)"
+    },
+    "452": {
+      "name": "Lip (Upper)"
+    },
+    "457": {
+      "name": "Sideburns"
+    },
+    "472": {
+      "name": "Neck (Front)"
+    },
+    "477": {
+      "name": "Neck (Back)"
+    },
+    "487": {
+      "name": "Feet & Toes"
+    },
+    "492": {
+      "name": "Shoulders"
+    },
+    "497": {
+      "name": "Underarms"
+    },
+    "506": {
+      "name": "CoolSculpting Regular"
+    },
+    "511": {
+      "name": "CoolSculpting Mini"
+    },
+    "516": {
+      "name": "CoolSculpting Smooth"
+    },
+    "521": {
+      "name": "CoolSculpting Double"
+    },
+    "526": {
+      "name": "Tight Sculpting (Small Area)"
+    },
+    "531": {
+      "name": "Tight Sculpting (Medium Area)"
+    }
+  },
+  "options": {
+    "13:17": "Nose lift / correction",
+    "13:15": "Midface",
+    "13:19": "Face, mid & lower",
+    "13:20": "Face & neck",
+    "30379:0": "Aptos model call assessment",
+    "78:80": "1 Syringe",
+    "427:431": "Single session"
+  }
+}

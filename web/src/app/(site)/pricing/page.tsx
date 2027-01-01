@@ -18,6 +18,7 @@ import { priceSpecials } from "@/lib/offer-prices";
 import type { WooCampaign } from "@/types/pricing";
 import type { WooPromotion } from "@/types/promotions";
 import { buildPricingView } from "@/lib/pricing-view";
+import { withShownNames } from "@/lib/shown-names";
 import { shopPhotos } from "@/lib/price-shop";
 import { shareTags } from "@/lib/seo";
 import { getPricingTree, getPromotions } from "@/lib/wordpress";
@@ -58,7 +59,7 @@ async function PriceSections() {
   let sale: PriceListSale | null = null;
   try {
     tree = await getPricingTree();
-    view = buildPricingView(tree, PRICE_NAMES);
+    view = withShownNames(buildPricingView(tree, PRICE_NAMES));
     sale = saleOnPriceList(tree.campaign);
   } catch (error) {
     unstable_rethrow(error);
