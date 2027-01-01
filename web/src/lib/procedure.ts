@@ -8,6 +8,7 @@ import { parentCrumbs, postPath, procedurePath, type PostCrumb, type PostPath } 
 import { toSlug } from "@/lib/routes";
 import { formatPrice } from "@/lib/price-book";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
+import { shownTreatment } from "@/lib/shown-names";
 import { priceGroup } from "@/lib/treatment-prices";
 import { getProcedure, getProcedureList, settle } from "@/lib/wordpress";
 import type { WPProcedure } from "@/types/procedure";
@@ -26,8 +27,8 @@ export interface ProcedureView {
   parents: PostCrumb[];
   /** Every video of the page (config/videos.ts), in order: the structured data names them all. */
   videos: SiteVideo[];
-  /** The videos that sit beside the questions. */
-  faqVideos: SiteVideo[];
+  /** The one about the questions: in About with the others, and above the questions too. */
+  faqVideo?: SiteVideo;
 }
 
 type Category = SitePrices["categories"][number];
@@ -63,7 +64,7 @@ export function picked(prices: SitePrices, source: string): { category: Category
 /** A product as a group of the price table. In a category priced per unit, the "Regular" option is the price of one unit. */
 function toGroup({ category, item, title, blurb }: Source): TxPriceGroup {
   const unit = category.perUnit ? item.options.find((o) => /regular/i.test(o.label))?.label : undefined;
-  return { ...priceGroup({ name: item.name, title, blurb }, item.options, unit), category: category.name };
+  return { ...priceGroup({ name: item.name, title: same(title, item.name) ? shownTreatment(item.id, title) : title, blurb }, item.options, unit), category: category.name };
 }
 
 /** The price of one unit of a group (products priced per unit), else its lowest price. */
@@ -121,19 +122,17 @@ function build(raw: ProcedurePage, sources: Source[], seo: { title: string; desc
   const values = priceValues(groups, [raw, seo]);
   const filled = fillPricesDeep(raw, values);
   const has = sections(filled, groups);
-  /* the page's videos are a list of their own, by address (config/videos.ts): beside the questions, or in About
-     (a page without questions shows them all in About) */
+  /* the page's videos are a list of their own, by address (config/videos.ts), all of them in About; the one tagged FAQ is
+     shown above the questions as well (user, 2026-12-31) */
   const videos = videosAt(path);
-  const faqVideos = has.faq ? videos.filter((v) => v.place === "faq") : [];
-  const about = videos.filter((v) => !faqVideos.includes(v));
   const page: ProcedurePage = {
     ...filled,
-    overview: { ...filled.overview, videos: about.length ? about : undefined },
+    overview: { ...filled.overview, videos: videos.length ? videos : undefined },
     nav: filled.nav.filter(([id]) => has[id] ?? true),
     /* the offer card only while WooCommerce has an offer on the first product */
     offer: values.maxoff ? filled.offer : undefined,
   };
-  return { page, groups, videos, faqVideos, title: fillPrices(seo.title, values) || seo.fallback, description: fillPrices(seo.description, values) || filled.sub, path, parents };
+  return { page, groups, videos, faqVideo: has.faq ? videos.find((v) => v.tag === "FAQ") : undefined, title: fillPrices(seo.title, values) || seo.fallback, description: fillPrices(seo.description, values) || filled.sub, path, parents };
 }
 
 /** The page title when none is written, or when its price is not known. */

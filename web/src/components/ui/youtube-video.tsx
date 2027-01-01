@@ -9,6 +9,8 @@ interface YouTubeVideoProps {
   dark?: boolean;
   /** The large card of a group: larger play button and caption. */
   big?: boolean;
+  /** No words under the frame: the section around it says them. */
+  bare?: boolean;
   className?: string;
 }
 
@@ -18,7 +20,7 @@ interface YouTubeVideoProps {
  * pressed. A YouTube video plays in YouTube's player (its no-cookie domain); a video kept on our own server
  * (`file`) plays in the browser's own player. The cover is a plain lazy image.
  */
-export function YouTubeVideo({ video: v, dark = false, big = false, className = "" }: YouTubeVideoProps) {
+export function YouTubeVideo({ video: v, dark = false, big = false, bare = false, className = "" }: YouTubeVideoProps) {
   const [playing, setPlaying] = useState(false);
   const time = videoTime(v.length);
   const file = videoFile(v);
@@ -70,13 +72,13 @@ export function YouTubeVideo({ video: v, dark = false, big = false, className = 
           </button>
         )}
       </div>
-      <figcaption className={`flex items-baseline justify-between gap-3 ${big ? "mt-3.5" : "mt-3"}`}>
+      {!bare && <figcaption className={`flex items-baseline justify-between gap-3 ${big ? "mt-3.5" : "mt-3"}`}>
         <span className="min-w-0">
           <span className={`block font-inter font-semibold tracking-[.14em] uppercase ${dark ? "text-ndm-sky" : "text-ndm-deep"} ${big ? "text-[11.5px]" : "text-[10.5px]"}`}>{v.tag}</span>
           <span className={`mt-1 block font-aeonik leading-[1.2] tracking-[-0.01em] ${dark ? "text-white" : "text-ndm-ink"} ${big ? "text-[clamp(20px,1.8vw,26px)]" : "text-[clamp(16px,1.25vw,18px)]"}`}>{v.title}</span>
         </span>
         {time && <span className={`shrink-0 font-inter tabular-nums ${dark ? "text-white/65" : "text-ndm-muted"} ${big ? "text-[13.5px]" : "text-[12.5px]"}`}>{time}</span>}
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

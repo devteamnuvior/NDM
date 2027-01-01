@@ -1,6 +1,9 @@
+import { withBase } from "@/lib/base-path";
+
 /**
  * The videos shown on the site's pages: one list per page address, in the order they show. A video plays from
  * YouTube (`id`) or from a file on our own server (`file`): a row has one of the two.
+ * A procedure page shows its whole list in its About section: three videos, up to five (user, 2026-12-31).
  * To add a video, add a row to its page's list; the layout follows the list (components/ui/youtube-video.tsx,
  * components/treatment/proc-videos.tsx) and the structured data is written from it (lib/seo.ts `videoObjects`).
  *
@@ -17,6 +20,8 @@ export interface SiteVideo {
    * it) and its cover `<name>.jpg` are both in the folder `HOSTED_VIDEOS`.
    */
   file?: string;
+  /** Its cover when it is not the one above: an address on this site, beginning with "/" (so may `file` be). */
+  cover?: string;
   /** The caption under the video, the player's title and the name in the structured data. */
   title: string;
   /** The small tag above the caption. */
@@ -27,11 +32,6 @@ export interface SiteVideo {
   uploaded: string;
   /** Running time as YouTube gives it (ISO 8601 duration, "PT1M22S"). */
   length: string;
-  /**
-   * Where on a procedure page the video sits: "about" (the default) in the About section, with the treatment
-   * overview and what to expect; "faq" beside the questions. Other pages show their list in one place.
-   */
-  place?: "about" | "faq";
 }
 
 export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
@@ -59,7 +59,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Skin booster and mesotherapy FAQ: the eight questions patients ask us most at NewDermaMed in Toronto, from whether a skin booster is a filler to how many sessions you may need and what side effects to expect.",
       uploaded: "2026-12-18T15:14:22-08:00",
       length: "PT1M36S",
-      place: "faq",
     },
   ],
   "/injectables/radiesse": [
@@ -86,7 +85,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Radiesse® FAQ: the eight questions patients ask us most at NewDermaMed in Toronto, from how it differs from other fillers to how long results may last and what side effects to expect.",
       uploaded: "2026-12-19T07:17:15-08:00",
       length: "PT1M36S",
-      place: "faq",
     },
   ],
   "/injectables/botox": [
@@ -113,7 +111,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Botox® Cosmetic FAQ: the eight questions patients ask us most at NewDermaMed in Toronto.",
       uploaded: "2026-12-19T07:18:18-08:00",
       length: "PT1M49S",
-      place: "faq",
     },
   ],
   "/laser/laser-hair-removal": [
@@ -140,7 +137,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Laser hair removal FAQ: the eight questions patients ask us most at NewDermaMed in Toronto, from how many sessions you may need to whether it works on darker skin and how laser compares with IPL.",
       uploaded: "2026-12-18T15:13:59-08:00",
       length: "PT1M29S",
-      place: "faq",
     },
   ],
   /* The rows below play from our own server (user, 2026-12-27): these series are not on YouTube. */
@@ -168,7 +164,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about Juvéderm fillers, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT1M28S",
-      place: "faq",
     },
   ],
   "/injectables/tear-trough-correction": [
@@ -195,7 +190,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about tear trough correction, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT1M24S",
-      place: "faq",
     },
   ],
   "/injectables/soft-lift": [
@@ -222,7 +216,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about the soft lift, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT1M26S",
-      place: "faq",
     },
   ],
   "/injectables/dermal-fillers": [
@@ -249,7 +242,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about dermal fillers, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT1M47S",
-      place: "faq",
     },
   ],
   "/injectables/lip-augmentation": [
@@ -276,7 +268,6 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about lip fillers, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT2M2S",
-      place: "faq",
     },
   ],
   "/injectables/double-chin": [
@@ -303,11 +294,27 @@ export const PAGE_VIDEOS: Record<string, SiteVideo[]> = {
       description: "Common questions about double chin injections, answered by the NewDermaMed team.",
       uploaded: "2026-12-27T15:00:00-05:00",
       length: "PT1M46S",
-      place: "faq",
     },
   ],
-  /* the Promotion page has no video since 2027-01-01: its one row was the Boxing Day film, whose sale ended on Dec 31 */
 };
+
+/**
+ * The video of the home page's "Our signature" section (user, 2027-01-01). `null`: no video yet, and the section shows
+ * nothing in its place. To add one, write it here like the videos above (a YouTube `id`, or a `file` on our server).
+ */
+export const SIGNATURE_VIDEO: SiteVideo | null = null;
+
+/** What stands in that place on a local copy only, so the box can be seen before there is a video. Never on the live site. */
+const SIGNATURE_EXAMPLE: SiteVideo = {
+  file: "/assets/home/v3/hero-960.mp4",
+  cover: "/assets/aptos/nuv-face-glow.jpg",
+  title: "Your Aptos video goes here",
+  tag: "Local example",
+  description: "Only your local copy shows this box. On the live site it appears once a video is set in config/videos.ts.",
+  uploaded: "2027-01-01T00:00:00-05:00",
+  length: "",
+};
+export const signatureVideo = (): SiteVideo | null => SIGNATURE_VIDEO ?? (process.env.NODE_ENV === "development" ? SIGNATURE_EXAMPLE : null);
 
 /** The videos of the page at this address, in order; none for a page without a list. */
 export const videosAt = (path: string): SiteVideo[] => PAGE_VIDEOS[path] ?? [];
@@ -319,10 +326,10 @@ export const videosAt = (path: string): SiteVideo[] => PAGE_VIDEOS[path] ?? [];
 export const HOSTED_VIDEOS = "https://newdermamedlaserclinic.com/media/videos";
 
 /** The address of a video kept on our own server; nothing for a YouTube video. */
-export const videoFile = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.mp4` : undefined);
+export const videoFile = (v: SiteVideo) => (v.file?.startsWith("/") ? withBase(v.file) : v.file ? `${HOSTED_VIDEOS}/${v.file}.mp4` : undefined);
 
 /** The picture shown before the video plays: YouTube's cover, or the cover beside the file on our server. */
-export const videoPoster = (v: SiteVideo) => (v.file ? `${HOSTED_VIDEOS}/${v.file}.jpg` : videoCover(v.id ?? ""));
+export const videoPoster = (v: SiteVideo) => (v.cover ? withBase(v.cover) : v.file ? `${HOSTED_VIDEOS}/${v.file}.jpg` : videoCover(v.id ?? ""));
 
 /** What tells one video of a list from another. */
 export const videoKey = (v: SiteVideo) => v.id ?? v.file ?? v.title;

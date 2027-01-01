@@ -5,7 +5,9 @@ import { CountUp } from "@/components/ui/count-up";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { RevealSection } from "@/components/ui/reveal-section";
 import { TwoTone } from "@/components/ui/two-tone";
+import { YouTubeVideo } from "@/components/ui/youtube-video";
 import { APTOS_EXPLORE } from "@/config/home";
+import { signatureVideo } from "@/config/videos";
 import { ACTIONS } from "@/config/routes";
 import { NAMICA_SPHERE_SRC } from "@/config/site";
 import { pagePath } from "@/lib/routes";
@@ -26,6 +28,7 @@ const POINT_ICONS: Record<PointIcon, string> = {
 export function AptosCare({ copy }: { copy: HomeCopy["aptos"] }) {
   const { tag, lead, strong, intro, chip, dials, points, areas } = copy;
   const explore = APTOS_EXPLORE;
+  const video = signatureVideo();
   /* the chip's number counts up when it is a whole number; anything else is shown as typed */
   const chipNumber = /^\d+$/.test(chip.number) ? Number(chip.number) : null;
   const chipBefore = chip.before ? `${chip.before} ` : "";
@@ -120,6 +123,18 @@ export function AptosCare({ copy }: { copy: HomeCopy["aptos"] }) {
           </div>
         </div>
       </div>
+
+      {/* one video, when there is one: its words beside it on a plain white card */}
+      {video && (
+        <div className="rv mx-auto mt-[clamp(56px,6vw,92px)] grid max-w-[1340px] items-center gap-6 rounded-[26px] bg-white p-4 ring-1 ring-ndm-ink/[.06] md:gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] lg:p-5">
+          <div className="order-2 px-2 pb-2 lg:order-none lg:px-6 lg:pb-0">
+            <p className="font-inter text-[12px] tracking-[.14em] text-ndm-deep uppercase">{video.tag}</p>
+            <h3 className="mt-3 font-aeonik text-[clamp(24px,2.3vw,34px)] leading-[1.12] font-normal tracking-[-0.025em] text-ndm-ink">{video.title}</h3>
+            <p className="mt-3 max-w-[42ch] font-inter text-[15px] leading-[1.6] text-ndm-muted">{video.description}</p>
+          </div>
+          <YouTubeVideo video={video} big bare />
+        </div>
+      )}
 
       {/* treatment areas: the clinical marking photos */}
       <div className="mx-auto mt-[clamp(64px,7vw,104px)] max-w-[1340px]">

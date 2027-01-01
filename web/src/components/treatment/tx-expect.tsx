@@ -65,17 +65,17 @@ export function TxExpect({ expect: t, number }: { expect: TreatmentPage["expect"
         </div>
         <ol ref={list} className="relative grid gap-4" role="list">
           <span aria-hidden="true" className="absolute top-6 bottom-6 left-[19px] w-[2px] rounded-full bg-ndm-ink/[.08]">
-            <i ref={fill} className="block h-full w-full origin-top rounded-full bg-linear-to-b/srgb from-ndm-sky to-ndm-deep" style={{ transform: "scaleY(0)" }} />
+            <i ref={fill} className="block h-full w-full origin-top rounded-full bg-linear-to-b/srgb from-[var(--site-sky)] to-ndm-deep" style={{ transform: "scaleY(0)" }} />
           </span>
           {t.items.map(([when, title, text], i) => (
             <li key={when} data-step="" className="rv relative pl-14" style={{ transitionDelay: `${0.06 * i}s` }}>
               <span
                 aria-hidden="true"
-                className={`absolute top-5 left-0 grid size-10 place-items-center rounded-full font-inter text-[13px] font-semibold tabular-nums transition-colors duration-500 ${i <= act ? "bg-ndm-deep text-white shadow-[0_10px_22px_-10px_rgba(15,128,195,.9)]" : "bg-white text-ndm-muted ring-1 ring-ndm-ink/10"}`}
+                className={`absolute top-5 left-0 grid size-10 place-items-center rounded-full font-inter text-[13px] font-semibold tabular-nums transition-colors duration-500 ${i <= act ? "bg-ndm-deep text-white shadow-[0_10px_22px_-10px_rgb(var(--site-blue-rgb)/.9)]" : "bg-white text-ndm-muted ring-1 ring-ndm-ink/10"}`}
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className={`rounded-[22px] bg-white p-5 transition-[box-shadow,transform] duration-500 md:p-6 ${i === act ? "shadow-[0_24px_50px_-30px_rgba(15,128,195,.45)] ring-1 ring-ndm-blue/25" : "ring-1 ring-ndm-ink/[.06]"}`}>
+              <div className={`rounded-[22px] bg-white p-5 transition-[box-shadow,transform] duration-500 md:p-6 ${i === act ? "shadow-[0_24px_50px_-30px_rgb(var(--site-blue-rgb)/.45)] ring-1 ring-ndm-blue/25" : "ring-1 ring-ndm-ink/[.06]"}`}>
                 <span className="inline-flex rounded-full bg-ndm-blue/10 px-3 py-1 font-inter text-[12.5px] font-semibold text-ndm-deep">{when}</span>
                 <h3 className="mt-3 font-aeonik text-[clamp(21px,1.8vw,25px)] leading-[1.2] font-normal tracking-[-0.01em] text-ndm-ink">{title}</h3>
                 <p className="mt-2 font-inter text-[15.5px] leading-[1.6] text-ndm-ink/75">{text}</p>

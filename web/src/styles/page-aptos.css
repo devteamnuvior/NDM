@@ -5,13 +5,13 @@
   :where(main[data-page="aptos"]) .offer-glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 50px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
   :where(main[data-page="aptos"]) .offer-pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
   :where(main[data-page="aptos"]) .offer-dot{animation:offerPing 1.8s ease-in-out infinite}
-  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgba(255,166,23,.6)}50%{box-shadow:0 0 0 5px rgba(255,166,23,0)}}
+  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgb(var(--site-gold-rgb)/.6)}50%{box-shadow:0 0 0 5px rgb(var(--site-gold-rgb)/0)}}
   :where(main[data-page="aptos"]) .proc-form{box-shadow:0 40px 80px -40px rgba(11,15,19,.65)}
   :where(main[data-page="aptos"]) .band-card{background:rgba(11,15,19,.62);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 60px -40px rgba(0,0,0,.8)}
   /* what is this treatment: the statement's words darken as it scrolls into place */
   :where(main[data-page="aptos"]) .say-w{color:rgba(27,36,43,.2);transition:color .45s ease}
   :where(main[data-page="aptos"]) .say-w.is-on{color:#1B242B}
-  :where(main[data-page="aptos"]) .say-w.say-accent.is-on{color:#0F80C3}
+  :where(main[data-page="aptos"]) .say-w.say-accent.is-on{color:var(--site-blue)}
   :where(main[data-page="aptos"]) .ov-card{box-shadow:0 0 0 1px rgba(27,36,43,.06),0 22px 44px -36px rgba(27,36,43,.28)}
   :where(main[data-page="aptos"]) .ba-grid .ba-box{aspect-ratio:1/1}
   /* treatment sections */
@@ -25,7 +25,7 @@
   :where(main[data-page="aptos"]) .tx-vline i{transform:scaleY(0);transition:transform 1s var(--e-out) calc(var(--d,0s) + .2s)}
   :where(main[data-page="aptos"]) .tx-steps.in .tx-vline i{transform:scaleY(1)}
   :where(main[data-page="aptos"]) .tx-step:last-child .tx-vline{display:none}
-  :where(main[data-page="aptos"]) .tx-photo-slot{background:radial-gradient(120% 90% at 70% 20%,rgba(38,177,231,.14),transparent 60%),repeating-linear-gradient(135deg,rgba(27,36,43,.035) 0 1px,transparent 1px 14px)}
+  :where(main[data-page="aptos"]) .tx-photo-slot{background:radial-gradient(120% 90% at 70% 20%,rgb(var(--site-sky-rgb)/.14),transparent 60%),repeating-linear-gradient(135deg,rgba(27,36,43,.035) 0 1px,transparent 1px 14px)}
   /* NAMICA badge on the intro photo: the ring of words and the sphere turn together, as one piece */
   :where(main[data-page="aptos"]) .tx-ring{filter:drop-shadow(0 18px 30px rgba(53,40,98,.35))}
   :where(main[data-page="aptos"]) .tx-ring-spin{animation:nmTurn 30s linear infinite}
@@ -43,7 +43,7 @@
   :where(main[data-page="aptos"]) .proc-peach .pr-group.is-open>.pr-ghead{position:static;background:transparent}
   :where(main[data-page="aptos"]) .analysis-card{background:rgba(11,15,19,.42);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px) saturate(130%);backdrop-filter:blur(16px) saturate(130%);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
   /* elevate your results: the timing strip on a soft blue to peach wash, an arrow joining its two stops */
-  :where(main[data-page="aptos"]) .tx-when{background:linear-gradient(110deg,rgba(38,177,231,.14),rgba(255,206,182,.28))}
+  :where(main[data-page="aptos"]) .tx-when{background:linear-gradient(110deg,rgb(var(--site-sky-rgb)/.14),rgba(255,206,182,.28))}
   :where(main[data-page="aptos"]) .tx-when-arrow{box-shadow:0 0 0 6px #FAFAF8}
   :where(main[data-page="aptos"]) .tx-pair-card{transition:transform .5s var(--e-out),box-shadow .5s var(--e-out)}
   :where(main[data-page="aptos"]) .tx-pair-card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -34px rgba(15,60,95,.45)}
@@ -97,7 +97,7 @@
   @media (prefers-reduced-motion:reduce){:where(main[data-page="aptos"]) .tx-life-fill,:where(main[data-page="aptos"]) .tx-life-mark{transition:none}}
   @media (prefers-reduced-motion:reduce){:where(main[data-page="aptos"]) .tx-step{opacity:1;transform:none;transition:none}:where(main[data-page="aptos"]) .tx-line i,:where(main[data-page="aptos"]) .tx-vline i{transform:none;transition:none}:where(main[data-page="aptos"]) .tx-ring-spin,:where(main[data-page="aptos"]) .tx-product-img,:where(main[data-page="aptos"]) .tx-thread.in .tx-bub{animation:none}:where(main[data-page="aptos"]) .tx-bub{opacity:.8;transform:none}}
   /* treatments inside an open category: blue circle, white plus */
-  :where(main[data-page="aptos"]) .pr-sub .pr-plus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="aptos"]) .pr-sub .pr-plus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   @media (max-width:639px){:where(main[data-page="aptos"]) .ba-grid>li{flex:0 0 min(78vw,300px);scroll-snap-align:start}}
   /* prices, same look as the Pricing page */
   :where(main[data-page="aptos"]) .pr-group{border-bottom:1px solid rgba(27,36,43,.24)}
@@ -112,7 +112,7 @@
   @media (min-width:1280px){:where(main[data-page="aptos"]) .pr-group.is-open>.pr-ghead{top:120px}}
   :where(main[data-page="aptos"]) .pr-gplus{width:44px;height:44px}
   :where(main[data-page="aptos"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="aptos"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="aptos"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="aptos"]) .pr-group.is-open>.pr-ghead .pr-gplus i+i{transform:rotate(0deg)}
   :where(main[data-page="aptos"]) .pr-group.is-open>.pr-body{grid-template-rows:1fr}
   :where(main[data-page="aptos"]) .pr-group.is-open>.pr-body>div{visibility:visible;transition-delay:0s}
@@ -122,7 +122,7 @@
   :where(main[data-page="aptos"]) .pr-plus i{position:absolute;left:50%;top:50%;width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--e-out)}
   :where(main[data-page="aptos"]) .pr-plus i+i{transform:rotate(90deg)}
   :where(main[data-page="aptos"]) .pr-head:hover .pr-plus,:where(main[data-page="aptos"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="aptos"]) .pr-item.is-open>h4 .pr-plus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="aptos"]) .pr-item.is-open>h4 .pr-plus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="aptos"]) .pr-item.is-open>h4 .pr-plus i+i{transform:rotate(0deg)}
   :where(main[data-page="aptos"]) .pr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e-out)}
   :where(main[data-page="aptos"]) .pr-body>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s linear .5s}
@@ -144,9 +144,9 @@
 /* the pricing page blurs what passes under its open category title; here that title is not sticky */
 :where(main[data-page="aptos"]) .pr-group.is-open>.pr-ghead{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* results: the "more cases" tile */
-:where(main[data-page="aptos"]) .tx-more{isolation:isolate;background:#0F80C3;box-shadow:0 24px 50px -32px rgba(15,128,195,.65);transition:box-shadow .5s var(--e-out),transform .5s var(--e-out)}
-:where(main[data-page="aptos"]) .tx-more:hover{transform:translateY(-4px);box-shadow:0 34px 60px -32px rgba(15,128,195,.75)}
-:where(main[data-page="aptos"]) .tx-more-mesh{z-index:-1;background:radial-gradient(60% 50% at 10% 6%,rgba(255,190,158,1),transparent 64%),radial-gradient(50% 40% at 100% 70%,rgba(255,206,182,.7),transparent 66%),radial-gradient(60% 55% at 92% 18%,rgba(127,211,245,.95),transparent 64%),radial-gradient(75% 60% at 30% 100%,rgba(10,79,122,.95),transparent 70%),linear-gradient(160deg,#26B1E7,#0F80C3 55%,#0A4F7A);background-size:160% 160%;animation:txMesh 14s ease-in-out infinite alternate}
+:where(main[data-page="aptos"]) .tx-more{isolation:isolate;background:var(--site-blue);box-shadow:0 24px 50px -32px rgb(var(--site-blue-rgb)/.65);transition:box-shadow .5s var(--e-out),transform .5s var(--e-out)}
+:where(main[data-page="aptos"]) .tx-more:hover{transform:translateY(-4px);box-shadow:0 34px 60px -32px rgb(var(--site-blue-rgb)/.75)}
+:where(main[data-page="aptos"]) .tx-more-mesh{z-index:-1;background:radial-gradient(60% 50% at 10% 6%,rgba(255,190,158,1),transparent 64%),radial-gradient(50% 40% at 100% 70%,rgba(255,206,182,.7),transparent 66%),radial-gradient(60% 55% at 92% 18%,rgba(127,211,245,.95),transparent 64%),radial-gradient(75% 60% at 30% 100%,rgb(var(--site-dark-rgb)/.95),transparent 70%),linear-gradient(160deg,var(--site-sky),var(--site-blue) 55%,var(--site-dark));background-size:160% 160%;animation:txMesh 14s ease-in-out infinite alternate}
 @keyframes txMesh{0%{background-position:0% 0%}100%{background-position:100% 100%}}
 :where(main[data-page="aptos"]) .tx-more-pic{left:50%;top:50%;width:25%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:3px solid rgba(255,255,255,.92);box-shadow:0 18px 30px -14px rgba(11,15,19,.55);transform:translate(-50%,-50%) translateX(var(--x)) rotate(var(--r));transition:transform .7s var(--e-out)}
 :where(main[data-page="aptos"]) .tx-more:hover .tx-more-pic{transform:translate(-50%,-50%) translateX(calc(var(--x) * 1.18)) rotate(calc(var(--r) * 1.5))}

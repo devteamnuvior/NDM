@@ -27,7 +27,7 @@ export function TxCare({ care: c, number }: { care: TreatmentPage["care"]; numbe
               )}
               <div className={`relative flex-1 px-6 pb-6 md:px-8 md:pb-8 ${ph ? "-mt-9" : "pt-6 md:pt-8"}`}>
                 <div className="flex items-end gap-3.5">
-                  <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-[16px] bg-linear-to-br/srgb from-ndm-sky to-ndm-deep text-white shadow-[0_14px_26px_-14px_rgba(15,128,195,.9)] ring-4 ring-white">
+                  <span aria-hidden="true" className="grid size-14 shrink-0 place-items-center rounded-[16px] bg-linear-to-br/srgb from-[var(--site-sky)] to-ndm-deep text-white shadow-[0_14px_26px_-14px_rgb(var(--site-blue-rgb)/.9)] ring-4 ring-white">
                     <FactIcon name={icon} size={24} />
                   </span>
                   <span className="pb-0.5">

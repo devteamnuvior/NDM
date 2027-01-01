@@ -5,12 +5,12 @@
   :where(main[data-page="botox"]) .offer-glass{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 50px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25)}
   :where(main[data-page="botox"]) .offer-pill{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.25)}
   :where(main[data-page="botox"]) .offer-dot{animation:offerPing 1.8s ease-in-out infinite}
-  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgba(255,166,23,.6)}50%{box-shadow:0 0 0 5px rgba(255,166,23,0)}}
+  @keyframes offerPing{0%,100%{box-shadow:0 0 0 0 rgb(var(--site-gold-rgb)/.6)}50%{box-shadow:0 0 0 5px rgb(var(--site-gold-rgb)/0)}}
   /* the offer card: a soft light sweeps across it every few seconds */
   :where(main[data-page="botox"]) .offer-shine{position:relative;isolation:isolate;box-shadow:0 30px 60px -34px rgba(0,0,0,.7);transition:transform .5s var(--e-out),box-shadow .5s var(--e-out)}
   :where(main[data-page="botox"]) .offer-shine:hover{transform:translateY(-3px);box-shadow:0 36px 70px -34px rgba(0,0,0,.75)}
   :where(main[data-page="botox"]) .offer-shine::after{content:"";position:absolute;inset:-20% -40%;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.34) 50%,rgba(255,255,255,.08) 56%,transparent 62%);transform:translateX(-75%);animation:offerSweep 5.5s ease-in-out infinite}
-  :where(main[data-page="botox"]) .offer-shine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(70% 90% at 100% 50%,rgba(255,166,23,.22),transparent 70%)}
+  :where(main[data-page="botox"]) .offer-shine::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(70% 90% at 100% 50%,rgb(var(--site-gold-rgb)/.22),transparent 70%)}
   @keyframes offerSweep{0%,52%{transform:translateX(-75%)}82%,100%{transform:translateX(75%)}}
   :where(main[data-page="botox"]) .offer-big{padding-left:clamp(16px,2vw,28px);border-left:1px solid rgba(255,255,255,.22)}
   /* your treatment tabs: the panel fades in; the key number sits on a deep blue card */
@@ -21,8 +21,8 @@
   /* compare the options */
   :where(main[data-page="botox"]) .cmp-t th,:where(main[data-page="botox"]) .cmp-t td{border-bottom:1px solid rgba(27,36,43,.08)}
   :where(main[data-page="botox"]) .cmp-t tbody tr:last-child>*{border-bottom:0}
-  :where(main[data-page="botox"]) .cmp-t .cmp-me{background:rgba(32,158,217,.06)}
-  :where(main[data-page="botox"]) .cmp-t thead .cmp-me{box-shadow:inset 0 3px 0 #0F80C3}
+  :where(main[data-page="botox"]) .cmp-t .cmp-me{background:rgb(var(--site-mid-rgb)/.06)}
+  :where(main[data-page="botox"]) .cmp-t thead .cmp-me{box-shadow:inset 0 3px 0 var(--site-blue)}
   /* warm peach light (photos and the price list band) */
   :where(main[data-page="botox"]) .peach{position:relative}
   :where(main[data-page="botox"]) .peach::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 18% 8%,rgba(255,186,148,.55),rgba(255,186,148,0) 62%),linear-gradient(180deg,rgba(255,206,176,.14),rgba(255,170,130,.08));mix-blend-mode:soft-light}
@@ -40,7 +40,7 @@
   /* what is this treatment: the statement's words darken as it scrolls into place */
   :where(main[data-page="botox"]) .say-w{color:rgba(27,36,43,.2);transition:color .45s ease}
   :where(main[data-page="botox"]) .say-w.is-on{color:#1B242B}
-  :where(main[data-page="botox"]) .say-w.say-accent.is-on{color:#0F80C3}
+  :where(main[data-page="botox"]) .say-w.say-accent.is-on{color:var(--site-blue)}
   :where(main[data-page="botox"]) .ov-card{box-shadow:0 0 0 1px rgba(27,36,43,.06),0 22px 44px -36px rgba(27,36,43,.28)}
   :where(main[data-page="botox"]) .ba-grid .ba-box{aspect-ratio:1/1}
   /* treatment sections */
@@ -77,7 +77,7 @@
   @media (min-width:1280px){:where(main[data-page="botox"]) .pr-group.is-open>.pr-ghead{top:120px}}
   :where(main[data-page="botox"]) .pr-gplus{width:44px;height:44px}
   :where(main[data-page="botox"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="botox"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="botox"]) .pr-group.is-open>.pr-ghead .pr-gplus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="botox"]) .pr-group.is-open>.pr-ghead .pr-gplus i+i{transform:rotate(0deg)}
   :where(main[data-page="botox"]) .pr-group.is-open>.pr-body{grid-template-rows:1fr}
   :where(main[data-page="botox"]) .pr-group.is-open>.pr-body>div{visibility:visible;transition-delay:0s}
@@ -87,7 +87,7 @@
   :where(main[data-page="botox"]) .pr-plus i{position:absolute;left:50%;top:50%;width:13px;height:1.5px;margin:-.75px 0 0 -6.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--e-out)}
   :where(main[data-page="botox"]) .pr-plus i+i{transform:rotate(90deg)}
   :where(main[data-page="botox"]) .pr-head:hover .pr-plus,:where(main[data-page="botox"]) .pr-ghead button:hover .pr-gplus{border-color:#1B242B}
-  :where(main[data-page="botox"]) .pr-item.is-open>h4 .pr-plus{background:#0F80C3;border-color:#0F80C3;color:#fff}
+  :where(main[data-page="botox"]) .pr-item.is-open>h4 .pr-plus{background:var(--site-blue);border-color:var(--site-blue);color:#fff}
   :where(main[data-page="botox"]) .pr-item.is-open>h4 .pr-plus i+i{transform:rotate(0deg)}
   :where(main[data-page="botox"]) .pr-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--e-out)}
   :where(main[data-page="botox"]) .pr-body>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s linear .5s}
@@ -114,12 +114,12 @@
 :where(main[data-page="botox"]) .tx-phone-screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 32%)}
 :where(main[data-page="botox"]) .tx-phone-screen video,:where(main[data-page="botox"]) .tx-phone-screen img{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;background:#000} /* the clip fills the width; any space above and below stays black */
 :where(main[data-page="botox"]) .tx-phone-notch{position:absolute;left:50%;top:22px;z-index:2;width:31%;height:26px;transform:translateX(-50%);border-radius:999px;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
-:where(main[data-page="botox"]) .tx-phone-glow{position:absolute;inset:-14%;z-index:-1;background:radial-gradient(45% 45% at 50% 50%,rgba(38,177,231,.45),transparent 70%),radial-gradient(35% 35% at 30% 80%,rgba(255,166,23,.32),transparent 70%);filter:blur(10px)}
+:where(main[data-page="botox"]) .tx-phone-glow{position:absolute;inset:-14%;z-index:-1;background:radial-gradient(45% 45% at 50% 50%,rgb(var(--site-sky-rgb)/.45),transparent 70%),radial-gradient(35% 35% at 30% 80%,rgb(var(--site-gold-rgb)/.32),transparent 70%);filter:blur(10px)}
 :where(main[data-page="botox"]) .tx-case{transition:transform .6s var(--e-out),box-shadow .6s var(--e-out)}
-:where(main[data-page="botox"]) .tx-case:hover{transform:translateY(-6px);box-shadow:0 34px 60px -30px rgba(38,177,231,.45)}
+:where(main[data-page="botox"]) .tx-case:hover{transform:translateY(-6px);box-shadow:0 34px 60px -30px rgb(var(--site-sky-rgb)/.45)}
 :where(main[data-page="botox"]) .tx-case img{transition:transform 1.2s var(--e-out)}
 :where(main[data-page="botox"]) .tx-case:hover img{transform:scale(1.04)}
-:where(main[data-page="botox"]) .tx-why-dark{background:radial-gradient(70% 60% at 100% 0%,rgba(15,128,195,.35),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(255,166,23,.14),transparent 60%),linear-gradient(160deg,#141B21,#0B0F13)}
+:where(main[data-page="botox"]) .tx-why-dark{background:radial-gradient(70% 60% at 100% 0%,rgb(var(--site-blue-rgb)/.35),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgb(var(--site-gold-rgb)/.14),transparent 60%),linear-gradient(160deg,#141B21,#0B0F13)}
 :where(main[data-page="botox"]) .tx-visit-pic{transition:transform 1.1s var(--e-out)}
 :where(main[data-page="botox"]) .tx-visit:hover .tx-visit-pic{transform:scale(1.05)}
 :where(main[data-page="botox"]) .tx-pill{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 18px 40px -20px rgba(27,36,43,.55)}
@@ -142,30 +142,30 @@
   main:where([data-page="botox"])>section[aria-labelledby="faq"]{padding-top:clamp(48px,5vw,72px)!important}
   /* round 18: the FAQ's sticky heading stops below the section bar; Good to know: number badges, doctor card */
   main:where([data-page="botox"])>section[aria-labelledby="faq"] .lg\:sticky{top:200px}
-  :where(main[data-page="botox"]) .guide-num{background:linear-gradient(135deg,#26B1E7,#0F80C3);box-shadow:0 10px 20px -12px rgba(15,128,195,.9)}
+  :where(main[data-page="botox"]) .guide-num{background:linear-gradient(135deg,var(--site-sky),var(--site-blue));box-shadow:0 10px 20px -12px rgb(var(--site-blue-rgb)/.9)}
   :where(main[data-page="botox"]) .guide-q{box-shadow:0 22px 44px -38px rgba(27,36,43,.35);transition:box-shadow .5s var(--e-out),transform .5s var(--e-out)}
-  :where(main[data-page="botox"]) .guide-q:hover{transform:translateY(-2px);box-shadow:0 30px 56px -38px rgba(15,128,195,.4)}
+  :where(main[data-page="botox"]) .guide-q:hover{transform:translateY(-2px);box-shadow:0 30px 56px -38px rgb(var(--site-blue-rgb)/.4)}
   /* round 29: About (ProcOverview) has its own theme: deep navy, drifting light orbs, a turning dotted ring, glass panel */
-  main:where([data-page="botox"])>section#overview.ov2{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,166,23,.08),transparent 65%),linear-gradient(160deg,#F5F9FC 0%,#ECF3F8 100%)}
+  main:where([data-page="botox"])>section#overview.ov2{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.12),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgb(var(--site-gold-rgb)/.08),transparent 65%),linear-gradient(160deg,#F5F9FC 0%,#ECF3F8 100%)}
   :where(main[data-page="botox"]) .ov2-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.35;pointer-events:none;animation:ov2Drift 16s ease-in-out infinite alternate}
-  :where(main[data-page="botox"]) .ov2-orb-a{width:340px;height:340px;left:-80px;top:10%;background:radial-gradient(circle,rgba(38,177,231,.55),transparent 70%)}
-  :where(main[data-page="botox"]) .ov2-orb-b{width:260px;height:260px;right:6%;bottom:-60px;background:radial-gradient(circle,rgba(255,166,23,.35),transparent 70%);animation-duration:19s;animation-delay:-6s}
-  :where(main[data-page="botox"]) .ov2-orb-c{width:200px;height:200px;right:30%;top:-60px;background:radial-gradient(circle,rgba(15,128,195,.6),transparent 70%);animation-duration:22s;animation-delay:-11s}
+  :where(main[data-page="botox"]) .ov2-orb-a{width:340px;height:340px;left:-80px;top:10%;background:radial-gradient(circle,rgb(var(--site-sky-rgb)/.55),transparent 70%)}
+  :where(main[data-page="botox"]) .ov2-orb-b{width:260px;height:260px;right:6%;bottom:-60px;background:radial-gradient(circle,rgb(var(--site-gold-rgb)/.35),transparent 70%);animation-duration:19s;animation-delay:-6s}
+  :where(main[data-page="botox"]) .ov2-orb-c{width:200px;height:200px;right:30%;top:-60px;background:radial-gradient(circle,rgb(var(--site-blue-rgb)/.6),transparent 70%);animation-duration:22s;animation-delay:-11s}
   :where(main[data-page="botox"]) .ov2-ring{position:absolute;right:-120px;top:50%;width:560px;height:560px;transform:translateY(-50%);pointer-events:none;animation:ov2Spin 90s linear infinite}
-  :where(main[data-page="botox"]) .ov2-ring circle{fill:none;stroke:rgba(15,128,195,.16);stroke-width:1;stroke-dasharray:2 7}
+  :where(main[data-page="botox"]) .ov2-ring circle{fill:none;stroke:rgb(var(--site-blue-rgb)/.16);stroke-width:1;stroke-dasharray:2 7}
   /* round 31: compact, so the whole About section fits one view under the header and the section bar */
   main:where([data-page="botox"])>section#overview.ov2{padding-top:clamp(56px,8.5vh,104px)!important;padding-bottom:clamp(56px,8.5vh,104px)!important;scroll-margin-top:170px}
   :where(main[data-page="botox"]) .ov2-tabs{border-bottom:1px solid rgba(27,36,43,.08)}
   :where(main[data-page="botox"]) .ov2-tab{display:flex;align-items:center;justify-content:center;gap:10px;border-radius:16px;padding:11px 16px;white-space:nowrap;font:500 14.5px/1.2 Inter,"Helvetica Neue",Arial,sans-serif;color:#5A646C;transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
-  :where(main[data-page="botox"]) .ov2-tab:hover{color:#1B242B;background:rgba(15,128,195,.06)}
-  :where(main[data-page="botox"]) .ov2-tab.is-on{color:#0F80C3;background:linear-gradient(120deg,rgba(38,177,231,.14),rgba(15,128,195,.06));box-shadow:inset 0 0 0 1px rgba(15,128,195,.3),0 18px 40px -26px rgba(15,128,195,.45)}
+  :where(main[data-page="botox"]) .ov2-tab:hover{color:#1B242B;background:rgb(var(--site-blue-rgb)/.06)}
+  :where(main[data-page="botox"]) .ov2-tab.is-on{color:var(--site-blue);background:linear-gradient(120deg,rgb(var(--site-sky-rgb)/.14),rgb(var(--site-blue-rgb)/.06));box-shadow:inset 0 0 0 1px rgb(var(--site-blue-rgb)/.3),0 18px 40px -26px rgb(var(--site-blue-rgb)/.45)}
   :where(main[data-page="botox"]) .ov2-num{font-size:17px;line-height:1;color:rgba(27,36,43,.3);transition:color .3s ease}
-  :where(main[data-page="botox"]) .ov2-tab.is-on .ov2-num{color:#0F80C3}
+  :where(main[data-page="botox"]) .ov2-tab.is-on .ov2-num{color:var(--site-blue)}
   :where(main[data-page="botox"]) .ov2-go{place-items:center;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);opacity:0;transform:translateX(-6px);transition:opacity .3s ease,transform .3s ease}
-  :where(main[data-page="botox"]) .ov2-tab.is-on .ov2-go{opacity:1;transform:none;background:#26B1E7;color:#0B0F13}
+  :where(main[data-page="botox"]) .ov2-tab.is-on .ov2-go{opacity:1;transform:none;background:var(--site-sky);color:#0B0F13}
   :where(main[data-page="botox"]) .ov2-panel{background:rgba(255,255,255,.92);box-shadow:inset 0 0 0 1px rgba(27,36,43,.06),0 50px 90px -60px rgba(11,15,19,.35)}
   :where(main[data-page="botox"]) .ov2-stat-ring{animation:ov2Spin 30s linear infinite}
-  :where(main[data-page="botox"]) .ov2-stat-ring circle{fill:rgba(15,128,195,.04);stroke:rgba(15,128,195,.5);stroke-width:1.2;stroke-dasharray:3 5}
+  :where(main[data-page="botox"]) .ov2-stat-ring circle{fill:rgb(var(--site-blue-rgb)/.04);stroke:rgb(var(--site-blue-rgb)/.5);stroke-width:1.2;stroke-dasharray:3 5}
   @keyframes ov2Drift{to{transform:translate3d(60px,-40px,0) scale(1.15)}}
   @keyframes ov2Spin{to{transform:translateY(-50%) rotate(360deg)}}
   :where(main[data-page="botox"]) .ov2-stat-ring{transform-origin:50% 50%}
@@ -173,33 +173,33 @@
   :where(main[data-page="botox"]) .ov2-stat-ring{animation-name:ov2SpinS}
   @media (prefers-reduced-motion:reduce){:where(main[data-page="botox"]) .ov2-orb,:where(main[data-page="botox"]) .ov2-ring,:where(main[data-page="botox"]) .ov2-stat-ring{animation:none}}
   /* About on a dark band (p.overview.dark, Botox): one full-width piece, the panel loses its card, edge and shadow */
-  main:where([data-page="botox"])>section#overview.ov2.ov2-dark{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(28,127,192,.28),transparent 65%),linear-gradient(160deg,#0F3F63 0%,#0A2A44 55%,#0B1824 100%)}
+  main:where([data-page="botox"])>section#overview.ov2.ov2-dark{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.22),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(28,127,192,.28),transparent 65%),linear-gradient(160deg,#0F3F63 0%,#0A2A44 55%,#0B1824 100%)}
   :where(main[data-page="botox"]) .ov2-dark .ov2-orb{opacity:.28}
   :where(main[data-page="botox"]) .ov2-dark .ov2-ring circle{stroke:rgba(255,255,255,.12)}
   :where(main[data-page="botox"]) .ov2-dark .ov2-panel{background:none;box-shadow:none;border-radius:0;overflow:visible}
   :where(main[data-page="botox"]) .ov2-dark .ov2-tabs{border-bottom-color:rgba(255,255,255,.14);padding-left:0;padding-right:0}
   :where(main[data-page="botox"]) .ov2-dark .ov2-tab{color:rgba(255,255,255,.66)}
   :where(main[data-page="botox"]) .ov2-dark .ov2-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-  :where(main[data-page="botox"]) .ov2-dark .ov2-tab.is-on{color:#fff;background:rgba(38,177,231,.16);box-shadow:inset 0 0 0 1px rgba(38,177,231,.45)}
+  :where(main[data-page="botox"]) .ov2-dark .ov2-tab.is-on{color:#fff;background:rgb(var(--site-sky-rgb)/.16);box-shadow:inset 0 0 0 1px rgb(var(--site-sky-rgb)/.45)}
   :where(main[data-page="botox"]) .ov2-dark .ov2-num{color:rgba(255,255,255,.35)}
-  :where(main[data-page="botox"]) .ov2-dark .ov2-tab.is-on .ov2-num{color:#26B1E7}
+  :where(main[data-page="botox"]) .ov2-dark .ov2-tab.is-on .ov2-num{color:var(--site-light)}
   :where(main[data-page="botox"]) .ov2-dark [role=tabpanel]{padding-left:0;padding-right:0}
   :where(main[data-page="botox"]) .ov2-dark .text-ndm-ink{color:#fff}
   :where(main[data-page="botox"]) .ov2-dark .text-ndm-muted{color:rgba(255,255,255,.72)}
-  :where(main[data-page="botox"]) .ov2-dark .text-ndm-deep{color:#26B1E7}
+  :where(main[data-page="botox"]) .ov2-dark .text-ndm-deep{color:var(--site-light)}
   :where(main[data-page="botox"]) .ov2-dark .border-ndm-ink\/10{border-color:rgba(255,255,255,.14)}
-  :where(main[data-page="botox"]) .ov2-dark .ov2-stat-ring circle{fill:rgba(38,177,231,.08);stroke:rgba(38,177,231,.7)}
+  :where(main[data-page="botox"]) .ov2-dark .ov2-stat-ring circle{fill:rgb(var(--site-sky-rgb)/.08);stroke:rgb(var(--site-sky-rgb)/.7)}
   /* round 24: the book card in Good to know */
   :where(main[data-page="botox"]) .guide-book{background:radial-gradient(120% 90% at 100% 0%,#1C7FC0 0%,rgba(28,127,192,0) 55%),linear-gradient(155deg,#0F5E92 0%,#0A3D60 55%,#0B2234 100%);box-shadow:0 40px 70px -40px rgba(10,61,96,.75)}
-  :where(main[data-page="botox"]) .guide-book-glow{position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,166,23,.35),transparent 65%);pointer-events:none}
-  :where(main[data-page="botox"]) .guide-doc{background:radial-gradient(90% 80% at 100% 0%,rgba(38,177,231,.14),transparent 60%),linear-gradient(160deg,#fff,#F6F4EF);box-shadow:0 0 0 1px rgba(27,36,43,.06),0 26px 50px -40px rgba(27,36,43,.4)}
+  :where(main[data-page="botox"]) .guide-book-glow{position:absolute;right:-60px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgb(var(--site-gold-rgb)/.35),transparent 65%);pointer-events:none}
+  :where(main[data-page="botox"]) .guide-doc{background:radial-gradient(90% 80% at 100% 0%,rgb(var(--site-sky-rgb)/.14),transparent 60%),linear-gradient(160deg,#fff,#F6F4EF);box-shadow:0 0 0 1px rgba(27,36,43,.06),0 26px 50px -40px rgba(27,36,43,.4)}
 /* the pricing page blurs what passes under its open category title; here that title is not sticky */
 :where(main[data-page="botox"]) .pr-group.is-open>.pr-ghead{-webkit-backdrop-filter:none;backdrop-filter:none}
 /* results on the dark band */
-:where(main[data-page="botox"]) .rs-dark{background:radial-gradient(60% 70% at 90% 0%,rgba(38,177,231,.26),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgba(255,166,23,.1),transparent 65%),linear-gradient(160deg,#0E2A40 0%,#0A1B2A 55%,#081521 100%)}
+:where(main[data-page="botox"]) .rs-dark{background:radial-gradient(60% 70% at 90% 0%,rgb(var(--site-sky-rgb)/.26),transparent 60%),radial-gradient(50% 60% at 0% 100%,rgb(var(--site-gold-rgb)/.1),transparent 65%),linear-gradient(160deg,#0E2A40 0%,#0A1B2A 55%,#081521 100%)}
 :where(main[data-page="botox"]) .rs-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.5;pointer-events:none;animation:rsDrift 18s ease-in-out infinite alternate}
-:where(main[data-page="botox"]) .rs-orb-a{width:360px;height:360px;left:-90px;top:12%;background:radial-gradient(circle,rgba(38,177,231,.5),transparent 70%)}
-:where(main[data-page="botox"]) .rs-orb-b{width:280px;height:280px;right:4%;bottom:-70px;background:radial-gradient(circle,rgba(15,128,195,.55),transparent 70%);animation-duration:22s;animation-delay:-8s}
+:where(main[data-page="botox"]) .rs-orb-a{width:360px;height:360px;left:-90px;top:12%;background:radial-gradient(circle,rgb(var(--site-sky-rgb)/.5),transparent 70%)}
+:where(main[data-page="botox"]) .rs-orb-b{width:280px;height:280px;right:4%;bottom:-70px;background:radial-gradient(circle,rgb(var(--site-blue-rgb)/.55),transparent 70%);animation-duration:22s;animation-delay:-8s}
 :where(main[data-page="botox"]) .rs-card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 40px 70px -46px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 @keyframes rsDrift{to{transform:translate3d(60px,-40px,0) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){:where(main[data-page="botox"]) .rs-orb{animation:none}}
@@ -227,14 +227,14 @@
 :where(main[data-page="botox"]) .pv-frame{position:relative;display:block;overflow:hidden;border-radius:18px;background:#0B1B29;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px -36px rgba(0,0,0,.8);transition:box-shadow .5s var(--e-out)}
 :where(main[data-page="botox"]) .pv-card:hover .pv-frame{box-shadow:0 0 0 1px rgba(255,255,255,.24),0 36px 70px -34px rgba(0,0,0,.85)}
 :where(main[data-page="botox"]) .pv-card:focus-visible{outline:none}
-:where(main[data-page="botox"]) .pv-card:focus-visible .pv-frame{outline:3px solid rgba(38,177,231,.7);outline-offset:3px}
+:where(main[data-page="botox"]) .pv-card:focus-visible .pv-frame{outline:3px solid rgb(var(--site-sky-rgb)/.7);outline-offset:3px}
 :where(main[data-page="botox"]) .pv-pic{transition:transform 1.1s var(--e-out)}
 :where(main[data-page="botox"]) .pv-card:hover .pv-pic{transform:scale(1.03)}
 :where(main[data-page="botox"]) .pv-shade{background:linear-gradient(180deg,rgba(6,16,26,0) 62%,rgba(6,16,26,.7) 100%)}
 :where(main[data-page="botox"]) .pv-play{width:68px;height:48px;border-radius:14px;background:rgba(8,20,32,.62);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .4s var(--e-out),background-color .25s ease}
-:where(main[data-page="botox"]) .pv-card:hover .pv-play{transform:translate(-50%,-50%) scale(1.06);background:#0F80C3;border-color:#0F80C3}
+:where(main[data-page="botox"]) .pv-card:hover .pv-play{transform:translate(-50%,-50%) scale(1.06);background:var(--site-blue);border-color:var(--site-blue)}
 :where(main[data-page="botox"]) .pv-sm .pv-play{width:54px;height:38px;border-radius:12px}
 :where(main[data-page="botox"]) .pv-ctrl{opacity:.92;transition:opacity .3s ease}
 :where(main[data-page="botox"]) .pv-bar{height:3px;border-radius:9px;background:rgba(255,255,255,.28)}
-:where(main[data-page="botox"]) .pv-bar i{display:block;height:100%;width:0;border-radius:inherit;background:#26B1E7}
+:where(main[data-page="botox"]) .pv-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--site-sky)}
 @media (prefers-reduced-motion:reduce){:where(main[data-page="botox"]) .pv-frame,:where(main[data-page="botox"]) .pv-pic,:where(main[data-page="botox"]) .pv-play{transition:none}}

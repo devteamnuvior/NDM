@@ -46,7 +46,7 @@ export function TxGlance({ facts }: { facts: [label: string, value: string][] })
         <dl className={`grid grid-cols-2 gap-x-3 gap-y-4 ${facts.length > 3 ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
           {facts.map(([label, value], i) => (
             <div key={label} className={`flex items-center gap-3 ${i ? "md:border-l md:border-ndm-ink/10 md:pl-5" : ""}`}>
-              <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-linear-to-br/srgb from-ndm-sky to-ndm-deep text-white shadow-[0_10px_20px_-12px_rgba(15,128,195,.9)]">
+              <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-linear-to-br/srgb from-[var(--site-sky)] to-ndm-deep text-white shadow-[0_10px_20px_-12px_rgb(var(--site-blue-rgb)/.9)]">
                 <FactIcon name={factIcon(label)} size={21} />
               </span>
               <div className="min-w-0">

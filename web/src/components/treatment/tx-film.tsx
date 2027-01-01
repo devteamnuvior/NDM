@@ -63,7 +63,7 @@ export function TxFilm({ film: f, number }: { film: ProcedurePage["film"]; numbe
         <text fontSize="9.2" fontFamily="Inter, sans-serif" letterSpacing="2.2" fill="currentColor">
           <textPath href="#tx-film-ring-path">UPTOWN · DOWNTOWN · TORONTO · NEWDERMAMED · </textPath>
         </text>
-        <circle cx="50" cy="50" r="6" fill="#FFA617" />
+        <circle cx="50" cy="50" r="6" fill="var(--site-gold)" />
       </svg>
       <div className={`${TX_WRAP} relative`}>
         <TxTag number={number} dark>

@@ -17,9 +17,9 @@ export function TxEffects({ effects: t, number }: { effects: NonNullable<Treatme
       <TxHead number={number} tag={t.tag} headingId="effects-title" lead={t.lead} strong={t.strong} text={t.text} />
       <div className={`${TX_WRAP} mt-[clamp(32px,4vw,52px)] grid gap-3 md:grid-cols-2 md:gap-4`}>
         {t.cards.map(([h, items, note], i) => (
-          <div key={h} className={`rv flex flex-col rounded-[24px] p-6 md:p-8 ${i ? "bg-[#FFF6EA] ring-1 ring-[#FFA617]/25" : "bg-white shadow-[0_24px_50px_-42px_rgba(27,36,43,.4)] ring-1 ring-ndm-ink/[.06]"}`} style={{ transitionDelay: `${0.06 * i}s` }}>
+          <div key={h} className={`rv flex flex-col rounded-[24px] p-6 md:p-8 ${i ? "bg-[#FFF6EA] ring-1 ring-[var(--site-gold)]/25" : "bg-white shadow-[0_24px_50px_-42px_rgba(27,36,43,.4)] ring-1 ring-ndm-ink/[.06]"}`} style={{ transitionDelay: `${0.06 * i}s` }}>
             <p className="flex items-center gap-3">
-              <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full font-inter text-[13px] font-semibold tabular-nums ${i ? "bg-[#FFA617] text-white" : "bg-ndm-deep text-white"}`}>
+              <span aria-hidden="true" className={`grid size-10 shrink-0 place-items-center rounded-full font-inter text-[13px] font-semibold tabular-nums ${i ? "bg-[var(--site-gold)] text-white" : "bg-ndm-deep text-white"}`}>
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="font-aeonik text-[23px] leading-[1.15] tracking-[-0.01em] text-ndm-ink">{h}</span>

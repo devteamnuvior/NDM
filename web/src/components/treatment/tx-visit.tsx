@@ -23,7 +23,7 @@ export function TxVisit({ number }: { number: string }) {
           const [street, ...rest] = c.address.split(",");
           return (
             <li key={c.id} className="rv" style={{ transitionDelay: `${0.08 * i}s` }}>
-              <SiteLink to={contact} className="tx-visit group block overflow-hidden rounded-[26px] bg-white ring-1 ring-ndm-ink/[.06] transition-shadow hover:shadow-[0_34px_60px_-34px_rgba(15,128,195,.45)]">
+              <SiteLink to={contact} className="tx-visit group block overflow-hidden rounded-[26px] bg-white ring-1 ring-ndm-ink/[.06] transition-shadow hover:shadow-[0_34px_60px_-34px_rgb(var(--site-blue-rgb)/.45)]">
                 <span className="relative block aspect-[16/10] overflow-hidden bg-ndm-mist">
                   <Image src={withBase(PHOTOS[c.id])} alt={`NewDermaMed ${c.name} clinic`} sizes="(min-width: 768px) 580px, 100vw" className="tx-visit-pic absolute inset-0 h-full w-full object-cover" />
                   <span className="tx-pill absolute top-4 left-4 rounded-full px-3.5 py-1.5 font-inter text-[12.5px] font-semibold text-ndm-ink">{c.name}</span>
