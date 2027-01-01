@@ -1,9 +1,6 @@
 # NewDermaMed website (Next.js)
 
-The NewDermaMed site, being migrated section by section from the static prototype in the repository
-root (single-file HTML pages with React, Babel and Tailwind loaded from CDNs) to Next.js.
-
-The design is frozen: every migrated section must look and behave exactly like the prototype.
+The NewDermaMed site. Prices come from WooCommerce and editable words from WordPress (`../cms`).
 
 ## Stack
 
@@ -18,18 +15,13 @@ Next.js 16 (App Router, Turbopack), React 19, TypeScript (strict), Tailwind CSS 
 | `npm run start` | Serve the production build |
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint |
-| `npm run build:parity` | Production build that passes un-migrated pages through to the prototype |
-| `npm run test:e2e` | Browser tests (run `build:parity` first; needs Google Chrome) |
-
-Pages that are not migrated yet can be served from the prototype while you work: start it with
-`python3 -m http.server 5174` in the repository root and run Next.js with
-`LEGACY_ORIGIN=http://localhost:5174`.
+| `npm run test:e2e` | Browser tests (run `build` first; needs Google Chrome) |
 
 ## Structure
 
 ```
 scripts/
-  port_page_css.py        copies each page's own CSS from the prototype's build scripts into src/styles/page-*.css
+  site_colours.py         replaces typed blues and golds by the site's colour variables (styles/base.css)
 src/
   app/
     layout.tsx            every page: fonts, smooth scroll, the booking pop-up
@@ -49,15 +41,11 @@ src/
   hooks/                  shared behaviour: scroll, header tone, reveal, in-view, cart
   lib/                    helpers with no UI: routes, prices, cart store, scroll, dom
     wordpress/            the server-only WordPress API client and content readers
-  styles/                 ported CSS in the prototype's order; page-*.css holds one page's own rules (generated)
+  styles/                 one file per area, in the order of src/app/globals.css; page-*.css holds one page's own rules
   types/                  shared TypeScript types
 tests/
-  parity/                 opens the prototype and this build side by side and compares them
-  *.spec.ts               behaviour of the migrated sections and pages
+  *.spec.ts               behaviour of the sections and pages
 ```
-
-Migrated: every page except My Account, Cart and Checkout (and the campaign preview `black-friday.html`), which
-are still served by the prototype through `LEGACY_ORIGIN`. The old `.html` addresses redirect to the new ones.
 
 ## WordPress (headless backend)
 
@@ -76,23 +64,5 @@ from it yet: every page still uses `src/config/`.
   where the page should fall back instead of failing when WordPress is down.
 - `GET /api/cms/health` reports whether this server can reach WordPress.
 - New content type: add its type, then a module like `posts.ts`, and export it from `index.ts`.
-
-## Migrating a page or section
-
-1. Port the JSX from the prototype into components, keeping the class names as they are.
-   Tailwind 4 renames to apply: `shadow-sm` → `shadow-xs`, `outline-none` → `outline-hidden`,
-   `bg-gradient-to-*` → `bg-linear-to-*/srgb`, `!class` → `class!`.
-2. Port the CSS rules the section uses from the prototype's `<style>` block into `src/styles/`, with
-   their original selectors and **not** inside any `@layer` (see the note at the top of
-   `src/app/globals.css`: the stylesheet order reproduces the prototype's cascade), and import the file
-   there before the utilities.
-3. Move content into `src/config/` and type it.
-4. When a whole page is served by Next.js, set `migrated: true` and its new path in `src/config/routes.ts`,
-   and add a redirect from its `.html` address in `next.config.ts`.
-   CSS the prototype gave to one page only: add the page to `scripts/port_page_css.py` and run it; it writes
-   `src/styles/page-<name>.css`, every rule tied to `<main data-page="<name>">` with `:where(...)` (no added
-   specificity). Import it in `globals.css` after `type-scale.css`.
-5. Add a parity test (`tests/parity/<page>-page.spec.ts`, see `pageParity`) and behaviour tests, and make
-   them pass before calling it done.
 
 After adding a new CSS file, build from a clean cache once (`rm -rf .next`).

@@ -9,7 +9,7 @@ import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const data = JSON.parse(readFileSync(fileURLToPath(new URL("../../src/before-after-data.json", import.meta.url)), "utf8"));
+const data = JSON.parse(readFileSync(fileURLToPath(new URL("./before-after-data.json", import.meta.url)), "utf8"));
 
 const escape = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const content = data.subs.map((s) => `<!-- wp:paragraph -->\n<p>${escape(s)}</p>\n<!-- /wp:paragraph -->`).join("\n\n");
