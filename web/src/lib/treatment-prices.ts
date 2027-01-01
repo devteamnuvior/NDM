@@ -11,13 +11,15 @@ import { badgeCoded, bestOffer, saleBadge } from "@/lib/pricing-view";
  * applies to, the same line with the price after the code.
  * Server-side: the page passes the result down, the price list itself is not sent to the browser.
  */
-export function priceGroup(head: Pick<TxPriceGroup, "name" | "title" | "blurb">, options: PriceOption[], unitLabel?: string): TxPriceGroup {
+export function priceGroup(head: Pick<TxPriceGroup, "name" | "title" | "blurb">, options: (PriceOption & { productId?: number; variationId?: number })[], unitLabel?: string): TxPriceGroup {
   /* the Pricing page's own sum, over this one treatment */
   const low = createPriceBook([{ id: "group", name: "", perUnit: !!unitLabel, blurb: "", items: [{ name: head.name, note: "", options }] }]).lowestPrice("group", undefined, true);
   return {
     ...head,
     rows: options.map((o) => ({
       label: o.label,
+      productId: o.productId,
+      variationId: o.variationId,
       shown: o.label === unitLabel ? "Per unit" : undefined,
       price: o.price,
       priceText: formatPrice(o.price),

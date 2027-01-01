@@ -16,3 +16,15 @@
 .cart-pill.is-off{transform:translateY(140%);opacity:0;pointer-events:none}
 .cart-bump{animation:cartBump .5s var(--e-out)}
 @media (prefers-reduced-motion:reduce){.cart-pill{transition:none}.cart-bump{animation:none}}
+
+/* what the cart holds from each category (user, 2027-01-01): the line on a price list's rows, the count on small
+   places, and the category titles inside the cart */
+.inc{display:flex;align-items:flex-start;gap:6px;font:500 12.5px/1.4 Manrope,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;color:var(--site-blue)}
+.inc svg{flex:none;margin-top:2px}
+.inc>span{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.inc b{font-weight:700}
+.inc-n{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--site-gold);font:700 11px/1 Manrope,"Helvetica Neue",Arial,sans-serif;font-style:normal;color:#1B242B}
+.pcm-chip .inc-n{align-self:center;margin:-3px -5px -3px 0}
+.pcv-opt-name .inc-n{margin-left:8px;vertical-align:1px}
+.inc-cat{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-block:10px;background:rgb(var(--site-blue-rgb)/.08);font:700 14px/1.35 Manrope,"Helvetica Neue",Arial,sans-serif;color:var(--site-dark)}
+.inc-cat span{flex:none;font-weight:500;font-size:12.5px;color:#5A646C}

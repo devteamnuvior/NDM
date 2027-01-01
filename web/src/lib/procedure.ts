@@ -8,7 +8,7 @@ import { parentCrumbs, postPath, procedurePath, type PostCrumb, type PostPath } 
 import { toSlug } from "@/lib/routes";
 import { formatPrice } from "@/lib/price-book";
 import { fillPrices, fillPricesDeep, getSitePrices, type SitePrices } from "@/lib/site-prices";
-import { shownTreatment } from "@/lib/shown-names";
+import { shownCategory, shownTreatment } from "@/lib/shown-names";
 import { priceGroup } from "@/lib/treatment-prices";
 import { getProcedure, getProcedureList, settle } from "@/lib/wordpress";
 import type { WPProcedure } from "@/types/procedure";
@@ -64,7 +64,7 @@ export function picked(prices: SitePrices, source: string): { category: Category
 /** A product as a group of the price table. In a category priced per unit, the "Regular" option is the price of one unit. */
 function toGroup({ category, item, title, blurb }: Source): TxPriceGroup {
   const unit = category.perUnit ? item.options.find((o) => /regular/i.test(o.label))?.label : undefined;
-  return { ...priceGroup({ name: item.name, title: same(title, item.name) ? shownTreatment(item.id, title) : title, blurb }, item.options, unit), category: category.name };
+  return { ...priceGroup({ name: item.name, title: same(title, item.name) ? shownTreatment(item.id, title) : title, blurb }, item.options, unit), category: category.name, cartCategory: shownCategory(category.id, category.name) };
 }
 
 /** The price of one unit of a group (products priced per unit), else its lowest price. */

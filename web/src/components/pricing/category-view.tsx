@@ -3,6 +3,7 @@
 import { bogoNote } from "@/lib/price-book";
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { InCart } from "@/components/cart/in-cart";
 import { GiftTag } from "@/components/pricing/gift-tag";
 import { ExtraRow, OptionRow } from "@/components/pricing/option-row";
 import type { PriceListSale } from "@/components/pricing/price-list";
@@ -241,6 +242,7 @@ export function CategoryView({ cat, photos, sale, first, onClose, onGift }: Cate
                           <i>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src={src(pic.src)} srcSet={withBaseSrcSet(pic.srcSet) || undefined} sizes="80px" alt="" loading="lazy" decoding="async" />
+                            <InCart products={[x.id]} brief />
                           </i>
                           <span>{name}</span>
                         </button>
@@ -253,7 +255,10 @@ export function CategoryView({ cat, photos, sale, first, onClose, onGift }: Cate
                       const x = cat.items[i];
                       return (
                         <button key={x.id} type="button" aria-pressed={i === sel} onClick={() => choose(i)} className="pcv-opt">
-                          <span className="pcv-opt-name">{plan.itemLook === "rows" ? x.name : shortName(x, cat)}</span>
+                          <span className="pcv-opt-name">
+                            {plan.itemLook === "rows" ? x.name : shortName(x, cat)}
+                            <InCart products={[x.id]} brief />
+                          </span>
                           <span className="pcv-opt-from">{fromWords(x)}</span>
                         </button>
                       );

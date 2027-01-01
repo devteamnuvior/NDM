@@ -18,6 +18,7 @@ import type { SaleWords } from "@/config/vip-sale-v2";
 import { withBase } from "@/lib/base-path";
 import dynamic from "next/dynamic";
 import { CartPill } from "@/components/cart/cart-pill";
+import { InCart } from "@/components/cart/in-cart";
 import { QtyControl } from "@/components/cart/qty-control";
 import { BeginWithYou } from "@/components/ui/begin-with-you";
 import { JumpMenu } from "@/components/pricing/jump-menu";
@@ -368,12 +369,16 @@ function Package({ o, path, cat, line: found, onGift }: { o: BoxOpt; path: strin
   );
 }
 
+/** The WooCommerce products a category or treatment of the list holds. */
+const productsIn = (d: BoxGroup | BoxItem): number[] => [...new Set([...d.opts, ...("items" in d ? d.items.flatMap((t) => t.opts) : [])].flatMap((o) => (o.line ? [o.line.productId] : [])))];
+
 function Head({ level, d, count, low, open, toggle, onGift, view = false }: { /** A tap opens the category's own view: an arrow in place of the plus. */ view?: boolean; level: "g" | "i"; d: BoxGroup | BoxItem; count?: string; low?: string; open: boolean; toggle: () => void; onGift: () => void }) {
   const Name = level === "g" ? "h3" : "h4";
   return (
     <div className={`bx-wh is-${level}`} onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) toggle(); }}>
       <div className="bx-wtop">{count && <span className="bx-ct">{count}</span>}</div>
       <Name className="bx-nm">{d.name}</Name>
+      <InCart products={productsIn(d)} className="bx-in" />
       {"sub" in d && d.sub && <span className="bx-sb2">{d.sub}</span>}
       <div className="bx-mt">{d.gift ? <span className="g8-two"><Badge a={d.a} b={d.b} gift /><GiftTag where="selected packages" onClick={onGift} /></span> : <Badge a={d.a} b={d.b} />}<Price was={d.was} now={d.now} unit={d.unit} low={low} /></div>
       {view ? (
@@ -453,7 +458,7 @@ function PriceList({ groups, opened, flip, show, onGift, onView }: { /** Phones:
           </div>
         )}
         {found && !hitCount && <p className="font-inter text-[15px] text-ndm-muted">Try another name, or ask our team at your free consultation.</p>}
-        {!found && groups.length > 0 && <JumpMenu categories={groups.map((g) => ({ id: g.id, name: g.name, from: g.now, fromUnit: g.unit ? ` ${g.unit.trim()}` : "" }))} onPick={jump} reveal={false} />}
+        {!found && groups.length > 0 && <JumpMenu categories={groups.map((g) => ({ id: g.id, name: g.name, from: g.now, fromUnit: g.unit ? ` ${g.unit.trim()}` : "", products: productsIn(g) }))} onPick={jump} reveal={false} />}
         <ul role="list" className="bx-wl">
           {shown.map((g) => {
             const on = !onView && (q ? !shut.has(g.id) : opened.has(g.id));

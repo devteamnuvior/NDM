@@ -7,6 +7,7 @@ import { TwoTone } from "@/components/ui/two-tone";
 import { CHECKOUT_STEPS } from "@/config/checkout";
 import { useCart } from "@/hooks/use-cart";
 import { getCartTax, getSaleCode, getServerCartTax, getServerSaleCode, getServerTypedCode, getTypedCode, money, setTypedCode, subscribeCart, type CartLine, type CartTax } from "@/lib/cart";
+import { cartGroups } from "@/lib/cart-groups";
 import { pagePath } from "@/lib/routes";
 import { withBase } from "@/lib/base-path";
 
@@ -261,9 +262,10 @@ export function OrderSummary({ t, lines, scroll }: { t: Totals; lines: CartLine[
   return (
     <>
       <ul className={`divide-y divide-ndm-ink/10 ${scroll ? "co-list" : ""}`} role="list" {...(scroll ? { tabIndex: 0, "aria-label": "Treatments in your order", "data-lenis-prevent": "" } : {})}>
-        {lines.map((l) => (
+        {cartGroups(lines).flatMap((g) => g.lines).map((l) => (
           <li key={l.key} className="flex items-start justify-between gap-4 py-3.5">
             <span className="min-w-0">
+              {l.cat && l.cat !== l.name ? <span className="mb-0.5 block font-inter text-[12px] font-semibold text-ndm-deep">{l.cat}</span> : null}
               <span className="block font-inter text-[14.5px] leading-[1.3] font-medium text-ndm-ink">{l.name}</span>
               <span className="mt-0.5 block font-inter text-[13px] text-ndm-muted">
                 {l.label} · Qty {l.qty}
